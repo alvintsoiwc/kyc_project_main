@@ -1,0 +1,139 @@
+{
+  "case_id": "TEST_014",
+  "split": "eval",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_TEST_014",
+  "client_name_masked": "FUNG_Y_J",
+  "declaration_narrative": "From June 2012 to December 2015 I worked as Software Architect at Azure Retail Holdings Limited, earning HKD 2,436,000.00 a year. In April 2024 I sold my flat at Flat G, 31/F, Tower 2, Lotus Bay Court, Tai Po for HKD 10,520,000.00. In August 2025 I bought Flat C, 31/F, Tower 6, Kowloon Harbour Towers, Hung Hom for HKD 8,740,000.00 with a HKD 5,420,000.00 mortgage from Bank of China (Hong Kong) Limited; the HKD 3,320,000.00 down payment came from my salary savings.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Bank of East Asia Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE BANK OF EAST ASIA, LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: FUNG_Y_J | Account No.: [MASKED_ACCT_014]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,280,000.00\n02/08/2025 Cashier's Order Deposit (Ref: CO-48554): +HKD 2,090,000.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Kowloon Harbour Towers Equity): -HKD 3,320,000.00\nNote: No property sale proceeds or solicitor transfers recorded in the period.\n30/09/2025 Closing Balance: HKD 248,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 112,
+          "end_char": 185,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,280,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 186,
+          "end_char": 255,
+          "text": "02/08/2025 Cashier's Order Deposit (Ref: CO-48554): +HKD 2,090,000.00",
+          "section_label": "Deposit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 256,
+          "end_char": 361,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Kowloon Harbour Towers Equity): -HKD 3,320,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 362,
+          "end_char": 440,
+          "text": "Note: No property sale proceeds or solicitor transfers recorded in the period.",
+          "section_label": "Statement Note"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 441,
+          "end_char": 483,
+          "text": "30/09/2025 Closing Balance: HKD 248,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 1280000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_EMPLOYMENT_CONTRACT",
+      "doc_type": "employment_contract",
+      "title": "Employment Reference Letter — Azure Retail Holdings Limited",
+      "issue_date": "2016-01-15",
+      "raw_text": "AZURE RETAIL HOLDINGS LIMITED (CR-6759964)\nDate: 15 January 2016\nTO WHOM IT MAY CONCERN\nThis is to certify that FUNG_Y_J was employed as Software Architect from 1 June 2012 to 31 December 2015 at an annual remuneration of HKD 2,436,000.00.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_EMPLOYMENT_CONTRACT",
+          "start_char": 88,
+          "end_char": 239,
+          "text": "This is to certify that FUNG_Y_J was employed as Software Architect from 1 June 2012 to 31 December 2015 at an annual remuneration of HKD 2,436,000.00.",
+          "section_label": "Employment Assertion"
+        }
+      ],
+      "structured_fields": {
+        "company_name": "Azure Retail Holdings Limited",
+        "cr_number": "CR-6759964",
+        "claimed_start_date": "2012-06-01",
+        "claimed_annual_salary_hkd": 2436000.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PROVISIONAL_ASP",
+      "doc_type": "provisional_asp",
+      "title": "Provisional Agreement for Sale and Purchase — Lotus Bay Court",
+      "issue_date": "2024-04-01",
+      "raw_text": "PROVISIONAL AGREEMENT FOR SALE AND PURCHASE\nVendor: FUNG_Y_J\nPurchaser: Yip Hoi Yan\nProperty: Flat G, 31/F, Tower 2, Lotus Bay Court, Tai Po (PR-NT-4247)\nPrice: HKD 10,520,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PROVISIONAL_ASP",
+          "start_char": 84,
+          "end_char": 178,
+          "text": "Property: Flat G, 31/F, Tower 2, Lotus Bay Court, Tai Po (PR-NT-4247)\nPrice: HKD 10,520,000.00",
+          "section_label": "Agreed Price"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-NT-4247",
+        "gross_sale_price_hkd": 10520000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Kowloon Harbour Towers",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: FUNG_Y_J\nProperty: Flat C, 31/F, Tower 6, Kowloon Harbour Towers, Hung Hom (PR-KLN-3364)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 8,740,000.00\nFirst Legal Charge (Bank of China (Hong Kong) Limited): HKD 5,420,000.00\nPurchaser Equity Paid at Completion: HKD 3,320,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 45,
+          "end_char": 205,
+          "text": "Property: Flat C, 31/F, Tower 6, Kowloon Harbour Towers, Hung Hom (PR-KLN-3364)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 8,740,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC4_S2",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 206,
+          "end_char": 332,
+          "text": "First Legal Charge (Bank of China (Hong Kong) Limited): HKD 5,420,000.00\nPurchaser Equity Paid at Completion: HKD 3,320,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-KLN-3364",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 8740000.0,
+        "mortgage_principal_hkd": 5420000.0,
+        "equity_paid_hkd": 3320000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

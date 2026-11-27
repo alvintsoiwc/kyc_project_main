@@ -1,0 +1,107 @@
+{
+  "case_id": "TEST_019",
+  "split": "eval",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_TEST_019",
+  "client_name_masked": "LO_T_B",
+  "declaration_narrative": "I have worked as Software Architect at Jade Capital Advisory Limited since April 2018; my income for 2024/25 was HKD 1,236,000.00. In February 2025 I received a bonus of HKD 210,000.00.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Bank of China Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "BANK OF CHINA (HONG KONG) LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: LO_T_B | Account No.: [MASKED_ACCT_019]\n28/01/2025 Payroll Credit — Jade Capital Advisory Limited: +HKD 87,990.00\n24/02/2025 Bonus Payment — Jade Capital Advisory Limited: +HKD 210,000.00\n28/08/2025 Payroll Credit — Jade Capital Advisory Limited: +HKD 87,990.00\n30/09/2025 Closing Balance: HKD 62,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 113,
+          "end_char": 186,
+          "text": "28/01/2025 Payroll Credit — Jade Capital Advisory Limited: +HKD 87,990.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 187,
+          "end_char": 260,
+          "text": "24/02/2025 Bonus Payment — Jade Capital Advisory Limited: +HKD 210,000.00",
+          "section_label": "Bonus Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 261,
+          "end_char": 334,
+          "text": "28/08/2025 Payroll Credit — Jade Capital Advisory Limited: +HKD 87,990.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 335,
+          "end_char": 376,
+          "text": "30/09/2025 Closing Balance: HKD 62,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {}
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: LO_T_B (HKID: [MASKED_ID])\nPrincipal Employer: Jade Capital Advisory Limited (CR-6738656)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nAssessable Income from Employment: HKD 614,000.00\nSalaries Tax Payable: HKD 180,100.00",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 149,
+          "end_char": 258,
+          "text": "Principal Employer: Jade Capital Advisory Limited (CR-6738656)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 259,
+          "end_char": 345,
+          "text": "Assessable Income from Employment: HKD 614,000.00\nSalaries Tax Payable: HKD 180,100.00",
+          "section_label": "Assessable Income"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Jade Capital Advisory Limited",
+        "cr_number": "CR-6738656",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 614000.0,
+        "tax_payable_hkd": 180100.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Jade Capital Advisory Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "JADE CAPITAL ADVISORY LIMITED (CR-6738656)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: LO_T_B | Position: Software Architect\nBasic Monthly Salary: HKD 103,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,236,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 125,
+          "end_char": 227,
+          "text": "Basic Monthly Salary: HKD 103,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,236,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Jade Capital Advisory Limited",
+        "monthly_gross_hkd": 103000.0,
+        "ytd_gross_hkd": 1236000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

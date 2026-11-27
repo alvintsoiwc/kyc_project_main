@@ -1,0 +1,155 @@
+{
+  "case_id": "DEMO_01",
+  "split": "demo",
+  "scenario_tag": "global_wealth_business_sale_sanctions_nexus_and_unverified_listed_company_insider_claim",
+  "expected_funding_gap_hkd": null,
+  "case_notes": "Demo case for live public-API checks. The client, the companies Aurora Pacific Shipping Holdings Limited, Volga Ridge Maritime LLC and Meridian Harbour Securities Limited, and every transaction are FICTIONAL. Real public records are used only as screening and corroboration targets: (1) founding and ownership are supported by the mock HK company registry (CR-0846213) and the SPA; (2) the USD 48M sale reconciles to the bank credit, but the ordering institution PJSC Sberbank of Russia (SWIFT SABRRUMM) is on the US Treasury OFAC SDN list (entity uid 17018, programs UKRAINE-EO13662 / RUSSIA-EO14024) -> potential_red_flag despite matching amounts; (3) Apple's FY2025 dividends declared were USD 1.02 per share (SEC EDGAR XBRL CommonStockDividendsPerShareDeclared, 10-K for the year ended 2025-09-27), so 1,500,000 x 1.02 = USD 1,530,000 -> supported; (4) the claimed Apple directorship has no SEC Section 16 filings or proxy listing under the client's name and the custody record says the lot came from a 2014 family-trust transfer with no director grants -> potential_red_flag. See data/external/DEMO_01_api_snapshot.json.",
+  "gold_claims": [
+    {
+      "claim_id": "DEMO_01_C1",
+      "case_id": "DEMO_01",
+      "gold_claim": {
+        "claim_id": "DEMO_01_C1",
+        "case_id": "DEMO_01",
+        "source_type": "business_sale",
+        "persons_entities": [
+          "Henrik Aurelius Lindqvist",
+          "Aurora Pacific Shipping Holdings Limited"
+        ],
+        "time_period": "2003-05 to 2025-03",
+        "currency": "USD",
+        "amount": null,
+        "asserted_event": "Founded Aurora Pacific Shipping Holdings Limited in May 2003 and was its sole shareholder"
+      },
+      "gold_status": "supported",
+      "supporting_or_conflicting_evidence_ids": [
+        "DOC1_SPA_AURORA_2025"
+      ],
+      "supporting_or_conflicting_span_ids": [
+        "DOC1_S1"
+      ],
+      "agreed_alternative_span_ids": [
+        "DOC1_S1"
+      ],
+      "required_missing_evidence": null,
+      "requires_numeric_check": false,
+      "expected_numeric_value": null,
+      "observed_document_numeric_value": null,
+      "numeric_tolerance_pct": 5.0,
+      "annotator_1_status": "supported",
+      "annotator_2_status": "supported",
+      "adjudication_notes": "Registry CR-0846213: incorporated 2003-05-20, live, director Henrik Aurelius Lindqvist; SPA states the vendor is the founder holding 100% of the issued shares."
+    },
+    {
+      "claim_id": "DEMO_01_C2",
+      "case_id": "DEMO_01",
+      "gold_claim": {
+        "claim_id": "DEMO_01_C2",
+        "case_id": "DEMO_01",
+        "source_type": "business_sale",
+        "persons_entities": [
+          "Henrik Aurelius Lindqvist",
+          "Aurora Pacific Shipping Holdings Limited",
+          "Volga Ridge Maritime LLC"
+        ],
+        "time_period": "2025-03-28",
+        "currency": "USD",
+        "amount": 48000000.0,
+        "asserted_event": "Sold 100% of Aurora Pacific Shipping Holdings Limited to Volga Ridge Maritime LLC for USD 48,000,000, paid into the client's HSBC account"
+      },
+      "gold_status": "potential_red_flag",
+      "supporting_or_conflicting_evidence_ids": [
+        "DOC1_SPA_AURORA_2025",
+        "DOC2_HSBC_STMT_2025_03"
+      ],
+      "supporting_or_conflicting_span_ids": [
+        "DOC1_S2",
+        "DOC1_S3",
+        "DOC2_S2"
+      ],
+      "agreed_alternative_span_ids": [
+        "DOC2_S2",
+        "DOC1_S3"
+      ],
+      "required_missing_evidence": null,
+      "requires_numeric_check": true,
+      "expected_numeric_value": 48000000.0,
+      "observed_document_numeric_value": 48000000.0,
+      "numeric_tolerance_pct": 5.0,
+      "annotator_1_status": "potential_red_flag",
+      "annotator_2_status": "potential_red_flag",
+      "adjudication_notes": "Amounts reconcile (USD 48,000,000 in the SPA and on the inward SWIFT), but the payment came through PJSC Sberbank of Russia, an OFAC SDN-listed entity (uid 17018, RUSSIA-EO14024), from a Russian-incorporated purchaser with unknown beneficial owners. Sanctions nexus: escalate to the MLRO; the funds cannot be accepted as a clean source of wealth on document evidence alone."
+    },
+    {
+      "claim_id": "DEMO_01_C3",
+      "case_id": "DEMO_01",
+      "gold_claim": {
+        "claim_id": "DEMO_01_C3",
+        "case_id": "DEMO_01",
+        "source_type": "investment_income",
+        "persons_entities": [
+          "Henrik Aurelius Lindqvist",
+          "Apple Inc."
+        ],
+        "time_period": "2024-09-29 to 2025-09-27",
+        "currency": "USD",
+        "amount": 1530000.0,
+        "asserted_event": "Received USD 1,530,000 in gross dividends on 1,500,000 Apple Inc. shares in Apple's fiscal year 2025"
+      },
+      "gold_status": "supported",
+      "supporting_or_conflicting_evidence_ids": [
+        "DOC3_MHS_CUSTODY_FY2025"
+      ],
+      "supporting_or_conflicting_span_ids": [
+        "DOC3_S1",
+        "DOC3_S3"
+      ],
+      "agreed_alternative_span_ids": [
+        "DOC3_S3"
+      ],
+      "required_missing_evidence": null,
+      "requires_numeric_check": true,
+      "expected_numeric_value": 1530000.0,
+      "observed_document_numeric_value": 1530000.0,
+      "numeric_tolerance_pct": 5.0,
+      "annotator_1_status": "supported",
+      "annotator_2_status": "supported",
+      "adjudication_notes": "SEC EDGAR XBRL: Apple Inc. (CIK 320193) declared USD 1.02 per share for FY2025; 1,500,000 x 1.02 = USD 1,530,000, matching the custody statement's gross dividends."
+    },
+    {
+      "claim_id": "DEMO_01_C4",
+      "case_id": "DEMO_01",
+      "gold_claim": {
+        "claim_id": "DEMO_01_C4",
+        "case_id": "DEMO_01",
+        "source_type": "investment_income",
+        "persons_entities": [
+          "Henrik Aurelius Lindqvist",
+          "Apple Inc."
+        ],
+        "time_period": "2016 to 2022",
+        "currency": "USD",
+        "amount": null,
+        "asserted_event": "The Apple shares were granted to the client while serving as an independent director of Apple Inc. from 2016 to 2022"
+      },
+      "gold_status": "potential_red_flag",
+      "supporting_or_conflicting_evidence_ids": [
+        "DOC3_MHS_CUSTODY_FY2025"
+      ],
+      "supporting_or_conflicting_span_ids": [
+        "DOC3_S2"
+      ],
+      "agreed_alternative_span_ids": [
+        "DOC3_S2"
+      ],
+      "required_missing_evidence": null,
+      "requires_numeric_check": false,
+      "expected_numeric_value": null,
+      "observed_document_numeric_value": null,
+      "numeric_tolerance_pct": 5.0,
+      "annotator_1_status": "potential_red_flag",
+      "annotator_2_status": "potential_red_flag",
+      "adjudication_notes": "Directors of SEC registrants must file Forms 3/4/5 and appear in the proxy statement; EDGAR full-text search returns no filings for the client's name. The custody statement contradicts the claim: the lot was a 2014 family-trust transfer with no director equity grants."
+    }
+  ]
+}

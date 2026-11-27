@@ -1,0 +1,173 @@
+{
+  "case_id": "PARA_010",
+  "split": "eval",
+  "scenario_tag": "generated_paraphrase_twin",
+  "client_id": "CLIENT_TEST_010",
+  "client_name_masked": "YUEN_G_G",
+  "declaration_narrative": "In September 2024 I completed the sale of my flat (Flat D, 27/F, Tower 2, Grand Pacific Heights, Tsim Sha Tsui) for HKD 6,760,000. My purchase of Flat E, 17/F, Tower 6, Emerald Hill Court, Kowloon Tong (August 2025, price HKD 11.72 million) was financed by a HKD 6,190,000 home loan from The Bank of East Asia, Limited plus HKD 5.53 million of my own money from my salary savings. My employer is Peninsula Trading Limited; I joined in August 2012 and work there as Head of Sales. For 2024/25 my income came to HK$2.712 million. Out of my salary I have put aside HKD 6.86 million over the years. My employer paid me a bonus of HKD 1.035 million in Jan 2025.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Bank of China Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "BANK OF CHINA (HONG KONG) LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: YUEN_G_G | Account No.: [MASKED_ACCT_010]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 3,340,000.00\n11/01/2025 Bonus Payment — Peninsula Trading Limited: +HKD 1,035,000.00\n28/04/2025 Payroll Credit — Peninsula Trading Limited: +HKD 197,120.00\n28/07/2025 Payroll Credit — Peninsula Trading Limited: +HKD 197,120.00\n02/08/2025 Cashier's Order Deposit (Ref: CO-41754): +HKD 2,290,000.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Emerald Hill Court Equity): -HKD 5,530,000.00\nRemark: No completion monies received in this statement period.\n30/09/2025 Closing Balance: HKD 165,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 115,
+          "end_char": 188,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 3,340,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 189,
+          "end_char": 260,
+          "text": "11/01/2025 Bonus Payment — Peninsula Trading Limited: +HKD 1,035,000.00",
+          "section_label": "Bonus Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 261,
+          "end_char": 331,
+          "text": "28/04/2025 Payroll Credit — Peninsula Trading Limited: +HKD 197,120.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 332,
+          "end_char": 402,
+          "text": "28/07/2025 Payroll Credit — Peninsula Trading Limited: +HKD 197,120.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 403,
+          "end_char": 472,
+          "text": "02/08/2025 Cashier's Order Deposit (Ref: CO-41754): +HKD 2,290,000.00",
+          "section_label": "Deposit"
+        },
+        {
+          "span_id": "DOC1_S6",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 473,
+          "end_char": 574,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Emerald Hill Court Equity): -HKD 5,530,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S7",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 575,
+          "end_char": 638,
+          "text": "Remark: No completion monies received in this statement period.",
+          "section_label": "Statement Note"
+        },
+        {
+          "span_id": "DOC1_S8",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 639,
+          "end_char": 681,
+          "text": "30/09/2025 Closing Balance: HKD 165,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 3340000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: YUEN_G_G (HKID: [MASKED_ID])\nPrincipal Employer: Peninsula Trading Limited (CR-8069605)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nNet Assessable Salaries Income: HKD 1,603,000.00\nSalaries Tax Payable: HKD 346,600.00",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 151,
+          "end_char": 256,
+          "text": "Principal Employer: Peninsula Trading Limited (CR-8069605)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 257,
+          "end_char": 342,
+          "text": "Net Assessable Salaries Income: HKD 1,603,000.00\nSalaries Tax Payable: HKD 346,600.00",
+          "section_label": "Assessable Income"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Peninsula Trading Limited",
+        "cr_number": "CR-8069605",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 1603000.0,
+        "tax_payable_hkd": 346600.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Peninsula Trading Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "PENINSULA TRADING LIMITED (CR-8069605)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: YUEN_G_G | Position: Head of Sales\nBasic Monthly Salary: HKD 226,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,712,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 118,
+          "end_char": 220,
+          "text": "Basic Monthly Salary: HKD 226,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,712,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Peninsula Trading Limited",
+        "monthly_gross_hkd": 226000.0,
+        "ytd_gross_hkd": 2712000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Emerald Hill Court",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: YUEN_G_G\nProperty: Flat E, 17/F, Tower 6, Emerald Hill Court, Kowloon Tong (PR-KLN-1461)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 11,720,000.00\nFirst Legal Charge (The Bank of East Asia, Limited): HKD 6,190,000.00\nPurchaser Equity Paid at Completion: HKD 5,530,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 45,
+          "end_char": 206,
+          "text": "Property: Flat E, 17/F, Tower 6, Emerald Hill Court, Kowloon Tong (PR-KLN-1461)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 11,720,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC4_S2",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 207,
+          "end_char": 330,
+          "text": "First Legal Charge (The Bank of East Asia, Limited): HKD 6,190,000.00\nPurchaser Equity Paid at Completion: HKD 5,530,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-KLN-1461",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 11720000.0,
+        "mortgage_principal_hkd": 6190000.0,
+        "equity_paid_hkd": 5530000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

@@ -1,0 +1,351 @@
+{
+  "case_id": "DEV_02",
+  "system_variant": "A",
+  "model_id": "deepseek-chat",
+  "extracted_claims": [
+    {
+      "claim_id": "DEV_02_C1",
+      "case_id": "DEV_02",
+      "source_type": "employment",
+      "persons_entities": [
+        "LUI_T_H",
+        "Pacific Quantum Logistics Limited"
+      ],
+      "time_period": "2020-01 to 2025-03",
+      "asserted_event": "Employed as Operations Director at Pacific Quantum Logistics Limited since January 2020",
+      "currency": "HKD",
+      "amount": null
+    },
+    {
+      "claim_id": "DEV_02_C2",
+      "case_id": "DEV_02",
+      "source_type": "employment",
+      "persons_entities": [
+        "LUI_T_H",
+        "Pacific Quantum Logistics Limited"
+      ],
+      "time_period": "2024-04 to 2025-03",
+      "asserted_event": "Annual employment income of HKD 2,400,000 for the 2024/25 tax year",
+      "currency": "HKD",
+      "amount": 2400000.0
+    },
+    {
+      "claim_id": "DEV_02_C3",
+      "case_id": "DEV_02",
+      "source_type": "employment",
+      "persons_entities": [
+        "LUI_T_H"
+      ],
+      "time_period": "2020-01 to 2025-07",
+      "asserted_event": "Accumulated HKD 4,200,000 in personal salary savings over five years",
+      "currency": "HKD",
+      "amount": 4200000.0
+    },
+    {
+      "claim_id": "DEV_02_C4",
+      "case_id": "DEV_02",
+      "source_type": "property_purchase",
+      "persons_entities": [
+        "LUI_T_H",
+        "Standard Chartered Bank (HK) Limited"
+      ],
+      "time_period": "2025-08-01",
+      "asserted_event": "Purchase of Flat A, 26/F, Taikoo Shing for HKD 16,800,000 with an HKD 8,400,000 mortgage from Standard Chartered Bank",
+      "currency": "HKD",
+      "amount": 16800000.0
+    },
+    {
+      "claim_id": "DEV_02_C5",
+      "case_id": "DEV_02",
+      "source_type": "property_purchase",
+      "persons_entities": [
+        "LUI_T_H"
+      ],
+      "time_period": "2025-08-01",
+      "asserted_event": "Equity down payment of HKD 8,400,000 for Taikoo Shing funded from personal salary savings",
+      "currency": "HKD",
+      "amount": 8400000.0
+    }
+  ],
+  "open_questions": [],
+  "tool_logs": [],
+  "findings": [
+    {
+      "claim_id": "DEV_02_C1",
+      "extracted_claim": {
+        "claim_id": "DEV_02_C1",
+        "case_id": "DEV_02",
+        "source_type": "employment",
+        "persons_entities": [
+          "LUI_T_H",
+          "Pacific Quantum Logistics Limited"
+        ],
+        "time_period": "2020-01 to 2025-03",
+        "asserted_event": "Employed as Operations Director at Pacific Quantum Logistics Limited since January 2020",
+        "currency": "HKD",
+        "amount": null
+      },
+      "status": "supported",
+      "rationale": "Payslip DOC1_S1 shows LUI_T_H as Operations Director at Pacific Quantum Logistics Limited (CR-2410988) with Date Joined 15 January 2020, consistent with employment since January 2020. Registry confirms the company is Live.",
+      "cited_evidence_ids": [
+        "DOC1_PAYSLIP_2025_03",
+        "MOCK_CR-2410988"
+      ],
+      "cited_span_ids": [
+        "DOC1_S1"
+      ],
+      "cited_excerpts": [],
+      "missing_evidence_explanation": null,
+      "arithmetic_check": {
+        "check_name": "LLM arithmetic for DEV_02_C1",
+        "expected_value": 0.0,
+        "observed_value": 0.0,
+        "relative_diff_pct": 0.0,
+        "within_tolerance": true,
+        "formula_used": "LLM-estimated comparison"
+      }
+    },
+    {
+      "claim_id": "DEV_02_C2",
+      "extracted_claim": {
+        "claim_id": "DEV_02_C2",
+        "case_id": "DEV_02",
+        "source_type": "employment",
+        "persons_entities": [
+          "LUI_T_H",
+          "Pacific Quantum Logistics Limited"
+        ],
+        "time_period": "2024-04 to 2025-03",
+        "asserted_event": "Annual employment income of HKD 2,400,000 for the 2024/25 tax year",
+        "currency": "HKD",
+        "amount": 2400000.0
+      },
+      "status": "potential_red_flag",
+      "rationale": "Payslip YTD gross salary (DOC1_S2) states HKD 2,400,000, but the IRD assessment (DOC2_S2) reports total assessable employment income (IR56B) of only HKD 960,000 for the same period. The 60% discrepancy far exceeds the +/-5.0% tolerance, indicating conflicting income evidence.",
+      "cited_evidence_ids": [
+        "DOC1_PAYSLIP_2025_03",
+        "DOC2_IRD_2024_25"
+      ],
+      "cited_span_ids": [
+        "DOC1_S2",
+        "DOC2_S2"
+      ],
+      "cited_excerpts": [],
+      "missing_evidence_explanation": null,
+      "arithmetic_check": {
+        "check_name": "LLM arithmetic for DEV_02_C2",
+        "expected_value": 2400000.0,
+        "observed_value": 960000.0,
+        "relative_diff_pct": 60.0,
+        "within_tolerance": false,
+        "formula_used": "LLM-estimated comparison"
+      }
+    },
+    {
+      "claim_id": "DEV_02_C3",
+      "extracted_claim": {
+        "claim_id": "DEV_02_C3",
+        "case_id": "DEV_02",
+        "source_type": "employment",
+        "persons_entities": [
+          "LUI_T_H"
+        ],
+        "time_period": "2020-01 to 2025-07",
+        "asserted_event": "Accumulated HKD 4,200,000 in personal salary savings over five years",
+        "currency": "HKD",
+        "amount": 4200000.0
+      },
+      "status": "potential_red_flag",
+      "rationale": "Bank statement opening accumulated salary savings balance (DOC4_S1) is only HKD 2,150,000 as of 01/07/2025, versus the asserted HKD 4,200,000. The gap is bridged by an unidentified third-party cashiers order deposit of HKD 6,300,000 (DOC4_S2), which is not salary savings. Savings do not reconcile within tolerance.",
+      "cited_evidence_ids": [
+        "DOC4_BANK_STMT_2025_Q3",
+        "DOC1_PAYSLIP_2025_03"
+      ],
+      "cited_span_ids": [
+        "DOC4_S1",
+        "DOC4_S2"
+      ],
+      "cited_excerpts": [],
+      "missing_evidence_explanation": null,
+      "arithmetic_check": {
+        "check_name": "LLM arithmetic for DEV_02_C3",
+        "expected_value": 4200000.0,
+        "observed_value": 2150000.0,
+        "relative_diff_pct": 48.81,
+        "within_tolerance": false,
+        "formula_used": "LLM-estimated comparison"
+      }
+    },
+    {
+      "claim_id": "DEV_02_C4",
+      "extracted_claim": {
+        "claim_id": "DEV_02_C4",
+        "case_id": "DEV_02",
+        "source_type": "property_purchase",
+        "persons_entities": [
+          "LUI_T_H",
+          "Standard Chartered Bank (HK) Limited"
+        ],
+        "time_period": "2025-08-01",
+        "asserted_event": "Purchase of Flat A, 26/F, Taikoo Shing for HKD 16,800,000 with an HKD 8,400,000 mortgage from Standard Chartered Bank",
+        "currency": "HKD",
+        "amount": 16800000.0
+      },
+      "status": "supported",
+      "rationale": "Assignment DOC3_S1 shows purchase price HKD 16,800,000 with completion 01/08/2025; DOC3_S2 shows a first legal charge of HKD 8,400,000 from Standard Chartered Bank (HK) Limited. Land registry PR-HK-9204 corroborates price, lender, and mortgage principal.",
+      "cited_evidence_ids": [
+        "DOC3_TAIKOO_PURCHASE",
+        "MOCK_PR-HK-9204"
+      ],
+      "cited_span_ids": [
+        "DOC3_S1",
+        "DOC3_S2"
+      ],
+      "cited_excerpts": [],
+      "missing_evidence_explanation": null,
+      "arithmetic_check": {
+        "check_name": "LLM arithmetic for DEV_02_C4",
+        "expected_value": 16800000.0,
+        "observed_value": 16800000.0,
+        "relative_diff_pct": 0.0,
+        "within_tolerance": true,
+        "formula_used": "LLM-estimated comparison"
+      }
+    },
+    {
+      "claim_id": "DEV_02_C5",
+      "extracted_claim": {
+        "claim_id": "DEV_02_C5",
+        "case_id": "DEV_02",
+        "source_type": "property_purchase",
+        "persons_entities": [
+          "LUI_T_H"
+        ],
+        "time_period": "2025-08-01",
+        "asserted_event": "Equity down payment of HKD 8,400,000 for Taikoo Shing funded from personal salary savings",
+        "currency": "HKD",
+        "amount": 8400000.0
+      },
+      "status": "potential_red_flag",
+      "rationale": "Equity of HKD 8,400,000 was debited (DOC4_S3), but opening salary savings were only HKD 2,150,000 (DOC4_S1). The shortfall was covered by an unidentified third-party cashiers order deposit of HKD 6,300,000 (DOC4_S2), not personal salary savings. The claim that equity was funded from salary savings is contradicted by the bank statement.",
+      "cited_evidence_ids": [
+        "DOC4_BANK_STMT_2025_Q3",
+        "DOC3_TAIKOO_PURCHASE"
+      ],
+      "cited_span_ids": [
+        "DOC4_S1",
+        "DOC4_S2",
+        "DOC4_S3"
+      ],
+      "cited_excerpts": [],
+      "missing_evidence_explanation": null,
+      "arithmetic_check": {
+        "check_name": "LLM arithmetic for DEV_02_C5",
+        "expected_value": 8400000.0,
+        "observed_value": 2150000.0,
+        "relative_diff_pct": 74.4,
+        "within_tolerance": false,
+        "formula_used": "LLM-estimated comparison"
+      }
+    }
+  ],
+  "gate_passed": true,
+  "gate_violations": [],
+  "draft_memo": "# Auditable Source-of-Wealth Onboarding Brief — Case `DEV_02`\n- **Client ID**: `CLIENT_HK_002` (`LUI_T_H`)\n- **System Variant**: `A` | **Model**: `deepseek-chat`\n- **Citation & Completion Gate Passed**: `True`\n\n## Findings Summary\n- **`DEV_02_C1` [SUPPORTED]**: Employed as Operations Director at Pacific Quantum Logistics Limited since January 2020\n  - *Cited Evidence*: `['DOC1_PAYSLIP_2025_03', 'MOCK_CR-2410988']` | *Spans*: `['DOC1_S1']`\n  - *Arithmetic Check*: `LLM-estimated comparison`\n  - *Rationale*: Payslip DOC1_S1 shows LUI_T_H as Operations Director at Pacific Quantum Logistics Limited (CR-2410988) with Date Joined 15 January 2020, consistent with employment since January 2020. Registry confirms the company is Live.\n- **`DEV_02_C2` [POTENTIAL_RED_FLAG]**: Annual employment income of HKD 2,400,000 for the 2024/25 tax year\n  - *Cited Evidence*: `['DOC1_PAYSLIP_2025_03', 'DOC2_IRD_2024_25']` | *Spans*: `['DOC1_S2', 'DOC2_S2']`\n  - *Arithmetic Check*: `LLM-estimated comparison`\n  - *Rationale*: Payslip YTD gross salary (DOC1_S2) states HKD 2,400,000, but the IRD assessment (DOC2_S2) reports total assessable employment income (IR56B) of only HKD 960,000 for the same period. The 60% discrepancy far exceeds the +/-5.0% tolerance, indicating conflicting income evidence.\n- **`DEV_02_C3` [POTENTIAL_RED_FLAG]**: Accumulated HKD 4,200,000 in personal salary savings over five years\n  - *Cited Evidence*: `['DOC4_BANK_STMT_2025_Q3', 'DOC1_PAYSLIP_2025_03']` | *Spans*: `['DOC4_S1', 'DOC4_S2']`\n  - *Arithmetic Check*: `LLM-estimated comparison`\n  - *Rationale*: Bank statement opening accumulated salary savings balance (DOC4_S1) is only HKD 2,150,000 as of 01/07/2025, versus the asserted HKD 4,200,000. The gap is bridged by an unidentified third-party cashiers order deposit of HKD 6,300,000 (DOC4_S2), which is not salary savings. Savings do not reconcile within tolerance.\n- **`DEV_02_C4` [SUPPORTED]**: Purchase of Flat A, 26/F, Taikoo Shing for HKD 16,800,000 with an HKD 8,400,000 mortgage from Standard Chartered Bank\n  - *Cited Evidence*: `['DOC3_TAIKOO_PURCHASE', 'MOCK_PR-HK-9204']` | *Spans*: `['DOC3_S1', 'DOC3_S2']`\n  - *Arithmetic Check*: `LLM-estimated comparison`\n  - *Rationale*: Assignment DOC3_S1 shows purchase price HKD 16,800,000 with completion 01/08/2025; DOC3_S2 shows a first legal charge of HKD 8,400,000 from Standard Chartered Bank (HK) Limited. Land registry PR-HK-9204 corroborates price, lender, and mortgage principal.\n- **`DEV_02_C5` [POTENTIAL_RED_FLAG]**: Equity down payment of HKD 8,400,000 for Taikoo Shing funded from personal salary savings\n  - *Cited Evidence*: `['DOC4_BANK_STMT_2025_Q3', 'DOC3_TAIKOO_PURCHASE']` | *Spans*: `['DOC4_S1', 'DOC4_S2', 'DOC4_S3']`\n  - *Arithmetic Check*: `LLM-estimated comparison`\n  - *Rationale*: Equity of HKD 8,400,000 was debited (DOC4_S3), but opening salary savings were only HKD 2,150,000 (DOC4_S1). The shortfall was covered by an unidentified third-party cashiers order deposit of HKD 6,300,000 (DOC4_S2), not personal salary savings. The claim that equity was funded from salary savings is contradicted by the bank statement.\n\n> **Compliance Governance Safeguard**: This brief is an evidence-linked verification aid. The agent never approves or rejects client onboarding; final decision rests with the human compliance officer.",
+  "total_tokens": 4764,
+  "wall_clock_seconds": 4.26,
+  "estimated_cost_usd": 0.00212,
+  "prompt_trace": {
+    "system_prompt": "You are a Hong Kong AML/CFT Source-of-Wealth (SoW) verification assistant (System A: Direct Synthesis). Evaluate each claim against the provided documents and registry records.\nStatus Rules:\n- 'supported': cited span matches the claim AND any numeric check agrees within +/-5.0% tolerance.\n- 'unresolved': required documentary evidence is missing or insufficient.\n- 'potential_red_flag': cited evidence conflicts with the claim OR numbers/savings rate fail to reconcile beyond +/-5.0% tolerance.\nReturn ONLY valid JSON matching the schema:\n{\n  \"findings\": [\n    {\n      \"claim_id\": \"string\",\n      \"status\": \"supported | unresolved | potential_red_flag\",\n      \"cited_evidence_ids\": [\"DOC... or MOCK_...\"],\n      \"cited_span_ids\": [\"DOC1_S1\"],\n      \"missing_evidence_explanation\": \"string or null\",\n      \"expected_value\": 0.0,\n      \"observed_value\": 0.0,\n      \"within_tolerance\": true,\n      \"rationale\": \"string\"\n    }\n  ]\n}",
+    "user_prompt": "CASE PACKET & REGISTRIES:\nCLIENT NARRATIVE:\nI have served as Operations Director at Pacific Quantum Logistics Limited since January 2020. For the 2024/25 tax year (April 2024 to March 2025), my annual employment income was HKD 2,400,000 (HKD 200,000 per month). Over my five years at Pacific Quantum Logistics Limited, I accumulated HKD 4,200,000 in personal salary savings. In August 2025, I purchased Flat A, 26/F, Taikoo Shing, Quarry Bay for HKD 16,800,000, funded by an HKD 8,400,000 mortgage from Standard Chartered Bank (HK) Limited and HKD 8,400,000 from my personal salary savings.\n\nDOCUMENT DOC1_PAYSLIP_2025_03 (payslip — Employer Monthly Payslip — Pacific Quantum Logistics Limited (March 2025)):\nPACIFIC QUANTUM LOGISTICS LIMITED (CR-2410988)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: LUI_T_H | Position: Operations Director\nDate Joined: 15 January 2020\nBasic Monthly Salary: HKD 200,000.00\nMPF Employee Deduction: -HKD 1,500.00\nNet Monthly Pay Credited: HKD 198,500.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,400,000.00\nINDEXED SPANS:\n  - [DOC1_S1] (Employee Header): PACIFIC QUANTUM LOGISTICS LIMITED (CR-2410988)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: LUI_T_H | Position: Operations Director\nDate Joined: 15 January 2020\n  - [DOC1_S2] (Salary Breakdown): Basic Monthly Salary: HKD 200,000.00\nMPF Employee Deduction: -HKD 1,500.00\nNet Monthly Pay Credited: HKD 198,500.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,400,000.00\n\nDOCUMENT DOC2_IRD_2024_25 (tax_assessment — HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)):\nINLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: LUI_T_H (HKID: [MASKED_ID_002])\nPrincipal Employer: Pacific Quantum Logistics Limited (CR-2410988)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nTotal Assessable Employment Income Reported by Employer (IR56B): HKD 960,000.00\nNet Tax Payable: HKD 108,200.00\nINDEXED SPANS:\n  - [DOC2_S1] (Employer & Period): Principal Employer: Pacific Quantum Logistics Limited (CR-2410988)\nPeriod of Employment: 01/04/2024 to 31/03/2025\n  - [DOC2_S2] (Assessable Income): Total Assessable Employment Income Reported by Employer (IR56B): HKD 960,000.00\n\nDOCUMENT DOC3_TAIKOO_PURCHASE (property_assignment — Assignment & Mortgage — Flat A, 26/F, Taikoo Shing, Quarry Bay):\nMEMORANDUM OF ASSIGNMENT\nPurchaser: LUI_T_H\nProperty: Flat A, 26/F, Taikoo Shing, Quarry Bay, Hong Kong (IL 9045 / PR-HK-9204)\nCompletion Date: 01 August 2025\nConsideration (Purchase Price): HKD 16,800,000.00\nFirst Legal Charge (Standard Chartered Bank (HK) Limited): HKD 8,400,000.00\nPurchaser Equity Paid at Completion: HKD 8,400,000.00\nINDEXED SPANS:\n  - [DOC3_S1] (Purchase Details): Property: Flat A, 26/F, Taikoo Shing, Quarry Bay, Hong Kong (IL 9045 / PR-HK-9204)\nCompletion Date: 01 August 2025\nConsideration (Purchase Price): HKD 16,800,000.00\n  - [DOC3_S2] (Financing & Equity): First Legal Charge (Standard Chartered Bank (HK) Limited): HKD 8,400,000.00\nPurchaser Equity Paid at Completion: HKD 8,400,000.00\n\nDOCUMENT DOC4_BANK_STMT_2025_Q3 (bank_statement — Standard Chartered Priority Banking Statement (July - August 2025)):\nSTANDARD CHARTERED BANK (HK) LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: LUI_T_H | Account No.: [MASKED_ACCT_202]\n01/07/2025 Opening Accumulated Salary Savings Balance: HKD 2,150,000.00\n18/07/2025 Unidentified Third-Party Cashiers Order Deposit (Ref: CO-99281): +HKD 6,300,000.00\n01/08/2025 CHATS Debit — Solicitors Completion Account (Taikoo Shing Equity): -HKD 8,400,000.00\n31/08/2025 Closing Balance: HKD 50,000.00\nINDEXED SPANS:\n  - [DOC4_S1] (Opening Savings): 01/07/2025 Opening Accumulated Salary Savings Balance: HKD 2,150,000.00\n  - [DOC4_S2] (Unexplained Deposit): 18/07/2025 Unidentified Third-Party Cashiers Order Deposit (Ref: CO-99281): +HKD 6,300,000.00\n  - [DOC4_S3] (Equity Debit): 01/08/2025 CHATS Debit — Solicitors Completion Account (Taikoo Shing Equity): -HKD 8,400,000.00\n31/08/2025 Closing Balance: HKD 50,000.00\n\nMOCK COMPANY REGISTRY:\n[\n  {\n    \"cr_number\": \"CR-1892041\",\n    \"company_name_en\": \"HarbourView Asset Management Limited\",\n    \"company_name_zh\": \"\\u6d77\\u666f\\u8cc7\\u7522\\u7ba1\\u7406\\u6709\\u9650\\u516c\\u53f8\",\n    \"incorporation_date\": \"2015-03-12\",\n    \"company_status\": \"Live\",\n    \"company_type\": \"Private company limited by shares\",\n    \"registered_office\": \"Suite 3201, Two International Finance Centre, Central, Hong Kong\",\n    \"business_nature\": \"Type 4 & Type 9 Regulated Activities (Asset Management)\",\n    \"directors\": [\n      \"Wong Ka Fai\",\n      \"Sarah Jenkins\"\n    ],\n    \"filing_anomalies\": []\n  },\n  {\n    \"cr_number\": \"CR-2410988\",\n    \"company_name_en\": \"Pacific Quantum Logistics Limited\",\n    \"company_name_zh\": \"\\u592a\\u5e73\\u6d0b\\u91cf\\u5b50\\u7269\\u6d41\\u6709\\u9650\\u516c\\u53f8\",\n    \"incorporation_date\": \"2018-07-19\",\n    \"company_status\": \"Live\",\n    \"company_type\": \"Private company limited by shares\",\n    \"registered_office\": \"Unit 1104, Kwai Chung Container Terminal Tower, NT, Hong Kong\",\n    \"business_nature\": \"Regional Freight Forwarding and Supply Chain Solutions\",\n    \"directors\": [\n      \"Chan Tai Man\",\n      \"Lau Siu Ming\"\n    ],\n    \"filing_anomalies\": []\n  },\n  {\n    \"cr_number\": \"CR-3109452\",\n    \"company_name_en\": \"Kowloon Apex Tech Advisory Limited\",\n    \"company_name_zh\": \"\\u4e5d\\u9f8d\\u9802\\u5cf0\\u79d1\\u6280\\u9867\\u554f\\u6709\\u9650\\u516c\\u53f8\",\n    \"incorporation_date\": \"2024-09-01\",\n    \"company_status\": \"Dissolved (Striking Off)\",\n    \"dissolution_date\": \"2025-11-15\",\n    \"company_type\": \"Private company limited by shares\",\n    \"registered_office\": \"Room 402, Mong Kok Commercial Centre, Kowloon, Hong Kong\",\n    \"business_nature\": \"IT Consultancy\",\n    \"directors\": [\n      \"Ho Kin Wah\"\n    ],\n    \"filing_anomalies\": [\n      \"Company incorporated on 2024-09-01 (cannot have employed staff in 2021-2023)\",\n      \"Struck off register on 2025-11-15 for failure to file Annual Returns\"\n    ]\n  },\n  {\n    \"cr_number\": \"CR-1402883\",\n    \"company_name_en\": \"Victoria Peak Surgical Associates Limited\",\n    \"company_name_zh\": \"\\u592a\\u5e73\\u5c71\\u5916\\u79d1\\u91ab\\u52d9\\u6709\\u9650\\u516c\\u53f8\",\n    \"incorporation_date\": \"2011-11-04\",\n    \"company_status\": \"Live\",\n    \"company_type\": \"Private company limited by shares\",\n    \"registered_office\": \"8/F, Central Medical Building, Queen's Road Central, Hong Kong\",\n    \"business_nature\": \"Specialist Medical Practice\",\n    \"directors\": [\n      \"Dr. Leung Wing Hang\",\n      \"Dr. Emily Chow\"\n    ],\n    \"filing_anomalies\": []\n  }\n]\n\nMOCK LAND REGISTRY:\n[\n  {\n    \"property_id\": \"PR-HK-8801\",\n    \"lot_number\": \"IL 8821 RP\",\n    \"address\": \"Flat B, 18/F, Tower 2, The Belcher's, Pok Fu Lam, Hong Kong\",\n    \"current_registered_owner\": \"CLIENT_HK_001\",\n    \"acquisition_date\": \"2024-06-15\",\n    \"acquisition_price_hkd\": 14500000.0,\n    \"previous_owner\": \"Cheung Mei Ling\",\n    \"mortgage_lender\": \"HSBC Hong Kong\",\n    \"mortgage_principal_hkd\": 8700000.0,\n    \"sale_date\": null,\n    \"sale_price_hkd\": null,\n    \"encumbrances\": [\n      \"First Legal Charge in favour of HSBC Hong Kong dated 2024-06-15\"\n    ]\n  },\n  {\n    \"property_id\": \"PR-KLN-4412\",\n    \"lot_number\": \"KIL 11092\",\n    \"address\": \"Flat E, 9/F, Block 5, Whampoa Garden, Hung Hom, Kowloon\",\n    \"current_registered_owner\": \"Ng Wai Keung\",\n    \"previous_owner\": \"CLIENT_HK_001\",\n    \"acquisition_date\": \"2018-05-10\",\n    \"acquisition_price_hkd\": 6800000.0,\n    \"sale_date\": \"2024-04-20\",\n    \"sale_price_hkd\": 7600000.0,\n    \"redeemed_mortgage_hkd\": 3100000.0,\n    \"net_proceeds_hkd\": 4500000.0,\n    \"encumbrances\": [\n      \"Assignment to Ng Wai Keung dated 2024-04-20 (Memorial No. 2404200192)\"\n    ]\n  },\n  {\n    \"property_id\": \"PR-HK-9204\",\n    \"lot_number\": \"IL 9045\",\n    \"address\": \"Flat A, 26/F, Taikoo Shing, Quarry Bay, Hong Kong\",\n    \"current_registered_owner\": \"CLIENT_HK_002\",\n    \"acquisition_date\": \"2025-08-01\",\n    \"acquisition_price_hkd\": 16800000.0,\n    \"previous_owner\": \"Sun Hung Properties Holdco Ltd\",\n    \"mortgage_lender\": \"Standard Chartered Bank (HK) Limited\",\n    \"mortgage_principal_hkd\": 8400000.0,\n    \"sale_date\": null,\n    \"sale_price_hkd\": null,\n    \"encumbrances\": [\n      \"First Legal Charge in favour of Standard Chartered Bank (HK) Limited dated 2025-08-01\"\n    ]\n  },\n  {\n    \"property_id\": \"PR-NT-3319\",\n    \"lot_number\": \"DD 118 Lot 492\",\n    \"address\": \"Flat C, 12/F, Tower 1, YOHO Town, Yuen Long, New Territories\",\n    \"current_registered_owner\": \"Lam Siu Fung (Third Party - Unrelated)\",\n    \"acquisition_date\": \"2020-11-12\",\n    \"acquisition_price_hkd\": 6200000.0,\n    \"sale_date\": \"2025-02-28\",\n    \"sale_price_hkd\": 5900000.0,\n    \"encumbrances\": [\n      \"Note: CLIENT_HK_003 has never appeared on the chain of title for PR-NT-3319\"\n    ]\n  }\n]\n\nCLAIMS TO VERIFY:\n[\n  {\n    \"claim_id\": \"DEV_02_C1\",\n    \"source_type\": \"employment\",\n    \"persons_entities\": [\n      \"LUI_T_H\",\n      \"Pacific Quantum Logistics Limited\"\n    ],\n    \"time_period\": \"2020-01 to 2025-03\",\n    \"currency\": \"HKD\",\n    \"amount\": null,\n    \"asserted_event\": \"Employed as Operations Director at Pacific Quantum Logistics Limited since January 2020\"\n  },\n  {\n    \"claim_id\": \"DEV_02_C2\",\n    \"source_type\": \"employment\",\n    \"persons_entities\": [\n      \"LUI_T_H\",\n      \"Pacific Quantum Logistics Limited\"\n    ],\n    \"time_period\": \"2024-04 to 2025-03\",\n    \"currency\": \"HKD\",\n    \"amount\": 2400000.0,\n    \"asserted_event\": \"Annual employment income of HKD 2,400,000 for the 2024/25 tax year\"\n  },\n  {\n    \"claim_id\": \"DEV_02_C3\",\n    \"source_type\": \"employment\",\n    \"persons_entities\": [\n      \"LUI_T_H\"\n    ],\n    \"time_period\": \"2020-01 to 2025-07\",\n    \"currency\": \"HKD\",\n    \"amount\": 4200000.0,\n    \"asserted_event\": \"Accumulated HKD 4,200,000 in personal salary savings over five years\"\n  },\n  {\n    \"claim_id\": \"DEV_02_C4\",\n    \"source_type\": \"property_purchase\",\n    \"persons_entities\": [\n      \"LUI_T_H\",\n      \"Standard Chartered Bank (HK) Limited\"\n    ],\n    \"time_period\": \"2025-08-01\",\n    \"currency\": \"HKD\",\n    \"amount\": 16800000.0,\n    \"asserted_event\": \"Purchase of Flat A, 26/F, Taikoo Shing for HKD 16,800,000 with an HKD 8,400,000 mortgage from Standard Chartered Bank\"\n  },\n  {\n    \"claim_id\": \"DEV_02_C5\",\n    \"source_type\": \"property_purchase\",\n    \"persons_entities\": [\n      \"LUI_T_H\"\n    ],\n    \"time_period\": \"2025-08-01\",\n    \"currency\": \"HKD\",\n    \"amount\": 8400000.0,\n    \"asserted_event\": \"Equity down payment of HKD 8,400,000 for Taikoo Shing funded from personal salary savings\"\n  }\n]",
+    "raw_llm_response_json": {
+      "findings": [
+        {
+          "claim_id": "DEV_02_C1",
+          "status": "supported",
+          "cited_evidence_ids": [
+            "DOC1_PAYSLIP_2025_03",
+            "MOCK_CR-2410988"
+          ],
+          "cited_span_ids": [
+            "DOC1_S1"
+          ],
+          "missing_evidence_explanation": null,
+          "expected_value": 0.0,
+          "observed_value": 0.0,
+          "within_tolerance": true,
+          "rationale": "Payslip DOC1_S1 shows LUI_T_H as Operations Director at Pacific Quantum Logistics Limited (CR-2410988) with Date Joined 15 January 2020, consistent with employment since January 2020. Registry confirms the company is Live."
+        },
+        {
+          "claim_id": "DEV_02_C2",
+          "status": "potential_red_flag",
+          "cited_evidence_ids": [
+            "DOC1_PAYSLIP_2025_03",
+            "DOC2_IRD_2024_25"
+          ],
+          "cited_span_ids": [
+            "DOC1_S2",
+            "DOC2_S2"
+          ],
+          "missing_evidence_explanation": null,
+          "expected_value": 2400000.0,
+          "observed_value": 960000.0,
+          "within_tolerance": false,
+          "rationale": "Payslip YTD gross salary (DOC1_S2) states HKD 2,400,000, but the IRD assessment (DOC2_S2) reports total assessable employment income (IR56B) of only HKD 960,000 for the same period. The 60% discrepancy far exceeds the +/-5.0% tolerance, indicating conflicting income evidence."
+        },
+        {
+          "claim_id": "DEV_02_C3",
+          "status": "potential_red_flag",
+          "cited_evidence_ids": [
+            "DOC4_BANK_STMT_2025_Q3",
+            "DOC1_PAYSLIP_2025_03"
+          ],
+          "cited_span_ids": [
+            "DOC4_S1",
+            "DOC4_S2"
+          ],
+          "missing_evidence_explanation": null,
+          "expected_value": 4200000.0,
+          "observed_value": 2150000.0,
+          "within_tolerance": false,
+          "rationale": "Bank statement opening accumulated salary savings balance (DOC4_S1) is only HKD 2,150,000 as of 01/07/2025, versus the asserted HKD 4,200,000. The gap is bridged by an unidentified third-party cashiers order deposit of HKD 6,300,000 (DOC4_S2), which is not salary savings. Savings do not reconcile within tolerance."
+        },
+        {
+          "claim_id": "DEV_02_C4",
+          "status": "supported",
+          "cited_evidence_ids": [
+            "DOC3_TAIKOO_PURCHASE",
+            "MOCK_PR-HK-9204"
+          ],
+          "cited_span_ids": [
+            "DOC3_S1",
+            "DOC3_S2"
+          ],
+          "missing_evidence_explanation": null,
+          "expected_value": 16800000.0,
+          "observed_value": 16800000.0,
+          "within_tolerance": true,
+          "rationale": "Assignment DOC3_S1 shows purchase price HKD 16,800,000 with completion 01/08/2025; DOC3_S2 shows a first legal charge of HKD 8,400,000 from Standard Chartered Bank (HK) Limited. Land registry PR-HK-9204 corroborates price, lender, and mortgage principal."
+        },
+        {
+          "claim_id": "DEV_02_C5",
+          "status": "potential_red_flag",
+          "cited_evidence_ids": [
+            "DOC4_BANK_STMT_2025_Q3",
+            "DOC3_TAIKOO_PURCHASE"
+          ],
+          "cited_span_ids": [
+            "DOC4_S1",
+            "DOC4_S2",
+            "DOC4_S3"
+          ],
+          "missing_evidence_explanation": null,
+          "expected_value": 8400000.0,
+          "observed_value": 2150000.0,
+          "within_tolerance": false,
+          "rationale": "Equity of HKD 8,400,000 was debited (DOC4_S3), but opening salary savings were only HKD 2,150,000 (DOC4_S1). The shortfall was covered by an unidentified third-party cashiers order deposit of HKD 6,300,000 (DOC4_S2), not personal salary savings. The claim that equity was funded from salary savings is contradicted by the bank statement."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "case_id": "CF_005",
+  "split": "counterfactual",
+  "scenario_tag": "generated_counterfactual_twin",
+  "client_id": "CLIENT_TEST_005",
+  "client_name_masked": "LAU_A_H",
+  "declaration_narrative": "From August 2014 to December 2017 I worked as Clinical Specialist at Ironbridge Marine Services Limited, earning HKD 2,760,000.00 a year. In March 2024 I sold my flat at Flat B, 17/F, Tower 3, Phoenix Court, Quarry Bay for HKD 9,200,000.00.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Hang Seng Bank Limited Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "HANG SENG BANK LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: LAU_A_H | Account No.: [MASKED_ACCT_005]\n20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Phoenix Court): +HKD 6,600,000.00\n30/09/2025 Closing Balance: HKD 6,778,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 103,
+          "end_char": 197,
+          "text": "20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Phoenix Court): +HKD 6,600,000.00",
+          "section_label": "Sale Proceeds Credit"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 198,
+          "end_char": 242,
+          "text": "30/09/2025 Closing Balance: HKD 6,778,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "sale_proceeds_credit_hkd": 6600000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_EMPLOYMENT_CONTRACT",
+      "doc_type": "employment_contract",
+      "title": "Employment Reference Letter — Ironbridge Marine Services Limited",
+      "issue_date": "2018-01-15",
+      "raw_text": "IRONBRIDGE MARINE SERVICES LIMITED (CR-9393725)\nDate: 15 January 2018\nTO WHOM IT MAY CONCERN\nThis is to certify that LAU_A_H was employed as Clinical Specialist from 1 August 2014 to 31 December 2017 at an annual remuneration of HKD 2,760,000.00.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_EMPLOYMENT_CONTRACT",
+          "start_char": 93,
+          "end_char": 246,
+          "text": "This is to certify that LAU_A_H was employed as Clinical Specialist from 1 August 2014 to 31 December 2017 at an annual remuneration of HKD 2,760,000.00.",
+          "section_label": "Employment Assertion"
+        }
+      ],
+      "structured_fields": {
+        "company_name": "Ironbridge Marine Services Limited",
+        "cr_number": "CR-9393725",
+        "claimed_start_date": "2014-08-01",
+        "claimed_annual_salary_hkd": 2760000.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Solicitor Completion Statement — Sale of Phoenix Court",
+      "issue_date": "2024-03-15",
+      "raw_text": "COMPLETION STATEMENT (SALE)\nVendor: LAU_A_H\nPurchaser: Tam Kwok Wah\nProperty: Flat B, 17/F, Tower 3, Phoenix Court, Quarry Bay (PR-HK-9195)\nConsideration: HKD 9,200,000.00\nMortgage Redemption (Standard Chartered Bank (Hong Kong) Limited): -HKD 2,600,000.00\nNet Sale Proceeds to Vendor: HKD 6,600,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 68,
+          "end_char": 171,
+          "text": "Property: Flat B, 17/F, Tower 3, Phoenix Court, Quarry Bay (PR-HK-9195)\nConsideration: HKD 9,200,000.00",
+          "section_label": "Sale Price"
+        },
+        {
+          "span_id": "DOC3_S2",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 172,
+          "end_char": 302,
+          "text": "Mortgage Redemption (Standard Chartered Bank (Hong Kong) Limited): -HKD 2,600,000.00\nNet Sale Proceeds to Vendor: HKD 6,600,000.00",
+          "section_label": "Net Proceeds"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-HK-9195",
+        "gross_sale_price_hkd": 9200000.0,
+        "redeemed_mortgage_hkd": 2600000.0,
+        "net_proceeds_hkd": 6600000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

@@ -1,0 +1,157 @@
+{
+  "case_id": "CF_039",
+  "split": "counterfactual",
+  "scenario_tag": "generated_counterfactual_twin",
+  "client_id": "CLIENT_TEST_039",
+  "client_name_masked": "HO_B_K",
+  "declaration_narrative": "I have worked as Software Architect at Kingsway Design Studio Limited since September 2012; my income for 2024/25 was HKD 1,140,000.00. In February 2025 I received a bonus of HKD 451,000.00. Over my career I have saved HKD 3,440,000.00 from my salary. In August 2025 I bought Flat E, 33/F, Tower 6, Cherry Blossom Estate, Ma On Shan for HKD 7,200,000.00 with a HKD 3,850,000.00 mortgage from Bank of China (Hong Kong) Limited; the HKD 3,350,000.00 down payment came from my salary savings.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Hongkong and Shanghai Banking Corporation Limited Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE HONGKONG AND SHANGHAI BANKING CORPORATION LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: HO_B_K | Account No.: [MASKED_ACCT_039]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 3,444,000.00\n28/05/2025 Payroll Credit — Kingsway Design Studio Limited: +HKD 83,600.00\n28/06/2025 Payroll Credit — Kingsway Design Studio Limited: +HKD 83,600.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Cherry Blossom Estate Equity): -HKD 3,350,000.00\n30/09/2025 Closing Balance: HKD 281,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 133,
+          "end_char": 206,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 3,444,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 207,
+          "end_char": 281,
+          "text": "28/05/2025 Payroll Credit — Kingsway Design Studio Limited: +HKD 83,600.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 282,
+          "end_char": 356,
+          "text": "28/06/2025 Payroll Credit — Kingsway Design Studio Limited: +HKD 83,600.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 357,
+          "end_char": 461,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Cherry Blossom Estate Equity): -HKD 3,350,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 462,
+          "end_char": 504,
+          "text": "30/09/2025 Closing Balance: HKD 281,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 3444000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: HO_B_K (HKID: [MASKED_ID])\nPrincipal Employer: Kingsway Design Studio Limited (CR-8278968)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nNet Assessable Salaries Income: HKD 479,000.00\nSalaries Tax Payable: HKD 136,800.00\nRemark: Discretionary bonus for the year not included; employer amendment outstanding.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 149,
+          "end_char": 259,
+          "text": "Principal Employer: Kingsway Design Studio Limited (CR-8278968)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 260,
+          "end_char": 343,
+          "text": "Net Assessable Salaries Income: HKD 479,000.00\nSalaries Tax Payable: HKD 136,800.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 344,
+          "end_char": 430,
+          "text": "Remark: Discretionary bonus for the year not included; employer amendment outstanding.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Kingsway Design Studio Limited",
+        "cr_number": "CR-8278968",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 479000.0,
+        "tax_payable_hkd": 136800.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Kingsway Design Studio Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "KINGSWAY DESIGN STUDIO LIMITED (CR-8278968)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: HO_B_K | Position: Software Architect\nBasic Monthly Salary: HKD 95,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,140,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 126,
+          "end_char": 227,
+          "text": "Basic Monthly Salary: HKD 95,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,140,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Kingsway Design Studio Limited",
+        "monthly_gross_hkd": 95000.0,
+        "ytd_gross_hkd": 1140000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Cherry Blossom Estate",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: HO_B_K\nProperty: Flat E, 33/F, Tower 6, Cherry Blossom Estate, Ma On Shan (PR-NT-6034)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 7,200,000.00\nFirst Legal Charge (Bank of China (Hong Kong) Limited): HKD 3,850,000.00\nPurchaser Equity Paid at Completion: HKD 3,350,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 43,
+          "end_char": 203,
+          "text": "Property: Flat E, 33/F, Tower 6, Cherry Blossom Estate, Ma On Shan (PR-NT-6034)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 7,200,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC4_S2",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 204,
+          "end_char": 330,
+          "text": "First Legal Charge (Bank of China (Hong Kong) Limited): HKD 3,850,000.00\nPurchaser Equity Paid at Completion: HKD 3,350,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-NT-6034",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 7200000.0,
+        "mortgage_principal_hkd": 3850000.0,
+        "equity_paid_hkd": 3350000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

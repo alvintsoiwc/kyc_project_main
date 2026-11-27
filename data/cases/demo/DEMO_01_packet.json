@@ -1,0 +1,137 @@
+{
+  "case_id": "DEMO_01",
+  "split": "demo",
+  "scenario_tag": "global_wealth_business_sale_sanctions_nexus_and_unverified_listed_company_insider_claim",
+  "client_id": "CLIENT_HK_DEMO_01",
+  "client_name_masked": "Henrik Aurelius Lindqvist",
+  "declaration_narrative": "I am Henrik Aurelius Lindqvist, a shipping entrepreneur resident in Hong Kong. I founded Aurora Pacific Shipping Holdings Limited in Hong Kong in May 2003 and was its sole shareholder. In March 2025 I sold my entire shareholding in Aurora Pacific Shipping Holdings Limited to Volga Ridge Maritime LLC for USD 48,000,000, and the proceeds were paid into my HSBC account in Hong Kong. I also hold 1,500,000 shares of Apple Inc. (NASDAQ: AAPL) in custody with Meridian Harbour Securities Limited, on which I received USD 1,530,000 in gross dividends during Apple's fiscal year 2025. These Apple shares were granted to me while I served as an independent director of Apple Inc. from 2016 to 2022.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_SPA_AURORA_2025",
+      "doc_type": "share_purchase_agreement",
+      "title": "Share Purchase Agreement — Aurora Pacific Shipping Holdings Limited (March 2025)",
+      "issue_date": "2025-03-14",
+      "raw_text": "SHARE PURCHASE AGREEMENT — AURORA PACIFIC SHIPPING HOLDINGS LIMITED (CR-0846213)\nDate of Agreement: 14 March 2025\nVendor: Henrik Aurelius Lindqvist (founder; holder of 10,000,000 ordinary shares, being 100% of the issued share capital)\nPurchaser: Volga Ridge Maritime LLC (incorporated in the Russian Federation)\nConsideration: USD 48,000,000.00 payable in cash at completion\nCompletion Date: 28 March 2025\nPayment Instructions: Purchaser to remit via its bankers, PJSC Sberbank of Russia (SWIFT SABRRUMM), to the Vendor's account at The Hongkong and Shanghai Banking Corporation Limited",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_SPA_AURORA_2025",
+          "start_char": 0,
+          "end_char": 235,
+          "text": "SHARE PURCHASE AGREEMENT — AURORA PACIFIC SHIPPING HOLDINGS LIMITED (CR-0846213)\nDate of Agreement: 14 March 2025\nVendor: Henrik Aurelius Lindqvist (founder; holder of 10,000,000 ordinary shares, being 100% of the issued share capital)",
+          "section_label": "Parties & Shares"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_SPA_AURORA_2025",
+          "start_char": 236,
+          "end_char": 406,
+          "text": "Purchaser: Volga Ridge Maritime LLC (incorporated in the Russian Federation)\nConsideration: USD 48,000,000.00 payable in cash at completion\nCompletion Date: 28 March 2025",
+          "section_label": "Purchaser & Consideration"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_SPA_AURORA_2025",
+          "start_char": 407,
+          "end_char": 587,
+          "text": "Payment Instructions: Purchaser to remit via its bankers, PJSC Sberbank of Russia (SWIFT SABRRUMM), to the Vendor's account at The Hongkong and Shanghai Banking Corporation Limited",
+          "section_label": "Payment Route"
+        }
+      ],
+      "structured_fields": {
+        "company_cr": "CR-0846213",
+        "consideration_usd": 48000000.0,
+        "completion_date": "2025-03-28",
+        "purchaser": "Volga Ridge Maritime LLC",
+        "purchaser_bank": "PJSC Sberbank of Russia",
+        "purchaser_bank_swift": "SABRRUMM"
+      }
+    },
+    {
+      "evidence_id": "DOC2_HSBC_STMT_2025_03",
+      "doc_type": "bank_statement",
+      "title": "HSBC Premier Multi-Currency Statement (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "THE HONGKONG AND SHANGHAI BANKING CORPORATION LIMITED — MULTI-CURRENCY STATEMENT OF ACCOUNT\nAccount Holder: Henrik Aurelius Lindqvist | Account No.: [MASKED_ACCT_D01]\n01/03/2025 Opening Balance: HKD 12,450,000.00\n28/03/2025 Inward SWIFT MT103 — Ordering Customer: Volga Ridge Maritime LLC; Ordering Institution: PJSC Sberbank of Russia (SABRRUMM); Remittance Info: AURORA PACIFIC SPA COMPLETION: +USD 48,000,000.00 (credited as HKD 373,382,400.00 at 7.7788)\n31/03/2025 Closing Balance: HKD 385,832,400.00",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_HSBC_STMT_2025_03",
+          "start_char": 167,
+          "end_char": 212,
+          "text": "01/03/2025 Opening Balance: HKD 12,450,000.00",
+          "section_label": "Opening Balance"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_HSBC_STMT_2025_03",
+          "start_char": 213,
+          "end_char": 457,
+          "text": "28/03/2025 Inward SWIFT MT103 — Ordering Customer: Volga Ridge Maritime LLC; Ordering Institution: PJSC Sberbank of Russia (SABRRUMM); Remittance Info: AURORA PACIFIC SPA COMPLETION: +USD 48,000,000.00 (credited as HKD 373,382,400.00 at 7.7788)",
+          "section_label": "Sale Proceeds Credit"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_HSBC_STMT_2025_03",
+          "start_char": 458,
+          "end_char": 504,
+          "text": "31/03/2025 Closing Balance: HKD 385,832,400.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_balance_hkd": 12450000.0,
+        "inward_remittance_usd": 48000000.0,
+        "inward_remittance_hkd": 373382400.0,
+        "fx_rate_usd_hkd": 7.7788,
+        "ordering_institution": "PJSC Sberbank of Russia",
+        "closing_balance_hkd": 385832400.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_MHS_CUSTODY_FY2025",
+      "doc_type": "brokerage_statement",
+      "title": "Meridian Harbour Securities — Annual Custody & Income Statement (29 Sep 2024 – 27 Sep 2025)",
+      "issue_date": "2025-10-10",
+      "raw_text": "MERIDIAN HARBOUR SECURITIES LIMITED — ANNUAL CUSTODY & INCOME STATEMENT\nAccount Holder: Henrik Aurelius Lindqvist | Account No.: [MASKED_ACCT_D02]\nPeriod: 29 September 2024 to 27 September 2025 (aligned to the issuer's fiscal year 2025)\nHolding: Apple Inc. (NASDAQ: AAPL, SEC CIK 0000320193) — 1,500,000 ordinary shares, held throughout the period\nLot Origin: 375,000 shares transferred in on 12/06/2014 from the Lindqvist Family Trust (Jersey); 1,500,000 after the 4-for-1 share split of August 2020. No employee or director equity grants recorded.\nGross Cash Dividends Received (4 payments of USD 0.25, 0.25, 0.26, 0.26 per share): USD 1,530,000.00\nUS Withholding Tax (30%): -USD 459,000.00\nNet Dividends Credited: USD 1,071,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_MHS_CUSTODY_FY2025",
+          "start_char": 237,
+          "end_char": 347,
+          "text": "Holding: Apple Inc. (NASDAQ: AAPL, SEC CIK 0000320193) — 1,500,000 ordinary shares, held throughout the period",
+          "section_label": "Holding"
+        },
+        {
+          "span_id": "DOC3_S2",
+          "evidence_id": "DOC3_MHS_CUSTODY_FY2025",
+          "start_char": 348,
+          "end_char": 549,
+          "text": "Lot Origin: 375,000 shares transferred in on 12/06/2014 from the Lindqvist Family Trust (Jersey); 1,500,000 after the 4-for-1 share split of August 2020. No employee or director equity grants recorded.",
+          "section_label": "Lot Origin"
+        },
+        {
+          "span_id": "DOC3_S3",
+          "evidence_id": "DOC3_MHS_CUSTODY_FY2025",
+          "start_char": 550,
+          "end_char": 733,
+          "text": "Gross Cash Dividends Received (4 payments of USD 0.25, 0.25, 0.26, 0.26 per share): USD 1,530,000.00\nUS Withholding Tax (30%): -USD 459,000.00\nNet Dividends Credited: USD 1,071,000.00",
+          "section_label": "Dividend Income"
+        }
+      ],
+      "structured_fields": {
+        "issuer": "Apple Inc.",
+        "ticker": "AAPL",
+        "sec_cik": "0000320193",
+        "shares_held": 1500000,
+        "dividend_per_share_usd": 1.02,
+        "gross_dividends_usd": 1530000.0,
+        "withholding_tax_usd": 459000.0,
+        "net_dividends_usd": 1071000.0,
+        "lot_origin": "family trust transfer 2014"
+      }
+    }
+  ],
+  "client_memory": null
+}

@@ -1,0 +1,124 @@
+{
+  "case_id": "TEST_017",
+  "split": "eval",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_TEST_017",
+  "client_name_masked": "WONG_G_H",
+  "declaration_narrative": "I have worked as Partner at Evergreen Marine Services Limited since December 2015; my income for 2024/25 was HKD 3,588,000.00. In March 2025 I received a bonus of HKD 558,000.00. Over my career I have saved HKD 6,200,000.00 from my salary. In July 2024 I sold my flat at Flat H, 38/F, Tower 3, Victoria Crest, Kennedy Town for HKD 4,930,000.00.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Standard Chartered Bank Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "STANDARD CHARTERED BANK (HONG KONG) LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: WONG_G_H | Account No.: [MASKED_ACCT_017]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 3,680,000.00\n19/03/2025 Bonus Payment — Evergreen Marine Services Limited: +HKD 558,000.00\n28/05/2025 Payroll Credit — Evergreen Marine Services Limited: +HKD 252,990.00\n28/08/2025 Payroll Credit — Evergreen Marine Services Limited: +HKD 252,990.00\nNote: No property sale proceeds or solicitor transfers recorded in the period.\n30/09/2025 Closing Balance: HKD 3,844,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 125,
+          "end_char": 198,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 3,680,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 199,
+          "end_char": 276,
+          "text": "19/03/2025 Bonus Payment — Evergreen Marine Services Limited: +HKD 558,000.00",
+          "section_label": "Bonus Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 277,
+          "end_char": 355,
+          "text": "28/05/2025 Payroll Credit — Evergreen Marine Services Limited: +HKD 252,990.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 356,
+          "end_char": 434,
+          "text": "28/08/2025 Payroll Credit — Evergreen Marine Services Limited: +HKD 252,990.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 435,
+          "end_char": 513,
+          "text": "Note: No property sale proceeds or solicitor transfers recorded in the period.",
+          "section_label": "Statement Note"
+        },
+        {
+          "span_id": "DOC1_S6",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 514,
+          "end_char": 558,
+          "text": "30/09/2025 Closing Balance: HKD 3,844,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 3680000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: WONG_G_H (HKID: [MASKED_ID])\nPrincipal Employer: Evergreen Marine Services Limited (CR-7809908)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nNet Assessable Salaries Income: HKD 3,625,300.00\nSalaries Tax Payable: HKD 552,100.00",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 151,
+          "end_char": 264,
+          "text": "Principal Employer: Evergreen Marine Services Limited (CR-7809908)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 265,
+          "end_char": 350,
+          "text": "Net Assessable Salaries Income: HKD 3,625,300.00\nSalaries Tax Payable: HKD 552,100.00",
+          "section_label": "Assessable Income"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Evergreen Marine Services Limited",
+        "cr_number": "CR-7809908",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 3625300.0,
+        "tax_payable_hkd": 552100.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PROVISIONAL_ASP",
+      "doc_type": "provisional_asp",
+      "title": "Provisional Agreement for Sale and Purchase — Victoria Crest",
+      "issue_date": "2024-07-01",
+      "raw_text": "PROVISIONAL AGREEMENT FOR SALE AND PURCHASE\nVendor: WONG_G_H\nPurchaser: Hui Tsz Ching\nProperty: Flat H, 38/F, Tower 3, Victoria Crest, Kennedy Town (PR-HK-7255)\nPrice: HKD 4,930,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PROVISIONAL_ASP",
+          "start_char": 86,
+          "end_char": 184,
+          "text": "Property: Flat H, 38/F, Tower 3, Victoria Crest, Kennedy Town (PR-HK-7255)\nPrice: HKD 4,930,000.00",
+          "section_label": "Agreed Price"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-HK-7255",
+        "gross_sale_price_hkd": 4930000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

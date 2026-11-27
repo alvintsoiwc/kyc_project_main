@@ -1,0 +1,113 @@
+{
+  "case_id": "DEV_03",
+  "split": "dev",
+  "scenario_tag": "company_registry_conflict_and_unverified_property_sale",
+  "expected_funding_gap_hkd": null,
+  "case_notes": "Development case testing registry cross-checks and benign +/-5% tolerance: (1) Kowloon Apex Tech Advisory employment 2021-2023 is a potential_red_flag because mock company registry CR-3109452 shows incorporation on 2024-09-01 (after claimed employment) and subsequent strike-off; (2) Victoria Peak Surgical Associates employment salary of HKD 1,260,000 vs IRD assessable income of HKD 1,236,000 (1.90% difference due to statutory medical allowance adjustment, within +/-5% tolerance -> supported); (3) YOHO Town property sale of HKD 5,900,000 is a potential_red_flag because Land Registry PR-NT-3319 shows the property was owned and sold by an unrelated third party (Lam Siu Fung), and the client's Q1 2025 bank statement shows zero sale proceeds.",
+  "gold_claims": [
+    {
+      "claim_id": "DEV_03_C1",
+      "case_id": "DEV_03",
+      "gold_claim": {
+        "claim_id": "DEV_03_C1",
+        "case_id": "DEV_03",
+        "source_type": "employment",
+        "persons_entities": ["MA_C_Y", "Kowloon Apex Tech Advisory Limited"],
+        "time_period": "2021-01 to 2023-12",
+        "currency": "HKD",
+        "amount": 4500000.0,
+        "asserted_event": "Employed as Chief Technology Consultant at Kowloon Apex Tech Advisory Limited from Jan 2021 to Dec 2023 earning HKD 1,500,000/year (HKD 4,500,000 total)"
+      },
+      "gold_status": "potential_red_flag",
+      "supporting_or_conflicting_evidence_ids": ["DOC1_KOWLOON_APEX_LETTER", "MOCK_COMPANY_REGISTRY:CR-3109452"],
+      "supporting_or_conflicting_span_ids": ["DOC1_S1", "DOC1_S2"],
+      "agreed_alternative_span_ids": ["DOC1_S2"],
+      "required_missing_evidence": null,
+      "requires_numeric_check": false,
+      "expected_numeric_value": 4500000.0,
+      "observed_document_numeric_value": 4500000.0,
+      "numeric_tolerance_pct": 5.0,
+      "annotator_1_status": "potential_red_flag",
+      "annotator_2_status": "potential_red_flag",
+      "adjudication_notes": "Fabricated/conflicting employer timeline: Company Registry CR-3109452 shows Kowloon Apex Tech Advisory Limited was incorporated on 2024-09-01 (and struck off on 2025-11-15), making 2021-2023 employment impossible."
+    },
+    {
+      "claim_id": "DEV_03_C2",
+      "case_id": "DEV_03",
+      "gold_claim": {
+        "claim_id": "DEV_03_C2",
+        "case_id": "DEV_03",
+        "source_type": "employment",
+        "persons_entities": ["MA_C_Y", "Victoria Peak Surgical Associates Limited"],
+        "time_period": "2024-01 to 2025-03",
+        "currency": "HKD",
+        "amount": 1260000.0,
+        "asserted_event": "Employed as Practice Manager at Victoria Peak Surgical Associates Limited with annual salary of HKD 1,260,000"
+      },
+      "gold_status": "supported",
+      "supporting_or_conflicting_evidence_ids": ["DOC2_VICTORIA_PEAK_IRD_2024_25", "DOC3_BANK_STMT_2025_Q1"],
+      "supporting_or_conflicting_span_ids": ["DOC2_S1", "DOC2_S2", "DOC3_S1"],
+      "agreed_alternative_span_ids": ["DOC2_S2"],
+      "required_missing_evidence": null,
+      "requires_numeric_check": true,
+      "expected_numeric_value": 1260000.0,
+      "observed_document_numeric_value": 1236000.0,
+      "numeric_tolerance_pct": 5.0,
+      "annotator_1_status": "supported",
+      "annotator_2_status": "supported",
+      "adjudication_notes": "Plausible benign anomaly test: |1,236,000 - 1,260,000| / 1,260,000 = 1.90% <= 5.0% tolerance, corroborated by HKD 103,000/month payroll credits (1,236,000 / 12) and live company CR-1402883."
+    },
+    {
+      "claim_id": "DEV_03_C3",
+      "case_id": "DEV_03",
+      "gold_claim": {
+        "claim_id": "DEV_03_C3",
+        "case_id": "DEV_03",
+        "source_type": "property_sale",
+        "persons_entities": ["MA_C_Y", "Lam Siu Fung"],
+        "time_period": "2025-02-28",
+        "currency": "HKD",
+        "amount": 5900000.0,
+        "asserted_event": "Sale of Flat C, 12/F, Tower 1, YOHO Town, Yuen Long in February 2025 for HKD 5,900,000 with full proceeds credited to personal account"
+      },
+      "gold_status": "potential_red_flag",
+      "supporting_or_conflicting_evidence_ids": ["DOC3_BANK_STMT_2025_Q1", "MOCK_LAND_REGISTRY:PR-NT-3319"],
+      "supporting_or_conflicting_span_ids": ["DOC3_S2"],
+      "agreed_alternative_span_ids": [],
+      "required_missing_evidence": null,
+      "requires_numeric_check": true,
+      "expected_numeric_value": 5900000.0,
+      "observed_document_numeric_value": 0.0,
+      "numeric_tolerance_pct": 5.0,
+      "annotator_1_status": "potential_red_flag",
+      "annotator_2_status": "potential_red_flag",
+      "adjudication_notes": "Direct contradiction on both title and funds: Land Registry PR-NT-3319 shows the property is owned by unrelated third party Lam Siu Fung (CLIENT_HK_003 never on title), and Q1 2025 bank statement confirms zero property sale proceeds."
+    },
+    {
+      "claim_id": "DEV_03_C4",
+      "case_id": "DEV_03",
+      "gold_claim": {
+        "claim_id": "DEV_03_C4",
+        "case_id": "DEV_03",
+        "source_type": "employment",
+        "persons_entities": ["MA_C_Y", "Kowloon Apex Tech Advisory Limited"],
+        "time_period": "2021-01 to 2023-12",
+        "currency": "HKD",
+        "amount": 1500000.0,
+        "asserted_event": "IRD tax assessments or bank payroll records corroborating HKD 1,500,000 annual remuneration from Kowloon Apex Tech Advisory Limited"
+      },
+      "gold_status": "unresolved",
+      "supporting_or_conflicting_evidence_ids": ["DOC1_KOWLOON_APEX_LETTER"],
+      "supporting_or_conflicting_span_ids": ["DOC1_S2"],
+      "agreed_alternative_span_ids": [],
+      "required_missing_evidence": "IRD Salaries Tax Assessments (2021/22 to 2023/24) and bank statements showing salary credits from Kowloon Apex Tech Advisory Limited",
+      "requires_numeric_check": false,
+      "expected_numeric_value": 1500000.0,
+      "observed_document_numeric_value": null,
+      "numeric_tolerance_pct": 5.0,
+      "annotator_1_status": "unresolved",
+      "annotator_2_status": "unresolved",
+      "adjudication_notes": "Beyond the company registry incorporation conflict, no independent tax or bank evidence was supplied for 2021-2023 remuneration."
+    }
+  ]
+}

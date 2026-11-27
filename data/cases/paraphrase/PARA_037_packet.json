@@ -1,0 +1,135 @@
+{
+  "case_id": "PARA_037",
+  "split": "eval",
+  "scenario_tag": "generated_paraphrase_twin",
+  "client_id": "CLIENT_TEST_037",
+  "client_name_masked": "LO_F_A",
+  "declaration_narrative": "I am Senior Analyst at Summit Engineering Limited, a position I have held since May 2016. My income in the 2024/25 tax year was HK$768,000. I was awarded a HKD 242,000 bonus in Jan 2025. My purchase of Flat A, 33/F, Tower 3, Phoenix Court, Quarry Bay (Aug 2025, price 3,790,000 Hong Kong dollars) was financed by a 2,070,000 Hong Kong dollars home loan from The Hongkong and Shanghai Banking Corporation Limited plus 1,720,000 Hong Kong dollars of my own money from my salary savings.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Hongkong and Shanghai Banking Corporation Limited Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE HONGKONG AND SHANGHAI BANKING CORPORATION LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: LO_F_A | Account No.: [MASKED_ACCT_037]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,730,000.00\n28/06/2025 Payroll Credit — Summit Engineering Limited: +HKD 56,110.00\n28/07/2025 Payroll Credit — Summit Engineering Limited: +HKD 56,110.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Phoenix Court Equity): -HKD 1,720,000.00\n30/09/2025 Closing Balance: HKD 85,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 133,
+          "end_char": 206,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,730,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 207,
+          "end_char": 277,
+          "text": "28/06/2025 Payroll Credit — Summit Engineering Limited: +HKD 56,110.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 278,
+          "end_char": 348,
+          "text": "28/07/2025 Payroll Credit — Summit Engineering Limited: +HKD 56,110.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 349,
+          "end_char": 445,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Phoenix Court Equity): -HKD 1,720,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 446,
+          "end_char": 487,
+          "text": "30/09/2025 Closing Balance: HKD 85,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 1730000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: LO_F_A (HKID: [MASKED_ID])\nPrincipal Employer: Summit Engineering Limited (CR-6155705)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nTotal Assessable Income (as reported by employer on IR56B): HKD 778,400.00\nSalaries Tax Payable: HKD 94,700.00\nRemark: Discretionary bonus for the year not included; employer amendment outstanding.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 149,
+          "end_char": 255,
+          "text": "Principal Employer: Summit Engineering Limited (CR-6155705)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 256,
+          "end_char": 366,
+          "text": "Total Assessable Income (as reported by employer on IR56B): HKD 778,400.00\nSalaries Tax Payable: HKD 94,700.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 367,
+          "end_char": 453,
+          "text": "Remark: Discretionary bonus for the year not included; employer amendment outstanding.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Summit Engineering Limited",
+        "cr_number": "CR-6155705",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 778400.0,
+        "tax_payable_hkd": 94700.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Phoenix Court",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: LO_F_A\nProperty: Flat A, 33/F, Tower 3, Phoenix Court, Quarry Bay (PR-HK-4743)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 3,790,000.00\nFirst Legal Charge (The Hongkong and Shanghai Banking Corporation Limited): HKD 2,070,000.00\nPurchaser Equity Paid at Completion: HKD 1,720,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 43,
+          "end_char": 195,
+          "text": "Property: Flat A, 33/F, Tower 3, Phoenix Court, Quarry Bay (PR-HK-4743)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 3,790,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC3_S2",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 196,
+          "end_char": 342,
+          "text": "First Legal Charge (The Hongkong and Shanghai Banking Corporation Limited): HKD 2,070,000.00\nPurchaser Equity Paid at Completion: HKD 1,720,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-HK-4743",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 3790000.0,
+        "mortgage_principal_hkd": 2070000.0,
+        "equity_paid_hkd": 1720000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

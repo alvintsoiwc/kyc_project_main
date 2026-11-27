@@ -1,0 +1,99 @@
+{
+  "case_id": "CF_024",
+  "split": "counterfactual",
+  "scenario_tag": "generated_counterfactual_twin",
+  "client_id": "CLIENT_TEST_024",
+  "client_name_masked": "TANG_J_L",
+  "declaration_narrative": "I have worked as Chief Engineer at Azure Medical Group Limited since January 2021; my income for 2024/25 was HKD 1,464,000.00.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Bank of East Asia Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE BANK OF EAST ASIA, LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: TANG_J_L | Account No.: [MASKED_ACCT_024]\n28/04/2025 Payroll Credit — Azure Medical Group Limited: +HKD 105,590.00\n28/07/2025 Payroll Credit — Azure Medical Group Limited: +HKD 105,590.00\n30/09/2025 Closing Balance: HKD 43,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 112,
+          "end_char": 184,
+          "text": "28/04/2025 Payroll Credit — Azure Medical Group Limited: +HKD 105,590.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 185,
+          "end_char": 257,
+          "text": "28/07/2025 Payroll Credit — Azure Medical Group Limited: +HKD 105,590.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 258,
+          "end_char": 299,
+          "text": "30/09/2025 Closing Balance: HKD 43,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {}
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: TANG_J_L (HKID: [MASKED_ID])\nPrincipal Employer: Azure Medical Group Limited (CR-7405089)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nNet Assessable Salaries Income: HKD 699,000.00\nSalaries Tax Payable: HKD 196,900.00",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 151,
+          "end_char": 258,
+          "text": "Principal Employer: Azure Medical Group Limited (CR-7405089)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 259,
+          "end_char": 342,
+          "text": "Net Assessable Salaries Income: HKD 699,000.00\nSalaries Tax Payable: HKD 196,900.00",
+          "section_label": "Assessable Income"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Azure Medical Group Limited",
+        "cr_number": "CR-7405089",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 699000.0,
+        "tax_payable_hkd": 196900.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Azure Medical Group Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "AZURE MEDICAL GROUP LIMITED (CR-7405089)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: TANG_J_L | Position: Chief Engineer\nBasic Monthly Salary: HKD 122,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,464,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 121,
+          "end_char": 223,
+          "text": "Basic Monthly Salary: HKD 122,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,464,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Azure Medical Group Limited",
+        "monthly_gross_hkd": 122000.0,
+        "ytd_gross_hkd": 1464000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

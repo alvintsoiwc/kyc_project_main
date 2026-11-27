@@ -1,0 +1,60 @@
+{
+  "registry_version": "2026-11-15-v1",
+  "properties": [
+    {
+      "property_id": "PR-HK-8801",
+      "lot_number": "IL 8821 RP",
+      "address": "Flat B, 18/F, Tower 2, The Belcher's, Pok Fu Lam, Hong Kong",
+      "current_registered_owner": "CLIENT_HK_001",
+      "acquisition_date": "2024-06-15",
+      "acquisition_price_hkd": 14500000.0,
+      "previous_owner": "Cheung Mei Ling",
+      "mortgage_lender": "HSBC Hong Kong",
+      "mortgage_principal_hkd": 8700000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": ["First Legal Charge in favour of HSBC Hong Kong dated 2024-06-15"]
+    },
+    {
+      "property_id": "PR-KLN-4412",
+      "lot_number": "KIL 11092",
+      "address": "Flat E, 9/F, Block 5, Whampoa Garden, Hung Hom, Kowloon",
+      "current_registered_owner": "Ng Wai Keung",
+      "previous_owner": "CLIENT_HK_001",
+      "acquisition_date": "2018-05-10",
+      "acquisition_price_hkd": 6800000.0,
+      "sale_date": "2024-04-20",
+      "sale_price_hkd": 7600000.0,
+      "redeemed_mortgage_hkd": 3100000.0,
+      "net_proceeds_hkd": 4500000.0,
+      "encumbrances": ["Assignment to Ng Wai Keung dated 2024-04-20 (Memorial No. 2404200192)"]
+    },
+    {
+      "property_id": "PR-HK-9204",
+      "lot_number": "IL 9045",
+      "address": "Flat A, 26/F, Taikoo Shing, Quarry Bay, Hong Kong",
+      "current_registered_owner": "CLIENT_HK_002",
+      "acquisition_date": "2025-08-01",
+      "acquisition_price_hkd": 16800000.0,
+      "previous_owner": "Sun Hung Properties Holdco Ltd",
+      "mortgage_lender": "Standard Chartered Bank (HK) Limited",
+      "mortgage_principal_hkd": 8400000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": ["First Legal Charge in favour of Standard Chartered Bank (HK) Limited dated 2025-08-01"]
+    },
+    {
+      "property_id": "PR-NT-3319",
+      "lot_number": "DD 118 Lot 492",
+      "address": "Flat C, 12/F, Tower 1, YOHO Town, Yuen Long, New Territories",
+      "current_registered_owner": "Lam Siu Fung (Third Party - Unrelated)",
+      "acquisition_date": "2020-11-12",
+      "acquisition_price_hkd": 6200000.0,
+      "sale_date": "2025-02-28",
+      "sale_price_hkd": 5900000.0,
+      "encumbrances": [
+        "Note: CLIENT_HK_003 has never appeared on the chain of title for PR-NT-3319"
+      ]
+    }
+  ]
+}

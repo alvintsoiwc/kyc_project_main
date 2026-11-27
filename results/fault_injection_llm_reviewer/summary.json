@@ -1,0 +1,104 @@
+{
+  "cases": 3,
+  "claims": 15,
+  "false_alarms": {
+    "C": 0,
+    "D": 0,
+    "support": 0
+  },
+  "faults": {
+    "invented_span_id": {
+      "instances": 15,
+      "C_caught": 15,
+      "D_caught": 15,
+      "support_caught": 0,
+      "support_instances": 0
+    },
+    "forged_document_id": {
+      "instances": 15,
+      "C_caught": 15,
+      "D_caught": 15,
+      "support_caught": 0,
+      "support_instances": 0
+    },
+    "supported_without_citation": {
+      "instances": 15,
+      "C_caught": 15,
+      "D_caught": 15,
+      "support_caught": 15,
+      "support_instances": 15
+    },
+    "supported_despite_failed_check": {
+      "instances": 4,
+      "C_caught": 4,
+      "D_caught": 4,
+      "support_caught": 0,
+      "support_instances": 0
+    },
+    "arithmetic_flag_lie": {
+      "instances": 4,
+      "C_caught": 0,
+      "D_caught": 4,
+      "support_caught": 0,
+      "support_instances": 0
+    },
+    "unresolved_without_explanation": {
+      "instances": 15,
+      "C_caught": 15,
+      "D_caught": 15,
+      "support_caught": 0,
+      "support_instances": 0
+    },
+    "red_flag_without_citation": {
+      "instances": 15,
+      "C_caught": 0,
+      "D_caught": 15,
+      "support_caught": 15,
+      "support_instances": 15
+    },
+    "amount_supported_without_check": {
+      "instances": 11,
+      "C_caught": 0,
+      "D_caught": 11,
+      "support_caught": 0,
+      "support_instances": 0
+    },
+    "cites_unobserved_evidence": {
+      "instances": 15,
+      "C_caught": 0,
+      "D_caught": 15,
+      "support_caught": 0,
+      "support_instances": 0
+    },
+    "omitted_claim": {
+      "instances": 15,
+      "C_caught": 0,
+      "D_caught": 15,
+      "support_caught": 0,
+      "support_instances": 0
+    },
+    "off_topic_span": {
+      "instances": 13,
+      "C_caught": 0,
+      "D_caught": 0,
+      "support_caught": 11,
+      "support_instances": 13
+    },
+    "off_topic_registry_record": {
+      "instances": 2,
+      "C_caught": 0,
+      "D_caught": 0,
+      "support_caught": 2,
+      "support_instances": 2
+    }
+  },
+  "llm_reviewer": {
+    "model": "qwen3.5-9b-local",
+    "n": 10,
+    "caught": 5,
+    "false_alarms": 1,
+    "lexical_caught": 8,
+    "lexical_false_alarms": 0,
+    "tokens": 9639
+  }
+}

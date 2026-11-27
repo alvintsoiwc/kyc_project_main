@@ -1,0 +1,157 @@
+{
+  "case_id": "PARA_029",
+  "split": "eval",
+  "scenario_tag": "generated_paraphrase_twin",
+  "client_id": "CLIENT_TEST_029",
+  "client_name_masked": "CHOW_P_P",
+  "declaration_narrative": "Since August 2015 I have been employed by Crestline Retail Holdings Limited as Chief Engineer, and for the 2024/25 tax year I earned HK$2,580,000. My purchase of Flat B, 37/F, Tower 1, Victoria Crest, Kennedy Town (Aug 2025, price HKD 2.72 million) was financed by a HK$1,820,000 home loan from Standard Chartered Bank (Hong Kong) Limited plus 900,000 Hong Kong dollars of my own money from my salary savings. I was awarded a HKD 906,000 bonus in March 2025.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Hongkong and Shanghai Banking Corporation Limited Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE HONGKONG AND SHANGHAI BANKING CORPORATION LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: CHOW_P_P | Account No.: [MASKED_ACCT_029]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 920,000.00\n28/02/2025 Payroll Credit — Crestline Retail Holdings Limited: +HKD 185,630.00\n28/07/2025 Payroll Credit — Crestline Retail Holdings Limited: +HKD 185,630.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Victoria Crest Equity): -HKD 900,000.00\n30/09/2025 Closing Balance: HKD 61,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 135,
+          "end_char": 206,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 920,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 207,
+          "end_char": 285,
+          "text": "28/02/2025 Payroll Credit — Crestline Retail Holdings Limited: +HKD 185,630.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 286,
+          "end_char": 364,
+          "text": "28/07/2025 Payroll Credit — Crestline Retail Holdings Limited: +HKD 185,630.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 365,
+          "end_char": 460,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Victoria Crest Equity): -HKD 900,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 461,
+          "end_char": 502,
+          "text": "30/09/2025 Closing Balance: HKD 61,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 920000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: CHOW_P_P (HKID: [MASKED_ID])\nPrincipal Employer: Crestline Retail Holdings Limited (CR-8559219)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nAssessable Income from Employment: HKD 1,032,000.00\nSalaries Tax Payable: HKD 352,400.00\nRemark: Discretionary bonus for the year not included; employer amendment outstanding.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 151,
+          "end_char": 264,
+          "text": "Principal Employer: Crestline Retail Holdings Limited (CR-8559219)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 265,
+          "end_char": 353,
+          "text": "Assessable Income from Employment: HKD 1,032,000.00\nSalaries Tax Payable: HKD 352,400.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 354,
+          "end_char": 440,
+          "text": "Remark: Discretionary bonus for the year not included; employer amendment outstanding.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Crestline Retail Holdings Limited",
+        "cr_number": "CR-8559219",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 1032000.0,
+        "tax_payable_hkd": 352400.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Crestline Retail Holdings Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "CRESTLINE RETAIL HOLDINGS LIMITED (CR-8559219)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: CHOW_P_P | Position: Chief Engineer\nBasic Monthly Salary: HKD 215,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,580,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 127,
+          "end_char": 229,
+          "text": "Basic Monthly Salary: HKD 215,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,580,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Crestline Retail Holdings Limited",
+        "monthly_gross_hkd": 215000.0,
+        "ytd_gross_hkd": 2580000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Victoria Crest",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: CHOW_P_P\nProperty: Flat B, 37/F, Tower 1, Victoria Crest, Kennedy Town (PR-HK-6638)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 2,720,000.00\nFirst Legal Charge (Standard Chartered Bank (Hong Kong) Limited): HKD 1,820,000.00\nPurchaser Equity Paid at Completion: HKD 900,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 45,
+          "end_char": 200,
+          "text": "Property: Flat B, 37/F, Tower 1, Victoria Crest, Kennedy Town (PR-HK-6638)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 2,720,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC4_S2",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 201,
+          "end_char": 335,
+          "text": "First Legal Charge (Standard Chartered Bank (Hong Kong) Limited): HKD 1,820,000.00\nPurchaser Equity Paid at Completion: HKD 900,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-HK-6638",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 2720000.0,
+        "mortgage_principal_hkd": 1820000.0,
+        "equity_paid_hkd": 900000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

@@ -1,0 +1,118 @@
+{
+  "schema_version": "0.2",
+  "status": "APPROVED by the team (2026-11-26). src/agent/graph.py reads this file: it only creates the relations listed here and only runs the risk rules listed here.",
+  "decisions": {
+    "D1": "R5 threshold = max(HKD 100,000, 10% of the largest declared amount in HKD; USD converted at the 7.8 peg).",
+    "D2": "R9 is a low-severity alert.",
+    "D3": "Population stays deterministic and rule-based for now; model-based extraction constrained to this schema is future work.",
+    "D4": "R8 is in scope, screened offline against a local copy of the OFAC SDN list (data/external/ofac_sdn_compact.json).",
+    "D5": "Pending: hand-label relations and report extraction precision/recall."
+  },
+  "purpose": "Defines, before looking at any case, what the source-of-wealth knowledge graph may contain: which entity types exist, which relations may connect them, which sources are allowed to assert each relation, and which graph patterns are risk signals. Case data only fills in instances; it never adds new types or rules.",
+
+  "principles": [
+    "P1 Schema first: entity types, relation types and risk rules come from AML practice (HKMA AML/CFT Guideline, source-of-wealth corroboration), not from the development cases.",
+    "P2 Provenance: every node property and every edge records the evidence id it came from (span id, document id, registry record id, or claim id). No provenance, no edge.",
+    "P3 Claims are assertions, not evidence: an edge whose source is a claim says what the client declared. It is never used as proof (path search and risk rules ignore it except to know what to check).",
+    "P4 Source tiers decide evidential weight: an official registry or government document outweighs a bank or solicitor document, which outweighs a client- or employer-issued document.",
+    "P5 Alerts never change a verdict: risk rules raise questions for the reviewer; the verdict comes from the per-claim investigation.",
+    "P6 Only relations listed here may be created. An extractor that finds something else must skip it (and may log it for schema review)."
+  ],
+
+  "source_tiers": {
+    "T1_official": {"weight": 3, "description": "Government or statutory record, independent of the client.", "examples": ["MOCK_COMPANY_REGISTRY:<CR>", "MOCK_LAND_REGISTRY:<PR>", "IRD tax assessment (tax_assessment)"]},
+    "T2_regulated_third_party": {"weight": 2, "description": "Issued by a regulated institution that is not the client: bank, broker, solicitor.", "examples": ["bank_statement", "brokerage_statement", "mortgage_statement", "property_assignment", "share_purchase_agreement"]},
+    "T3_client_or_employer": {"weight": 1, "description": "Produced by the client or a party close to them; easy to fabricate.", "examples": ["payslip", "employment_contract", "employer reference letter", "provisional_asp"]},
+    "T0_assertion": {"weight": 0, "description": "What the client declares. Tells the system what to verify; is never evidence.", "examples": ["declaration narrative", "atomic claim"]},
+    "external_screening": {"weight": 3, "description": "Result of screening against a public list (e.g. OFAC SDN) or public filings (e.g. SEC EDGAR). Planned, see R8.", "examples": ["OFAC_SDN:<uid>", "SEC_EDGAR:<cik>"]}
+  },
+
+  "entity_types": {
+    "Client": {"id": "client_id", "description": "The person being onboarded.", "properties": ["name (masked)"], "sources": ["case packet"]},
+    "Person": {"id": "PERSON:<name>", "description": "A natural person other than the client: director, vendor, purchaser, payer.", "properties": ["name", "role note"], "sources": ["registry", "document"]},
+    "Company": {"id": "<CR number> or COMPANY:<name>", "description": "A company or other legal entity. A Hong Kong company should have a Companies Registry record.", "properties": ["name_en", "name_zh", "incorporation_date", "status", "dissolution_date", "business_nature", "filing_anomalies", "in_registry", "jurisdiction"], "sources": ["company registry (T1)", "document mention"]},
+    "FinancialInstitution": {"id": "FI:<name or SWIFT/BIC>", "description": "Bank, broker or lender: mortgage lender, account bank, ordering or intermediary bank in a payment.", "properties": ["name", "swift_bic", "country"], "sources": ["registry", "document"], "status": "NEW: today these are generic 'organisation' nodes"},
+    "Property": {"id": "<PR number>", "description": "Real estate in Hong Kong.", "properties": ["address", "lot", "acquisition_date", "acquisition_price_hkd", "sale_date", "sale_price_hkd", "encumbrances", "in_registry"], "sources": ["land registry (T1)", "document mention"]},
+    "Security": {"id": "SEC:<ticker or ISIN>", "description": "A listed share or other security held by the client.", "properties": ["issuer", "ticker", "isin", "exchange"], "sources": ["brokerage statement", "public filings"], "status": "NEW: needed for investment_income claims (DEMO_01)"},
+    "Account": {"id": "ACCOUNT:<masked number>", "description": "A bank or custody account.", "properties": ["institution", "currency", "balances[{date, kind, amount, span}]", "notes"], "sources": ["bank_statement", "brokerage_statement"]},
+    "Transaction": {"id": "TXN:<document>:<n>", "description": "One dated movement of money on an account statement.", "properties": ["date", "direction (credit|debit)", "amount", "currency", "amount_hkd", "description", "reference"], "sources": ["bank_statement", "brokerage_statement"]},
+    "Document": {"id": "evidence id", "description": "A client-supplied document; its tier comes from its type (see source_tiers).", "properties": ["doc_type", "issue_date", "issuer", "tier"], "sources": ["case packet"]},
+    "Claim": {"id": "CLAIM:<claim id>", "description": "One atomic source-of-wealth claim from the declaration.", "properties": ["source_type", "asserted_event", "amount", "currency", "period"], "sources": ["claim extraction (T0)"]}
+  },
+
+  "relations": [
+    {"name": "DIRECTOR_OF", "from": "Person|Client", "to": "Company", "meaning": "Is a registered director.", "allowed_sources": ["company registry"], "properties": ["appointed", "resigned"]},
+    {"name": "SHAREHOLDER_OF", "from": "Person|Client|Company", "to": "Company", "meaning": "Holds shares (with % and dates).", "allowed_sources": ["company registry", "share_purchase_agreement", "brokerage_statement"], "properties": ["percent", "shares", "from", "to"], "status": "NEW: needed for business_sale claims"},
+    {"name": "EMPLOYED_BY", "from": "Client|Person", "to": "Company", "meaning": "Employment relationship.", "allowed_sources": ["tax_assessment (T1)", "bank_statement payroll credits (T2)", "payslip / employment_contract / letter (T3)"], "properties": ["role", "from", "to", "annual_income", "evidence_tier"], "note": "Keep one edge per source so the reviewer can see whether employment rests on T1 evidence or only on T3."},
+    {"name": "OWNER_OF", "from": "Client|Person|Company", "to": "Property", "meaning": "Current registered owner.", "allowed_sources": ["land registry"], "properties": ["since"]},
+    {"name": "PREVIOUS_OWNER_OF", "from": "Client|Person|Company", "to": "Property", "meaning": "Earlier registered owner on the chain of title.", "allowed_sources": ["land registry"], "properties": ["until"]},
+    {"name": "SOLD", "from": "Client|Person|Company", "to": "Property|Company|Security", "meaning": "Vendor in a sale.", "allowed_sources": ["property_assignment", "provisional_asp", "share_purchase_agreement", "brokerage_statement"], "properties": ["date", "price", "currency", "counterparty"]},
+    {"name": "BOUGHT", "from": "Client|Person|Company", "to": "Property|Company|Security", "meaning": "Purchaser in a sale.", "allowed_sources": ["property_assignment", "provisional_asp", "share_purchase_agreement", "brokerage_statement"], "properties": ["date", "price", "currency", "counterparty"]},
+    {"name": "MORTGAGED_TO", "from": "Property", "to": "FinancialInstitution", "meaning": "Charged as security for a loan.", "allowed_sources": ["land registry", "property_assignment", "mortgage_statement"], "properties": ["amount_hkd", "date"]},
+    {"name": "MORTGAGE_REDEEMED_TO", "from": "Property", "to": "FinancialInstitution", "meaning": "Mortgage repaid out of sale proceeds.", "allowed_sources": ["property_assignment", "mortgage_statement"], "properties": ["amount_hkd", "date"]},
+    {"name": "HOLDS", "from": "Client|Person|Company", "to": "Account|Security", "meaning": "Account holder / security holder.", "allowed_sources": ["bank_statement", "brokerage_statement"], "properties": ["quantity", "as_of"]},
+    {"name": "CREDITED", "from": "Account", "to": "Transaction", "meaning": "Money in.", "allowed_sources": ["bank_statement", "brokerage_statement"]},
+    {"name": "DEBITED", "from": "Account", "to": "Transaction", "meaning": "Money out.", "allowed_sources": ["bank_statement", "brokerage_statement"]},
+    {"name": "PAID_BY", "from": "Transaction", "to": "Person|Company|Client", "meaning": "Ordering customer / remitter of a credit (or payee of a debit).", "allowed_sources": ["bank_statement"], "status": "NEW: today only a loose RELATES_TO link exists"},
+    {"name": "ROUTED_VIA", "from": "Transaction", "to": "FinancialInstitution", "meaning": "Ordering, intermediary or beneficiary bank in the payment chain.", "allowed_sources": ["bank_statement", "share_purchase_agreement"], "properties": ["role (ordering|intermediary|beneficiary)", "swift_bic"], "status": "NEW: needed for sanctions screening (R8)"},
+    {"name": "PROCEEDS_OF", "from": "Transaction", "to": "Property|Company|Security|Company(employer)", "meaning": "This credit is the proceeds of that sale / salary from that employer / dividend from that security.", "allowed_sources": ["bank_statement description matched to a registry or document entity"], "status": "REPLACES the generic RELATES_TO edge with a typed meaning"},
+    {"name": "FUNDED", "from": "Transaction", "to": "Transaction|Property", "meaning": "This money was used for that payment or purchase (e.g. equity paid at completion).", "allowed_sources": ["bank_statement", "property_assignment"], "status": "NEW: lets trace_funds follow money in → money out"},
+    {"name": "MENTIONS", "from": "Document", "to": "any entity", "meaning": "The document names the entity (navigation only; not evidence of any relationship).", "allowed_sources": ["document"]},
+    {"name": "ASSERTS_ABOUT", "from": "Claim", "to": "Client|Company|Property|Security|Person|FinancialInstitution", "meaning": "The claim makes a statement about this entity (T0). Tells the rules what to check; never evidence.", "allowed_sources": ["claim"], "changelog": "0.2: FinancialInstitution added as a target (claims name their mortgage lender; the schema check refused these edges in DEV_01 and DEV_02)."}
+  ],
+
+  "risk_rules": [
+    {"id": "R1", "name": "employer_not_yet_incorporated", "severity": "high",
+     "aml_rationale": "Employment cannot pre-date the employer's existence; a strong indicator of a fabricated employment history.",
+     "pattern": "Claim(source_type=employment) -ASSERTS_ABOUT-> Company c  AND  c.incorporation_date > claim.period.start",
+     "evidence_required": "company registry (T1)", "status": "partly implemented (inside employer_registry_issue)"},
+    {"id": "R2", "name": "employer_inactive_or_anomalous", "severity": "medium",
+     "aml_rationale": "A dissolved, struck-off or non-filing employer cannot confirm employment and may be a shell.",
+     "pattern": "Client -EMPLOYED_BY-> Company c  AND  (c.status in {dissolved, struck off}  OR  c.filing_anomalies not empty)",
+     "evidence_required": "company registry (T1)", "status": "implemented (employer_registry_issue)"},
+    {"id": "R3", "name": "client_not_on_title", "severity": "high",
+     "aml_rationale": "The client claims proceeds from, or ownership of, a property the land registry does not show them owning.",
+     "pattern": "Claim(source_type in {property_sale, property_purchase}) -ASSERTS_ABOUT-> Property p  AND  NOT exists Client -(OWNER_OF|PREVIOUS_OWNER_OF)-> p",
+     "evidence_required": "land registry (T1)", "status": "implemented"},
+    {"id": "R4", "name": "entity_not_in_registry", "severity": "medium",
+     "aml_rationale": "A Hong Kong company or property referred to in the evidence should have a registry record; its absence needs explaining.",
+     "pattern": "Company|Property n  AND  n.in_registry = false  AND  n.jurisdiction = HK",
+     "evidence_required": "registry lookup", "status": "implemented (not_in_registry)"},
+    {"id": "R5", "name": "unexplained_credit", "severity": "high",
+     "aml_rationale": "Funds entering the client's account that cannot be tied to any declared source of wealth (HKMA: unexplained source of funds).",
+     "pattern": "Account -CREDITED-> Transaction t  AND  t.amount_hkd >= THRESHOLD  AND  NOT exists t -PROCEEDS_OF-> e  where some Claim -ASSERTS_ABOUT-> e",
+     "parameters": {"THRESHOLD": "DECISION NEEDED: e.g. HKD 500,000, or 10% of the largest declared amount"},
+     "evidence_required": "bank_statement (T2)",
+     "status": "REPLACES the current keyword rule (credit text contains 'unidentified', 'cashier', 'third-party', ...), which was tuned on DEV_02"},
+    {"id": "R6", "name": "third_party_payer", "severity": "medium",
+     "aml_rationale": "A large payment from someone unconnected to the declared source (not the employer, not the buyer in a declared sale) may be a gift, loan or layering.",
+     "pattern": "Transaction t (credit) -PAID_BY-> x  AND  x is not an entity any Claim ASSERTS_ABOUT  AND  x is not the Client",
+     "evidence_required": "bank_statement (T2)", "status": "NEW"},
+    {"id": "R7", "name": "related_party_counterparty", "severity": "medium",
+     "aml_rationale": "The client's employer's director (or the client's own company) appearing as buyer, vendor or payer suggests a non-arm's-length transaction.",
+     "pattern": "Person p -DIRECTOR_OF-> Company c  AND  Client -EMPLOYED_BY-> c  AND  p is counterparty (SOLD|BOUGHT|PAID_BY) in a transaction with the Client",
+     "evidence_required": "company registry (T1) + transaction document", "status": "NEW"},
+    {"id": "R8", "name": "sanctions_nexus", "severity": "critical",
+     "aml_rationale": "Any party or bank in the payment chain on a sanctions list must be escalated before funds are accepted.",
+     "pattern": "Transaction t -(PAID_BY|ROUTED_VIA)-> x  OR  Claim -ASSERTS_ABOUT-> x,  AND  x matches an entry on a screening list (OFAC SDN / UN)",
+     "evidence_required": "external screening list", "status": "NEW: needs the screen_sanctions tool (OFAC snapshot already saved in data/external/)"},
+    {"id": "R9", "name": "employment_rests_only_on_tier3", "severity": "low",
+     "aml_rationale": "Employment supported only by documents the client or employer can produce (payslip, letter) is weak; independent corroboration (IRD, payroll credits) is expected.",
+     "pattern": "Client -EMPLOYED_BY-> Company c  AND  every EMPLOYED_BY edge to c has evidence_tier = T3",
+     "evidence_required": "document tiers", "status": "NEW"}
+  ],
+
+  "graph_queries": {
+    "graph_lookup": "An entity with all its relations and their provenance.",
+    "graph_path": "Shortest chain between two entities using evidence edges only (excludes MENTIONS and ASSERTS_ABOUT, per P3).",
+    "trace_funds": "Each account's credits and debits, what each credit is the proceeds of (PROCEEDS_OF), what it funded (FUNDED), and which credits are unexplained (R5)."
+  },
+
+  "open_decisions": [
+    "D1 R5 threshold: fixed HKD amount, or relative to the declared amounts?",
+    "D2 Should R9 (employment only on tier-3 documents) be an alert, or only shown as evidence weight in the report?",
+    "D3 Population method: keep deterministic rule-based extraction (auditable, current), add model-based extraction constrained to this schema (more general, must be validated), or both with a comparison in the report?",
+    "D4 Is R8 (sanctions) in scope for the course project, or a stretch goal?",
+    "D5 Evaluation: hand-label the true relations for the cases and report extraction precision/recall (recommended)."
+  ]
+}

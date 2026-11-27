@@ -1,0 +1,87 @@
+{
+  "case_id": "TEST_023",
+  "split": "eval",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_TEST_023",
+  "client_name_masked": "POON_T_F",
+  "declaration_narrative": "I have worked as Chief Engineer at Golden Engineering Limited since May 2015; my income for 2024/25 was HKD 1,380,000.00. Over my career I have saved HKD 2,670,000.00 from my salary.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Bank of East Asia Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE BANK OF EAST ASIA, LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: POON_T_F | Account No.: [MASKED_ACCT_023]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,480,000.00\n28/05/2025 Payroll Credit — Golden Engineering Limited: +HKD 97,180.00\n28/07/2025 Payroll Credit — Golden Engineering Limited: +HKD 97,180.00\n30/09/2025 Closing Balance: HKD 1,592,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 112,
+          "end_char": 185,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,480,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 186,
+          "end_char": 256,
+          "text": "28/05/2025 Payroll Credit — Golden Engineering Limited: +HKD 97,180.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 257,
+          "end_char": 327,
+          "text": "28/07/2025 Payroll Credit — Golden Engineering Limited: +HKD 97,180.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 328,
+          "end_char": 372,
+          "text": "30/09/2025 Closing Balance: HKD 1,592,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 1480000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: POON_T_F (HKID: [MASKED_ID])\nPrincipal Employer: Golden Engineering Limited (CR-7364661)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nNet Assessable Salaries Income: HKD 1,362,100.00\nSalaries Tax Payable: HKD 213,800.00",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 151,
+          "end_char": 257,
+          "text": "Principal Employer: Golden Engineering Limited (CR-7364661)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 258,
+          "end_char": 343,
+          "text": "Net Assessable Salaries Income: HKD 1,362,100.00\nSalaries Tax Payable: HKD 213,800.00",
+          "section_label": "Assessable Income"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Golden Engineering Limited",
+        "cr_number": "CR-7364661",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 1362100.0,
+        "tax_payable_hkd": 213800.0
+      }
+    }
+  ],
+  "client_memory": null
+}

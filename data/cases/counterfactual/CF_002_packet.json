@@ -1,0 +1,205 @@
+{
+  "case_id": "CF_002",
+  "split": "counterfactual",
+  "scenario_tag": "generated_counterfactual_twin",
+  "client_id": "CLIENT_TEST_002",
+  "client_name_masked": "FUNG_A_M",
+  "declaration_narrative": "I have worked as Software Architect at Ironbridge Medical Group Limited since November 2020; my income for 2024/25 was HKD 1,800,000.00. In February 2025 I received a bonus of HKD 287,000.00. Over my career I have saved HKD 1,630,000.00 from my salary. In March 2024 I sold my flat at Flat H, 9/F, Tower 2, Cherry Blossom Estate, Ma On Shan for HKD 11,700,000.00. In August 2025 I bought Flat F, 39/F, Tower 4, Crown Ridge Mansion, Happy Valley for HKD 46,210,000.00 with a HKD 32,040,000.00 mortgage from Hang Seng Bank Limited; the HKD 14,170,000.00 down payment came from my salary savings and the sale proceeds.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Bank of China Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "BANK OF CHINA (HONG KONG) LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: FUNG_A_M | Account No.: [MASKED_ACCT_002]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,629,000.00\n20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Cherry Blossom Estate): +HKD 5,380,000.00\n28/02/2025 Payroll Credit — Ironbridge Medical Group Limited: +HKD 131,940.00\n28/07/2025 Payroll Credit — Ironbridge Medical Group Limited: +HKD 131,940.00\n02/08/2025 Counter Cash Deposit (Branch Sha Tin): +HKD 7,680,000.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Crown Ridge Mansion Equity): -HKD 14,170,000.00\n30/09/2025 Closing Balance: HKD 672,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 115,
+          "end_char": 188,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,629,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 189,
+          "end_char": 291,
+          "text": "20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Cherry Blossom Estate): +HKD 5,380,000.00",
+          "section_label": "Sale Proceeds Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 292,
+          "end_char": 369,
+          "text": "28/02/2025 Payroll Credit — Ironbridge Medical Group Limited: +HKD 131,940.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 370,
+          "end_char": 447,
+          "text": "28/07/2025 Payroll Credit — Ironbridge Medical Group Limited: +HKD 131,940.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 448,
+          "end_char": 515,
+          "text": "02/08/2025 Counter Cash Deposit (Branch Sha Tin): +HKD 7,680,000.00",
+          "section_label": "Deposit"
+        },
+        {
+          "span_id": "DOC1_S6",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 516,
+          "end_char": 619,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Crown Ridge Mansion Equity): -HKD 14,170,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S7",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 620,
+          "end_char": 662,
+          "text": "30/09/2025 Closing Balance: HKD 672,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 1629000.0,
+        "sale_proceeds_credit_hkd": 5380000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: FUNG_A_M (HKID: [MASKED_ID])\nPrincipal Employer: Ironbridge Medical Group Limited (CR-8038404)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nNet Assessable Salaries Income: HKD 1,815,900.00\nSalaries Tax Payable: HKD 216,700.00\nRemark: Discretionary bonus for the year not included; employer amendment outstanding.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 151,
+          "end_char": 263,
+          "text": "Principal Employer: Ironbridge Medical Group Limited (CR-8038404)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 264,
+          "end_char": 349,
+          "text": "Net Assessable Salaries Income: HKD 1,815,900.00\nSalaries Tax Payable: HKD 216,700.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 350,
+          "end_char": 436,
+          "text": "Remark: Discretionary bonus for the year not included; employer amendment outstanding.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Ironbridge Medical Group Limited",
+        "cr_number": "CR-8038404",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 1815900.0,
+        "tax_payable_hkd": 216700.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Ironbridge Medical Group Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "IRONBRIDGE MEDICAL GROUP LIMITED (CR-8038404)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: FUNG_A_M | Position: Software Architect\nBasic Monthly Salary: HKD 150,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,800,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 130,
+          "end_char": 232,
+          "text": "Basic Monthly Salary: HKD 150,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,800,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Ironbridge Medical Group Limited",
+        "monthly_gross_hkd": 150000.0,
+        "ytd_gross_hkd": 1800000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Solicitor Completion Statement — Sale of Cherry Blossom Estate",
+      "issue_date": "2024-03-15",
+      "raw_text": "COMPLETION STATEMENT (SALE)\nVendor: FUNG_A_M\nPurchaser: Kam Lok Yi\nProperty: Flat H, 9/F, Tower 2, Cherry Blossom Estate, Ma On Shan (PR-NT-6557)\nConsideration: HKD 11,700,000.00\nMortgage Redemption (The Bank of East Asia, Limited): -HKD 6,320,000.00\nNet Sale Proceeds to Vendor: HKD 5,380,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 67,
+          "end_char": 178,
+          "text": "Property: Flat H, 9/F, Tower 2, Cherry Blossom Estate, Ma On Shan (PR-NT-6557)\nConsideration: HKD 11,700,000.00",
+          "section_label": "Sale Price"
+        },
+        {
+          "span_id": "DOC4_S2",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 179,
+          "end_char": 296,
+          "text": "Mortgage Redemption (The Bank of East Asia, Limited): -HKD 6,320,000.00\nNet Sale Proceeds to Vendor: HKD 5,380,000.00",
+          "section_label": "Net Proceeds"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-NT-6557",
+        "gross_sale_price_hkd": 11700000.0,
+        "redeemed_mortgage_hkd": 6320000.0,
+        "net_proceeds_hkd": 5380000.0
+      }
+    },
+    {
+      "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Crown Ridge Mansion",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: FUNG_A_M\nProperty: Flat F, 39/F, Tower 4, Crown Ridge Mansion, Happy Valley (PR-HK-9087)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 46,210,000.00\nFirst Legal Charge (Hang Seng Bank Limited): HKD 32,040,000.00\nPurchaser Equity Paid at Completion: HKD 14,170,000.00",
+      "spans": [
+        {
+          "span_id": "DOC5_S1",
+          "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+          "start_char": 45,
+          "end_char": 206,
+          "text": "Property: Flat F, 39/F, Tower 4, Crown Ridge Mansion, Happy Valley (PR-HK-9087)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 46,210,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC5_S2",
+          "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+          "start_char": 207,
+          "end_char": 324,
+          "text": "First Legal Charge (Hang Seng Bank Limited): HKD 32,040,000.00\nPurchaser Equity Paid at Completion: HKD 14,170,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-HK-9087",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 46210000.0,
+        "mortgage_principal_hkd": 32040000.0,
+        "equity_paid_hkd": 14170000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

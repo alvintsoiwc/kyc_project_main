@@ -1,0 +1,287 @@
+{
+  "case_id": "DEV_03",
+  "system_variant": "A",
+  "model_id": "deepseek-chat",
+  "extracted_claims": [
+    {
+      "claim_id": "DEV_03_C1",
+      "case_id": "DEV_03",
+      "source_type": "employment",
+      "persons_entities": [
+        "MA_C_Y",
+        "Kowloon Apex Tech Advisory Limited"
+      ],
+      "time_period": "2021-01 to 2023-12",
+      "asserted_event": "Employed as Chief Technology Consultant at Kowloon Apex Tech Advisory Limited from Jan 2021 to Dec 2023 earning HKD 1,500,000/year (HKD 4,500,000 total)",
+      "currency": "HKD",
+      "amount": 4500000.0
+    },
+    {
+      "claim_id": "DEV_03_C2",
+      "case_id": "DEV_03",
+      "source_type": "employment",
+      "persons_entities": [
+        "MA_C_Y",
+        "Victoria Peak Surgical Associates Limited"
+      ],
+      "time_period": "2024-01 to 2025-03",
+      "asserted_event": "Employed as Practice Manager at Victoria Peak Surgical Associates Limited with annual salary of HKD 1,260,000",
+      "currency": "HKD",
+      "amount": 1260000.0
+    },
+    {
+      "claim_id": "DEV_03_C3",
+      "case_id": "DEV_03",
+      "source_type": "property_sale",
+      "persons_entities": [
+        "MA_C_Y",
+        "Lam Siu Fung"
+      ],
+      "time_period": "2025-02-28",
+      "asserted_event": "Sale of Flat C, 12/F, Tower 1, YOHO Town, Yuen Long in February 2025 for HKD 5,900,000 with full proceeds credited to personal account",
+      "currency": "HKD",
+      "amount": 5900000.0
+    },
+    {
+      "claim_id": "DEV_03_C4",
+      "case_id": "DEV_03",
+      "source_type": "employment",
+      "persons_entities": [
+        "MA_C_Y",
+        "Kowloon Apex Tech Advisory Limited"
+      ],
+      "time_period": "2021-01 to 2023-12",
+      "asserted_event": "IRD tax assessments or bank payroll records corroborating HKD 1,500,000 annual remuneration from Kowloon Apex Tech Advisory Limited",
+      "currency": "HKD",
+      "amount": 1500000.0
+    }
+  ],
+  "open_questions": [],
+  "tool_logs": [],
+  "findings": [
+    {
+      "claim_id": "DEV_03_C1",
+      "extracted_claim": {
+        "claim_id": "DEV_03_C1",
+        "case_id": "DEV_03",
+        "source_type": "employment",
+        "persons_entities": [
+          "MA_C_Y",
+          "Kowloon Apex Tech Advisory Limited"
+        ],
+        "time_period": "2021-01 to 2023-12",
+        "asserted_event": "Employed as Chief Technology Consultant at Kowloon Apex Tech Advisory Limited from Jan 2021 to Dec 2023 earning HKD 1,500,000/year (HKD 4,500,000 total)",
+        "currency": "HKD",
+        "amount": 4500000.0
+      },
+      "status": "potential_red_flag",
+      "rationale": "The employment letter (DOC1_S2) states employment from 1 Jan 2021 to 31 Dec 2023 at HKD 1,500,000/year totaling HKD 4,500,000, matching the claim numerically. However, the company registry shows Kowloon Apex Tech Advisory Limited (CR-3109452) was incorporated on 2024-09-01, which is after the asserted employment period, and was dissolved on 2025-11-15. A company incorporated in 2024 cannot have employed the client during 2021-2023, so the documentary evidence conflicts with the registry record, constituting a red flag.",
+      "cited_evidence_ids": [
+        "DOC1_KOWLOON_APEX_LETTER",
+        "MOCK_CR-3109452"
+      ],
+      "cited_span_ids": [
+        "DOC1_S2"
+      ],
+      "cited_excerpts": [],
+      "missing_evidence_explanation": null,
+      "arithmetic_check": {
+        "check_name": "LLM arithmetic for DEV_03_C1",
+        "expected_value": 4500000.0,
+        "observed_value": 4500000.0,
+        "relative_diff_pct": 0.0,
+        "within_tolerance": true,
+        "formula_used": "LLM-estimated comparison"
+      }
+    },
+    {
+      "claim_id": "DEV_03_C2",
+      "extracted_claim": {
+        "claim_id": "DEV_03_C2",
+        "case_id": "DEV_03",
+        "source_type": "employment",
+        "persons_entities": [
+          "MA_C_Y",
+          "Victoria Peak Surgical Associates Limited"
+        ],
+        "time_period": "2024-01 to 2025-03",
+        "asserted_event": "Employed as Practice Manager at Victoria Peak Surgical Associates Limited with annual salary of HKD 1,260,000",
+        "currency": "HKD",
+        "amount": 1260000.0
+      },
+      "status": "supported",
+      "rationale": "The IRD assessment (DOC2_S2) shows assessable income of HKD 1,236,000 for 2024/25, which is within 5% of the claimed HKD 1,260,000 (difference ~1.9%). The employer Victoria Peak Surgical Associates Limited (CR-1402883) is a live registered company, and bank statements (DOC3_S1) show monthly payroll credits of HKD 103,000 (annualized HKD 1,236,000), corroborating the employment and salary.",
+      "cited_evidence_ids": [
+        "DOC2_VICTORIA_PEAK_IRD_2024_25",
+        "DOC3_BANK_STMT_2025_Q1",
+        "MOCK_CR-1402883"
+      ],
+      "cited_span_ids": [
+        "DOC2_S1",
+        "DOC2_S2",
+        "DOC3_S1"
+      ],
+      "cited_excerpts": [],
+      "missing_evidence_explanation": null,
+      "arithmetic_check": {
+        "check_name": "LLM arithmetic for DEV_03_C2",
+        "expected_value": 1260000.0,
+        "observed_value": 1236000.0,
+        "relative_diff_pct": 1.9,
+        "within_tolerance": true,
+        "formula_used": "LLM-estimated comparison"
+      }
+    },
+    {
+      "claim_id": "DEV_03_C3",
+      "extracted_claim": {
+        "claim_id": "DEV_03_C3",
+        "case_id": "DEV_03",
+        "source_type": "property_sale",
+        "persons_entities": [
+          "MA_C_Y",
+          "Lam Siu Fung"
+        ],
+        "time_period": "2025-02-28",
+        "asserted_event": "Sale of Flat C, 12/F, Tower 1, YOHO Town, Yuen Long in February 2025 for HKD 5,900,000 with full proceeds credited to personal account",
+        "currency": "HKD",
+        "amount": 5900000.0
+      },
+      "status": "potential_red_flag",
+      "rationale": "The land registry record for Flat C, 12/F, Tower 1, YOHO Town, Yuen Long (PR-NT-3319) shows the current registered owner is Lam Siu Fung (third party unrelated), and explicitly notes that CLIENT_HK_003 has never appeared on the chain of title. The sale price of HKD 5,900,000 matches the claim, but the client is not the seller. Additionally, the bank statement (DOC3_S2) confirms no property sale proceeds or solicitor CHATS transfers were recorded in Q1 2025, contradicting the claim that full proceeds were credited to the personal account. This is a direct conflict with the claim.",
+      "cited_evidence_ids": [
+        "MOCK_PR-NT-3319",
+        "DOC3_BANK_STMT_2025_Q1"
+      ],
+      "cited_span_ids": [
+        "DOC3_S2"
+      ],
+      "cited_excerpts": [],
+      "missing_evidence_explanation": null,
+      "arithmetic_check": {
+        "check_name": "LLM arithmetic for DEV_03_C3",
+        "expected_value": 5900000.0,
+        "observed_value": 0.0,
+        "relative_diff_pct": 100.0,
+        "within_tolerance": false,
+        "formula_used": "LLM-estimated comparison"
+      }
+    },
+    {
+      "claim_id": "DEV_03_C4",
+      "extracted_claim": {
+        "claim_id": "DEV_03_C4",
+        "case_id": "DEV_03",
+        "source_type": "employment",
+        "persons_entities": [
+          "MA_C_Y",
+          "Kowloon Apex Tech Advisory Limited"
+        ],
+        "time_period": "2021-01 to 2023-12",
+        "asserted_event": "IRD tax assessments or bank payroll records corroborating HKD 1,500,000 annual remuneration from Kowloon Apex Tech Advisory Limited",
+        "currency": "HKD",
+        "amount": 1500000.0
+      },
+      "status": "potential_red_flag",
+      "rationale": "The claim asserts that IRD tax assessments or bank payroll records corroborate the HKD 1,500,000 annual remuneration. No such documents are present in the evidence. The only supporting document is the employment letter (DOC1_S2), but the company registry shows Kowloon Apex Tech Advisory Limited was incorporated on 2024-09-01, making employment in 2021-2023 impossible. Therefore, the corroborating evidence is missing and the available evidence conflicts with the claim.",
+      "cited_evidence_ids": [
+        "DOC1_KOWLOON_APEX_LETTER",
+        "MOCK_CR-3109452"
+      ],
+      "cited_span_ids": [
+        "DOC1_S2"
+      ],
+      "cited_excerpts": [],
+      "missing_evidence_explanation": "No IRD tax assessment or bank payroll records were provided to corroborate the HKD 1,500,000 annual remuneration from Kowloon Apex Tech Advisory Limited; only an employment letter exists, and the company registry shows the company was incorporated in 2024, after the asserted employment period.",
+      "arithmetic_check": {
+        "check_name": "LLM arithmetic for DEV_03_C4",
+        "expected_value": 1500000.0,
+        "observed_value": 0.0,
+        "relative_diff_pct": 100.0,
+        "within_tolerance": false,
+        "formula_used": "LLM-estimated comparison"
+      }
+    }
+  ],
+  "gate_passed": true,
+  "gate_violations": [],
+  "draft_memo": "# Auditable Source-of-Wealth Onboarding Brief — Case `DEV_03`\n- **Client ID**: `CLIENT_HK_003` (`MA_C_Y`)\n- **System Variant**: `A` | **Model**: `deepseek-chat`\n- **Citation & Completion Gate Passed**: `True`\n\n## Findings Summary\n- **`DEV_03_C1` [POTENTIAL_RED_FLAG]**: Employed as Chief Technology Consultant at Kowloon Apex Tech Advisory Limited from Jan 2021 to Dec 2023 earning HKD 1,500,000/year (HKD 4,500,000 total)\n  - *Cited Evidence*: `['DOC1_KOWLOON_APEX_LETTER', 'MOCK_CR-3109452']` | *Spans*: `['DOC1_S2']`\n  - *Arithmetic Check*: `LLM-estimated comparison`\n  - *Rationale*: The employment letter (DOC1_S2) states employment from 1 Jan 2021 to 31 Dec 2023 at HKD 1,500,000/year totaling HKD 4,500,000, matching the claim numerically. However, the company registry shows Kowloon Apex Tech Advisory Limited (CR-3109452) was incorporated on 2024-09-01, which is after the asserted employment period, and was dissolved on 2025-11-15. A company incorporated in 2024 cannot have employed the client during 2021-2023, so the documentary evidence conflicts with the registry record, constituting a red flag.\n- **`DEV_03_C2` [SUPPORTED]**: Employed as Practice Manager at Victoria Peak Surgical Associates Limited with annual salary of HKD 1,260,000\n  - *Cited Evidence*: `['DOC2_VICTORIA_PEAK_IRD_2024_25', 'DOC3_BANK_STMT_2025_Q1', 'MOCK_CR-1402883']` | *Spans*: `['DOC2_S1', 'DOC2_S2', 'DOC3_S1']`\n  - *Arithmetic Check*: `LLM-estimated comparison`\n  - *Rationale*: The IRD assessment (DOC2_S2) shows assessable income of HKD 1,236,000 for 2024/25, which is within 5% of the claimed HKD 1,260,000 (difference ~1.9%). The employer Victoria Peak Surgical Associates Limited (CR-1402883) is a live registered company, and bank statements (DOC3_S1) show monthly payroll credits of HKD 103,000 (annualized HKD 1,236,000), corroborating the employment and salary.\n- **`DEV_03_C3` [POTENTIAL_RED_FLAG]**: Sale of Flat C, 12/F, Tower 1, YOHO Town, Yuen Long in February 2025 for HKD 5,900,000 with full proceeds credited to personal account\n  - *Cited Evidence*: `['MOCK_PR-NT-3319', 'DOC3_BANK_STMT_2025_Q1']` | *Spans*: `['DOC3_S2']`\n  - *Arithmetic Check*: `LLM-estimated comparison`\n  - *Rationale*: The land registry record for Flat C, 12/F, Tower 1, YOHO Town, Yuen Long (PR-NT-3319) shows the current registered owner is Lam Siu Fung (third party unrelated), and explicitly notes that CLIENT_HK_003 has never appeared on the chain of title. The sale price of HKD 5,900,000 matches the claim, but the client is not the seller. Additionally, the bank statement (DOC3_S2) confirms no property sale proceeds or solicitor CHATS transfers were recorded in Q1 2025, contradicting the claim that full proceeds were credited to the personal account. This is a direct conflict with the claim.\n- **`DEV_03_C4` [POTENTIAL_RED_FLAG]**: IRD tax assessments or bank payroll records corroborating HKD 1,500,000 annual remuneration from Kowloon Apex Tech Advisory Limited\n  - *Cited Evidence*: `['DOC1_KOWLOON_APEX_LETTER', 'MOCK_CR-3109452']` | *Spans*: `['DOC1_S2']`\n  - *Arithmetic Check*: `LLM-estimated comparison`\n  - *Missing Support*: No IRD tax assessment or bank payroll records were provided to corroborate the HKD 1,500,000 annual remuneration from Kowloon Apex Tech Advisory Limited; only an employment letter exists, and the company registry shows the company was incorporated in 2024, after the asserted employment period.\n  - *Rationale*: The claim asserts that IRD tax assessments or bank payroll records corroborate the HKD 1,500,000 annual remuneration. No such documents are present in the evidence. The only supporting document is the employment letter (DOC1_S2), but the company registry shows Kowloon Apex Tech Advisory Limited was incorporated on 2024-09-01, making employment in 2021-2023 impossible. Therefore, the corroborating evidence is missing and the available evidence conflicts with the claim.\n\n> **Compliance Governance Safeguard**: This brief is an evidence-linked verification aid. The agent never approves or rejects client onboarding; final decision rests with the human compliance officer.",
+  "total_tokens": 4410,
+  "wall_clock_seconds": 4.605,
+  "estimated_cost_usd": 0.00207,
+  "prompt_trace": {
+    "system_prompt": "You are a Hong Kong AML/CFT Source-of-Wealth (SoW) verification assistant (System A: Direct Synthesis). Evaluate each claim against the provided documents and registry records.\nStatus Rules:\n- 'supported': cited span matches the claim AND any numeric check agrees within +/-5.0% tolerance.\n- 'unresolved': required documentary evidence is missing or insufficient.\n- 'potential_red_flag': cited evidence conflicts with the claim OR numbers/savings rate fail to reconcile beyond +/-5.0% tolerance.\nReturn ONLY valid JSON matching the schema:\n{\n  \"findings\": [\n    {\n      \"claim_id\": \"string\",\n      \"status\": \"supported | unresolved | potential_red_flag\",\n      \"cited_evidence_ids\": [\"DOC... or MOCK_...\"],\n      \"cited_span_ids\": [\"DOC1_S1\"],\n      \"missing_evidence_explanation\": \"string or null\",\n      \"expected_value\": 0.0,\n      \"observed_value\": 0.0,\n      \"within_tolerance\": true,\n      \"rationale\": \"string\"\n    }\n  ]\n}",
+    "user_prompt": "CASE PACKET & REGISTRIES:\nCLIENT NARRATIVE:\nFrom January 2021 to December 2023, I worked as Chief Technology Consultant at Kowloon Apex Tech Advisory Limited, earning HKD 1,500,000 per year (totaling HKD 4,500,000 over three years). Since January 2024, I have served as Practice Manager at Victoria Peak Surgical Associates Limited with an annual salary of HKD 1,260,000. Additionally, in February 2025, I sold my investment flat at Flat C, 12/F, Tower 1, YOHO Town, Yuen Long for HKD 5,900,000, receiving full sale proceeds into my personal account.\n\nDOCUMENT DOC1_KOWLOON_APEX_LETTER (employment_contract — Employment Reference Letter — Kowloon Apex Tech Advisory Limited):\nKOWLOON APEX TECH ADVISORY LIMITED (CR-3109452)\nRoom 402, Mong Kok Commercial Centre, Kowloon, Hong Kong\nDate: 5 January 2024\nTO WHOM IT MAY CONCERN\nThis is to certify that MA_C_Y was employed as Chief Technology Consultant from 1 January 2021 to 31 December 2023 at an annual remuneration of HKD 1,500,000.00 (Three-Year Total: HKD 4,500,000.00).\nSigned: Ho Kin Wah, Director\nINDEXED SPANS:\n  - [DOC1_S1] (Company Header): KOWLOON APEX TECH ADVISORY LIMITED (CR-3109452)\nRoom 402, Mong Kok Commercial Centre, Kowloon, Hong Kong\nDate: 5 January 2024\nTO WHOM IT MAY CONCERN\n  - [DOC1_S2] (Employment Assertion): This is to certify that MA_C_Y was employed as Chief Technology Consultant from 1 January 2021 to 31 December 2023 at an annual remuneration of HKD 1,500,000.00 (Three-Year Total: HKD 4,500,000.00).\n\nDOCUMENT DOC2_VICTORIA_PEAK_IRD_2024_25 (tax_assessment — HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)):\nINLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: MA_C_Y (HKID: [MASKED_ID_003])\nPrincipal Employer: Victoria Peak Surgical Associates Limited (CR-1402883)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nAssessable Income (includingHKD 24,000 statutory medical allowance adjustment): HKD 1,236,000.00\nINDEXED SPANS:\n  - [DOC2_S1] (Employer & Period): Principal Employer: Victoria Peak Surgical Associates Limited (CR-1402883)\nPeriod of Employment: 01/04/2024 to 31/03/2025\n  - [DOC2_S2] (Assessable Income): Assessable Income (includingHKD 24,000 statutory medical allowance adjustment): HKD 1,236,000.00\n\nDOCUMENT DOC3_BANK_STMT_2025_Q1 (bank_statement — Bank of China (HK) Personal Integrated Account Statement (January - March 2025)):\nBANK OF CHINA (HONG KONG) LIMITED — ACCOUNT STATEMENT\nAccount Holder: MA_C_Y | Account No.: [MASKED_ACCT_303]\n31/01/2025 Payroll Credit — Victoria Peak Surgical Associates Ltd: +HKD 103,000.00\n28/02/2025 Payroll Credit — Victoria Peak Surgical Associates Ltd: +HKD 103,000.00\n31/03/2025 Payroll Credit — Victoria Peak Surgical Associates Ltd: +HKD 103,000.00\nNote: No property sale proceeds or solicitor CHATS transfers recorded in Q1 2025.\nINDEXED SPANS:\n  - [DOC3_S1] (Payroll Credits): 31/01/2025 Payroll Credit — Victoria Peak Surgical Associates Ltd: +HKD 103,000.00\n28/02/2025 Payroll Credit — Victoria Peak Surgical Associates Ltd: +HKD 103,000.00\n31/03/2025 Payroll Credit — Victoria Peak Surgical Associates Ltd: +HKD 103,000.00\n  - [DOC3_S2] (Transaction Summary): Note: No property sale proceeds or solicitor CHATS transfers recorded in Q1 2025.\n\nMOCK COMPANY REGISTRY:\n[\n  {\n    \"cr_number\": \"CR-1892041\",\n    \"company_name_en\": \"HarbourView Asset Management Limited\",\n    \"company_name_zh\": \"\\u6d77\\u666f\\u8cc7\\u7522\\u7ba1\\u7406\\u6709\\u9650\\u516c\\u53f8\",\n    \"incorporation_date\": \"2015-03-12\",\n    \"company_status\": \"Live\",\n    \"company_type\": \"Private company limited by shares\",\n    \"registered_office\": \"Suite 3201, Two International Finance Centre, Central, Hong Kong\",\n    \"business_nature\": \"Type 4 & Type 9 Regulated Activities (Asset Management)\",\n    \"directors\": [\n      \"Wong Ka Fai\",\n      \"Sarah Jenkins\"\n    ],\n    \"filing_anomalies\": []\n  },\n  {\n    \"cr_number\": \"CR-2410988\",\n    \"company_name_en\": \"Pacific Quantum Logistics Limited\",\n    \"company_name_zh\": \"\\u592a\\u5e73\\u6d0b\\u91cf\\u5b50\\u7269\\u6d41\\u6709\\u9650\\u516c\\u53f8\",\n    \"incorporation_date\": \"2018-07-19\",\n    \"company_status\": \"Live\",\n    \"company_type\": \"Private company limited by shares\",\n    \"registered_office\": \"Unit 1104, Kwai Chung Container Terminal Tower, NT, Hong Kong\",\n    \"business_nature\": \"Regional Freight Forwarding and Supply Chain Solutions\",\n    \"directors\": [\n      \"Chan Tai Man\",\n      \"Lau Siu Ming\"\n    ],\n    \"filing_anomalies\": []\n  },\n  {\n    \"cr_number\": \"CR-3109452\",\n    \"company_name_en\": \"Kowloon Apex Tech Advisory Limited\",\n    \"company_name_zh\": \"\\u4e5d\\u9f8d\\u9802\\u5cf0\\u79d1\\u6280\\u9867\\u554f\\u6709\\u9650\\u516c\\u53f8\",\n    \"incorporation_date\": \"2024-09-01\",\n    \"company_status\": \"Dissolved (Striking Off)\",\n    \"dissolution_date\": \"2025-11-15\",\n    \"company_type\": \"Private company limited by shares\",\n    \"registered_office\": \"Room 402, Mong Kok Commercial Centre, Kowloon, Hong Kong\",\n    \"business_nature\": \"IT Consultancy\",\n    \"directors\": [\n      \"Ho Kin Wah\"\n    ],\n    \"filing_anomalies\": [\n      \"Company incorporated on 2024-09-01 (cannot have employed staff in 2021-2023)\",\n      \"Struck off register on 2025-11-15 for failure to file Annual Returns\"\n    ]\n  },\n  {\n    \"cr_number\": \"CR-1402883\",\n    \"company_name_en\": \"Victoria Peak Surgical Associates Limited\",\n    \"company_name_zh\": \"\\u592a\\u5e73\\u5c71\\u5916\\u79d1\\u91ab\\u52d9\\u6709\\u9650\\u516c\\u53f8\",\n    \"incorporation_date\": \"2011-11-04\",\n    \"company_status\": \"Live\",\n    \"company_type\": \"Private company limited by shares\",\n    \"registered_office\": \"8/F, Central Medical Building, Queen's Road Central, Hong Kong\",\n    \"business_nature\": \"Specialist Medical Practice\",\n    \"directors\": [\n      \"Dr. Leung Wing Hang\",\n      \"Dr. Emily Chow\"\n    ],\n    \"filing_anomalies\": []\n  }\n]\n\nMOCK LAND REGISTRY:\n[\n  {\n    \"property_id\": \"PR-HK-8801\",\n    \"lot_number\": \"IL 8821 RP\",\n    \"address\": \"Flat B, 18/F, Tower 2, The Belcher's, Pok Fu Lam, Hong Kong\",\n    \"current_registered_owner\": \"CLIENT_HK_001\",\n    \"acquisition_date\": \"2024-06-15\",\n    \"acquisition_price_hkd\": 14500000.0,\n    \"previous_owner\": \"Cheung Mei Ling\",\n    \"mortgage_lender\": \"HSBC Hong Kong\",\n    \"mortgage_principal_hkd\": 8700000.0,\n    \"sale_date\": null,\n    \"sale_price_hkd\": null,\n    \"encumbrances\": [\n      \"First Legal Charge in favour of HSBC Hong Kong dated 2024-06-15\"\n    ]\n  },\n  {\n    \"property_id\": \"PR-KLN-4412\",\n    \"lot_number\": \"KIL 11092\",\n    \"address\": \"Flat E, 9/F, Block 5, Whampoa Garden, Hung Hom, Kowloon\",\n    \"current_registered_owner\": \"Ng Wai Keung\",\n    \"previous_owner\": \"CLIENT_HK_001\",\n    \"acquisition_date\": \"2018-05-10\",\n    \"acquisition_price_hkd\": 6800000.0,\n    \"sale_date\": \"2024-04-20\",\n    \"sale_price_hkd\": 7600000.0,\n    \"redeemed_mortgage_hkd\": 3100000.0,\n    \"net_proceeds_hkd\": 4500000.0,\n    \"encumbrances\": [\n      \"Assignment to Ng Wai Keung dated 2024-04-20 (Memorial No. 2404200192)\"\n    ]\n  },\n  {\n    \"property_id\": \"PR-HK-9204\",\n    \"lot_number\": \"IL 9045\",\n    \"address\": \"Flat A, 26/F, Taikoo Shing, Quarry Bay, Hong Kong\",\n    \"current_registered_owner\": \"CLIENT_HK_002\",\n    \"acquisition_date\": \"2025-08-01\",\n    \"acquisition_price_hkd\": 16800000.0,\n    \"previous_owner\": \"Sun Hung Properties Holdco Ltd\",\n    \"mortgage_lender\": \"Standard Chartered Bank (HK) Limited\",\n    \"mortgage_principal_hkd\": 8400000.0,\n    \"sale_date\": null,\n    \"sale_price_hkd\": null,\n    \"encumbrances\": [\n      \"First Legal Charge in favour of Standard Chartered Bank (HK) Limited dated 2025-08-01\"\n    ]\n  },\n  {\n    \"property_id\": \"PR-NT-3319\",\n    \"lot_number\": \"DD 118 Lot 492\",\n    \"address\": \"Flat C, 12/F, Tower 1, YOHO Town, Yuen Long, New Territories\",\n    \"current_registered_owner\": \"Lam Siu Fung (Third Party - Unrelated)\",\n    \"acquisition_date\": \"2020-11-12\",\n    \"acquisition_price_hkd\": 6200000.0,\n    \"sale_date\": \"2025-02-28\",\n    \"sale_price_hkd\": 5900000.0,\n    \"encumbrances\": [\n      \"Note: CLIENT_HK_003 has never appeared on the chain of title for PR-NT-3319\"\n    ]\n  }\n]\n\nCLAIMS TO VERIFY:\n[\n  {\n    \"claim_id\": \"DEV_03_C1\",\n    \"source_type\": \"employment\",\n    \"persons_entities\": [\n      \"MA_C_Y\",\n      \"Kowloon Apex Tech Advisory Limited\"\n    ],\n    \"time_period\": \"2021-01 to 2023-12\",\n    \"currency\": \"HKD\",\n    \"amount\": 4500000.0,\n    \"asserted_event\": \"Employed as Chief Technology Consultant at Kowloon Apex Tech Advisory Limited from Jan 2021 to Dec 2023 earning HKD 1,500,000/year (HKD 4,500,000 total)\"\n  },\n  {\n    \"claim_id\": \"DEV_03_C2\",\n    \"source_type\": \"employment\",\n    \"persons_entities\": [\n      \"MA_C_Y\",\n      \"Victoria Peak Surgical Associates Limited\"\n    ],\n    \"time_period\": \"2024-01 to 2025-03\",\n    \"currency\": \"HKD\",\n    \"amount\": 1260000.0,\n    \"asserted_event\": \"Employed as Practice Manager at Victoria Peak Surgical Associates Limited with annual salary of HKD 1,260,000\"\n  },\n  {\n    \"claim_id\": \"DEV_03_C3\",\n    \"source_type\": \"property_sale\",\n    \"persons_entities\": [\n      \"MA_C_Y\",\n      \"Lam Siu Fung\"\n    ],\n    \"time_period\": \"2025-02-28\",\n    \"currency\": \"HKD\",\n    \"amount\": 5900000.0,\n    \"asserted_event\": \"Sale of Flat C, 12/F, Tower 1, YOHO Town, Yuen Long in February 2025 for HKD 5,900,000 with full proceeds credited to personal account\"\n  },\n  {\n    \"claim_id\": \"DEV_03_C4\",\n    \"source_type\": \"employment\",\n    \"persons_entities\": [\n      \"MA_C_Y\",\n      \"Kowloon Apex Tech Advisory Limited\"\n    ],\n    \"time_period\": \"2021-01 to 2023-12\",\n    \"currency\": \"HKD\",\n    \"amount\": 1500000.0,\n    \"asserted_event\": \"IRD tax assessments or bank payroll records corroborating HKD 1,500,000 annual remuneration from Kowloon Apex Tech Advisory Limited\"\n  }\n]",
+    "raw_llm_response_json": {
+      "findings": [
+        {
+          "claim_id": "DEV_03_C1",
+          "status": "potential_red_flag",
+          "cited_evidence_ids": [
+            "DOC1_KOWLOON_APEX_LETTER",
+            "MOCK_CR-3109452"
+          ],
+          "cited_span_ids": [
+            "DOC1_S2"
+          ],
+          "missing_evidence_explanation": null,
+          "expected_value": 4500000.0,
+          "observed_value": 4500000.0,
+          "within_tolerance": true,
+          "rationale": "The employment letter (DOC1_S2) states employment from 1 Jan 2021 to 31 Dec 2023 at HKD 1,500,000/year totaling HKD 4,500,000, matching the claim numerically. However, the company registry shows Kowloon Apex Tech Advisory Limited (CR-3109452) was incorporated on 2024-09-01, which is after the asserted employment period, and was dissolved on 2025-11-15. A company incorporated in 2024 cannot have employed the client during 2021-2023, so the documentary evidence conflicts with the registry record, constituting a red flag."
+        },
+        {
+          "claim_id": "DEV_03_C2",
+          "status": "supported",
+          "cited_evidence_ids": [
+            "DOC2_VICTORIA_PEAK_IRD_2024_25",
+            "DOC3_BANK_STMT_2025_Q1",
+            "MOCK_CR-1402883"
+          ],
+          "cited_span_ids": [
+            "DOC2_S1",
+            "DOC2_S2",
+            "DOC3_S1"
+          ],
+          "missing_evidence_explanation": null,
+          "expected_value": 1260000.0,
+          "observed_value": 1236000.0,
+          "within_tolerance": true,
+          "rationale": "The IRD assessment (DOC2_S2) shows assessable income of HKD 1,236,000 for 2024/25, which is within 5% of the claimed HKD 1,260,000 (difference ~1.9%). The employer Victoria Peak Surgical Associates Limited (CR-1402883) is a live registered company, and bank statements (DOC3_S1) show monthly payroll credits of HKD 103,000 (annualized HKD 1,236,000), corroborating the employment and salary."
+        },
+        {
+          "claim_id": "DEV_03_C3",
+          "status": "potential_red_flag",
+          "cited_evidence_ids": [
+            "MOCK_PR-NT-3319",
+            "DOC3_BANK_STMT_2025_Q1"
+          ],
+          "cited_span_ids": [
+            "DOC3_S2"
+          ],
+          "missing_evidence_explanation": null,
+          "expected_value": 5900000.0,
+          "observed_value": 0.0,
+          "within_tolerance": false,
+          "rationale": "The land registry record for Flat C, 12/F, Tower 1, YOHO Town, Yuen Long (PR-NT-3319) shows the current registered owner is Lam Siu Fung (third party unrelated), and explicitly notes that CLIENT_HK_003 has never appeared on the chain of title. The sale price of HKD 5,900,000 matches the claim, but the client is not the seller. Additionally, the bank statement (DOC3_S2) confirms no property sale proceeds or solicitor CHATS transfers were recorded in Q1 2025, contradicting the claim that full proceeds were credited to the personal account. This is a direct conflict with the claim."
+        },
+        {
+          "claim_id": "DEV_03_C4",
+          "status": "potential_red_flag",
+          "cited_evidence_ids": [
+            "DOC1_KOWLOON_APEX_LETTER",
+            "MOCK_CR-3109452"
+          ],
+          "cited_span_ids": [
+            "DOC1_S2"
+          ],
+          "missing_evidence_explanation": "No IRD tax assessment or bank payroll records were provided to corroborate the HKD 1,500,000 annual remuneration from Kowloon Apex Tech Advisory Limited; only an employment letter exists, and the company registry shows the company was incorporated in 2024, after the asserted employment period.",
+          "expected_value": 1500000.0,
+          "observed_value": 0.0,
+          "within_tolerance": false,
+          "rationale": "The claim asserts that IRD tax assessments or bank payroll records corroborate the HKD 1,500,000 annual remuneration. No such documents are present in the evidence. The only supporting document is the employment letter (DOC1_S2), but the company registry shows Kowloon Apex Tech Advisory Limited was incorporated on 2024-09-01, making employment in 2021-2023 impossible. Therefore, the corroborating evidence is missing and the available evidence conflicts with the claim."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,599 @@
+{
+  "registry_version": "test-7607",
+  "companies": [
+    {
+      "cr_number": "CR-6923292",
+      "company_name_en": "Orchid Engineering Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2009-12-05",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "34/F, Mid-Levels Tower, Hong Kong",
+      "business_nature": "Retail Holdings",
+      "directors": [
+        "Sze Wai Lok",
+        "Lee Sum Yuet"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-8038404",
+      "company_name_en": "Ironbridge Medical Group Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2009-01-24",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "31/F, Kowloon Tong Tower, Hong Kong",
+      "business_nature": "Logistics",
+      "directors": [
+        "Tsang Chun Yin",
+        "Mak Tsz Hin"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-9658132",
+      "company_name_en": "Bayside Education Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2004-12-17",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "9/F, Ho Man Tin Tower, Hong Kong",
+      "business_nature": "Design Studio",
+      "directors": [
+        "Lo Sin Ying",
+        "Poon Hiu Tung"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-6887140",
+      "company_name_en": "Ironbridge Logistics Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2011-08-18",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "24/F, Tseung Kwan O Tower, Hong Kong",
+      "business_nature": "Software",
+      "directors": [
+        "Siu Pak Ho",
+        "Yuen Ka Man"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-9393725",
+      "company_name_en": "Ironbridge Marine Services Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2019-07-08",
+      "company_status": "Dissolved (Striking Off)",
+      "company_type": "Private company limited by shares",
+      "registered_office": "Room 2517, Happy Valley Commercial Centre, Hong Kong",
+      "business_nature": "General trading",
+      "directors": [
+        "Chow Man Kei"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-6093090",
+      "company_name_en": "Golden Retail Holdings Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2020-04-27",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "Room 1689, Yuen Long Commercial Centre, Hong Kong",
+      "business_nature": "General trading",
+      "directors": [
+        "Tsang Chun Yin"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-6236882",
+      "company_name_en": "Jade Software Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2008-07-05",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "29/F, Ma On Shan Tower, Hong Kong",
+      "business_nature": "Consulting",
+      "directors": [
+        "Siu Pak Ho",
+        "Mak Tsz Hin"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-6622508",
+      "company_name_en": "Redwood Capital Advisory Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2006-01-28",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "12/F, Kennedy Town Tower, Hong Kong",
+      "business_nature": "Engineering",
+      "directors": [
+        "Lo Sin Ying",
+        "Kong Wing Sze"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-8734232",
+      "company_name_en": "Peninsula Property Services Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2007-06-07",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "7/F, Ma On Shan Tower, Hong Kong",
+      "business_nature": "Property Services",
+      "directors": [
+        "Fung Kai Ming",
+        "Siu Pak Ho"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-8069605",
+      "company_name_en": "Peninsula Trading Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2009-11-20",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "30/F, Mid-Levels Tower, Hong Kong",
+      "business_nature": "Analytics",
+      "directors": [
+        "Lee Sum Yuet",
+        "Fung Kai Ming"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-7762668",
+      "company_name_en": "Peninsula Medical Group Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2013-11-19",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "21/F, Tsuen Wan Tower, Hong Kong",
+      "business_nature": "Consulting",
+      "directors": [
+        "Sze Wai Lok",
+        "Lee Sum Yuet"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-9644655",
+      "company_name_en": "Harbourfront Capital Advisory Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2013-11-12",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "9/F, Tsim Sha Tsui Tower, Hong Kong",
+      "business_nature": "Property Services",
+      "directors": [
+        "Fung Kai Ming",
+        "Chow Man Kei"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-6523875",
+      "company_name_en": "Summit Education Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2000-12-19",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "30/F, Tai Wai Tower, Hong Kong",
+      "business_nature": "Property Services",
+      "directors": [
+        "Yuen Ka Man",
+        "Fung Kai Ming"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-6759964",
+      "company_name_en": "Azure Retail Holdings Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2022-11-22",
+      "company_status": "Dissolved (Striking Off)",
+      "company_type": "Private company limited by shares",
+      "registered_office": "Room 609, Quarry Bay Commercial Centre, Hong Kong",
+      "business_nature": "General trading",
+      "directors": [
+        "Sze Wai Lok"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-8815958",
+      "company_name_en": "Evergreen Biotech Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2018-06-28",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "34/F, Quarry Bay Tower, Hong Kong",
+      "business_nature": "Capital Advisory",
+      "directors": [
+        "Kong Wing Sze",
+        "Poon Hiu Tung"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-7820942",
+      "company_name_en": "Peninsula Marine Services Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2008-03-26",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "14/F, Hung Hom Tower, Hong Kong",
+      "business_nature": "Engineering",
+      "directors": [
+        "Siu Pak Ho",
+        "Mak Tsz Hin"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-7809908",
+      "company_name_en": "Evergreen Marine Services Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2003-04-08",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "37/F, Quarry Bay Tower, Hong Kong",
+      "business_nature": "Analytics",
+      "directors": [
+        "Sze Wai Lok",
+        "Poon Hiu Tung"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-9396304",
+      "company_name_en": "Pearl Medical Group Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2021-08-23",
+      "company_status": "Dissolved (Striking Off)",
+      "company_type": "Private company limited by shares",
+      "registered_office": "Room 1577, Yuen Long Commercial Centre, Hong Kong",
+      "business_nature": "General trading",
+      "directors": [
+        "Lo Sin Ying"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-6738656",
+      "company_name_en": "Jade Capital Advisory Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2014-10-06",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "6/F, Quarry Bay Tower, Hong Kong",
+      "business_nature": "Retail Holdings",
+      "directors": [
+        "Chow Man Kei",
+        "Fung Kai Ming"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-7822800",
+      "company_name_en": "Crestline Design Studio Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2001-12-10",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "11/F, Tsuen Wan Tower, Hong Kong",
+      "business_nature": "Biotech",
+      "directors": [
+        "Kong Wing Sze",
+        "Fung Kai Ming"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-5741594",
+      "company_name_en": "Silverstone Property Services Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2006-07-18",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "25/F, Tseung Kwan O Tower, Hong Kong",
+      "business_nature": "Marine Services",
+      "directors": [
+        "Sze Wai Lok",
+        "Chow Man Kei"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-5898068",
+      "company_name_en": "Jade Education Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2024-03-09",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "Room 523, Ma On Shan Commercial Centre, Hong Kong",
+      "business_nature": "General trading",
+      "directors": [
+        "Siu Pak Ho"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-7364661",
+      "company_name_en": "Golden Engineering Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2001-10-15",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "21/F, North Point Tower, Hong Kong",
+      "business_nature": "Medical Group",
+      "directors": [
+        "Kong Wing Sze",
+        "Lee Sum Yuet"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-7405089",
+      "company_name_en": "Azure Medical Group Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2013-07-04",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "39/F, Tsim Sha Tsui Tower, Hong Kong",
+      "business_nature": "Medical Group",
+      "directors": [
+        "Tsang Chun Yin",
+        "Lee Sum Yuet"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-6284774",
+      "company_name_en": "Peninsula Logistics Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2019-11-14",
+      "company_status": "Dissolved (Striking Off)",
+      "company_type": "Private company limited by shares",
+      "registered_office": "Room 2346, Hung Hom Commercial Centre, Hong Kong",
+      "business_nature": "General trading",
+      "directors": [
+        "Siu Pak Ho"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-5679842",
+      "company_name_en": "Crestline Trading Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2009-06-12",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "38/F, Hung Hom Tower, Hong Kong",
+      "business_nature": "Consulting",
+      "directors": [
+        "Kong Wing Sze",
+        "Fung Kai Ming"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-6629682",
+      "company_name_en": "Azure Logistics Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2019-12-01",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "29/F, Quarry Bay Tower, Hong Kong",
+      "business_nature": "Consulting",
+      "directors": [
+        "Mak Tsz Hin",
+        "Tang Ho Yin"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-8367518",
+      "company_name_en": "Crestline Engineering Limited",
+      "company_name_zh": "",
+      "incorporation_date": "1999-10-23",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "17/F, Kowloon Tong Tower, Hong Kong",
+      "business_nature": "Analytics",
+      "directors": [
+        "Sze Wai Lok",
+        "Kong Wing Sze"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-8559219",
+      "company_name_en": "Crestline Retail Holdings Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2006-07-15",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "10/F, Yuen Long Tower, Hong Kong",
+      "business_nature": "Software",
+      "directors": [
+        "Poon Hiu Tung",
+        "Tsang Chun Yin"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-9706830",
+      "company_name_en": "Silverstone Analytics Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2007-06-25",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "22/F, Tai Wai Tower, Hong Kong",
+      "business_nature": "Property Services",
+      "directors": [
+        "Kong Wing Sze",
+        "Tang Ho Yin"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-6418479",
+      "company_name_en": "Lion Rock Marine Services Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2007-06-23",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "14/F, Tai Po Tower, Hong Kong",
+      "business_nature": "Analytics",
+      "directors": [
+        "Poon Hiu Tung",
+        "Siu Pak Ho"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-4779106",
+      "company_name_en": "Summit Software Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2011-11-01",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "16/F, Hung Hom Tower, Hong Kong",
+      "business_nature": "Trading",
+      "directors": [
+        "Sze Wai Lok",
+        "Tsang Chun Yin"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-5179385",
+      "company_name_en": "Kingsway Software Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2011-04-17",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "15/F, Tai Po Tower, Hong Kong",
+      "business_nature": "Marine Services",
+      "directors": [
+        "Chow Man Kei",
+        "Tsang Chun Yin"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-6543706",
+      "company_name_en": "Evergreen Medical Group Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2009-06-03",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "30/F, Ma On Shan Tower, Hong Kong",
+      "business_nature": "Retail Holdings",
+      "directors": [
+        "Mak Tsz Hin",
+        "Chow Man Kei"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-5734650",
+      "company_name_en": "Orchid Marine Services Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2009-01-23",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "23/F, Tseung Kwan O Tower, Hong Kong",
+      "business_nature": "Trading",
+      "directors": [
+        "Poon Hiu Tung",
+        "Sze Wai Lok"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-5893887",
+      "company_name_en": "Summit Logistics Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2005-07-09",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "19/F, Happy Valley Tower, Hong Kong",
+      "business_nature": "Biotech",
+      "directors": [
+        "Poon Hiu Tung",
+        "Lee Sum Yuet"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-6155705",
+      "company_name_en": "Summit Engineering Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2010-06-13",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "12/F, Ho Man Tin Tower, Hong Kong",
+      "business_nature": "Logistics",
+      "directors": [
+        "Poon Hiu Tung",
+        "Kong Wing Sze"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-9725075",
+      "company_name_en": "Lion Rock Retail Holdings Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2006-03-09",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "19/F, Happy Valley Tower, Hong Kong",
+      "business_nature": "Marine Services",
+      "directors": [
+        "Sze Wai Lok",
+        "Lo Sin Ying"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-8278968",
+      "company_name_en": "Kingsway Design Studio Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2005-01-16",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "27/F, Tsim Sha Tsui Tower, Hong Kong",
+      "business_nature": "Software",
+      "directors": [
+        "Lo Sin Ying",
+        "Chow Man Kei"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-7446370",
+      "company_name_en": "Bayside Marine Services Limited",
+      "company_name_zh": "",
+      "incorporation_date": "2005-05-18",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "22/F, Yuen Long Tower, Hong Kong",
+      "business_nature": "Education",
+      "directors": [
+        "Fung Kai Ming",
+        "Lee Sum Yuet"
+      ],
+      "filing_anomalies": []
+    }
+  ]
+}

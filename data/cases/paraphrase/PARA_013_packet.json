@@ -1,0 +1,136 @@
+{
+  "case_id": "PARA_013",
+  "split": "eval",
+  "scenario_tag": "generated_paraphrase_twin",
+  "client_id": "CLIENT_TEST_013",
+  "client_name_masked": "YEUNG_C_Y",
+  "declaration_narrative": "I sold my flat at Flat H, 31/F, Tower 4, Riverside Plaza, Sha Tin in Jan 2024; the price was 8,180,000 Hong Kong dollars. A bonus of HKD 485,000 was paid to me in Feb 2025. My employer is Summit Education Limited; I joined in January 2015 and work there as Finance Director. For 2024/25 my income came to HK$2.448 million.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Bank of East Asia Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE BANK OF EAST ASIA, LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: YEUNG_C_Y | Account No.: [MASKED_ACCT_013]\n28/01/2025 Payroll Credit — Summit Education Limited: +HKD 172,920.00\n28/07/2025 Payroll Credit — Summit Education Limited: +HKD 172,920.00\nNote: No property sale proceeds or solicitor transfers recorded in the period.\n30/09/2025 Closing Balance: HKD 22,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 113,
+          "end_char": 182,
+          "text": "28/01/2025 Payroll Credit — Summit Education Limited: +HKD 172,920.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 183,
+          "end_char": 252,
+          "text": "28/07/2025 Payroll Credit — Summit Education Limited: +HKD 172,920.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 253,
+          "end_char": 331,
+          "text": "Note: No property sale proceeds or solicitor transfers recorded in the period.",
+          "section_label": "Statement Note"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 332,
+          "end_char": 373,
+          "text": "30/09/2025 Closing Balance: HKD 22,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {}
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: YEUNG_C_Y (HKID: [MASKED_ID])\nPrincipal Employer: Summit Education Limited (CR-6523875)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nTotal Assessable Income (as reported by employer on IR56B): HKD 1,073,000.00\nSalaries Tax Payable: HKD 373,000.00\nNote: Supplemental bonus filing pending employer IR56B amendment.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 152,
+          "end_char": 256,
+          "text": "Principal Employer: Summit Education Limited (CR-6523875)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 257,
+          "end_char": 370,
+          "text": "Total Assessable Income (as reported by employer on IR56B): HKD 1,073,000.00\nSalaries Tax Payable: HKD 373,000.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 371,
+          "end_char": 436,
+          "text": "Note: Supplemental bonus filing pending employer IR56B amendment.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Summit Education Limited",
+        "cr_number": "CR-6523875",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 1073000.0,
+        "tax_payable_hkd": 373000.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Summit Education Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "SUMMIT EDUCATION LIMITED (CR-6523875)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: YEUNG_C_Y | Position: Finance Director\nBasic Monthly Salary: HKD 204,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,448,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 121,
+          "end_char": 223,
+          "text": "Basic Monthly Salary: HKD 204,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,448,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Summit Education Limited",
+        "monthly_gross_hkd": 204000.0,
+        "ytd_gross_hkd": 2448000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROVISIONAL_ASP",
+      "doc_type": "provisional_asp",
+      "title": "Provisional Agreement for Sale and Purchase — Riverside Plaza",
+      "issue_date": "2024-01-01",
+      "raw_text": "PROVISIONAL AGREEMENT FOR SALE AND PURCHASE\nVendor: YEUNG_C_Y\nPurchaser: To Ka Lun\nProperty: Flat H, 31/F, Tower 4, Riverside Plaza, Sha Tin (PR-NT-9369)\nPrice: HKD 8,180,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROVISIONAL_ASP",
+          "start_char": 83,
+          "end_char": 177,
+          "text": "Property: Flat H, 31/F, Tower 4, Riverside Plaza, Sha Tin (PR-NT-9369)\nPrice: HKD 8,180,000.00",
+          "section_label": "Agreed Price"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-NT-9369",
+        "gross_sale_price_hkd": 8180000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

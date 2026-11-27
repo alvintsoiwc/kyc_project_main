@@ -1,0 +1,77 @@
+{
+  "case_id": "PARA_024",
+  "split": "eval",
+  "scenario_tag": "generated_paraphrase_twin",
+  "client_id": "CLIENT_TEST_024",
+  "client_name_masked": "TANG_J_L",
+  "declaration_narrative": "My employer is Azure Medical Group Limited; I joined in January 2021 and work there as Chief Engineer. For 2024/25 my income came to 1,464,000 Hong Kong dollars.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Bank of East Asia Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE BANK OF EAST ASIA, LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: TANG_J_L | Account No.: [MASKED_ACCT_024]\n28/03/2025 Payroll Credit — Azure Medical Group Limited: +HKD 105,590.00\n28/07/2025 Payroll Credit — Azure Medical Group Limited: +HKD 105,590.00\n30/09/2025 Closing Balance: HKD 43,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 112,
+          "end_char": 184,
+          "text": "28/03/2025 Payroll Credit — Azure Medical Group Limited: +HKD 105,590.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 185,
+          "end_char": 257,
+          "text": "28/07/2025 Payroll Credit — Azure Medical Group Limited: +HKD 105,590.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 258,
+          "end_char": 299,
+          "text": "30/09/2025 Closing Balance: HKD 43,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {}
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: TANG_J_L (HKID: [MASKED_ID])\nPrincipal Employer: Azure Medical Group Limited (CR-7405089)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nNet Assessable Salaries Income: HKD 1,454,600.00\nSalaries Tax Payable: HKD 196,900.00",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 151,
+          "end_char": 258,
+          "text": "Principal Employer: Azure Medical Group Limited (CR-7405089)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 259,
+          "end_char": 344,
+          "text": "Net Assessable Salaries Income: HKD 1,454,600.00\nSalaries Tax Payable: HKD 196,900.00",
+          "section_label": "Assessable Income"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Azure Medical Group Limited",
+        "cr_number": "CR-7405089",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 1454600.0,
+        "tax_payable_hkd": 196900.0
+      }
+    }
+  ],
+  "client_memory": null
+}

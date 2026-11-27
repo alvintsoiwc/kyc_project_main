@@ -1,0 +1,146 @@
+{
+  "case_id": "TEST_007",
+  "split": "eval",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_TEST_007",
+  "client_name_masked": "CHEUNG_B_F",
+  "declaration_narrative": "I have worked as Operations Manager at Jade Software Limited since July 2014; my income for 2024/25 was HKD 948,000.00. In January 2025 I received a bonus of HKD 215,000.00. Over my career I have saved HKD 3,230,000.00 from my salary. In February 2024 I sold my flat at Flat B, 26/F, Tower 5, Kowloon Harbour Towers, Hung Hom for HKD 10,550,000.00.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Hang Seng Bank Limited Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "HANG SENG BANK LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: CHEUNG_B_F | Account No.: [MASKED_ACCT_007]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,360,000.00\n28/03/2025 Payroll Credit — Jade Software Limited: +HKD 66,780.00\n28/05/2025 Payroll Credit — Jade Software Limited: +HKD 66,780.00\nNote: No property sale proceeds or solicitor transfers recorded in the period.\n30/09/2025 Closing Balance: HKD 1,552,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 106,
+          "end_char": 179,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,360,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 180,
+          "end_char": 245,
+          "text": "28/03/2025 Payroll Credit — Jade Software Limited: +HKD 66,780.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 246,
+          "end_char": 311,
+          "text": "28/05/2025 Payroll Credit — Jade Software Limited: +HKD 66,780.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 312,
+          "end_char": 390,
+          "text": "Note: No property sale proceeds or solicitor transfers recorded in the period.",
+          "section_label": "Statement Note"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 391,
+          "end_char": 435,
+          "text": "30/09/2025 Closing Balance: HKD 1,552,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 1360000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: CHEUNG_B_F (HKID: [MASKED_ID])\nPrincipal Employer: Jade Software Limited (CR-6236882)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nNet Assessable Salaries Income: HKD 364,000.00\nSalaries Tax Payable: HKD 146,600.00\nNote: Supplemental bonus filing pending employer IR56B amendment.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 153,
+          "end_char": 254,
+          "text": "Principal Employer: Jade Software Limited (CR-6236882)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 255,
+          "end_char": 338,
+          "text": "Net Assessable Salaries Income: HKD 364,000.00\nSalaries Tax Payable: HKD 146,600.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 339,
+          "end_char": 404,
+          "text": "Note: Supplemental bonus filing pending employer IR56B amendment.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Jade Software Limited",
+        "cr_number": "CR-6236882",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 364000.0,
+        "tax_payable_hkd": 146600.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Jade Software Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "JADE SOFTWARE LIMITED (CR-6236882)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: CHEUNG_B_F | Position: Operations Manager\nBasic Monthly Salary: HKD 79,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 948,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 121,
+          "end_char": 220,
+          "text": "Basic Monthly Salary: HKD 79,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 948,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Jade Software Limited",
+        "monthly_gross_hkd": 79000.0,
+        "ytd_gross_hkd": 948000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROVISIONAL_ASP",
+      "doc_type": "provisional_asp",
+      "title": "Provisional Agreement for Sale and Purchase — Kowloon Harbour Towers",
+      "issue_date": "2024-02-01",
+      "raw_text": "PROVISIONAL AGREEMENT FOR SALE AND PURCHASE\nVendor: CHEUNG_B_F\nPurchaser: Ho Chi Keung\nProperty: Flat B, 26/F, Tower 5, Kowloon Harbour Towers, Hung Hom (PR-KLN-5715)\nPrice: HKD 10,550,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROVISIONAL_ASP",
+          "start_char": 87,
+          "end_char": 191,
+          "text": "Property: Flat B, 26/F, Tower 5, Kowloon Harbour Towers, Hung Hom (PR-KLN-5715)\nPrice: HKD 10,550,000.00",
+          "section_label": "Agreed Price"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-KLN-5715",
+        "gross_sale_price_hkd": 10550000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

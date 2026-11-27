@@ -1,0 +1,419 @@
+{
+  "case_id": "DEV_01",
+  "system_variant": "A",
+  "model_id": "deepseek-chat",
+  "extracted_claims": [
+    {
+      "claim_id": "DEV_01_C1",
+      "case_id": "DEV_01",
+      "source_type": "employment",
+      "persons_entities": [
+        "CHAN_K_W",
+        "HarbourView Asset Management Limited"
+      ],
+      "time_period": "2023-04 to 2024-03",
+      "asserted_event": "Base annual salary of HKD 1,800,000 (HKD 1,560,000 net after HKD 240,000 Salaries Tax) as Senior Portfolio Manager at HarbourView Asset Management Limited",
+      "currency": "HKD",
+      "amount": 1800000.0
+    },
+    {
+      "claim_id": "DEV_01_C1B",
+      "case_id": "DEV_01",
+      "source_type": "employment",
+      "persons_entities": [
+        "CHAN_K_W",
+        "HarbourView Asset Management Limited"
+      ],
+      "time_period": "2021-04 to 2024-03",
+      "asserted_event": "Accumulated HKD 1,650,000 in salary savings over 3 years from post-tax annual net income of HKD 1,560,000 at an average ~35% savings rate",
+      "currency": "HKD",
+      "amount": 1650000.0
+    },
+    {
+      "claim_id": "DEV_01_C2",
+      "case_id": "DEV_01",
+      "source_type": "employment",
+      "persons_entities": [
+        "CHAN_K_W",
+        "HarbourView Asset Management Limited"
+      ],
+      "time_period": "2024-03",
+      "asserted_event": "Discretionary performance bonus of HKD 600,000 received in March 2024 from HarbourView Asset Management Limited",
+      "currency": "HKD",
+      "amount": 600000.0
+    },
+    {
+      "claim_id": "DEV_01_C3",
+      "case_id": "DEV_01",
+      "source_type": "property_sale",
+      "persons_entities": [
+        "CHAN_K_W",
+        "Ng Wai Keung"
+      ],
+      "time_period": "2024-04-20",
+      "asserted_event": "Sale of Flat E, 9/F, Block 5, Whampoa Garden for gross consideration of HKD 7,600,000",
+      "currency": "HKD",
+      "amount": 7600000.0
+    },
+    {
+      "claim_id": "DEV_01_C4",
+      "case_id": "DEV_01",
+      "source_type": "property_sale",
+      "persons_entities": [
+        "CHAN_K_W",
+        "Bank of China (HK)"
+      ],
+      "time_period": "2024-04-20",
+      "asserted_event": "Net sale proceeds of HKD 4,500,000 from Whampoa Garden after redeeming HKD 3,100,000 mortgage",
+      "currency": "HKD",
+      "amount": 4500000.0
+    },
+    {
+      "claim_id": "DEV_01_C5",
+      "case_id": "DEV_01",
+      "source_type": "property_purchase",
+      "persons_entities": [
+        "CHAN_K_W",
+        "HSBC Hong Kong"
+      ],
+      "time_period": "2024-06-15",
+      "asserted_event": "Purchase of Flat B, 18/F, Tower 2, The Belcher's for HKD 14,500,000 with HKD 8,700,000 HSBC mortgage and HKD 5,800,000 equity from Whampoa sale proceeds and salary savings",
+      "currency": "HKD",
+      "amount": 14500000.0
+    }
+  ],
+  "open_questions": [],
+  "tool_logs": [],
+  "findings": [
+    {
+      "claim_id": "DEV_01_C1",
+      "extracted_claim": {
+        "claim_id": "DEV_01_C1",
+        "case_id": "DEV_01",
+        "source_type": "employment",
+        "persons_entities": [
+          "CHAN_K_W",
+          "HarbourView Asset Management Limited"
+        ],
+        "time_period": "2023-04 to 2024-03",
+        "asserted_event": "Base annual salary of HKD 1,800,000 (HKD 1,560,000 net after HKD 240,000 Salaries Tax) as Senior Portfolio Manager at HarbourView Asset Management Limited",
+        "currency": "HKD",
+        "amount": 1800000.0
+      },
+      "status": "supported",
+      "rationale": "DOC1_S2 states Assessable Base Salary Income HKD 1,800,000 and Final Salaries Tax Payable HKD 240,000 (net HKD 1,560,000), matching the claim exactly. DOC1_S1 confirms employer HarbourView Asset Management Limited and period 01/04/2023-31/03/2024. Registry CR-1892041 confirms the employer is Live.",
+      "cited_evidence_ids": [
+        "DOC1_IRD_2023_24"
+      ],
+      "cited_span_ids": [
+        "DOC1_S1",
+        "DOC1_S2"
+      ],
+      "cited_excerpts": [],
+      "missing_evidence_explanation": null,
+      "arithmetic_check": {
+        "check_name": "LLM arithmetic for DEV_01_C1",
+        "expected_value": 1800000.0,
+        "observed_value": 1800000.0,
+        "relative_diff_pct": 0.0,
+        "within_tolerance": true,
+        "formula_used": "LLM-estimated comparison"
+      }
+    },
+    {
+      "claim_id": "DEV_01_C1B",
+      "extracted_claim": {
+        "claim_id": "DEV_01_C1B",
+        "case_id": "DEV_01",
+        "source_type": "employment",
+        "persons_entities": [
+          "CHAN_K_W",
+          "HarbourView Asset Management Limited"
+        ],
+        "time_period": "2021-04 to 2024-03",
+        "asserted_event": "Accumulated HKD 1,650,000 in salary savings over 3 years from post-tax annual net income of HKD 1,560,000 at an average ~35% savings rate",
+        "currency": "HKD",
+        "amount": 1650000.0
+      },
+      "status": "potential_red_flag",
+      "rationale": "Arithmetic check: 3 years x HKD 1,560,000 net x 35% savings rate = HKD 1,638,000, which is within +/-5.0% of the asserted HKD 1,650,000 (implied rate ~35.26%). However, the savings figure is only corroborated by the client's own bank statement opening balance (DOC4_S1), with no independent payroll or savings evidence; the bonus (DEV_01_C2) is unsupported and the IRD note (DOC1_S3) flags a pending IR56B amendment. The savings-rate reconciliation passes, but the underlying accumulation lacks independent documentary support, warranting a red flag pending corroboration.",
+      "cited_evidence_ids": [
+        "DOC1_IRD_2023_24",
+        "DOC4_BANK_STMT_2024_Q2"
+      ],
+      "cited_span_ids": [
+        "DOC1_S2",
+        "DOC4_S1"
+      ],
+      "cited_excerpts": [],
+      "missing_evidence_explanation": null,
+      "arithmetic_check": {
+        "check_name": "LLM arithmetic for DEV_01_C1B",
+        "expected_value": 1638000.0,
+        "observed_value": 1650000.0,
+        "relative_diff_pct": 0.73,
+        "within_tolerance": true,
+        "formula_used": "LLM-estimated comparison"
+      }
+    },
+    {
+      "claim_id": "DEV_01_C2",
+      "extracted_claim": {
+        "claim_id": "DEV_01_C2",
+        "case_id": "DEV_01",
+        "source_type": "employment",
+        "persons_entities": [
+          "CHAN_K_W",
+          "HarbourView Asset Management Limited"
+        ],
+        "time_period": "2024-03",
+        "asserted_event": "Discretionary performance bonus of HKD 600,000 received in March 2024 from HarbourView Asset Management Limited",
+        "currency": "HKD",
+        "amount": 600000.0
+      },
+      "status": "unresolved",
+      "rationale": "The only reference to the bonus is an IRD remark that the supplemental filing is still pending; no documentary evidence of receipt exists, so the claim cannot be verified.",
+      "cited_evidence_ids": [
+        "DOC1_IRD_2023_24"
+      ],
+      "cited_span_ids": [
+        "DOC1_S3"
+      ],
+      "cited_excerpts": [],
+      "missing_evidence_explanation": "No IR56B, payslip, bonus letter, or bank credit evidencing the HKD 600,000 discretionary bonus in March 2024. DOC1_S3 explicitly notes the supplemental bonus filing is pending employer IR56B amendment, and DOC4 shows no bonus credit.",
+      "arithmetic_check": {
+        "check_name": "LLM arithmetic for DEV_01_C2",
+        "expected_value": 600000.0,
+        "observed_value": 0.0,
+        "relative_diff_pct": 100.0,
+        "within_tolerance": false,
+        "formula_used": "LLM-estimated comparison"
+      }
+    },
+    {
+      "claim_id": "DEV_01_C3",
+      "extracted_claim": {
+        "claim_id": "DEV_01_C3",
+        "case_id": "DEV_01",
+        "source_type": "property_sale",
+        "persons_entities": [
+          "CHAN_K_W",
+          "Ng Wai Keung"
+        ],
+        "time_period": "2024-04-20",
+        "asserted_event": "Sale of Flat E, 9/F, Block 5, Whampoa Garden for gross consideration of HKD 7,600,000",
+        "currency": "HKD",
+        "amount": 7600000.0
+      },
+      "status": "supported",
+      "rationale": "DOC2_S1 records Gross Sale Consideration HKD 7,600,000.00 with completion 20 April 2024, and the Land Registry entry PR-KLN-4412 confirms sale_price_hkd 7,600,000 on 2024-04-20 with previous owner CLIENT_HK_001 and purchaser Ng Wai Keung.",
+      "cited_evidence_ids": [
+        "DOC2_WHAMPOA_COMPLETION",
+        "MOCK_LAND_REGISTRY_PR-KLN-4412"
+      ],
+      "cited_span_ids": [
+        "DOC2_S1"
+      ],
+      "cited_excerpts": [],
+      "missing_evidence_explanation": null,
+      "arithmetic_check": {
+        "check_name": "LLM arithmetic for DEV_01_C3",
+        "expected_value": 7600000.0,
+        "observed_value": 7600000.0,
+        "relative_diff_pct": 0.0,
+        "within_tolerance": true,
+        "formula_used": "LLM-estimated comparison"
+      }
+    },
+    {
+      "claim_id": "DEV_01_C4",
+      "extracted_claim": {
+        "claim_id": "DEV_01_C4",
+        "case_id": "DEV_01",
+        "source_type": "property_sale",
+        "persons_entities": [
+          "CHAN_K_W",
+          "Bank of China (HK)"
+        ],
+        "time_period": "2024-04-20",
+        "asserted_event": "Net sale proceeds of HKD 4,500,000 from Whampoa Garden after redeeming HKD 3,100,000 mortgage",
+        "currency": "HKD",
+        "amount": 4500000.0
+      },
+      "status": "supported",
+      "rationale": "DOC2_S2 shows mortgage redemption HKD 3,100,000 and net proceeds HKD 4,500,000 (7,600,000 - 3,100,000 = 4,500,000). DOC4_S1 confirms the +HKD 4,500,000 CHATS credit from Wong & Partners on 20/04/2024, and the Land Registry records net_proceeds_hkd 4,500,000.",
+      "cited_evidence_ids": [
+        "DOC2_WHAMPOA_COMPLETION",
+        "DOC4_BANK_STMT_2024_Q2",
+        "MOCK_LAND_REGISTRY_PR-KLN-4412"
+      ],
+      "cited_span_ids": [
+        "DOC2_S2",
+        "DOC4_S1"
+      ],
+      "cited_excerpts": [],
+      "missing_evidence_explanation": null,
+      "arithmetic_check": {
+        "check_name": "LLM arithmetic for DEV_01_C4",
+        "expected_value": 4500000.0,
+        "observed_value": 4500000.0,
+        "relative_diff_pct": 0.0,
+        "within_tolerance": true,
+        "formula_used": "LLM-estimated comparison"
+      }
+    },
+    {
+      "claim_id": "DEV_01_C5",
+      "extracted_claim": {
+        "claim_id": "DEV_01_C5",
+        "case_id": "DEV_01",
+        "source_type": "property_purchase",
+        "persons_entities": [
+          "CHAN_K_W",
+          "HSBC Hong Kong"
+        ],
+        "time_period": "2024-06-15",
+        "asserted_event": "Purchase of Flat B, 18/F, Tower 2, The Belcher's for HKD 14,500,000 with HKD 8,700,000 HSBC mortgage and HKD 5,800,000 equity from Whampoa sale proceeds and salary savings",
+        "currency": "HKD",
+        "amount": 14500000.0
+      },
+      "status": "supported",
+      "rationale": "DOC3_S1 records purchase price HKD 14,500,000 on 15 June 2024; DOC3_S2 shows HSBC mortgage drawdown HKD 8,700,000 and purchaser equity HKD 5,800,000 (8,700,000 + 5,800,000 = 14,500,000). DOC4_S2 confirms the -HKD 5,800,000 equity debit, and the Land Registry entry PR-HK-8801 matches acquisition price and mortgage principal.",
+      "cited_evidence_ids": [
+        "DOC3_BELCHERS_PURCHASE",
+        "DOC4_BANK_STMT_2024_Q2",
+        "MOCK_LAND_REGISTRY_PR-HK-8801"
+      ],
+      "cited_span_ids": [
+        "DOC3_S1",
+        "DOC3_S2",
+        "DOC4_S2"
+      ],
+      "cited_excerpts": [],
+      "missing_evidence_explanation": null,
+      "arithmetic_check": {
+        "check_name": "LLM arithmetic for DEV_01_C5",
+        "expected_value": 14500000.0,
+        "observed_value": 14500000.0,
+        "relative_diff_pct": 0.0,
+        "within_tolerance": true,
+        "formula_used": "LLM-estimated comparison"
+      }
+    }
+  ],
+  "gate_passed": true,
+  "gate_violations": [],
+  "draft_memo": "# Auditable Source-of-Wealth Onboarding Brief — Case `DEV_01`\n- **Client ID**: `CLIENT_HK_001` (`CHAN_K_W`)\n- **System Variant**: `A` | **Model**: `deepseek-chat`\n- **Citation & Completion Gate Passed**: `True`\n\n## Findings Summary\n- **`DEV_01_C1` [SUPPORTED]**: Base annual salary of HKD 1,800,000 (HKD 1,560,000 net after HKD 240,000 Salaries Tax) as Senior Portfolio Manager at HarbourView Asset Management Limited\n  - *Cited Evidence*: `['DOC1_IRD_2023_24']` | *Spans*: `['DOC1_S1', 'DOC1_S2']`\n  - *Arithmetic Check*: `LLM-estimated comparison`\n  - *Rationale*: DOC1_S2 states Assessable Base Salary Income HKD 1,800,000 and Final Salaries Tax Payable HKD 240,000 (net HKD 1,560,000), matching the claim exactly. DOC1_S1 confirms employer HarbourView Asset Management Limited and period 01/04/2023-31/03/2024. Registry CR-1892041 confirms the employer is Live.\n- **`DEV_01_C1B` [POTENTIAL_RED_FLAG]**: Accumulated HKD 1,650,000 in salary savings over 3 years from post-tax annual net income of HKD 1,560,000 at an average ~35% savings rate\n  - *Cited Evidence*: `['DOC1_IRD_2023_24', 'DOC4_BANK_STMT_2024_Q2']` | *Spans*: `['DOC1_S2', 'DOC4_S1']`\n  - *Arithmetic Check*: `LLM-estimated comparison`\n  - *Rationale*: Arithmetic check: 3 years x HKD 1,560,000 net x 35% savings rate = HKD 1,638,000, which is within +/-5.0% of the asserted HKD 1,650,000 (implied rate ~35.26%). However, the savings figure is only corroborated by the client's own bank statement opening balance (DOC4_S1), with no independent payroll or savings evidence; the bonus (DEV_01_C2) is unsupported and the IRD note (DOC1_S3) flags a pending IR56B amendment. The savings-rate reconciliation passes, but the underlying accumulation lacks independent documentary support, warranting a red flag pending corroboration.\n- **`DEV_01_C2` [UNRESOLVED]**: Discretionary performance bonus of HKD 600,000 received in March 2024 from HarbourView Asset Management Limited\n  - *Cited Evidence*: `['DOC1_IRD_2023_24']` | *Spans*: `['DOC1_S3']`\n  - *Arithmetic Check*: `LLM-estimated comparison`\n  - *Missing Support*: No IR56B, payslip, bonus letter, or bank credit evidencing the HKD 600,000 discretionary bonus in March 2024. DOC1_S3 explicitly notes the supplemental bonus filing is pending employer IR56B amendment, and DOC4 shows no bonus credit.\n  - *Rationale*: The only reference to the bonus is an IRD remark that the supplemental filing is still pending; no documentary evidence of receipt exists, so the claim cannot be verified.\n- **`DEV_01_C3` [SUPPORTED]**: Sale of Flat E, 9/F, Block 5, Whampoa Garden for gross consideration of HKD 7,600,000\n  - *Cited Evidence*: `['DOC2_WHAMPOA_COMPLETION', 'MOCK_LAND_REGISTRY_PR-KLN-4412']` | *Spans*: `['DOC2_S1']`\n  - *Arithmetic Check*: `LLM-estimated comparison`\n  - *Rationale*: DOC2_S1 records Gross Sale Consideration HKD 7,600,000.00 with completion 20 April 2024, and the Land Registry entry PR-KLN-4412 confirms sale_price_hkd 7,600,000 on 2024-04-20 with previous owner CLIENT_HK_001 and purchaser Ng Wai Keung.\n- **`DEV_01_C4` [SUPPORTED]**: Net sale proceeds of HKD 4,500,000 from Whampoa Garden after redeeming HKD 3,100,000 mortgage\n  - *Cited Evidence*: `['DOC2_WHAMPOA_COMPLETION', 'DOC4_BANK_STMT_2024_Q2', 'MOCK_LAND_REGISTRY_PR-KLN-4412']` | *Spans*: `['DOC2_S2', 'DOC4_S1']`\n  - *Arithmetic Check*: `LLM-estimated comparison`\n  - *Rationale*: DOC2_S2 shows mortgage redemption HKD 3,100,000 and net proceeds HKD 4,500,000 (7,600,000 - 3,100,000 = 4,500,000). DOC4_S1 confirms the +HKD 4,500,000 CHATS credit from Wong & Partners on 20/04/2024, and the Land Registry records net_proceeds_hkd 4,500,000.\n- **`DEV_01_C5` [SUPPORTED]**: Purchase of Flat B, 18/F, Tower 2, The Belcher's for HKD 14,500,000 with HKD 8,700,000 HSBC mortgage and HKD 5,800,000 equity from Whampoa sale proceeds and salary savings\n  - *Cited Evidence*: `['DOC3_BELCHERS_PURCHASE', 'DOC4_BANK_STMT_2024_Q2', 'MOCK_LAND_REGISTRY_PR-HK-8801']` | *Spans*: `['DOC3_S1', 'DOC3_S2', 'DOC4_S2']`\n  - *Arithmetic Check*: `LLM-estimated comparison`\n  - *Rationale*: DOC3_S1 records purchase price HKD 14,500,000 on 15 June 2024; DOC3_S2 shows HSBC mortgage drawdown HKD 8,700,000 and purchaser equity HKD 5,800,000 (8,700,000 + 5,800,000 = 14,500,000). DOC4_S2 confirms the -HKD 5,800,000 equity debit, and the Land Registry entry PR-HK-8801 matches acquisition price and mortgage principal.\n\n> **Compliance Governance Safeguard**: This brief is an evidence-linked verification aid. The agent never approves or rejects client onboarding; final decision rests with the human compliance officer.",
+  "total_tokens": 5560,
+  "wall_clock_seconds": 6.4,
+  "estimated_cost_usd": 0.002623,
+  "prompt_trace": {
+    "system_prompt": "You are a Hong Kong AML/CFT Source-of-Wealth (SoW) verification assistant (System A: Direct Synthesis). Evaluate each claim against the provided documents and registry records.\nStatus Rules:\n- 'supported': cited span matches the claim AND any numeric check agrees within +/-5.0% tolerance.\n- 'unresolved': required documentary evidence is missing or insufficient.\n- 'potential_red_flag': cited evidence conflicts with the claim OR numbers/savings rate fail to reconcile beyond +/-5.0% tolerance.\nReturn ONLY valid JSON matching the schema:\n{\n  \"findings\": [\n    {\n      \"claim_id\": \"string\",\n      \"status\": \"supported | unresolved | potential_red_flag\",\n      \"cited_evidence_ids\": [\"DOC... or MOCK_...\"],\n      \"cited_span_ids\": [\"DOC1_S1\"],\n      \"missing_evidence_explanation\": \"string or null\",\n      \"expected_value\": 0.0,\n      \"observed_value\": 0.0,\n      \"within_tolerance\": true,\n      \"rationale\": \"string\"\n    }\n  ]\n}",
+    "user_prompt": "CASE PACKET & REGISTRIES:\nCLIENT NARRATIVE:\nI have been employed as Senior Portfolio Manager at HarbourView Asset Management Limited for 3 years since April 2021. My base annual salary is HKD 1,800,000 (with annual Salaries Tax of HKD 240,000, leaving HKD 1,560,000 net per year), and with an average post-tax savings rate of around 35%, I accumulated HKD 1,650,000 in salary savings over those 3 years. I also received a discretionary performance bonus of HKD 600,000 in March 2024. In April 2024, I sold my former residence at Flat E, 9/F, Block 5, Whampoa Garden for HKD 7,600,000, generating net proceeds of HKD 4,500,000 after redeeming the existing HKD 3,100,000 mortgage. In June 2024, I purchased my current residence at Flat B, 18/F, Tower 2, The Belcher's for HKD 14,500,000, financed by an HKD 8,700,000 mortgage from HSBC Hong Kong and HKD 5,800,000 from my Whampoa sale net proceeds (HKD 4,500,000) plus HKD 1,300,000 of my accumulated salary savings.\n\nDOCUMENT DOC1_IRD_2023_24 (tax_assessment — HK Inland Revenue Department Salaries Tax Assessment 2023/24 (IRC 6401)):\nINLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2023/24\nAssessed Taxpayer: CHAN_K_W (HKID: [MASKED_ID_001])\nPrincipal Employer: HarbourView Asset Management Limited (CR-1892041)\nPeriod of Employment: 01/04/2023 to 31/03/2024 (3-Year Continuous Tenure since 01/04/2021)\nAssessable Base Salary Income: HKD 1,800,000\nFinal Salaries Tax Payable: HKD 240,000 (Post-Tax Net Annual Income: HKD 1,560,000)\nNote: Supplemental bonus filing pending employer IR56B amendment.\nINDEXED SPANS:\n  - [DOC1_S1] (Employer & Period): Principal Employer: HarbourView Asset Management Limited (CR-1892041)\nPeriod of Employment: 01/04/2023 to 31/03/2024 (3-Year Continuous Tenure since 01/04/2021)\n  - [DOC1_S2] (Assessable Income & Tax): Assessable Base Salary Income: HKD 1,800,000\nFinal Salaries Tax Payable: HKD 240,000 (Post-Tax Net Annual Income: HKD 1,560,000)\n  - [DOC1_S3] (Assessment Remarks): Note: Supplemental bonus filing pending employer IR56B amendment.\n\nDOCUMENT DOC2_WHAMPOA_COMPLETION (property_assignment — Solicitor Completion Statement — Sale of Flat E, 9/F, Block 5, Whampoa Garden):\nWONG & PARTNERS SOLICITORS — COMPLETION STATEMENT\nVendor: CHAN_K_W | Purchaser: Ng Wai Keung\nProperty: Flat E, 9/F, Block 5, Whampoa Garden, Hung Hom, Kowloon (KIL 11092 / PR-KLN-4412)\nCompletion Date: 20 April 2024\nGross Sale Consideration: HKD 7,600,000.00\nLess Mortgage Redemption to Bank of China (HK): HKD 3,100,000.00\nNet Sale Proceeds Remitted to Vendor Account: HKD 4,500,000.00\nINDEXED SPANS:\n  - [DOC2_S1] (Sale Consideration): Property: Flat E, 9/F, Block 5, Whampoa Garden, Hung Hom, Kowloon (KIL 11092 / PR-KLN-4412)\nCompletion Date: 20 April 2024\nGross Sale Consideration: HKD 7,600,000.00\n  - [DOC2_S2] (Net Proceeds): Less Mortgage Redemption to Bank of China (HK): HKD 3,100,000.00\nNet Sale Proceeds Remitted to Vendor Account: HKD 4,500,000.00\n\nDOCUMENT DOC3_BELCHERS_PURCHASE (property_assignment — Assignment & Mortgage Facility — Flat B, 18/F, Tower 2, The Belcher's):\nMEMORANDUM OF ASSIGNMENT & MORTGAGE DRAWDOWN\nPurchaser: CHAN_K_W\nProperty: Flat B, 18/F, Tower 2, The Belcher's, Pok Fu Lam, Hong Kong (IL 8821 RP / PR-HK-8801)\nCompletion Date: 15 June 2024\nPurchase Price: HKD 14,500,000.00\nMortgage Facility Drawdown (HSBC Hong Kong): HKD 8,700,000.00\nBalance of Purchase Price Paid by Purchaser Equity: HKD 5,800,000.00\nINDEXED SPANS:\n  - [DOC3_S1] (Purchase Details): Property: Flat B, 18/F, Tower 2, The Belcher's, Pok Fu Lam, Hong Kong (IL 8821 RP / PR-HK-8801)\nCompletion Date: 15 June 2024\nPurchase Price: HKD 14,500,000.00\n  - [DOC3_S2] (Financing & Equity): Mortgage Facility Drawdown (HSBC Hong Kong): HKD 8,700,000.00\nBalance of Purchase Price Paid by Purchaser Equity: HKD 5,800,000.00\n\nDOCUMENT DOC4_BANK_STMT_2024_Q2 (bank_statement — HSBC Premier Savings Account Statement (April - June 2024)):\nHSBC HONG KONG — PREMIER INTEGRATED ACCOUNT STATEMENT\nAccount Holder: CHAN_K_W | Account No.: [MASKED_ACCT_101]\n01/04/2024 Opening Accumulated Salary Savings Balance: HKD 1,650,000.00\n20/04/2024 CHATS Credit — Wong & Partners Solicitors (Whampoa Sale Net Proceeds): +HKD 4,500,000.00\n15/06/2024 CHATS Debit — Equity Contribution for The Belcher's Purchase: -HKD 5,800,000.00\n30/06/2024 Closing Balance: HKD 350,000.00\nINDEXED SPANS:\n  - [DOC4_S1] (Credits & Savings): 01/04/2024 Opening Accumulated Salary Savings Balance: HKD 1,650,000.00\n20/04/2024 CHATS Credit — Wong & Partners Solicitors (Whampoa Sale Net Proceeds): +HKD 4,500,000.00\n  - [DOC4_S2] (Equity Debit): 15/06/2024 CHATS Debit — Equity Contribution for The Belcher's Purchase: -HKD 5,800,000.00\n30/06/2024 Closing Balance: HKD 350,000.00\n\nMOCK COMPANY REGISTRY:\n[\n  {\n    \"cr_number\": \"CR-1892041\",\n    \"company_name_en\": \"HarbourView Asset Management Limited\",\n    \"company_name_zh\": \"\\u6d77\\u666f\\u8cc7\\u7522\\u7ba1\\u7406\\u6709\\u9650\\u516c\\u53f8\",\n    \"incorporation_date\": \"2015-03-12\",\n    \"company_status\": \"Live\",\n    \"company_type\": \"Private company limited by shares\",\n    \"registered_office\": \"Suite 3201, Two International Finance Centre, Central, Hong Kong\",\n    \"business_nature\": \"Type 4 & Type 9 Regulated Activities (Asset Management)\",\n    \"directors\": [\n      \"Wong Ka Fai\",\n      \"Sarah Jenkins\"\n    ],\n    \"filing_anomalies\": []\n  },\n  {\n    \"cr_number\": \"CR-2410988\",\n    \"company_name_en\": \"Pacific Quantum Logistics Limited\",\n    \"company_name_zh\": \"\\u592a\\u5e73\\u6d0b\\u91cf\\u5b50\\u7269\\u6d41\\u6709\\u9650\\u516c\\u53f8\",\n    \"incorporation_date\": \"2018-07-19\",\n    \"company_status\": \"Live\",\n    \"company_type\": \"Private company limited by shares\",\n    \"registered_office\": \"Unit 1104, Kwai Chung Container Terminal Tower, NT, Hong Kong\",\n    \"business_nature\": \"Regional Freight Forwarding and Supply Chain Solutions\",\n    \"directors\": [\n      \"Chan Tai Man\",\n      \"Lau Siu Ming\"\n    ],\n    \"filing_anomalies\": []\n  },\n  {\n    \"cr_number\": \"CR-3109452\",\n    \"company_name_en\": \"Kowloon Apex Tech Advisory Limited\",\n    \"company_name_zh\": \"\\u4e5d\\u9f8d\\u9802\\u5cf0\\u79d1\\u6280\\u9867\\u554f\\u6709\\u9650\\u516c\\u53f8\",\n    \"incorporation_date\": \"2024-09-01\",\n    \"company_status\": \"Dissolved (Striking Off)\",\n    \"dissolution_date\": \"2025-11-15\",\n    \"company_type\": \"Private company limited by shares\",\n    \"registered_office\": \"Room 402, Mong Kok Commercial Centre, Kowloon, Hong Kong\",\n    \"business_nature\": \"IT Consultancy\",\n    \"directors\": [\n      \"Ho Kin Wah\"\n    ],\n    \"filing_anomalies\": [\n      \"Company incorporated on 2024-09-01 (cannot have employed staff in 2021-2023)\",\n      \"Struck off register on 2025-11-15 for failure to file Annual Returns\"\n    ]\n  },\n  {\n    \"cr_number\": \"CR-1402883\",\n    \"company_name_en\": \"Victoria Peak Surgical Associates Limited\",\n    \"company_name_zh\": \"\\u592a\\u5e73\\u5c71\\u5916\\u79d1\\u91ab\\u52d9\\u6709\\u9650\\u516c\\u53f8\",\n    \"incorporation_date\": \"2011-11-04\",\n    \"company_status\": \"Live\",\n    \"company_type\": \"Private company limited by shares\",\n    \"registered_office\": \"8/F, Central Medical Building, Queen's Road Central, Hong Kong\",\n    \"business_nature\": \"Specialist Medical Practice\",\n    \"directors\": [\n      \"Dr. Leung Wing Hang\",\n      \"Dr. Emily Chow\"\n    ],\n    \"filing_anomalies\": []\n  }\n]\n\nMOCK LAND REGISTRY:\n[\n  {\n    \"property_id\": \"PR-HK-8801\",\n    \"lot_number\": \"IL 8821 RP\",\n    \"address\": \"Flat B, 18/F, Tower 2, The Belcher's, Pok Fu Lam, Hong Kong\",\n    \"current_registered_owner\": \"CLIENT_HK_001\",\n    \"acquisition_date\": \"2024-06-15\",\n    \"acquisition_price_hkd\": 14500000.0,\n    \"previous_owner\": \"Cheung Mei Ling\",\n    \"mortgage_lender\": \"HSBC Hong Kong\",\n    \"mortgage_principal_hkd\": 8700000.0,\n    \"sale_date\": null,\n    \"sale_price_hkd\": null,\n    \"encumbrances\": [\n      \"First Legal Charge in favour of HSBC Hong Kong dated 2024-06-15\"\n    ]\n  },\n  {\n    \"property_id\": \"PR-KLN-4412\",\n    \"lot_number\": \"KIL 11092\",\n    \"address\": \"Flat E, 9/F, Block 5, Whampoa Garden, Hung Hom, Kowloon\",\n    \"current_registered_owner\": \"Ng Wai Keung\",\n    \"previous_owner\": \"CLIENT_HK_001\",\n    \"acquisition_date\": \"2018-05-10\",\n    \"acquisition_price_hkd\": 6800000.0,\n    \"sale_date\": \"2024-04-20\",\n    \"sale_price_hkd\": 7600000.0,\n    \"redeemed_mortgage_hkd\": 3100000.0,\n    \"net_proceeds_hkd\": 4500000.0,\n    \"encumbrances\": [\n      \"Assignment to Ng Wai Keung dated 2024-04-20 (Memorial No. 2404200192)\"\n    ]\n  },\n  {\n    \"property_id\": \"PR-HK-9204\",\n    \"lot_number\": \"IL 9045\",\n    \"address\": \"Flat A, 26/F, Taikoo Shing, Quarry Bay, Hong Kong\",\n    \"current_registered_owner\": \"CLIENT_HK_002\",\n    \"acquisition_date\": \"2025-08-01\",\n    \"acquisition_price_hkd\": 16800000.0,\n    \"previous_owner\": \"Sun Hung Properties Holdco Ltd\",\n    \"mortgage_lender\": \"Standard Chartered Bank (HK) Limited\",\n    \"mortgage_principal_hkd\": 8400000.0,\n    \"sale_date\": null,\n    \"sale_price_hkd\": null,\n    \"encumbrances\": [\n      \"First Legal Charge in favour of Standard Chartered Bank (HK) Limited dated 2025-08-01\"\n    ]\n  },\n  {\n    \"property_id\": \"PR-NT-3319\",\n    \"lot_number\": \"DD 118 Lot 492\",\n    \"address\": \"Flat C, 12/F, Tower 1, YOHO Town, Yuen Long, New Territories\",\n    \"current_registered_owner\": \"Lam Siu Fung (Third Party - Unrelated)\",\n    \"acquisition_date\": \"2020-11-12\",\n    \"acquisition_price_hkd\": 6200000.0,\n    \"sale_date\": \"2025-02-28\",\n    \"sale_price_hkd\": 5900000.0,\n    \"encumbrances\": [\n      \"Note: CLIENT_HK_003 has never appeared on the chain of title for PR-NT-3319\"\n    ]\n  }\n]\n\nCLAIMS TO VERIFY:\n[\n  {\n    \"claim_id\": \"DEV_01_C1\",\n    \"source_type\": \"employment\",\n    \"persons_entities\": [\n      \"CHAN_K_W\",\n      \"HarbourView Asset Management Limited\"\n    ],\n    \"time_period\": \"2023-04 to 2024-03\",\n    \"currency\": \"HKD\",\n    \"amount\": 1800000.0,\n    \"asserted_event\": \"Base annual salary of HKD 1,800,000 (HKD 1,560,000 net after HKD 240,000 Salaries Tax) as Senior Portfolio Manager at HarbourView Asset Management Limited\"\n  },\n  {\n    \"claim_id\": \"DEV_01_C1B\",\n    \"source_type\": \"employment\",\n    \"persons_entities\": [\n      \"CHAN_K_W\",\n      \"HarbourView Asset Management Limited\"\n    ],\n    \"time_period\": \"2021-04 to 2024-03\",\n    \"currency\": \"HKD\",\n    \"amount\": 1650000.0,\n    \"asserted_event\": \"Accumulated HKD 1,650,000 in salary savings over 3 years from post-tax annual net income of HKD 1,560,000 at an average ~35% savings rate\"\n  },\n  {\n    \"claim_id\": \"DEV_01_C2\",\n    \"source_type\": \"employment\",\n    \"persons_entities\": [\n      \"CHAN_K_W\",\n      \"HarbourView Asset Management Limited\"\n    ],\n    \"time_period\": \"2024-03\",\n    \"currency\": \"HKD\",\n    \"amount\": 600000.0,\n    \"asserted_event\": \"Discretionary performance bonus of HKD 600,000 received in March 2024 from HarbourView Asset Management Limited\"\n  },\n  {\n    \"claim_id\": \"DEV_01_C3\",\n    \"source_type\": \"property_sale\",\n    \"persons_entities\": [\n      \"CHAN_K_W\",\n      \"Ng Wai Keung\"\n    ],\n    \"time_period\": \"2024-04-20\",\n    \"currency\": \"HKD\",\n    \"amount\": 7600000.0,\n    \"asserted_event\": \"Sale of Flat E, 9/F, Block 5, Whampoa Garden for gross consideration of HKD 7,600,000\"\n  },\n  {\n    \"claim_id\": \"DEV_01_C4\",\n    \"source_type\": \"property_sale\",\n    \"persons_entities\": [\n      \"CHAN_K_W\",\n      \"Bank of China (HK)\"\n    ],\n    \"time_period\": \"2024-04-20\",\n    \"currency\": \"HKD\",\n    \"amount\": 4500000.0,\n    \"asserted_event\": \"Net sale proceeds of HKD 4,500,000 from Whampoa Garden after redeeming HKD 3,100,000 mortgage\"\n  },\n  {\n    \"claim_id\": \"DEV_01_C5\",\n    \"source_type\": \"property_purchase\",\n    \"persons_entities\": [\n      \"CHAN_K_W\",\n      \"HSBC Hong Kong\"\n    ],\n    \"time_period\": \"2024-06-15\",\n    \"currency\": \"HKD\",\n    \"amount\": 14500000.0,\n    \"asserted_event\": \"Purchase of Flat B, 18/F, Tower 2, The Belcher's for HKD 14,500,000 with HKD 8,700,000 HSBC mortgage and HKD 5,800,000 equity from Whampoa sale proceeds and salary savings\"\n  }\n]",
+    "raw_llm_response_json": {
+      "findings": [
+        {
+          "claim_id": "DEV_01_C1",
+          "status": "supported",
+          "cited_evidence_ids": [
+            "DOC1_IRD_2023_24"
+          ],
+          "cited_span_ids": [
+            "DOC1_S1",
+            "DOC1_S2"
+          ],
+          "missing_evidence_explanation": null,
+          "expected_value": 1800000.0,
+          "observed_value": 1800000.0,
+          "within_tolerance": true,
+          "rationale": "DOC1_S2 states Assessable Base Salary Income HKD 1,800,000 and Final Salaries Tax Payable HKD 240,000 (net HKD 1,560,000), matching the claim exactly. DOC1_S1 confirms employer HarbourView Asset Management Limited and period 01/04/2023-31/03/2024. Registry CR-1892041 confirms the employer is Live."
+        },
+        {
+          "claim_id": "DEV_01_C1B",
+          "status": "potential_red_flag",
+          "cited_evidence_ids": [
+            "DOC1_IRD_2023_24",
+            "DOC4_BANK_STMT_2024_Q2"
+          ],
+          "cited_span_ids": [
+            "DOC1_S2",
+            "DOC4_S1"
+          ],
+          "missing_evidence_explanation": null,
+          "expected_value": 1638000.0,
+          "observed_value": 1650000.0,
+          "within_tolerance": true,
+          "rationale": "Arithmetic check: 3 years x HKD 1,560,000 net x 35% savings rate = HKD 1,638,000, which is within +/-5.0% of the asserted HKD 1,650,000 (implied rate ~35.26%). However, the savings figure is only corroborated by the client's own bank statement opening balance (DOC4_S1), with no independent payroll or savings evidence; the bonus (DEV_01_C2) is unsupported and the IRD note (DOC1_S3) flags a pending IR56B amendment. The savings-rate reconciliation passes, but the underlying accumulation lacks independent documentary support, warranting a red flag pending corroboration."
+        },
+        {
+          "claim_id": "DEV_01_C2",
+          "status": "unresolved",
+          "cited_evidence_ids": [
+            "DOC1_IRD_2023_24"
+          ],
+          "cited_span_ids": [
+            "DOC1_S3"
+          ],
+          "missing_evidence_explanation": "No IR56B, payslip, bonus letter, or bank credit evidencing the HKD 600,000 discretionary bonus in March 2024. DOC1_S3 explicitly notes the supplemental bonus filing is pending employer IR56B amendment, and DOC4 shows no bonus credit.",
+          "expected_value": 600000.0,
+          "observed_value": 0.0,
+          "within_tolerance": false,
+          "rationale": "The only reference to the bonus is an IRD remark that the supplemental filing is still pending; no documentary evidence of receipt exists, so the claim cannot be verified."
+        },
+        {
+          "claim_id": "DEV_01_C3",
+          "status": "supported",
+          "cited_evidence_ids": [
+            "DOC2_WHAMPOA_COMPLETION",
+            "MOCK_LAND_REGISTRY_PR-KLN-4412"
+          ],
+          "cited_span_ids": [
+            "DOC2_S1"
+          ],
+          "missing_evidence_explanation": null,
+          "expected_value": 7600000.0,
+          "observed_value": 7600000.0,
+          "within_tolerance": true,
+          "rationale": "DOC2_S1 records Gross Sale Consideration HKD 7,600,000.00 with completion 20 April 2024, and the Land Registry entry PR-KLN-4412 confirms sale_price_hkd 7,600,000 on 2024-04-20 with previous owner CLIENT_HK_001 and purchaser Ng Wai Keung."
+        },
+        {
+          "claim_id": "DEV_01_C4",
+          "status": "supported",
+          "cited_evidence_ids": [
+            "DOC2_WHAMPOA_COMPLETION",
+            "DOC4_BANK_STMT_2024_Q2",
+            "MOCK_LAND_REGISTRY_PR-KLN-4412"
+          ],
+          "cited_span_ids": [
+            "DOC2_S2",
+            "DOC4_S1"
+          ],
+          "missing_evidence_explanation": null,
+          "expected_value": 4500000.0,
+          "observed_value": 4500000.0,
+          "within_tolerance": true,
+          "rationale": "DOC2_S2 shows mortgage redemption HKD 3,100,000 and net proceeds HKD 4,500,000 (7,600,000 - 3,100,000 = 4,500,000). DOC4_S1 confirms the +HKD 4,500,000 CHATS credit from Wong & Partners on 20/04/2024, and the Land Registry records net_proceeds_hkd 4,500,000."
+        },
+        {
+          "claim_id": "DEV_01_C5",
+          "status": "supported",
+          "cited_evidence_ids": [
+            "DOC3_BELCHERS_PURCHASE",
+            "DOC4_BANK_STMT_2024_Q2",
+            "MOCK_LAND_REGISTRY_PR-HK-8801"
+          ],
+          "cited_span_ids": [
+            "DOC3_S1",
+            "DOC3_S2",
+            "DOC4_S2"
+          ],
+          "missing_evidence_explanation": null,
+          "expected_value": 14500000.0,
+          "observed_value": 14500000.0,
+          "within_tolerance": true,
+          "rationale": "DOC3_S1 records purchase price HKD 14,500,000 on 15 June 2024; DOC3_S2 shows HSBC mortgage drawdown HKD 8,700,000 and purchaser equity HKD 5,800,000 (8,700,000 + 5,800,000 = 14,500,000). DOC4_S2 confirms the -HKD 5,800,000 equity debit, and the Land Registry entry PR-HK-8801 matches acquisition price and mortgage principal."
+        }
+      ]
+    }
+  }
+}

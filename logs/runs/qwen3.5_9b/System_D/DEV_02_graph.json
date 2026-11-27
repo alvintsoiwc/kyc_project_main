@@ -1,0 +1,506 @@
+{
+ "nodes": [
+  {
+   "id": "CLIENT_HK_002",
+   "type": "client",
+   "label": "LUI_T_H",
+   "props": {
+    "client_id": "CLIENT_HK_002"
+   }
+  },
+  {
+   "id": "CR-2410988",
+   "type": "company",
+   "label": "Pacific Quantum Logistics Limited",
+   "props": {
+    "name_zh": "太平洋量子物流有限公司",
+    "incorporation_date": "2018-07-19",
+    "status": "Live",
+    "dissolution_date": null,
+    "business": "Regional Freight Forwarding and Supply Chain Solutions",
+    "filing_anomalies": [],
+    "in_registry": true,
+    "jurisdiction": "HK"
+   }
+  },
+  {
+   "id": "PERSON:Chan Tai Man",
+   "type": "person",
+   "label": "Chan Tai Man",
+   "props": {}
+  },
+  {
+   "id": "PERSON:Lau Siu Ming",
+   "type": "person",
+   "label": "Lau Siu Ming",
+   "props": {}
+  },
+  {
+   "id": "PR-HK-9204",
+   "type": "property",
+   "label": "Flat A, 26/F, Taikoo Shing, Quarry Bay, Hong Kong",
+   "props": {
+    "lot": "IL 9045",
+    "acquisition_date": "2025-08-01",
+    "acquisition_price_hkd": 16800000.0,
+    "sale_date": null,
+    "sale_price_hkd": null,
+    "encumbrances": [
+     "First Legal Charge in favour of Standard Chartered Bank (HK) Limited dated 2025-08-01"
+    ],
+    "in_registry": true
+   }
+  },
+  {
+   "id": "COMPANY:Sun Hung Properties Holdco Ltd",
+   "type": "company",
+   "label": "Sun Hung Properties Holdco Ltd",
+   "props": {
+    "in_registry": false,
+    "jurisdiction": "unknown",
+    "note": null
+   }
+  },
+  {
+   "id": "FI:Standard Chartered Bank (HK) Limited",
+   "type": "institution",
+   "label": "Standard Chartered Bank (HK) Limited",
+   "props": {}
+  },
+  {
+   "id": "DOC1_PAYSLIP_2025_03",
+   "type": "document",
+   "label": "Employer Monthly Payslip — Pacific Quantum Logistics Limited (March 2025)",
+   "props": {
+    "doc_type": "payslip",
+    "issue_date": "2025-03-31",
+    "tier": "T3_client_or_employer"
+   }
+  },
+  {
+   "id": "DOC2_IRD_2024_25",
+   "type": "document",
+   "label": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+   "props": {
+    "doc_type": "tax_assessment",
+    "issue_date": "2025-07-18",
+    "tier": "T1_official"
+   }
+  },
+  {
+   "id": "DOC3_TAIKOO_PURCHASE",
+   "type": "document",
+   "label": "Assignment & Mortgage — Flat A, 26/F, Taikoo Shing, Quarry Bay",
+   "props": {
+    "doc_type": "property_assignment",
+    "issue_date": "2025-08-01",
+    "tier": "T2_regulated_third_party"
+   }
+  },
+  {
+   "id": "DOC4_BANK_STMT_2025_Q3",
+   "type": "document",
+   "label": "Standard Chartered Priority Banking Statement (July - August 2025)",
+   "props": {
+    "doc_type": "bank_statement",
+    "issue_date": "2025-08-31",
+    "tier": "T2_regulated_third_party"
+   }
+  },
+  {
+   "id": "ACCOUNT:[MASKED_ACCT_202]",
+   "type": "account",
+   "label": "STANDARD CHARTERED BANK (HK) LIMITED [MASKED_ACCT_202]",
+   "props": {
+    "institution": "STANDARD CHARTERED BANK (HK) LIMITED",
+    "balances": [
+     {
+      "date": "2025-07-01",
+      "kind": "opening_balance",
+      "description": "Opening Accumulated Salary Savings Balance",
+      "amount_hkd": 2150000.0,
+      "span": "DOC4_S1"
+     },
+     {
+      "date": "2025-08-31",
+      "kind": "closing_balance",
+      "description": "Closing Balance",
+      "amount_hkd": 50000.0,
+      "span": "DOC4_S3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "TXN:DOC4_BANK_STMT_2025_Q3:1",
+   "type": "transaction",
+   "label": "2025-07-18 +HKD 6,300,000",
+   "props": {
+    "date": "2025-07-18",
+    "direction": "credit",
+    "amount_hkd": 6300000.0,
+    "description": "Unidentified Third-Party Cashiers Order Deposit (Ref: CO-99281)",
+    "unexplained": true
+   }
+  },
+  {
+   "id": "TXN:DOC4_BANK_STMT_2025_Q3:2",
+   "type": "transaction",
+   "label": "2025-08-01 -HKD 8,400,000",
+   "props": {
+    "date": "2025-08-01",
+    "direction": "debit",
+    "amount_hkd": 8400000.0,
+    "description": "CHATS Debit — Solicitors Completion Account (Taikoo Shing Equity)"
+   }
+  },
+  {
+   "id": "CLAIM:DEV_02_C1",
+   "type": "claim",
+   "label": "DEV_02_C1",
+   "props": {
+    "text": "Employed as Operations Director at Pacific Quantum Logistics Limited since January 2020",
+    "source_type": "employment",
+    "amount": null,
+    "currency": "HKD",
+    "period": "2020-01 to 2025-03"
+   }
+  },
+  {
+   "id": "CLAIM:DEV_02_C2",
+   "type": "claim",
+   "label": "DEV_02_C2",
+   "props": {
+    "text": "Annual employment income of HKD 2,400,000 for the 2024/25 tax year",
+    "source_type": "employment",
+    "amount": 2400000.0,
+    "currency": "HKD",
+    "period": "2024-04 to 2025-03"
+   }
+  },
+  {
+   "id": "CLAIM:DEV_02_C3",
+   "type": "claim",
+   "label": "DEV_02_C3",
+   "props": {
+    "text": "Accumulated HKD 4,200,000 in personal salary savings over five years",
+    "source_type": "employment",
+    "amount": 4200000.0,
+    "currency": "HKD",
+    "period": "2020-01 to 2025-07"
+   }
+  },
+  {
+   "id": "CLAIM:DEV_02_C4",
+   "type": "claim",
+   "label": "DEV_02_C4",
+   "props": {
+    "text": "Purchase of Flat A, 26/F, Taikoo Shing for HKD 16,800,000 with an HKD 8,400,000 mortgage from Standard Chartered Bank",
+    "source_type": "property_purchase",
+    "amount": 16800000.0,
+    "currency": "HKD",
+    "period": "2025-08-01"
+   }
+  },
+  {
+   "id": "CLAIM:DEV_02_C5",
+   "type": "claim",
+   "label": "DEV_02_C5",
+   "props": {
+    "text": "Equity down payment of HKD 8,400,000 for Taikoo Shing funded from personal salary savings",
+    "source_type": "property_purchase",
+    "amount": 8400000.0,
+    "currency": "HKD",
+    "period": "2025-08-01"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "src": "PERSON:Chan Tai Man",
+   "rel": "DIRECTOR_OF",
+   "dst": "CR-2410988",
+   "provenance": [
+    "MOCK_COMPANY_REGISTRY:CR-2410988"
+   ],
+   "props": {}
+  },
+  {
+   "src": "PERSON:Lau Siu Ming",
+   "rel": "DIRECTOR_OF",
+   "dst": "CR-2410988",
+   "provenance": [
+    "MOCK_COMPANY_REGISTRY:CR-2410988"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLIENT_HK_002",
+   "rel": "OWNER_OF",
+   "dst": "PR-HK-9204",
+   "provenance": [
+    "MOCK_LAND_REGISTRY:PR-HK-9204"
+   ],
+   "props": {
+    "since": "2025-08-01"
+   }
+  },
+  {
+   "src": "COMPANY:Sun Hung Properties Holdco Ltd",
+   "rel": "PREVIOUS_OWNER_OF",
+   "dst": "PR-HK-9204",
+   "provenance": [
+    "MOCK_LAND_REGISTRY:PR-HK-9204"
+   ],
+   "props": {
+    "until": "2025-08-01"
+   }
+  },
+  {
+   "src": "PR-HK-9204",
+   "rel": "MORTGAGED_TO",
+   "dst": "FI:Standard Chartered Bank (HK) Limited",
+   "provenance": [
+    "DOC3_S2",
+    "MOCK_LAND_REGISTRY:PR-HK-9204"
+   ],
+   "props": {
+    "amount_hkd": 8400000.0
+   }
+  },
+  {
+   "src": "DOC1_PAYSLIP_2025_03",
+   "rel": "MENTIONS",
+   "dst": "CR-2410988",
+   "provenance": [
+    "DOC1_PAYSLIP_2025_03",
+    "DOC1_S1"
+   ],
+   "props": {}
+  },
+  {
+   "src": "DOC1_PAYSLIP_2025_03",
+   "rel": "MENTIONS",
+   "dst": "CLIENT_HK_002",
+   "provenance": [
+    "DOC1_S1"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLIENT_HK_002",
+   "rel": "EMPLOYED_BY",
+   "dst": "CR-2410988",
+   "provenance": [
+    "DOC1_S1",
+    "DOC2_S1"
+   ],
+   "props": {
+    "evidence_tiers": [
+     "T1_official",
+     "T3_client_or_employer"
+    ],
+    "documents": [
+     "DOC1_PAYSLIP_2025_03",
+     "DOC2_IRD_2024_25"
+    ],
+    "amounts_hkd": [
+     1500.0,
+     108200.0,
+     198500.0,
+     200000.0,
+     960000.0,
+     2400000.0
+    ]
+   }
+  },
+  {
+   "src": "DOC2_IRD_2024_25",
+   "rel": "MENTIONS",
+   "dst": "CR-2410988",
+   "provenance": [
+    "DOC2_S1"
+   ],
+   "props": {}
+  },
+  {
+   "src": "DOC3_TAIKOO_PURCHASE",
+   "rel": "MENTIONS",
+   "dst": "PR-HK-9204",
+   "provenance": [
+    "DOC3_S1",
+    "DOC3_TAIKOO_PURCHASE"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLIENT_HK_002",
+   "rel": "BOUGHT",
+   "dst": "PR-HK-9204",
+   "provenance": [
+    "DOC3_TAIKOO_PURCHASE"
+   ],
+   "props": {
+    "document": "DOC3_TAIKOO_PURCHASE",
+    "price": 16800000.0,
+    "currency": "HKD",
+    "date": "01 August 2025"
+   }
+  },
+  {
+   "src": "DOC4_BANK_STMT_2025_Q3",
+   "rel": "MENTIONS",
+   "dst": "PR-HK-9204",
+   "provenance": [
+    "DOC4_BANK_STMT_2025_Q3",
+    "DOC4_S3"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLIENT_HK_002",
+   "rel": "HOLDS",
+   "dst": "ACCOUNT:[MASKED_ACCT_202]",
+   "provenance": [
+    "DOC4_BANK_STMT_2025_Q3"
+   ],
+   "props": {}
+  },
+  {
+   "src": "ACCOUNT:[MASKED_ACCT_202]",
+   "rel": "CREDITED",
+   "dst": "TXN:DOC4_BANK_STMT_2025_Q3:1",
+   "provenance": [
+    "DOC4_S2"
+   ],
+   "props": {}
+  },
+  {
+   "src": "ACCOUNT:[MASKED_ACCT_202]",
+   "rel": "DEBITED",
+   "dst": "TXN:DOC4_BANK_STMT_2025_Q3:2",
+   "provenance": [
+    "DOC4_S3"
+   ],
+   "props": {}
+  },
+  {
+   "src": "TXN:DOC4_BANK_STMT_2025_Q3:2",
+   "rel": "FUNDED",
+   "dst": "PR-HK-9204",
+   "provenance": [
+    "DOC4_S3"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLAIM:DEV_02_C1",
+   "rel": "ASSERTS_ABOUT",
+   "dst": "CR-2410988",
+   "provenance": [
+    "DEV_02_C1"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLAIM:DEV_02_C1",
+   "rel": "ASSERTS_ABOUT",
+   "dst": "CLIENT_HK_002",
+   "provenance": [
+    "DEV_02_C1"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLAIM:DEV_02_C2",
+   "rel": "ASSERTS_ABOUT",
+   "dst": "CR-2410988",
+   "provenance": [
+    "DEV_02_C2"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLAIM:DEV_02_C2",
+   "rel": "ASSERTS_ABOUT",
+   "dst": "CLIENT_HK_002",
+   "provenance": [
+    "DEV_02_C2"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLAIM:DEV_02_C3",
+   "rel": "ASSERTS_ABOUT",
+   "dst": "CLIENT_HK_002",
+   "provenance": [
+    "DEV_02_C3"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLAIM:DEV_02_C4",
+   "rel": "ASSERTS_ABOUT",
+   "dst": "FI:Standard Chartered Bank (HK) Limited",
+   "provenance": [
+    "DEV_02_C4"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLAIM:DEV_02_C4",
+   "rel": "ASSERTS_ABOUT",
+   "dst": "PR-HK-9204",
+   "provenance": [
+    "DEV_02_C4"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLAIM:DEV_02_C4",
+   "rel": "ASSERTS_ABOUT",
+   "dst": "CLIENT_HK_002",
+   "provenance": [
+    "DEV_02_C4"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLAIM:DEV_02_C5",
+   "rel": "ASSERTS_ABOUT",
+   "dst": "PR-HK-9204",
+   "provenance": [
+    "DEV_02_C5"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLAIM:DEV_02_C5",
+   "rel": "ASSERTS_ABOUT",
+   "dst": "CLIENT_HK_002",
+   "provenance": [
+    "DEV_02_C5"
+   ],
+   "props": {}
+  }
+ ],
+ "stats": {
+  "nodes": 19,
+  "edges": 26,
+  "node_types": {
+   "client": 1,
+   "company": 2,
+   "person": 2,
+   "property": 1,
+   "institution": 1,
+   "document": 4,
+   "account": 1,
+   "transaction": 2,
+   "claim": 5
+  },
+  "rejected_by_schema": 0,
+  "schema_version": "0.2"
+ },
+ "client_id": "CLIENT_HK_002",
+ "rejected": []
+}

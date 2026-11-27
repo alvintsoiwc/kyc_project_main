@@ -1,0 +1,135 @@
+{
+  "case_id": "CF_032",
+  "split": "counterfactual",
+  "scenario_tag": "generated_counterfactual_twin",
+  "client_id": "CLIENT_TEST_032",
+  "client_name_masked": "LEE_T_C",
+  "declaration_narrative": "I have worked as Finance Director at Summit Software Limited since May 2019; my income for 2024/25 was HKD 3,000,000.00. In February 2025 I received a bonus of HKD 967,000.00. Over my career I have saved HKD 3,830,000.00 from my salary. In June 2024 I sold my flat at Flat E, 34/F, Tower 1, Riverside Plaza, Sha Tin for HKD 11,930,000.00.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Bank of East Asia Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE BANK OF EAST ASIA, LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: LEE_T_C | Account No.: [MASKED_ACCT_032]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 3,837,000.00\n20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Riverside Plaza): +HKD 7,600,000.00\n28/01/2025 Payroll Credit — Summit Software Limited: +HKD 217,330.00\n26/02/2025 Bonus Payment — Summit Software Limited: +HKD 967,000.00\n28/03/2025 Payroll Credit — Summit Software Limited: +HKD 217,330.00\n30/09/2025 Closing Balance: HKD 11,606,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 111,
+          "end_char": 184,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 3,837,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 185,
+          "end_char": 281,
+          "text": "20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Riverside Plaza): +HKD 7,600,000.00",
+          "section_label": "Sale Proceeds Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 282,
+          "end_char": 350,
+          "text": "28/01/2025 Payroll Credit — Summit Software Limited: +HKD 217,330.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 351,
+          "end_char": 418,
+          "text": "26/02/2025 Bonus Payment — Summit Software Limited: +HKD 967,000.00",
+          "section_label": "Bonus Credit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 419,
+          "end_char": 487,
+          "text": "28/03/2025 Payroll Credit — Summit Software Limited: +HKD 217,330.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S6",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 488,
+          "end_char": 533,
+          "text": "30/09/2025 Closing Balance: HKD 11,606,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 3837000.0,
+        "sale_proceeds_credit_hkd": 7600000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: LEE_T_C (HKID: [MASKED_ID])\nPrincipal Employer: Summit Software Limited (CR-4779106)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nAssessable Income from Employment: HKD 3,025,500.00\nSalaries Tax Payable: HKD 392,000.00",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 150,
+          "end_char": 253,
+          "text": "Principal Employer: Summit Software Limited (CR-4779106)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 254,
+          "end_char": 342,
+          "text": "Assessable Income from Employment: HKD 3,025,500.00\nSalaries Tax Payable: HKD 392,000.00",
+          "section_label": "Assessable Income"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Summit Software Limited",
+        "cr_number": "CR-4779106",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 3025500.0,
+        "tax_payable_hkd": 392000.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Solicitor Completion Statement — Sale of Riverside Plaza",
+      "issue_date": "2024-06-15",
+      "raw_text": "COMPLETION STATEMENT (SALE)\nVendor: LEE_T_C\nPurchaser: Tam Kwok Wah\nProperty: Flat E, 34/F, Tower 1, Riverside Plaza, Sha Tin (PR-NT-5564)\nConsideration: HKD 11,930,000.00\nMortgage Redemption (Standard Chartered Bank (Hong Kong) Limited): -HKD 4,330,000.00\nNet Sale Proceeds to Vendor: HKD 7,600,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 68,
+          "end_char": 171,
+          "text": "Property: Flat E, 34/F, Tower 1, Riverside Plaza, Sha Tin (PR-NT-5564)\nConsideration: HKD 11,930,000.00",
+          "section_label": "Sale Price"
+        },
+        {
+          "span_id": "DOC3_S2",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 172,
+          "end_char": 302,
+          "text": "Mortgage Redemption (Standard Chartered Bank (Hong Kong) Limited): -HKD 4,330,000.00\nNet Sale Proceeds to Vendor: HKD 7,600,000.00",
+          "section_label": "Net Proceeds"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-NT-5564",
+        "gross_sale_price_hkd": 11930000.0,
+        "redeemed_mortgage_hkd": 4330000.0,
+        "net_proceeds_hkd": 7600000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

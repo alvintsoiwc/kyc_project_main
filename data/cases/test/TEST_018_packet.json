@@ -1,0 +1,81 @@
+{
+  "case_id": "TEST_018",
+  "split": "eval",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_TEST_018",
+  "client_name_masked": "TSANG_P_B",
+  "declaration_narrative": "From June 2019 to December 2022 I worked as Software Architect at Pearl Medical Group Limited, earning HKD 3,012,000.00 a year. In September 2024 I sold my flat at Flat B, 38/F, Tower 1, Riverside Plaza, Sha Tin for HKD 7,160,000.00.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Hang Seng Bank Limited Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "HANG SENG BANK LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: TSANG_P_B | Account No.: [MASKED_ACCT_018]\nNote: No property sale proceeds or solicitor transfers recorded in the period.\n30/09/2025 Closing Balance: HKD 22,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 105,
+          "end_char": 183,
+          "text": "Note: No property sale proceeds or solicitor transfers recorded in the period.",
+          "section_label": "Statement Note"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 184,
+          "end_char": 225,
+          "text": "30/09/2025 Closing Balance: HKD 22,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {}
+    },
+    {
+      "evidence_id": "DOC2_EMPLOYMENT_CONTRACT",
+      "doc_type": "employment_contract",
+      "title": "Employment Reference Letter — Pearl Medical Group Limited",
+      "issue_date": "2023-01-15",
+      "raw_text": "PEARL MEDICAL GROUP LIMITED (CR-9396304)\nDate: 15 January 2023\nTO WHOM IT MAY CONCERN\nThis is to certify that TSANG_P_B was employed as Software Architect from 1 June 2019 to 31 December 2022 at an annual remuneration of HKD 3,012,000.00.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_EMPLOYMENT_CONTRACT",
+          "start_char": 86,
+          "end_char": 238,
+          "text": "This is to certify that TSANG_P_B was employed as Software Architect from 1 June 2019 to 31 December 2022 at an annual remuneration of HKD 3,012,000.00.",
+          "section_label": "Employment Assertion"
+        }
+      ],
+      "structured_fields": {
+        "company_name": "Pearl Medical Group Limited",
+        "cr_number": "CR-9396304",
+        "claimed_start_date": "2019-06-01",
+        "claimed_annual_salary_hkd": 3012000.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PROVISIONAL_ASP",
+      "doc_type": "provisional_asp",
+      "title": "Provisional Agreement for Sale and Purchase — Riverside Plaza",
+      "issue_date": "2024-09-01",
+      "raw_text": "PROVISIONAL AGREEMENT FOR SALE AND PURCHASE\nVendor: TSANG_P_B\nPurchaser: Lau Ka Wai\nProperty: Flat B, 38/F, Tower 1, Riverside Plaza, Sha Tin (PR-NT-2977)\nPrice: HKD 7,160,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PROVISIONAL_ASP",
+          "start_char": 84,
+          "end_char": 178,
+          "text": "Property: Flat B, 38/F, Tower 1, Riverside Plaza, Sha Tin (PR-NT-2977)\nPrice: HKD 7,160,000.00",
+          "section_label": "Agreed Price"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-NT-2977",
+        "gross_sale_price_hkd": 7160000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

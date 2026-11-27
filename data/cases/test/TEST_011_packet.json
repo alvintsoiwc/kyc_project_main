@@ -1,0 +1,172 @@
+{
+  "case_id": "TEST_011",
+  "split": "eval",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_TEST_011",
+  "client_name_masked": "TSANG_Y_K",
+  "declaration_narrative": "I have worked as Project Manager at Peninsula Medical Group Limited since March 2020; my income for 2024/25 was HKD 2,400,000.00. In March 2025 I received a bonus of HKD 370,000.00. Over my career I have saved HKD 4,480,000.00 from my salary. In November 2024 I sold my flat at Flat B, 24/F, Tower 4, Riverside Plaza, Sha Tin for HKD 6,180,000.00. In August 2025 I bought Flat H, 43/F, Tower 5, Victoria Crest, Kennedy Town for HKD 8,340,000.00 with a HKD 4,230,000.00 mortgage from Bank of China (Hong Kong) Limited; the HKD 4,110,000.00 down payment came from my salary savings.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Hongkong and Shanghai Banking Corporation Limited Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE HONGKONG AND SHANGHAI BANKING CORPORATION LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: TSANG_Y_K | Account No.: [MASKED_ACCT_011]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 2,390,000.00\n28/04/2025 Payroll Credit — Peninsula Medical Group Limited: +HKD 176,180.00\n28/07/2025 Payroll Credit — Peninsula Medical Group Limited: +HKD 176,180.00\n02/08/2025 Cheque Deposit (Chq No. 95708): +HKD 1,850,000.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Victoria Crest Equity): -HKD 4,110,000.00\nNote: No property sale proceeds or solicitor transfers recorded in the period.\n30/09/2025 Closing Balance: HKD 159,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 136,
+          "end_char": 209,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 2,390,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 210,
+          "end_char": 286,
+          "text": "28/04/2025 Payroll Credit — Peninsula Medical Group Limited: +HKD 176,180.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 287,
+          "end_char": 363,
+          "text": "28/07/2025 Payroll Credit — Peninsula Medical Group Limited: +HKD 176,180.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 364,
+          "end_char": 424,
+          "text": "02/08/2025 Cheque Deposit (Chq No. 95708): +HKD 1,850,000.00",
+          "section_label": "Deposit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 425,
+          "end_char": 522,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Victoria Crest Equity): -HKD 4,110,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S6",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 523,
+          "end_char": 601,
+          "text": "Note: No property sale proceeds or solicitor transfers recorded in the period.",
+          "section_label": "Statement Note"
+        },
+        {
+          "span_id": "DOC1_S7",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 602,
+          "end_char": 644,
+          "text": "30/09/2025 Closing Balance: HKD 159,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 2390000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: TSANG_Y_K (HKID: [MASKED_ID])\nPrincipal Employer: Peninsula Medical Group Limited (CR-7762668)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nAssessable Income from Employment: HKD 2,366,900.00\nSalaries Tax Payable: HKD 285,900.00\nNote: Supplemental bonus filing pending employer IR56B amendment.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 152,
+          "end_char": 263,
+          "text": "Principal Employer: Peninsula Medical Group Limited (CR-7762668)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 264,
+          "end_char": 352,
+          "text": "Assessable Income from Employment: HKD 2,366,900.00\nSalaries Tax Payable: HKD 285,900.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 353,
+          "end_char": 418,
+          "text": "Note: Supplemental bonus filing pending employer IR56B amendment.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Peninsula Medical Group Limited",
+        "cr_number": "CR-7762668",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 2366900.0,
+        "tax_payable_hkd": 285900.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PROVISIONAL_ASP",
+      "doc_type": "provisional_asp",
+      "title": "Provisional Agreement for Sale and Purchase — Riverside Plaza",
+      "issue_date": "2024-11-01",
+      "raw_text": "PROVISIONAL AGREEMENT FOR SALE AND PURCHASE\nVendor: TSANG_Y_K\nPurchaser: Ho Chi Keung\nProperty: Flat B, 24/F, Tower 4, Riverside Plaza, Sha Tin (PR-NT-9263)\nPrice: HKD 6,180,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PROVISIONAL_ASP",
+          "start_char": 86,
+          "end_char": 180,
+          "text": "Property: Flat B, 24/F, Tower 4, Riverside Plaza, Sha Tin (PR-NT-9263)\nPrice: HKD 6,180,000.00",
+          "section_label": "Agreed Price"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-NT-9263",
+        "gross_sale_price_hkd": 6180000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Victoria Crest",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: TSANG_Y_K\nProperty: Flat H, 43/F, Tower 5, Victoria Crest, Kennedy Town (PR-HK-5550)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 8,340,000.00\nFirst Legal Charge (Bank of China (Hong Kong) Limited): HKD 4,230,000.00\nPurchaser Equity Paid at Completion: HKD 4,110,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 46,
+          "end_char": 201,
+          "text": "Property: Flat H, 43/F, Tower 5, Victoria Crest, Kennedy Town (PR-HK-5550)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 8,340,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC4_S2",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 202,
+          "end_char": 328,
+          "text": "First Legal Charge (Bank of China (Hong Kong) Limited): HKD 4,230,000.00\nPurchaser Equity Paid at Completion: HKD 4,110,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-HK-5550",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 8340000.0,
+        "mortgage_principal_hkd": 4230000.0,
+        "equity_paid_hkd": 4110000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

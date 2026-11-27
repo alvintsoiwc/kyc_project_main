@@ -1,0 +1,157 @@
+{
+  "case_id": "TEST_020",
+  "split": "eval",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_TEST_020",
+  "client_name_masked": "HO_L_M",
+  "declaration_narrative": "I have worked as Clinical Specialist at Crestline Design Studio Limited since October 2013; my income for 2024/25 was HKD 2,892,000.00. In February 2025 I received a bonus of HKD 962,000.00. Over my career I have saved HKD 9,860,000.00 from my salary. In August 2025 I bought Flat H, 14/F, Tower 2, Maple Grove Heights, Ho Man Tin for HKD 27,420,000.00 with a HKD 17,860,000.00 mortgage from Bank of China (Hong Kong) Limited; the HKD 9,560,000.00 down payment came from my salary savings.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Bank of East Asia Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE BANK OF EAST ASIA, LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: HO_L_M | Account No.: [MASKED_ACCT_020]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 9,814,000.00\n28/04/2025 Payroll Credit — Crestline Design Studio Limited: +HKD 211,420.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Maple Grove Heights Equity): -HKD 9,560,000.00\n28/08/2025 Payroll Credit — Crestline Design Studio Limited: +HKD 211,420.00\n30/09/2025 Closing Balance: HKD 421,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 110,
+          "end_char": 183,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 9,814,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 184,
+          "end_char": 260,
+          "text": "28/04/2025 Payroll Credit — Crestline Design Studio Limited: +HKD 211,420.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 261,
+          "end_char": 363,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Maple Grove Heights Equity): -HKD 9,560,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 364,
+          "end_char": 440,
+          "text": "28/08/2025 Payroll Credit — Crestline Design Studio Limited: +HKD 211,420.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 441,
+          "end_char": 483,
+          "text": "30/09/2025 Closing Balance: HKD 421,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 9814000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: HO_L_M (HKID: [MASKED_ID])\nPrincipal Employer: Crestline Design Studio Limited (CR-7822800)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nNet Assessable Salaries Income: HKD 1,348,000.00\nSalaries Tax Payable: HKD 355,000.00\nNote: Supplemental bonus filing pending employer IR56B amendment.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 149,
+          "end_char": 260,
+          "text": "Principal Employer: Crestline Design Studio Limited (CR-7822800)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 261,
+          "end_char": 346,
+          "text": "Net Assessable Salaries Income: HKD 1,348,000.00\nSalaries Tax Payable: HKD 355,000.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 347,
+          "end_char": 412,
+          "text": "Note: Supplemental bonus filing pending employer IR56B amendment.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Crestline Design Studio Limited",
+        "cr_number": "CR-7822800",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 1348000.0,
+        "tax_payable_hkd": 355000.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Crestline Design Studio Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "CRESTLINE DESIGN STUDIO LIMITED (CR-7822800)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: HO_L_M | Position: Clinical Specialist\nBasic Monthly Salary: HKD 241,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,892,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 128,
+          "end_char": 230,
+          "text": "Basic Monthly Salary: HKD 241,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,892,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Crestline Design Studio Limited",
+        "monthly_gross_hkd": 241000.0,
+        "ytd_gross_hkd": 2892000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Maple Grove Heights",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: HO_L_M\nProperty: Flat H, 14/F, Tower 2, Maple Grove Heights, Ho Man Tin (PR-KLN-2878)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 27,420,000.00\nFirst Legal Charge (Bank of China (Hong Kong) Limited): HKD 17,860,000.00\nPurchaser Equity Paid at Completion: HKD 9,560,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 43,
+          "end_char": 203,
+          "text": "Property: Flat H, 14/F, Tower 2, Maple Grove Heights, Ho Man Tin (PR-KLN-2878)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 27,420,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC4_S2",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 204,
+          "end_char": 331,
+          "text": "First Legal Charge (Bank of China (Hong Kong) Limited): HKD 17,860,000.00\nPurchaser Equity Paid at Completion: HKD 9,560,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-KLN-2878",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 27420000.0,
+        "mortgage_principal_hkd": 17860000.0,
+        "equity_paid_hkd": 9560000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

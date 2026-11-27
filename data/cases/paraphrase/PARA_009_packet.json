@@ -1,0 +1,117 @@
+{
+  "case_id": "PARA_009",
+  "split": "eval",
+  "scenario_tag": "generated_paraphrase_twin",
+  "client_id": "CLIENT_TEST_009",
+  "client_name_masked": "LO_S_Y",
+  "declaration_narrative": "Since Apr 2018 I have been employed by Peninsula Property Services Limited as Project Manager, and for the 2024/25 tax year I earned HK$1,152,000. Out of my salary I have put aside HKD 2.83 million over the years. I was awarded a 210,000 Hong Kong dollars bonus in March 2025.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Hongkong and Shanghai Banking Corporation Limited Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE HONGKONG AND SHANGHAI BANKING CORPORATION LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: LO_S_Y | Account No.: [MASKED_ACCT_009]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,890,000.00\n28/02/2025 Payroll Credit — Peninsula Property Services Limited: +HKD 83,410.00\n17/03/2025 Bonus Payment — Peninsula Property Services Limited: +HKD 210,000.00\n28/08/2025 Payroll Credit — Peninsula Property Services Limited: +HKD 83,410.00\n30/09/2025 Closing Balance: HKD 2,072,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 133,
+          "end_char": 206,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,890,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 207,
+          "end_char": 286,
+          "text": "28/02/2025 Payroll Credit — Peninsula Property Services Limited: +HKD 83,410.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 287,
+          "end_char": 366,
+          "text": "17/03/2025 Bonus Payment — Peninsula Property Services Limited: +HKD 210,000.00",
+          "section_label": "Bonus Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 367,
+          "end_char": 446,
+          "text": "28/08/2025 Payroll Credit — Peninsula Property Services Limited: +HKD 83,410.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 447,
+          "end_char": 491,
+          "text": "30/09/2025 Closing Balance: HKD 2,072,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 1890000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: LO_S_Y (HKID: [MASKED_ID])\nPrincipal Employer: Peninsula Property Services Limited (CR-8734232)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nTotal Assessable Income (as reported by employer on IR56B): HKD 1,149,200.00\nSalaries Tax Payable: HKD 151,100.00",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 149,
+          "end_char": 264,
+          "text": "Principal Employer: Peninsula Property Services Limited (CR-8734232)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 265,
+          "end_char": 378,
+          "text": "Total Assessable Income (as reported by employer on IR56B): HKD 1,149,200.00\nSalaries Tax Payable: HKD 151,100.00",
+          "section_label": "Assessable Income"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Peninsula Property Services Limited",
+        "cr_number": "CR-8734232",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 1149200.0,
+        "tax_payable_hkd": 151100.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Peninsula Property Services Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "PENINSULA PROPERTY SERVICES LIMITED (CR-8734232)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: LO_S_Y | Position: Project Manager\nBasic Monthly Salary: HKD 96,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,152,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 128,
+          "end_char": 229,
+          "text": "Basic Monthly Salary: HKD 96,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,152,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Peninsula Property Services Limited",
+        "monthly_gross_hkd": 96000.0,
+        "ytd_gross_hkd": 1152000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

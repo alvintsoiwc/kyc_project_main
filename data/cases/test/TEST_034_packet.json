@@ -1,0 +1,205 @@
+{
+  "case_id": "TEST_034",
+  "split": "eval",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_TEST_034",
+  "client_name_masked": "CHOW_H_G",
+  "declaration_narrative": "I have worked as Project Manager at Evergreen Medical Group Limited since June 2014; my income for 2024/25 was HKD 1,044,000.00. In January 2025 I received a bonus of HKD 375,000.00. In March 2024 I sold my flat at Flat H, 41/F, Tower 6, Palm Springs Villa, Yuen Long for HKD 6,080,000.00. In August 2025 I bought Flat C, 27/F, Tower 6, Grand Pacific Heights, Tsim Sha Tsui for HKD 19,010,000.00 with a HKD 11,680,000.00 mortgage from Hang Seng Bank Limited; the HKD 7,330,000.00 down payment came from my salary savings and the sale proceeds.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Hang Seng Bank Limited Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "HANG SENG BANK LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: CHOW_H_G | Account No.: [MASKED_ACCT_034]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 950,000.00\n20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Palm Springs Villa): +HKD 3,120,000.00\n28/04/2025 Payroll Credit — Evergreen Medical Group Limited: +HKD 74,320.00\n02/08/2025 Inward Telegraphic Transfer (Ref: TT56564): +HKD 3,460,000.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Grand Pacific Heights Equity): -HKD 7,330,000.00\n28/08/2025 Payroll Credit — Evergreen Medical Group Limited: +HKD 74,320.00\n30/09/2025 Closing Balance: HKD 333,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 104,
+          "end_char": 175,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 950,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 176,
+          "end_char": 275,
+          "text": "20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Palm Springs Villa): +HKD 3,120,000.00",
+          "section_label": "Sale Proceeds Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 276,
+          "end_char": 351,
+          "text": "28/04/2025 Payroll Credit — Evergreen Medical Group Limited: +HKD 74,320.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 352,
+          "end_char": 424,
+          "text": "02/08/2025 Inward Telegraphic Transfer (Ref: TT56564): +HKD 3,460,000.00",
+          "section_label": "Deposit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 425,
+          "end_char": 529,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Grand Pacific Heights Equity): -HKD 7,330,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S6",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 530,
+          "end_char": 605,
+          "text": "28/08/2025 Payroll Credit — Evergreen Medical Group Limited: +HKD 74,320.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S7",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 606,
+          "end_char": 648,
+          "text": "30/09/2025 Closing Balance: HKD 333,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 950000.0,
+        "sale_proceeds_credit_hkd": 3120000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: CHOW_H_G (HKID: [MASKED_ID])\nPrincipal Employer: Evergreen Medical Group Limited (CR-6543706)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nAssessable Income from Employment: HKD 1,028,500.00\nSalaries Tax Payable: HKD 152,200.00\nRemark: Discretionary bonus for the year not included; employer amendment outstanding.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 151,
+          "end_char": 262,
+          "text": "Principal Employer: Evergreen Medical Group Limited (CR-6543706)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 263,
+          "end_char": 351,
+          "text": "Assessable Income from Employment: HKD 1,028,500.00\nSalaries Tax Payable: HKD 152,200.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 352,
+          "end_char": 438,
+          "text": "Remark: Discretionary bonus for the year not included; employer amendment outstanding.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Evergreen Medical Group Limited",
+        "cr_number": "CR-6543706",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 1028500.0,
+        "tax_payable_hkd": 152200.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Evergreen Medical Group Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "EVERGREEN MEDICAL GROUP LIMITED (CR-6543706)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: CHOW_H_G | Position: Project Manager\nBasic Monthly Salary: HKD 87,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,044,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 126,
+          "end_char": 227,
+          "text": "Basic Monthly Salary: HKD 87,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,044,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Evergreen Medical Group Limited",
+        "monthly_gross_hkd": 87000.0,
+        "ytd_gross_hkd": 1044000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Solicitor Completion Statement — Sale of Palm Springs Villa",
+      "issue_date": "2024-03-15",
+      "raw_text": "COMPLETION STATEMENT (SALE)\nVendor: CHOW_H_G\nPurchaser: Ho Chi Keung\nProperty: Flat H, 41/F, Tower 6, Palm Springs Villa, Yuen Long (PR-NT-7233)\nConsideration: HKD 6,080,000.00\nMortgage Redemption (Hang Seng Bank Limited): -HKD 2,960,000.00\nNet Sale Proceeds to Vendor: HKD 3,120,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 69,
+          "end_char": 176,
+          "text": "Property: Flat H, 41/F, Tower 6, Palm Springs Villa, Yuen Long (PR-NT-7233)\nConsideration: HKD 6,080,000.00",
+          "section_label": "Sale Price"
+        },
+        {
+          "span_id": "DOC4_S2",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 177,
+          "end_char": 286,
+          "text": "Mortgage Redemption (Hang Seng Bank Limited): -HKD 2,960,000.00\nNet Sale Proceeds to Vendor: HKD 3,120,000.00",
+          "section_label": "Net Proceeds"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-NT-7233",
+        "gross_sale_price_hkd": 6080000.0,
+        "redeemed_mortgage_hkd": 2960000.0,
+        "net_proceeds_hkd": 3120000.0
+      }
+    },
+    {
+      "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Grand Pacific Heights",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: CHOW_H_G\nProperty: Flat C, 27/F, Tower 6, Grand Pacific Heights, Tsim Sha Tsui (PR-KLN-1868)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 19,010,000.00\nFirst Legal Charge (Hang Seng Bank Limited): HKD 11,680,000.00\nPurchaser Equity Paid at Completion: HKD 7,330,000.00",
+      "spans": [
+        {
+          "span_id": "DOC5_S1",
+          "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+          "start_char": 45,
+          "end_char": 210,
+          "text": "Property: Flat C, 27/F, Tower 6, Grand Pacific Heights, Tsim Sha Tsui (PR-KLN-1868)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 19,010,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC5_S2",
+          "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+          "start_char": 211,
+          "end_char": 327,
+          "text": "First Legal Charge (Hang Seng Bank Limited): HKD 11,680,000.00\nPurchaser Equity Paid at Completion: HKD 7,330,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-KLN-1868",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 19010000.0,
+        "mortgage_principal_hkd": 11680000.0,
+        "equity_paid_hkd": 7330000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

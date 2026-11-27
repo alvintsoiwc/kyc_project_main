@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SoW Verify</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311665c'/%3E%3Cpath d='M10 16.5l4 4 8-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#cases">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <b>SoW Verify</b>
+      <span class="brand-version">HK onboarding</span>
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#cases" data-section="cases">Cases</a>
+      <a href="#verify" data-section="verify">Verify</a>
+      <a href="#results" data-section="results">Results</a>
+      <a href="#final" data-section="final">Final report</a>
+      <a href="#ask" data-section="ask">Ask</a>
+      <a href="#graph" data-section="graph">Graph &amp; search</a>
+      <a href="#evaluation" data-section="evaluation">Evaluation</a>
+      <a href="#registries" data-section="registries">Registries</a>
+      <a href="#tools" data-section="tools">Tools</a>
+    </nav>
+    <div class="runchip" id="runchip"></div>
+    <details class="workspace-menu" id="workspace-menu">
+      <summary>Settings</summary>
+      <nav aria-label="Settings">
+        <a href="#connection">Model connection</a>
+        <a href="#about">About this project</a>
+        <a href="#" id="theme-toggle">Toggle dark mode</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <section class="view" id="view"></section>
+</main>
+<div id="toasts" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>

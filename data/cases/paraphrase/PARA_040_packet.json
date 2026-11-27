@@ -1,0 +1,99 @@
+{
+  "case_id": "PARA_040",
+  "split": "eval",
+  "scenario_tag": "generated_paraphrase_twin",
+  "client_id": "CLIENT_TEST_040",
+  "client_name_masked": "WONG_T_A",
+  "declaration_narrative": "My employer is Bayside Marine Services Limited; I joined in August 2019 and work there as Clinical Specialist. For 2024/25 my income came to HKD 1.992 million.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Bank of China Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "BANK OF CHINA (HONG KONG) LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: WONG_T_A | Account No.: [MASKED_ACCT_040]\n28/03/2025 Payroll Credit — Bayside Marine Services Limited: +HKD 142,650.00\n28/04/2025 Payroll Credit — Bayside Marine Services Limited: +HKD 142,650.00\n30/09/2025 Closing Balance: HKD 59,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 115,
+          "end_char": 191,
+          "text": "28/03/2025 Payroll Credit — Bayside Marine Services Limited: +HKD 142,650.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 192,
+          "end_char": 268,
+          "text": "28/04/2025 Payroll Credit — Bayside Marine Services Limited: +HKD 142,650.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 269,
+          "end_char": 310,
+          "text": "30/09/2025 Closing Balance: HKD 59,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {}
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: WONG_T_A (HKID: [MASKED_ID])\nPrincipal Employer: Bayside Marine Services Limited (CR-7446370)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nAssessable Income from Employment: HKD 2,009,600.00\nSalaries Tax Payable: HKD 280,200.00",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 151,
+          "end_char": 262,
+          "text": "Principal Employer: Bayside Marine Services Limited (CR-7446370)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 263,
+          "end_char": 351,
+          "text": "Assessable Income from Employment: HKD 2,009,600.00\nSalaries Tax Payable: HKD 280,200.00",
+          "section_label": "Assessable Income"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Bayside Marine Services Limited",
+        "cr_number": "CR-7446370",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 2009600.0,
+        "tax_payable_hkd": 280200.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Bayside Marine Services Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "BAYSIDE MARINE SERVICES LIMITED (CR-7446370)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: WONG_T_A | Position: Clinical Specialist\nBasic Monthly Salary: HKD 166,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,992,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 130,
+          "end_char": 232,
+          "text": "Basic Monthly Salary: HKD 166,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,992,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Bayside Marine Services Limited",
+        "monthly_gross_hkd": 166000.0,
+        "ytd_gross_hkd": 1992000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

@@ -1,0 +1,81 @@
+{
+  "case_id": "PARA_005",
+  "split": "eval",
+  "scenario_tag": "generated_paraphrase_twin",
+  "client_id": "CLIENT_TEST_005",
+  "client_name_masked": "LAU_A_H",
+  "declaration_narrative": "Between August 2014 and December 2017 I was Clinical Specialist at Ironbridge Marine Services Limited on an annual salary of HK$2,760,000. In March 2024 I completed the sale of my flat (Flat B, 17/F, Tower 3, Phoenix Court, Quarry Bay) for HK$9,200,000.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Hang Seng Bank Limited Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "HANG SENG BANK LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: LAU_A_H | Account No.: [MASKED_ACCT_005]\nNote: No property sale proceeds or solicitor transfers recorded in the period.\n30/09/2025 Closing Balance: HKD 178,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 103,
+          "end_char": 181,
+          "text": "Note: No property sale proceeds or solicitor transfers recorded in the period.",
+          "section_label": "Statement Note"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 182,
+          "end_char": 224,
+          "text": "30/09/2025 Closing Balance: HKD 178,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {}
+    },
+    {
+      "evidence_id": "DOC2_EMPLOYMENT_CONTRACT",
+      "doc_type": "employment_contract",
+      "title": "Employment Reference Letter — Ironbridge Marine Services Limited",
+      "issue_date": "2018-01-15",
+      "raw_text": "IRONBRIDGE MARINE SERVICES LIMITED (CR-9393725)\nDate: 15 January 2018\nTO WHOM IT MAY CONCERN\nThis is to certify that LAU_A_H was employed as Clinical Specialist from 1 August 2014 to 31 December 2017 at an annual remuneration of HKD 2,760,000.00.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_EMPLOYMENT_CONTRACT",
+          "start_char": 93,
+          "end_char": 246,
+          "text": "This is to certify that LAU_A_H was employed as Clinical Specialist from 1 August 2014 to 31 December 2017 at an annual remuneration of HKD 2,760,000.00.",
+          "section_label": "Employment Assertion"
+        }
+      ],
+      "structured_fields": {
+        "company_name": "Ironbridge Marine Services Limited",
+        "cr_number": "CR-9393725",
+        "claimed_start_date": "2014-08-01",
+        "claimed_annual_salary_hkd": 2760000.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PROVISIONAL_ASP",
+      "doc_type": "provisional_asp",
+      "title": "Provisional Agreement for Sale and Purchase — Phoenix Court",
+      "issue_date": "2024-03-01",
+      "raw_text": "PROVISIONAL AGREEMENT FOR SALE AND PURCHASE\nVendor: LAU_A_H\nPurchaser: Tam Kwok Wah\nProperty: Flat B, 17/F, Tower 3, Phoenix Court, Quarry Bay (PR-HK-9195)\nPrice: HKD 9,200,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PROVISIONAL_ASP",
+          "start_char": 84,
+          "end_char": 179,
+          "text": "Property: Flat B, 17/F, Tower 3, Phoenix Court, Quarry Bay (PR-HK-9195)\nPrice: HKD 9,200,000.00",
+          "section_label": "Agreed Price"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-HK-9195",
+        "gross_sale_price_hkd": 9200000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

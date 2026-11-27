@@ -1,0 +1,148 @@
+{
+  "case_id": "DEV_01",
+  "split": "dev",
+  "scenario_tag": "clean_salary_and_property_sale_with_missing_bonus_proof",
+  "client_id": "CLIENT_HK_001",
+  "client_name_masked": "CHAN_K_W",
+  "declaration_narrative": "I have been employed as Senior Portfolio Manager at HarbourView Asset Management Limited for 3 years since April 2021. My base annual salary is HKD 1,800,000 (with annual Salaries Tax of HKD 240,000, leaving HKD 1,560,000 net per year), and with an average post-tax savings rate of around 35%, I accumulated HKD 1,650,000 in salary savings over those 3 years. I also received a discretionary performance bonus of HKD 600,000 in March 2024. In April 2024, I sold my former residence at Flat E, 9/F, Block 5, Whampoa Garden for HKD 7,600,000, generating net proceeds of HKD 4,500,000 after redeeming the existing HKD 3,100,000 mortgage. In June 2024, I purchased my current residence at Flat B, 18/F, Tower 2, The Belcher's for HKD 14,500,000, financed by an HKD 8,700,000 mortgage from HSBC Hong Kong and HKD 5,800,000 from my Whampoa sale net proceeds (HKD 4,500,000) plus HKD 1,300,000 of my accumulated salary savings.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_IRD_2023_24",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2023/24 (IRC 6401)",
+      "issue_date": "2024-08-12",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2023/24\nAssessed Taxpayer: CHAN_K_W (HKID: [MASKED_ID_001])\nPrincipal Employer: HarbourView Asset Management Limited (CR-1892041)\nPeriod of Employment: 01/04/2023 to 31/03/2024 (3-Year Continuous Tenure since 01/04/2021)\nAssessable Base Salary Income: HKD 1,800,000\nFinal Salaries Tax Payable: HKD 240,000 (Post-Tax Net Annual Income: HKD 1,560,000)\nNote: Supplemental bonus filing pending employer IR56B amendment.",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_IRD_2023_24",
+          "start_char": 155,
+          "end_char": 315,
+          "text": "Principal Employer: HarbourView Asset Management Limited (CR-1892041)\nPeriod of Employment: 01/04/2023 to 31/03/2024 (3-Year Continuous Tenure since 01/04/2021)",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_IRD_2023_24",
+          "start_char": 316,
+          "end_char": 444,
+          "text": "Assessable Base Salary Income: HKD 1,800,000\nFinal Salaries Tax Payable: HKD 240,000 (Post-Tax Net Annual Income: HKD 1,560,000)",
+          "section_label": "Assessable Income & Tax"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_IRD_2023_24",
+          "start_char": 445,
+          "end_char": 510,
+          "text": "Note: Supplemental bonus filing pending employer IR56B amendment.",
+          "section_label": "Assessment Remarks"
+        }
+      ],
+      "structured_fields": {
+        "employer": "HarbourView Asset Management Limited",
+        "tax_year": "2023/24",
+        "tenure_years": 3,
+        "base_salary_hkd": 1800000.0,
+        "tax_payable_hkd": 240000.0,
+        "net_after_tax_annual_hkd": 1560000.0,
+        "declared_savings_rate": 0.35
+      }
+    },
+    {
+      "evidence_id": "DOC2_WHAMPOA_COMPLETION",
+      "doc_type": "property_assignment",
+      "title": "Solicitor Completion Statement — Sale of Flat E, 9/F, Block 5, Whampoa Garden",
+      "issue_date": "2024-04-20",
+      "raw_text": "WONG & PARTNERS SOLICITORS — COMPLETION STATEMENT\nVendor: CHAN_K_W | Purchaser: Ng Wai Keung\nProperty: Flat E, 9/F, Block 5, Whampoa Garden, Hung Hom, Kowloon (KIL 11092 / PR-KLN-4412)\nCompletion Date: 20 April 2024\nGross Sale Consideration: HKD 7,600,000.00\nLess Mortgage Redemption to Bank of China (HK): HKD 3,100,000.00\nNet Sale Proceeds Remitted to Vendor Account: HKD 4,500,000.00",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_WHAMPOA_COMPLETION",
+          "start_char": 93,
+          "end_char": 258,
+          "text": "Property: Flat E, 9/F, Block 5, Whampoa Garden, Hung Hom, Kowloon (KIL 11092 / PR-KLN-4412)\nCompletion Date: 20 April 2024\nGross Sale Consideration: HKD 7,600,000.00",
+          "section_label": "Sale Consideration"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_WHAMPOA_COMPLETION",
+          "start_char": 259,
+          "end_char": 386,
+          "text": "Less Mortgage Redemption to Bank of China (HK): HKD 3,100,000.00\nNet Sale Proceeds Remitted to Vendor Account: HKD 4,500,000.00",
+          "section_label": "Net Proceeds"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-KLN-4412",
+        "sale_date": "2024-04-20",
+        "gross_sale_price_hkd": 7600000.0,
+        "redeemed_mortgage_hkd": 3100000.0,
+        "net_proceeds_hkd": 4500000.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_BELCHERS_PURCHASE",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage Facility — Flat B, 18/F, Tower 2, The Belcher's",
+      "issue_date": "2024-06-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT & MORTGAGE DRAWDOWN\nPurchaser: CHAN_K_W\nProperty: Flat B, 18/F, Tower 2, The Belcher's, Pok Fu Lam, Hong Kong (IL 8821 RP / PR-HK-8801)\nCompletion Date: 15 June 2024\nPurchase Price: HKD 14,500,000.00\nMortgage Facility Drawdown (HSBC Hong Kong): HKD 8,700,000.00\nBalance of Purchase Price Paid by Purchaser Equity: HKD 5,800,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_BELCHERS_PURCHASE",
+          "start_char": 65,
+          "end_char": 224,
+          "text": "Property: Flat B, 18/F, Tower 2, The Belcher's, Pok Fu Lam, Hong Kong (IL 8821 RP / PR-HK-8801)\nCompletion Date: 15 June 2024\nPurchase Price: HKD 14,500,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC3_S2",
+          "evidence_id": "DOC3_BELCHERS_PURCHASE",
+          "start_char": 225,
+          "end_char": 355,
+          "text": "Mortgage Facility Drawdown (HSBC Hong Kong): HKD 8,700,000.00\nBalance of Purchase Price Paid by Purchaser Equity: HKD 5,800,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-HK-8801",
+        "purchase_date": "2024-06-15",
+        "purchase_price_hkd": 14500000.0,
+        "mortgage_principal_hkd": 8700000.0,
+        "equity_paid_hkd": 5800000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_BANK_STMT_2024_Q2",
+      "doc_type": "bank_statement",
+      "title": "HSBC Premier Savings Account Statement (April - June 2024)",
+      "issue_date": "2024-06-30",
+      "raw_text": "HSBC HONG KONG — PREMIER INTEGRATED ACCOUNT STATEMENT\nAccount Holder: CHAN_K_W | Account No.: [MASKED_ACCT_101]\n01/04/2024 Opening Accumulated Salary Savings Balance: HKD 1,650,000.00\n20/04/2024 CHATS Credit — Wong & Partners Solicitors (Whampoa Sale Net Proceeds): +HKD 4,500,000.00\n15/06/2024 CHATS Debit — Equity Contribution for The Belcher's Purchase: -HKD 5,800,000.00\n30/06/2024 Closing Balance: HKD 350,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_BANK_STMT_2024_Q2",
+          "start_char": 112,
+          "end_char": 283,
+          "text": "01/04/2024 Opening Accumulated Salary Savings Balance: HKD 1,650,000.00\n20/04/2024 CHATS Credit — Wong & Partners Solicitors (Whampoa Sale Net Proceeds): +HKD 4,500,000.00",
+          "section_label": "Credits & Savings"
+        },
+        {
+          "span_id": "DOC4_S2",
+          "evidence_id": "DOC4_BANK_STMT_2024_Q2",
+          "start_char": 284,
+          "end_char": 417,
+          "text": "15/06/2024 CHATS Debit — Equity Contribution for The Belcher's Purchase: -HKD 5,800,000.00\n30/06/2024 Closing Balance: HKD 350,000.00",
+          "section_label": "Equity Debit"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 1650000.0,
+        "whampoa_net_proceeds_credit_hkd": 4500000.0,
+        "belchers_equity_debit_hkd": 5800000.0,
+        "closing_balance_hkd": 350000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

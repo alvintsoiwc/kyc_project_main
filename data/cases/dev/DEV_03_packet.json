@@ -1,0 +1,102 @@
+{
+  "case_id": "DEV_03",
+  "split": "dev",
+  "scenario_tag": "company_registry_conflict_and_unverified_property_sale",
+  "client_id": "CLIENT_HK_003",
+  "client_name_masked": "MA_C_Y",
+  "declaration_narrative": "From January 2021 to December 2023, I worked as Chief Technology Consultant at Kowloon Apex Tech Advisory Limited, earning HKD 1,500,000 per year (totaling HKD 4,500,000 over three years). Since January 2024, I have served as Practice Manager at Victoria Peak Surgical Associates Limited with an annual salary of HKD 1,260,000. Additionally, in February 2025, I sold my investment flat at Flat C, 12/F, Tower 1, YOHO Town, Yuen Long for HKD 5,900,000, receiving full sale proceeds into my personal account.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_KOWLOON_APEX_LETTER",
+      "doc_type": "employment_contract",
+      "title": "Employment Reference Letter — Kowloon Apex Tech Advisory Limited",
+      "issue_date": "2024-01-05",
+      "raw_text": "KOWLOON APEX TECH ADVISORY LIMITED (CR-3109452)\nRoom 402, Mong Kok Commercial Centre, Kowloon, Hong Kong\nDate: 5 January 2024\nTO WHOM IT MAY CONCERN\nThis is to certify that MA_C_Y was employed as Chief Technology Consultant from 1 January 2021 to 31 December 2023 at an annual remuneration of HKD 1,500,000.00 (Three-Year Total: HKD 4,500,000.00).\nSigned: Ho Kin Wah, Director",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_KOWLOON_APEX_LETTER",
+          "start_char": 0,
+          "end_char": 148,
+          "text": "KOWLOON APEX TECH ADVISORY LIMITED (CR-3109452)\nRoom 402, Mong Kok Commercial Centre, Kowloon, Hong Kong\nDate: 5 January 2024\nTO WHOM IT MAY CONCERN",
+          "section_label": "Company Header"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_KOWLOON_APEX_LETTER",
+          "start_char": 149,
+          "end_char": 347,
+          "text": "This is to certify that MA_C_Y was employed as Chief Technology Consultant from 1 January 2021 to 31 December 2023 at an annual remuneration of HKD 1,500,000.00 (Three-Year Total: HKD 4,500,000.00).",
+          "section_label": "Employment Assertion"
+        }
+      ],
+      "structured_fields": {
+        "company_name": "Kowloon Apex Tech Advisory Limited",
+        "cr_number": "CR-3109452",
+        "claimed_start_date": "2021-01-01",
+        "claimed_end_date": "2023-12-31",
+        "claimed_annual_salary_hkd": 1500000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_VICTORIA_PEAK_IRD_2024_25",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-08-02",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: MA_C_Y (HKID: [MASKED_ID_003])\nPrincipal Employer: Victoria Peak Surgical Associates Limited (CR-1402883)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nAssessable Income (includingHKD 24,000 statutory medical allowance adjustment): HKD 1,236,000.00",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_VICTORIA_PEAK_IRD_2024_25",
+          "start_char": 153,
+          "end_char": 274,
+          "text": "Principal Employer: Victoria Peak Surgical Associates Limited (CR-1402883)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_VICTORIA_PEAK_IRD_2024_25",
+          "start_char": 275,
+          "end_char": 371,
+          "text": "Assessable Income (includingHKD 24,000 statutory medical allowance adjustment): HKD 1,236,000.00",
+          "section_label": "Assessable Income"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Victoria Peak Surgical Associates Limited",
+        "cr_number": "CR-1402883",
+        "ird_assessable_income_hkd": 1236000.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_BANK_STMT_2025_Q1",
+      "doc_type": "bank_statement",
+      "title": "Bank of China (HK) Personal Integrated Account Statement (January - March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "BANK OF CHINA (HONG KONG) LIMITED — ACCOUNT STATEMENT\nAccount Holder: MA_C_Y | Account No.: [MASKED_ACCT_303]\n31/01/2025 Payroll Credit — Victoria Peak Surgical Associates Ltd: +HKD 103,000.00\n28/02/2025 Payroll Credit — Victoria Peak Surgical Associates Ltd: +HKD 103,000.00\n31/03/2025 Payroll Credit — Victoria Peak Surgical Associates Ltd: +HKD 103,000.00\nNote: No property sale proceeds or solicitor CHATS transfers recorded in Q1 2025.",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_BANK_STMT_2025_Q1",
+          "start_char": 110,
+          "end_char": 358,
+          "text": "31/01/2025 Payroll Credit — Victoria Peak Surgical Associates Ltd: +HKD 103,000.00\n28/02/2025 Payroll Credit — Victoria Peak Surgical Associates Ltd: +HKD 103,000.00\n31/03/2025 Payroll Credit — Victoria Peak Surgical Associates Ltd: +HKD 103,000.00",
+          "section_label": "Payroll Credits"
+        },
+        {
+          "span_id": "DOC3_S2",
+          "evidence_id": "DOC3_BANK_STMT_2025_Q1",
+          "start_char": 359,
+          "end_char": 440,
+          "text": "Note: No property sale proceeds or solicitor CHATS transfers recorded in Q1 2025.",
+          "section_label": "Transaction Summary"
+        }
+      ],
+      "structured_fields": {
+        "monthly_payroll_credit_hkd": 103000.0,
+        "property_sale_credits_hkd": 0.0
+      }
+    }
+  ],
+  "client_memory": null
+}

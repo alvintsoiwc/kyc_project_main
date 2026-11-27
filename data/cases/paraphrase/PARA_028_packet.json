@@ -1,0 +1,143 @@
+{
+  "case_id": "PARA_028",
+  "split": "eval",
+  "scenario_tag": "generated_paraphrase_twin",
+  "client_id": "CLIENT_TEST_028",
+  "client_name_masked": "KONG_W_W",
+  "declaration_narrative": "In Feb 2024 I completed the sale of my flat (Flat F, 39/F, Tower 6, Victoria Crest, Kennedy Town) for 4,630,000 Hong Kong dollars. A bonus of HKD 384,000 was paid to me in January 2025. My employer is Crestline Engineering Limited; I joined in Sept 2012 and work there as Clinical Specialist. For 2024/25 my income came to HKD 1,728,000. My purchase of Flat A, 7/F, Tower 5, Lotus Bay Court, Tai Po (Aug 2025, price HKD 5,270,000) was financed by a HK$3.07 million home loan from Standard Chartered Bank (Hong Kong) Limited plus 2,200,000 Hong Kong dollars of my own money from my salary savings.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Bank of East Asia Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE BANK OF EAST ASIA, LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: KONG_W_W | Account No.: [MASKED_ACCT_028]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 2,250,000.00\n23/01/2025 Bonus Payment — Crestline Engineering Limited: +HKD 384,000.00\n28/06/2025 Payroll Credit — Crestline Engineering Limited: +HKD 126,190.00\n28/07/2025 Payroll Credit — Crestline Engineering Limited: +HKD 126,190.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Lotus Bay Court Equity): -HKD 2,200,000.00\nRemark: No completion monies received in this statement period.\n30/09/2025 Closing Balance: HKD 204,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 112,
+          "end_char": 185,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 2,250,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 186,
+          "end_char": 259,
+          "text": "23/01/2025 Bonus Payment — Crestline Engineering Limited: +HKD 384,000.00",
+          "section_label": "Bonus Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 260,
+          "end_char": 334,
+          "text": "28/06/2025 Payroll Credit — Crestline Engineering Limited: +HKD 126,190.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 335,
+          "end_char": 409,
+          "text": "28/07/2025 Payroll Credit — Crestline Engineering Limited: +HKD 126,190.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 410,
+          "end_char": 508,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Lotus Bay Court Equity): -HKD 2,200,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S6",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 509,
+          "end_char": 572,
+          "text": "Remark: No completion monies received in this statement period.",
+          "section_label": "Statement Note"
+        },
+        {
+          "span_id": "DOC1_S7",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 573,
+          "end_char": 615,
+          "text": "30/09/2025 Closing Balance: HKD 204,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 2250000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: KONG_W_W (HKID: [MASKED_ID])\nPrincipal Employer: Crestline Engineering Limited (CR-8367518)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nAssessable Income from Employment: HKD 1,742,200.00\nSalaries Tax Payable: HKD 213,700.00",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 151,
+          "end_char": 260,
+          "text": "Principal Employer: Crestline Engineering Limited (CR-8367518)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 261,
+          "end_char": 349,
+          "text": "Assessable Income from Employment: HKD 1,742,200.00\nSalaries Tax Payable: HKD 213,700.00",
+          "section_label": "Assessable Income"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Crestline Engineering Limited",
+        "cr_number": "CR-8367518",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 1742200.0,
+        "tax_payable_hkd": 213700.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Lotus Bay Court",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: KONG_W_W\nProperty: Flat A, 7/F, Tower 5, Lotus Bay Court, Tai Po (PR-NT-2715)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 5,270,000.00\nFirst Legal Charge (Standard Chartered Bank (Hong Kong) Limited): HKD 3,070,000.00\nPurchaser Equity Paid at Completion: HKD 2,200,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 45,
+          "end_char": 194,
+          "text": "Property: Flat A, 7/F, Tower 5, Lotus Bay Court, Tai Po (PR-NT-2715)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 5,270,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC3_S2",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 195,
+          "end_char": 331,
+          "text": "First Legal Charge (Standard Chartered Bank (Hong Kong) Limited): HKD 3,070,000.00\nPurchaser Equity Paid at Completion: HKD 2,200,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-NT-2715",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 5270000.0,
+        "mortgage_principal_hkd": 3070000.0,
+        "equity_paid_hkd": 2200000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

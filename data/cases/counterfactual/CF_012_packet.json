@@ -1,0 +1,127 @@
+{
+  "case_id": "CF_012",
+  "split": "counterfactual",
+  "scenario_tag": "generated_counterfactual_twin",
+  "client_id": "CLIENT_TEST_012",
+  "client_name_masked": "TSANG_F_P",
+  "declaration_narrative": "I have worked as Regional Manager at Harbourfront Capital Advisory Limited since February 2017; my income for 2024/25 was HKD 1,776,000.00. Over my career I have saved HKD 4,220,000.00 from my salary. In July 2024 I sold my flat at Flat C, 27/F, Tower 1, Emerald Hill Court, Kowloon Tong for HKD 7,080,000.00.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Hang Seng Bank Limited Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "HANG SENG BANK LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: TSANG_F_P | Account No.: [MASKED_ACCT_012]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 4,204,000.00\n20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Emerald Hill Court): +HKD 5,060,000.00\n28/05/2025 Payroll Credit — Harbourfront Capital Advisory Limited: +HKD 125,290.00\n28/06/2025 Payroll Credit — Harbourfront Capital Advisory Limited: +HKD 125,290.00\n30/09/2025 Closing Balance: HKD 9,362,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 105,
+          "end_char": 178,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 4,204,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 179,
+          "end_char": 278,
+          "text": "20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Emerald Hill Court): +HKD 5,060,000.00",
+          "section_label": "Sale Proceeds Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 279,
+          "end_char": 361,
+          "text": "28/05/2025 Payroll Credit — Harbourfront Capital Advisory Limited: +HKD 125,290.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 362,
+          "end_char": 444,
+          "text": "28/06/2025 Payroll Credit — Harbourfront Capital Advisory Limited: +HKD 125,290.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 445,
+          "end_char": 489,
+          "text": "30/09/2025 Closing Balance: HKD 9,362,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 4204000.0,
+        "sale_proceeds_credit_hkd": 5060000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: TSANG_F_P (HKID: [MASKED_ID])\nPrincipal Employer: Harbourfront Capital Advisory Limited (CR-9644655)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nTotal Assessable Income (as reported by employer on IR56B): HKD 1,766,300.00\nSalaries Tax Payable: HKD 272,500.00",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 152,
+          "end_char": 269,
+          "text": "Principal Employer: Harbourfront Capital Advisory Limited (CR-9644655)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 270,
+          "end_char": 383,
+          "text": "Total Assessable Income (as reported by employer on IR56B): HKD 1,766,300.00\nSalaries Tax Payable: HKD 272,500.00",
+          "section_label": "Assessable Income"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Harbourfront Capital Advisory Limited",
+        "cr_number": "CR-9644655",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 1766300.0,
+        "tax_payable_hkd": 272500.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Solicitor Completion Statement — Sale of Emerald Hill Court",
+      "issue_date": "2024-07-15",
+      "raw_text": "COMPLETION STATEMENT (SALE)\nVendor: TSANG_F_P\nPurchaser: Kwok Lai Fong\nProperty: Flat C, 27/F, Tower 1, Emerald Hill Court, Kowloon Tong (PR-KLN-5603)\nConsideration: HKD 7,080,000.00\nMortgage Redemption (The Bank of East Asia, Limited): -HKD 2,020,000.00\nNet Sale Proceeds to Vendor: HKD 5,060,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 71,
+          "end_char": 182,
+          "text": "Property: Flat C, 27/F, Tower 1, Emerald Hill Court, Kowloon Tong (PR-KLN-5603)\nConsideration: HKD 7,080,000.00",
+          "section_label": "Sale Price"
+        },
+        {
+          "span_id": "DOC3_S2",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 183,
+          "end_char": 300,
+          "text": "Mortgage Redemption (The Bank of East Asia, Limited): -HKD 2,020,000.00\nNet Sale Proceeds to Vendor: HKD 5,060,000.00",
+          "section_label": "Net Proceeds"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-KLN-5603",
+        "gross_sale_price_hkd": 7080000.0,
+        "redeemed_mortgage_hkd": 2020000.0,
+        "net_proceeds_hkd": 5060000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

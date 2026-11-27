@@ -1,0 +1,143 @@
+{
+  "case_id": "PARA_033",
+  "split": "eval",
+  "scenario_tag": "generated_paraphrase_twin",
+  "client_id": "CLIENT_TEST_033",
+  "client_name_masked": "LO_W_P",
+  "declaration_narrative": "My employer paid me a bonus of HK$641,000 in Mar 2025. I purchased Flat H, 36/F, Tower 1, Palm Springs Villa, Yuen Long in August 2025 at a price of 18,210,000 Hong Kong dollars. Bank of China (Hong Kong) Limited lent me 11,130,000 Hong Kong dollars as a mortgage, and I paid the remaining 7,080,000 Hong Kong dollars out of my salary savings. Since May 2013 I have been employed by Kingsway Software Limited as Operations Manager, and for the 2024/25 tax year I earned 2,724,000 Hong Kong dollars.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Standard Chartered Bank Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "STANDARD CHARTERED BANK (HONG KONG) LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: LO_W_P | Account No.: [MASKED_ACCT_033]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 2,270,000.00\n12/03/2025 Bonus Payment — Kingsway Software Limited: +HKD 641,000.00\n28/04/2025 Payroll Credit — Kingsway Software Limited: +HKD 195,780.00\n28/07/2025 Payroll Credit — Kingsway Software Limited: +HKD 195,780.00\n02/08/2025 Cheque Deposit (Chq No. 18711): +HKD 5,010,000.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Palm Springs Villa Equity): -HKD 7,080,000.00\n30/09/2025 Closing Balance: HKD 365,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 123,
+          "end_char": 196,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 2,270,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 197,
+          "end_char": 266,
+          "text": "12/03/2025 Bonus Payment — Kingsway Software Limited: +HKD 641,000.00",
+          "section_label": "Bonus Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 267,
+          "end_char": 337,
+          "text": "28/04/2025 Payroll Credit — Kingsway Software Limited: +HKD 195,780.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 338,
+          "end_char": 408,
+          "text": "28/07/2025 Payroll Credit — Kingsway Software Limited: +HKD 195,780.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 409,
+          "end_char": 469,
+          "text": "02/08/2025 Cheque Deposit (Chq No. 18711): +HKD 5,010,000.00",
+          "section_label": "Deposit"
+        },
+        {
+          "span_id": "DOC1_S6",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 470,
+          "end_char": 571,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Palm Springs Villa Equity): -HKD 7,080,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S7",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 572,
+          "end_char": 614,
+          "text": "30/09/2025 Closing Balance: HKD 365,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 2270000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: LO_W_P (HKID: [MASKED_ID])\nPrincipal Employer: Kingsway Software Limited (CR-5179385)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nTotal Assessable Income (as reported by employer on IR56B): HKD 2,723,800.00\nSalaries Tax Payable: HKD 374,600.00",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 149,
+          "end_char": 254,
+          "text": "Principal Employer: Kingsway Software Limited (CR-5179385)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 255,
+          "end_char": 368,
+          "text": "Total Assessable Income (as reported by employer on IR56B): HKD 2,723,800.00\nSalaries Tax Payable: HKD 374,600.00",
+          "section_label": "Assessable Income"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Kingsway Software Limited",
+        "cr_number": "CR-5179385",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 2723800.0,
+        "tax_payable_hkd": 374600.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Palm Springs Villa",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: LO_W_P\nProperty: Flat H, 36/F, Tower 1, Palm Springs Villa, Yuen Long (PR-NT-3482)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 18,210,000.00\nFirst Legal Charge (Bank of China (Hong Kong) Limited): HKD 11,130,000.00\nPurchaser Equity Paid at Completion: HKD 7,080,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 43,
+          "end_char": 200,
+          "text": "Property: Flat H, 36/F, Tower 1, Palm Springs Villa, Yuen Long (PR-NT-3482)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 18,210,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC3_S2",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 201,
+          "end_char": 328,
+          "text": "First Legal Charge (Bank of China (Hong Kong) Limited): HKD 11,130,000.00\nPurchaser Equity Paid at Completion: HKD 7,080,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-NT-3482",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 18210000.0,
+        "mortgage_principal_hkd": 11130000.0,
+        "equity_paid_hkd": 7080000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

@@ -1,0 +1,173 @@
+{
+  "case_id": "PARA_016",
+  "split": "eval",
+  "scenario_tag": "generated_paraphrase_twin",
+  "client_id": "CLIENT_TEST_016",
+  "client_name_masked": "LEUNG_B_S",
+  "declaration_narrative": "My employer is Peninsula Marine Services Limited; I joined in April 2015 and work there as Operations Manager. For 2024/25 my income came to HK$1.524 million. I sold my flat at Flat H, 28/F, Tower 6, Silver Mist Terrace, Mid-Levels in November 2024; the price was HKD 4,520,000. My purchase of Flat F, 42/F, Tower 4, Lakeside Residence, Tai Wai (Aug 2025, price HK$12.13 million) was financed by a 6,510,000 Hong Kong dollars home loan from Hang Seng Bank Limited plus HK$5.62 million of my own money from my salary savings. A bonus of HKD 362,000 was paid to me in January 2025.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Hongkong and Shanghai Banking Corporation Limited Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE HONGKONG AND SHANGHAI BANKING CORPORATION LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: LEUNG_B_S | Account No.: [MASKED_ACCT_016]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 2,360,000.00\n28/01/2025 Payroll Credit — Peninsula Marine Services Limited: +HKD 110,500.00\n28/04/2025 Payroll Credit — Peninsula Marine Services Limited: +HKD 110,500.00\n02/08/2025 Cashier's Order Deposit (Ref: CO-83990): +HKD 3,370,000.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Lakeside Residence Equity): -HKD 5,620,000.00\nNote: Sale proceeds expected from solicitors' client account; not yet received in this period.\n30/09/2025 Closing Balance: HKD 165,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 136,
+          "end_char": 209,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 2,360,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 210,
+          "end_char": 288,
+          "text": "28/01/2025 Payroll Credit — Peninsula Marine Services Limited: +HKD 110,500.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 289,
+          "end_char": 367,
+          "text": "28/04/2025 Payroll Credit — Peninsula Marine Services Limited: +HKD 110,500.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 368,
+          "end_char": 437,
+          "text": "02/08/2025 Cashier's Order Deposit (Ref: CO-83990): +HKD 3,370,000.00",
+          "section_label": "Deposit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 438,
+          "end_char": 539,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Lakeside Residence Equity): -HKD 5,620,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S6",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 540,
+          "end_char": 634,
+          "text": "Note: Sale proceeds expected from solicitors' client account; not yet received in this period.",
+          "section_label": "Statement Note"
+        },
+        {
+          "span_id": "DOC1_S7",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 635,
+          "end_char": 677,
+          "text": "30/09/2025 Closing Balance: HKD 165,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 2360000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: LEUNG_B_S (HKID: [MASKED_ID])\nPrincipal Employer: Peninsula Marine Services Limited (CR-7820942)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nNet Assessable Salaries Income: HKD 763,000.00\nSalaries Tax Payable: HKD 198,000.00\nRemark: Discretionary bonus for the year not included; employer amendment outstanding.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 152,
+          "end_char": 265,
+          "text": "Principal Employer: Peninsula Marine Services Limited (CR-7820942)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 266,
+          "end_char": 349,
+          "text": "Net Assessable Salaries Income: HKD 763,000.00\nSalaries Tax Payable: HKD 198,000.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 350,
+          "end_char": 436,
+          "text": "Remark: Discretionary bonus for the year not included; employer amendment outstanding.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Peninsula Marine Services Limited",
+        "cr_number": "CR-7820942",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 763000.0,
+        "tax_payable_hkd": 198000.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Peninsula Marine Services Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "PENINSULA MARINE SERVICES LIMITED (CR-7820942)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: LEUNG_B_S | Position: Operations Manager\nBasic Monthly Salary: HKD 127,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,524,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 132,
+          "end_char": 234,
+          "text": "Basic Monthly Salary: HKD 127,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,524,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Peninsula Marine Services Limited",
+        "monthly_gross_hkd": 127000.0,
+        "ytd_gross_hkd": 1524000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Lakeside Residence",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: LEUNG_B_S\nProperty: Flat F, 42/F, Tower 4, Lakeside Residence, Tai Wai (PR-NT-3454)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 12,130,000.00\nFirst Legal Charge (Hang Seng Bank Limited): HKD 6,510,000.00\nPurchaser Equity Paid at Completion: HKD 5,620,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 46,
+          "end_char": 201,
+          "text": "Property: Flat F, 42/F, Tower 4, Lakeside Residence, Tai Wai (PR-NT-3454)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 12,130,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC4_S2",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 202,
+          "end_char": 317,
+          "text": "First Legal Charge (Hang Seng Bank Limited): HKD 6,510,000.00\nPurchaser Equity Paid at Completion: HKD 5,620,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-NT-3454",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 12130000.0,
+        "mortgage_principal_hkd": 6510000.0,
+        "equity_paid_hkd": 5620000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

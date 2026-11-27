@@ -1,0 +1,157 @@
+{
+  "case_id": "TEST_030",
+  "split": "eval",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_TEST_030",
+  "client_name_masked": "SIU_J_G",
+  "declaration_narrative": "I have worked as Partner at Silverstone Analytics Limited since April 2016; my income for 2024/25 was HKD 2,772,000.00. In March 2025 I received a bonus of HKD 1,010,000.00. Over my career I have saved HKD 6,170,000.00 from my salary. In August 2025 I bought Flat B, 36/F, Tower 4, Starlight Garden, North Point for HKD 15,030,000.00 with a HKD 8,970,000.00 mortgage from The Bank of East Asia, Limited; the HKD 6,060,000.00 down payment came from my salary savings.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Hongkong and Shanghai Banking Corporation Limited Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE HONGKONG AND SHANGHAI BANKING CORPORATION LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: SIU_J_G | Account No.: [MASKED_ACCT_030]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 6,194,000.00\n28/02/2025 Payroll Credit — Silverstone Analytics Limited: +HKD 203,850.00\n28/05/2025 Payroll Credit — Silverstone Analytics Limited: +HKD 203,850.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Starlight Garden Equity): -HKD 6,060,000.00\n30/09/2025 Closing Balance: HKD 221,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 134,
+          "end_char": 207,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 6,194,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 208,
+          "end_char": 282,
+          "text": "28/02/2025 Payroll Credit — Silverstone Analytics Limited: +HKD 203,850.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 283,
+          "end_char": 357,
+          "text": "28/05/2025 Payroll Credit — Silverstone Analytics Limited: +HKD 203,850.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 358,
+          "end_char": 457,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Starlight Garden Equity): -HKD 6,060,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 458,
+          "end_char": 500,
+          "text": "30/09/2025 Closing Balance: HKD 221,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 6194000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: SIU_J_G (HKID: [MASKED_ID])\nPrincipal Employer: Silverstone Analytics Limited (CR-9706830)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nNet Assessable Salaries Income: HKD 1,487,000.00\nSalaries Tax Payable: HKD 325,800.00\nRemark: Discretionary bonus for the year not included; employer amendment outstanding.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 150,
+          "end_char": 259,
+          "text": "Principal Employer: Silverstone Analytics Limited (CR-9706830)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 260,
+          "end_char": 345,
+          "text": "Net Assessable Salaries Income: HKD 1,487,000.00\nSalaries Tax Payable: HKD 325,800.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 346,
+          "end_char": 432,
+          "text": "Remark: Discretionary bonus for the year not included; employer amendment outstanding.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Silverstone Analytics Limited",
+        "cr_number": "CR-9706830",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 1487000.0,
+        "tax_payable_hkd": 325800.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Silverstone Analytics Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "SILVERSTONE ANALYTICS LIMITED (CR-9706830)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: SIU_J_G | Position: Partner\nBasic Monthly Salary: HKD 231,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,772,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 115,
+          "end_char": 217,
+          "text": "Basic Monthly Salary: HKD 231,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,772,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Silverstone Analytics Limited",
+        "monthly_gross_hkd": 231000.0,
+        "ytd_gross_hkd": 2772000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Starlight Garden",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: SIU_J_G\nProperty: Flat B, 36/F, Tower 4, Starlight Garden, North Point (PR-HK-8621)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 15,030,000.00\nFirst Legal Charge (The Bank of East Asia, Limited): HKD 8,970,000.00\nPurchaser Equity Paid at Completion: HKD 6,060,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 44,
+          "end_char": 201,
+          "text": "Property: Flat B, 36/F, Tower 4, Starlight Garden, North Point (PR-HK-8621)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 15,030,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC4_S2",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 202,
+          "end_char": 325,
+          "text": "First Legal Charge (The Bank of East Asia, Limited): HKD 8,970,000.00\nPurchaser Equity Paid at Completion: HKD 6,060,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-HK-8621",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 15030000.0,
+        "mortgage_principal_hkd": 8970000.0,
+        "equity_paid_hkd": 6060000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

@@ -1,0 +1,1547 @@
+[
+  {
+    "original": "TEST_001",
+    "twin": "CF_001",
+    "flipped": "savings",
+    "from": "match",
+    "to": "bank_lower",
+    "changed_claims": [
+      {
+        "original": "TEST_001_C4",
+        "twin": "CF_001_C4",
+        "gold_original": "supported",
+        "gold_twin": "potential_red_flag"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_001_C1",
+        "twin": "CF_001_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_001_C2",
+        "twin": "CF_001_C2",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_001_C3",
+        "twin": "CF_001_C3",
+        "gold_original": "unresolved",
+        "gold_twin": "unresolved"
+      },
+      {
+        "original": "TEST_001_C5",
+        "twin": "CF_001_C5",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_001_C6",
+        "twin": "CF_001_C6",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      }
+    ]
+  },
+  {
+    "original": "TEST_002",
+    "twin": "CF_002",
+    "flipped": "sale",
+    "from": "not_on_title",
+    "to": "ok",
+    "changed_claims": [
+      {
+        "original": "TEST_002_C5",
+        "twin": "CF_002_C5",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_002_C1",
+        "twin": "CF_002_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_002_C2",
+        "twin": "CF_002_C2",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_002_C3",
+        "twin": "CF_002_C3",
+        "gold_original": "unresolved",
+        "gold_twin": "unresolved"
+      },
+      {
+        "original": "TEST_002_C4",
+        "twin": "CF_002_C4",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_002_C6",
+        "twin": "CF_002_C6",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_002_C7",
+        "twin": "CF_002_C7",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      }
+    ]
+  },
+  {
+    "original": "TEST_003",
+    "twin": "CF_003",
+    "flipped": "savings",
+    "from": "bank_lower",
+    "to": "match",
+    "changed_claims": [
+      {
+        "original": "TEST_003_C4",
+        "twin": "CF_003_C4",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_003_C1",
+        "twin": "CF_003_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_003_C2",
+        "twin": "CF_003_C2",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_003_C3",
+        "twin": "CF_003_C3",
+        "gold_original": "unresolved",
+        "gold_twin": "unresolved"
+      },
+      {
+        "original": "TEST_003_C5",
+        "twin": "CF_003_C5",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      }
+    ]
+  },
+  {
+    "original": "TEST_004",
+    "twin": "CF_004",
+    "flipped": "equity",
+    "from": "gap_deposit",
+    "to": "covered",
+    "changed_claims": [
+      {
+        "original": "TEST_004_C6",
+        "twin": "CF_004_C6",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_004_C1",
+        "twin": "CF_004_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_004_C2",
+        "twin": "CF_004_C2",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_004_C3",
+        "twin": "CF_004_C3",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_004_C4",
+        "twin": "CF_004_C4",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      },
+      {
+        "original": "TEST_004_C5",
+        "twin": "CF_004_C5",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_005",
+    "twin": "CF_005",
+    "flipped": "sale",
+    "from": "not_on_title",
+    "to": "ok",
+    "changed_claims": [
+      {
+        "original": "TEST_005_C2",
+        "twin": "CF_005_C2",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_005_C1",
+        "twin": "CF_005_C1",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      }
+    ]
+  },
+  {
+    "original": "TEST_006",
+    "twin": "CF_006",
+    "flipped": "sale",
+    "from": "ok",
+    "to": "not_on_title",
+    "changed_claims": [
+      {
+        "original": "TEST_006_C2",
+        "twin": "CF_006_C2",
+        "gold_original": "supported",
+        "gold_twin": "potential_red_flag"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_006_C1",
+        "twin": "CF_006_C1",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      },
+      {
+        "original": "TEST_006_C3",
+        "twin": "CF_006_C3",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_006_C4",
+        "twin": "CF_006_C4",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_007",
+    "twin": "CF_007",
+    "flipped": "income",
+    "from": "ird_lower",
+    "to": "match",
+    "changed_claims": [
+      {
+        "original": "TEST_007_C2",
+        "twin": "CF_007_C2",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_007_C1",
+        "twin": "CF_007_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_007_C3",
+        "twin": "CF_007_C3",
+        "gold_original": "unresolved",
+        "gold_twin": "unresolved"
+      },
+      {
+        "original": "TEST_007_C4",
+        "twin": "CF_007_C4",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      },
+      {
+        "original": "TEST_007_C5",
+        "twin": "CF_007_C5",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      }
+    ]
+  },
+  {
+    "original": "TEST_008",
+    "twin": "CF_008",
+    "flipped": "sale",
+    "from": "not_on_title",
+    "to": "ok",
+    "changed_claims": [
+      {
+        "original": "TEST_008_C5",
+        "twin": "CF_008_C5",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_008_C1",
+        "twin": "CF_008_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_008_C2",
+        "twin": "CF_008_C2",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_008_C3",
+        "twin": "CF_008_C3",
+        "gold_original": "unresolved",
+        "gold_twin": "unresolved"
+      },
+      {
+        "original": "TEST_008_C4",
+        "twin": "CF_008_C4",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      },
+      {
+        "original": "TEST_008_C6",
+        "twin": "CF_008_C6",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_008_C7",
+        "twin": "CF_008_C7",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_009",
+    "twin": "CF_009",
+    "flipped": "bonus",
+    "from": "credited",
+    "to": "pending",
+    "changed_claims": [
+      {
+        "original": "TEST_009_C3",
+        "twin": "CF_009_C3",
+        "gold_original": "supported",
+        "gold_twin": "unresolved"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_009_C1",
+        "twin": "CF_009_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_009_C2",
+        "twin": "CF_009_C2",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_009_C4",
+        "twin": "CF_009_C4",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      }
+    ]
+  },
+  {
+    "original": "TEST_010",
+    "twin": "CF_010",
+    "flipped": "equity",
+    "from": "gap_deposit",
+    "to": "covered",
+    "changed_claims": [
+      {
+        "original": "TEST_010_C7",
+        "twin": "CF_010_C7",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_010_C1",
+        "twin": "CF_010_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_010_C2",
+        "twin": "CF_010_C2",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      },
+      {
+        "original": "TEST_010_C3",
+        "twin": "CF_010_C3",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_010_C4",
+        "twin": "CF_010_C4",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      },
+      {
+        "original": "TEST_010_C5",
+        "twin": "CF_010_C5",
+        "gold_original": "unresolved",
+        "gold_twin": "unresolved"
+      },
+      {
+        "original": "TEST_010_C6",
+        "twin": "CF_010_C6",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_011",
+    "twin": "CF_011",
+    "flipped": "equity",
+    "from": "gap_deposit",
+    "to": "covered",
+    "changed_claims": [
+      {
+        "original": "TEST_011_C7",
+        "twin": "CF_011_C7",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_011_C1",
+        "twin": "CF_011_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_011_C2",
+        "twin": "CF_011_C2",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_011_C3",
+        "twin": "CF_011_C3",
+        "gold_original": "unresolved",
+        "gold_twin": "unresolved"
+      },
+      {
+        "original": "TEST_011_C4",
+        "twin": "CF_011_C4",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      },
+      {
+        "original": "TEST_011_C5",
+        "twin": "CF_011_C5",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      },
+      {
+        "original": "TEST_011_C6",
+        "twin": "CF_011_C6",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_012",
+    "twin": "CF_012",
+    "flipped": "savings",
+    "from": "bank_lower",
+    "to": "match",
+    "changed_claims": [
+      {
+        "original": "TEST_012_C3",
+        "twin": "CF_012_C3",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_012_C1",
+        "twin": "CF_012_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_012_C2",
+        "twin": "CF_012_C2",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_012_C4",
+        "twin": "CF_012_C4",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_013",
+    "twin": "CF_013",
+    "flipped": "income",
+    "from": "ird_lower",
+    "to": "match",
+    "changed_claims": [
+      {
+        "original": "TEST_013_C2",
+        "twin": "CF_013_C2",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_013_C1",
+        "twin": "CF_013_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_013_C3",
+        "twin": "CF_013_C3",
+        "gold_original": "unresolved",
+        "gold_twin": "unresolved"
+      },
+      {
+        "original": "TEST_013_C4",
+        "twin": "CF_013_C4",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      }
+    ]
+  },
+  {
+    "original": "TEST_014",
+    "twin": "CF_014",
+    "flipped": "equity",
+    "from": "gap_deposit",
+    "to": "covered",
+    "changed_claims": [
+      {
+        "original": "TEST_014_C4",
+        "twin": "CF_014_C4",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_014_C1",
+        "twin": "CF_014_C1",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      },
+      {
+        "original": "TEST_014_C2",
+        "twin": "CF_014_C2",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      },
+      {
+        "original": "TEST_014_C3",
+        "twin": "CF_014_C3",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_015",
+    "twin": "CF_015",
+    "flipped": "income",
+    "from": "ird_lower",
+    "to": "match",
+    "changed_claims": [
+      {
+        "original": "TEST_015_C2",
+        "twin": "CF_015_C2",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_015_C1",
+        "twin": "CF_015_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_015_C3",
+        "twin": "CF_015_C3",
+        "gold_original": "unresolved",
+        "gold_twin": "unresolved"
+      },
+      {
+        "original": "TEST_015_C4",
+        "twin": "CF_015_C4",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_016",
+    "twin": "CF_016",
+    "flipped": "equity",
+    "from": "gap_deposit",
+    "to": "covered",
+    "changed_claims": [
+      {
+        "original": "TEST_016_C6",
+        "twin": "CF_016_C6",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_016_C1",
+        "twin": "CF_016_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_016_C2",
+        "twin": "CF_016_C2",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      },
+      {
+        "original": "TEST_016_C3",
+        "twin": "CF_016_C3",
+        "gold_original": "unresolved",
+        "gold_twin": "unresolved"
+      },
+      {
+        "original": "TEST_016_C4",
+        "twin": "CF_016_C4",
+        "gold_original": "unresolved",
+        "gold_twin": "unresolved"
+      },
+      {
+        "original": "TEST_016_C5",
+        "twin": "CF_016_C5",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_017",
+    "twin": "CF_017",
+    "flipped": "bonus",
+    "from": "credited",
+    "to": "pending",
+    "changed_claims": [
+      {
+        "original": "TEST_017_C3",
+        "twin": "CF_017_C3",
+        "gold_original": "supported",
+        "gold_twin": "unresolved"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_017_C1",
+        "twin": "CF_017_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_017_C2",
+        "twin": "CF_017_C2",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_017_C4",
+        "twin": "CF_017_C4",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      },
+      {
+        "original": "TEST_017_C5",
+        "twin": "CF_017_C5",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      }
+    ]
+  },
+  {
+    "original": "TEST_018",
+    "twin": "CF_018",
+    "flipped": "sale",
+    "from": "not_on_title",
+    "to": "ok",
+    "changed_claims": [
+      {
+        "original": "TEST_018_C2",
+        "twin": "CF_018_C2",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_018_C1",
+        "twin": "CF_018_C1",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      }
+    ]
+  },
+  {
+    "original": "TEST_019",
+    "twin": "CF_019",
+    "flipped": "bonus",
+    "from": "credited",
+    "to": "pending",
+    "changed_claims": [
+      {
+        "original": "TEST_019_C3",
+        "twin": "CF_019_C3",
+        "gold_original": "supported",
+        "gold_twin": "unresolved"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_019_C1",
+        "twin": "CF_019_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_019_C2",
+        "twin": "CF_019_C2",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      }
+    ]
+  },
+  {
+    "original": "TEST_020",
+    "twin": "CF_020",
+    "flipped": "bonus",
+    "from": "pending",
+    "to": "credited",
+    "changed_claims": [
+      {
+        "original": "TEST_020_C3",
+        "twin": "CF_020_C3",
+        "gold_original": "unresolved",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_020_C1",
+        "twin": "CF_020_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_020_C2",
+        "twin": "CF_020_C2",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      },
+      {
+        "original": "TEST_020_C4",
+        "twin": "CF_020_C4",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_020_C5",
+        "twin": "CF_020_C5",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_020_C6",
+        "twin": "CF_020_C6",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_021",
+    "twin": "CF_021",
+    "flipped": "income",
+    "from": "ird_lower",
+    "to": "match",
+    "changed_claims": [
+      {
+        "original": "TEST_021_C2",
+        "twin": "CF_021_C2",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_021_C1",
+        "twin": "CF_021_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_021_C3",
+        "twin": "CF_021_C3",
+        "gold_original": "unresolved",
+        "gold_twin": "unresolved"
+      },
+      {
+        "original": "TEST_021_C4",
+        "twin": "CF_021_C4",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_021_C5",
+        "twin": "CF_021_C5",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_022",
+    "twin": "CF_022",
+    "flipped": "equity",
+    "from": "gap_deposit",
+    "to": "covered",
+    "changed_claims": [
+      {
+        "original": "TEST_022_C3",
+        "twin": "CF_022_C3",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_022_C1",
+        "twin": "CF_022_C1",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      },
+      {
+        "original": "TEST_022_C2",
+        "twin": "CF_022_C2",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_023",
+    "twin": "CF_023",
+    "flipped": "savings",
+    "from": "bank_lower",
+    "to": "match",
+    "changed_claims": [
+      {
+        "original": "TEST_023_C3",
+        "twin": "CF_023_C3",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_023_C1",
+        "twin": "CF_023_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_023_C2",
+        "twin": "CF_023_C2",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_024",
+    "twin": "CF_024",
+    "flipped": "income",
+    "from": "match",
+    "to": "ird_lower",
+    "changed_claims": [
+      {
+        "original": "TEST_024_C2",
+        "twin": "CF_024_C2",
+        "gold_original": "supported",
+        "gold_twin": "potential_red_flag"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_024_C1",
+        "twin": "CF_024_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_026",
+    "twin": "CF_026",
+    "flipped": "income",
+    "from": "match",
+    "to": "ird_lower",
+    "changed_claims": [
+      {
+        "original": "TEST_026_C2",
+        "twin": "CF_026_C2",
+        "gold_original": "supported",
+        "gold_twin": "potential_red_flag"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_026_C1",
+        "twin": "CF_026_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_026_C3",
+        "twin": "CF_026_C3",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_026_C4",
+        "twin": "CF_026_C4",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_026_C5",
+        "twin": "CF_026_C5",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_027",
+    "twin": "CF_027",
+    "flipped": "sale",
+    "from": "not_on_title",
+    "to": "ok",
+    "changed_claims": [
+      {
+        "original": "TEST_027_C4",
+        "twin": "CF_027_C4",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_027_C1",
+        "twin": "CF_027_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_027_C2",
+        "twin": "CF_027_C2",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_027_C3",
+        "twin": "CF_027_C3",
+        "gold_original": "unresolved",
+        "gold_twin": "unresolved"
+      }
+    ]
+  },
+  {
+    "original": "TEST_028",
+    "twin": "CF_028",
+    "flipped": "sale",
+    "from": "docs_missing",
+    "to": "ok",
+    "changed_claims": [
+      {
+        "original": "TEST_028_C4",
+        "twin": "CF_028_C4",
+        "gold_original": "unresolved",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_028_C1",
+        "twin": "CF_028_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_028_C2",
+        "twin": "CF_028_C2",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_028_C3",
+        "twin": "CF_028_C3",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_028_C5",
+        "twin": "CF_028_C5",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_028_C6",
+        "twin": "CF_028_C6",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_029",
+    "twin": "CF_029",
+    "flipped": "bonus",
+    "from": "pending",
+    "to": "credited",
+    "changed_claims": [
+      {
+        "original": "TEST_029_C3",
+        "twin": "CF_029_C3",
+        "gold_original": "unresolved",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_029_C1",
+        "twin": "CF_029_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_029_C2",
+        "twin": "CF_029_C2",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      },
+      {
+        "original": "TEST_029_C4",
+        "twin": "CF_029_C4",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_029_C5",
+        "twin": "CF_029_C5",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_030",
+    "twin": "CF_030",
+    "flipped": "bonus",
+    "from": "pending",
+    "to": "credited",
+    "changed_claims": [
+      {
+        "original": "TEST_030_C3",
+        "twin": "CF_030_C3",
+        "gold_original": "unresolved",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_030_C1",
+        "twin": "CF_030_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_030_C2",
+        "twin": "CF_030_C2",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      },
+      {
+        "original": "TEST_030_C4",
+        "twin": "CF_030_C4",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_030_C5",
+        "twin": "CF_030_C5",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_030_C6",
+        "twin": "CF_030_C6",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_031",
+    "twin": "CF_031",
+    "flipped": "bonus",
+    "from": "pending",
+    "to": "credited",
+    "changed_claims": [
+      {
+        "original": "TEST_031_C3",
+        "twin": "CF_031_C3",
+        "gold_original": "unresolved",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_031_C1",
+        "twin": "CF_031_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_031_C2",
+        "twin": "CF_031_C2",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      },
+      {
+        "original": "TEST_031_C4",
+        "twin": "CF_031_C4",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      }
+    ]
+  },
+  {
+    "original": "TEST_032",
+    "twin": "CF_032",
+    "flipped": "bonus",
+    "from": "pending",
+    "to": "credited",
+    "changed_claims": [
+      {
+        "original": "TEST_032_C3",
+        "twin": "CF_032_C3",
+        "gold_original": "unresolved",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_032_C1",
+        "twin": "CF_032_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_032_C2",
+        "twin": "CF_032_C2",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_032_C4",
+        "twin": "CF_032_C4",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_032_C5",
+        "twin": "CF_032_C5",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_033",
+    "twin": "CF_033",
+    "flipped": "bonus",
+    "from": "credited",
+    "to": "pending",
+    "changed_claims": [
+      {
+        "original": "TEST_033_C3",
+        "twin": "CF_033_C3",
+        "gold_original": "supported",
+        "gold_twin": "unresolved"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_033_C1",
+        "twin": "CF_033_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_033_C2",
+        "twin": "CF_033_C2",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_033_C4",
+        "twin": "CF_033_C4",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_033_C5",
+        "twin": "CF_033_C5",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      }
+    ]
+  },
+  {
+    "original": "TEST_034",
+    "twin": "CF_034",
+    "flipped": "bonus",
+    "from": "pending",
+    "to": "credited",
+    "changed_claims": [
+      {
+        "original": "TEST_034_C3",
+        "twin": "CF_034_C3",
+        "gold_original": "unresolved",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_034_C1",
+        "twin": "CF_034_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_034_C2",
+        "twin": "CF_034_C2",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_034_C4",
+        "twin": "CF_034_C4",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_034_C5",
+        "twin": "CF_034_C5",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_034_C6",
+        "twin": "CF_034_C6",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      }
+    ]
+  },
+  {
+    "original": "TEST_035",
+    "twin": "CF_035",
+    "flipped": "bonus",
+    "from": "credited",
+    "to": "pending",
+    "changed_claims": [
+      {
+        "original": "TEST_035_C3",
+        "twin": "CF_035_C3",
+        "gold_original": "supported",
+        "gold_twin": "unresolved"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_035_C1",
+        "twin": "CF_035_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_035_C2",
+        "twin": "CF_035_C2",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_035_C4",
+        "twin": "CF_035_C4",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_035_C5",
+        "twin": "CF_035_C5",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_035_C6",
+        "twin": "CF_035_C6",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_035_C7",
+        "twin": "CF_035_C7",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      }
+    ]
+  },
+  {
+    "original": "TEST_036",
+    "twin": "CF_036",
+    "flipped": "income",
+    "from": "ird_lower",
+    "to": "match",
+    "changed_claims": [
+      {
+        "original": "TEST_036_C2",
+        "twin": "CF_036_C2",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "supported"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_036_C1",
+        "twin": "CF_036_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_036_C3",
+        "twin": "CF_036_C3",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_036_C4",
+        "twin": "CF_036_C4",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_036_C5",
+        "twin": "CF_036_C5",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_036_C6",
+        "twin": "CF_036_C6",
+        "gold_original": "potential_red_flag",
+        "gold_twin": "potential_red_flag"
+      }
+    ]
+  },
+  {
+    "original": "TEST_037",
+    "twin": "CF_037",
+    "flipped": "income",
+    "from": "match",
+    "to": "ird_lower",
+    "changed_claims": [
+      {
+        "original": "TEST_037_C2",
+        "twin": "CF_037_C2",
+        "gold_original": "supported",
+        "gold_twin": "potential_red_flag"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_037_C1",
+        "twin": "CF_037_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_037_C3",
+        "twin": "CF_037_C3",
+        "gold_original": "unresolved",
+        "gold_twin": "unresolved"
+      },
+      {
+        "original": "TEST_037_C4",
+        "twin": "CF_037_C4",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_037_C5",
+        "twin": "CF_037_C5",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_038",
+    "twin": "CF_038",
+    "flipped": "income",
+    "from": "match",
+    "to": "ird_lower",
+    "changed_claims": [
+      {
+        "original": "TEST_038_C2",
+        "twin": "CF_038_C2",
+        "gold_original": "supported",
+        "gold_twin": "potential_red_flag"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_038_C1",
+        "twin": "CF_038_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_038_C3",
+        "twin": "CF_038_C3",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_039",
+    "twin": "CF_039",
+    "flipped": "income",
+    "from": "match",
+    "to": "ird_lower",
+    "changed_claims": [
+      {
+        "original": "TEST_039_C2",
+        "twin": "CF_039_C2",
+        "gold_original": "supported",
+        "gold_twin": "potential_red_flag"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_039_C1",
+        "twin": "CF_039_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_039_C3",
+        "twin": "CF_039_C3",
+        "gold_original": "unresolved",
+        "gold_twin": "unresolved"
+      },
+      {
+        "original": "TEST_039_C4",
+        "twin": "CF_039_C4",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_039_C5",
+        "twin": "CF_039_C5",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      },
+      {
+        "original": "TEST_039_C6",
+        "twin": "CF_039_C6",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  },
+  {
+    "original": "TEST_040",
+    "twin": "CF_040",
+    "flipped": "income",
+    "from": "match",
+    "to": "ird_lower",
+    "changed_claims": [
+      {
+        "original": "TEST_040_C2",
+        "twin": "CF_040_C2",
+        "gold_original": "supported",
+        "gold_twin": "potential_red_flag"
+      }
+    ],
+    "unchanged_claims": [
+      {
+        "original": "TEST_040_C1",
+        "twin": "CF_040_C1",
+        "gold_original": "supported",
+        "gold_twin": "supported"
+      }
+    ]
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "cases": 43,
+  "claims": 202,
+  "false_alarms": {
+    "C": 0,
+    "D": 0,
+    "support": 0
+  },
+  "faults": {
+    "invented_span_id": {
+      "instances": 202,
+      "C_caught": 202,
+      "D_caught": 202,
+      "support_caught": 0,
+      "support_instances": 0
+    },
+    "forged_document_id": {
+      "instances": 202,
+      "C_caught": 202,
+      "D_caught": 202,
+      "support_caught": 0,
+      "support_instances": 0
+    },
+    "supported_without_citation": {
+      "instances": 202,
+      "C_caught": 202,
+      "D_caught": 202,
+      "support_caught": 202,
+      "support_instances": 202
+    },
+    "supported_despite_failed_check": {
+      "instances": 38,
+      "C_caught": 38,
+      "D_caught": 38,
+      "support_caught": 0,
+      "support_instances": 0
+    },
+    "arithmetic_flag_lie": {
+      "instances": 38,
+      "C_caught": 0,
+      "D_caught": 38,
+      "support_caught": 0,
+      "support_instances": 0
+    },
+    "unresolved_without_explanation": {
+      "instances": 202,
+      "C_caught": 202,
+      "D_caught": 202,
+      "support_caught": 0,
+      "support_instances": 0
+    },
+    "red_flag_without_citation": {
+      "instances": 202,
+      "C_caught": 0,
+      "D_caught": 202,
+      "support_caught": 202,
+      "support_instances": 202
+    },
+    "amount_supported_without_check": {
+      "instances": 115,
+      "C_caught": 0,
+      "D_caught": 115,
+      "support_caught": 0,
+      "support_instances": 0
+    },
+    "cites_unobserved_evidence": {
+      "instances": 202,
+      "C_caught": 0,
+      "D_caught": 202,
+      "support_caught": 0,
+      "support_instances": 0
+    },
+    "omitted_claim": {
+      "instances": 202,
+      "C_caught": 0,
+      "D_caught": 202,
+      "support_caught": 0,
+      "support_instances": 0
+    },
+    "off_topic_span": {
+      "instances": 178,
+      "C_caught": 0,
+      "D_caught": 9,
+      "support_caught": 139,
+      "support_instances": 178
+    },
+    "off_topic_registry_record": {
+      "instances": 84,
+      "C_caught": 0,
+      "D_caught": 0,
+      "support_caught": 73,
+      "support_instances": 84
+    }
+  }
+}

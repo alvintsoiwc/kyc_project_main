@@ -1,0 +1,48 @@
+{
+  "corpus_version": "2026-11-15-v1",
+  "disclaimer": "Synthetic educational corpus based on HKMA AML/CFT Guideline excerpts for research evaluation only; not legal advice.",
+  "policies": [
+    {
+      "policy_id": "POL-HKMA-SOW-01",
+      "title": "Distinction Between Source of Wealth (SoW) and Source of Funds (SoF)",
+      "source_ref": "HKMA AML/CFT Guideline (May 2023), Chapter 4 / Enhanced Due Diligence",
+      "text": "Source of wealth (SoW) refers to the origin of an individual's entire body of wealth (i.e., total net worth), describing how the customer acquired their overall wealth (such as career employment earnings, investment returns, or property sales). Source of funds (SoF) refers to the origin of the particular funds or other assets which are the subject of the business relationship or specific transaction. A bank must establish and corroborate SoW using reliable, independent source documents where risk warrants."
+    },
+    {
+      "policy_id": "POL-HKMA-SOW-02",
+      "title": "Verification of Employment Income and Plausible Savings Rate",
+      "source_ref": "HKMA AML/CFT Onboarding Practice Note — Employment Income & Savings Accumulation",
+      "text": "When a client declares employment income as a primary source of wealth, corroborating evidence should include Inland Revenue Department (IRD) Salaries Tax Assessments (IRC 6401), employer-issued payslips, employment contracts, or bank statements showing regular salary credits. Gross salary never converts 100% into accumulated wealth: the deterministic wealth timeline calculator must deduct documented IRD Salaries Tax payable (or apply the standard ~15% HK effective tax rate) and apply a benchmark maximum plausible savings rate (standard benchmark: 40% to 55% of post-tax net income, allowing for living expenses). If declared accumulated salary savings exceed plausible post-tax savings or documented bank balances by more than 5%, the claim must be flagged as a potential red flag."
+    },
+    {
+      "policy_id": "POL-HKMA-SOW-03",
+      "title": "Verification of Property Acquisition and Funding Reconciliation",
+      "source_ref": "HKMA AML/CFT Onboarding Practice Note — Property & Real Estate",
+      "text": "For property purchases cited in a client's wealth timeline, the reviewer must verify the Land Registry assignment record, acquisition price, and mortgage financing. The down payment (acquisition price minus mortgage principal) must be reconciled against documented savings from employment income, prior property sale net proceeds, or other verified sources. An unexplained funding gap exceeding 5% of the required equity contribution must be flagged as a potential red flag."
+    },
+    {
+      "policy_id": "POL-HKMA-SOW-04",
+      "title": "Verification of Property Sale Proceeds",
+      "source_ref": "HKMA AML/CFT Onboarding Practice Note — Property Disposals",
+      "text": "When property sale proceeds are declared as a source of wealth, verification requires (1) proof of prior ownership in the Land Registry, (2) the formal Assignment or Sale & Purchase Agreement showing gross consideration, (3) redemption statement of any existing mortgage, and (4) bank statement evidence of net proceeds receipt. If the completion statement or bank credit proof is absent while registry ownership is confirmed, the claim is classified as unresolved pending documentary support."
+    },
+    {
+      "policy_id": "POL-HKMA-SOW-05",
+      "title": "Human-in-the-Loop Decision Safeguard",
+      "source_ref": "Internal Governance Standard — Automated Onboarding Briefs",
+      "text": "Automated verification tools and AI assistants may classify individual claims as supported, unresolved, or potential red flag based on cited documentary spans and deterministic arithmetic checks. However, a potential red flag is strictly a review trigger, not a finding of misconduct. Only a human compliance officer may approve or reject client onboarding."
+    },
+    {
+      "policy_id": "POL-SANCTIONS-01",
+      "title": "Sanctions Screening of Counterparties and Payment Chains",
+      "source_ref": "HKMA AML/CFT Guideline, Chapter 6 (Terrorist Financing, Financial Sanctions); paraphrased for teaching",
+      "text": "Institutions must screen the customer, connected parties and the parties to a source-of-wealth transaction (counterparties, ordering customers and banks in the payment chain) against relevant sanctions lists, including UN lists implemented in Hong Kong and, where there is a US-dollar or US nexus, the US Treasury OFAC SDN list. A match with a designated person or entity is a red flag that must be escalated to the MLRO before the relationship proceeds, even if the documents and amounts are otherwise consistent."
+    },
+    {
+      "policy_id": "POL-PUBLIC-FILINGS-01",
+      "title": "Corroborating Claimed Public-Company Roles and Holdings",
+      "source_ref": "Enhanced due diligence practice; paraphrased for teaching",
+      "text": "Where a customer attributes wealth to a role at, or a holding in, a listed company, the claim should be corroborated against the regulator's public filings: for US issuers, SEC EDGAR (10-K financial data, proxy statements, and Forms 3/4/5 that directors, officers and >10% holders must file); for Hong Kong issuers, HKEX disclosure of interests. A claimed insider role with no corresponding filing, or contradicted by custody records, is a potential red flag."
+    }
+  ]
+}

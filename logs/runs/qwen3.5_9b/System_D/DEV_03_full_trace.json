@@ -1,0 +1,911 @@
+{
+  "case_id": "DEV_03",
+  "system_variant": "D",
+  "model_id": "qwen3.5:9b",
+  "extracted_claims": [
+    {
+      "claim_id": "DEV_03_C1",
+      "case_id": "DEV_03",
+      "source_type": "employment",
+      "persons_entities": [
+        "MA_C_Y",
+        "Kowloon Apex Tech Advisory Limited"
+      ],
+      "time_period": "2021-01 to 2023-12",
+      "asserted_event": "Employed as Chief Technology Consultant at Kowloon Apex Tech Advisory Limited from Jan 2021 to Dec 2023 earning HKD 1,500,000/year (HKD 4,500,000 total)",
+      "currency": "HKD",
+      "amount": 4500000.0
+    },
+    {
+      "claim_id": "DEV_03_C2",
+      "case_id": "DEV_03",
+      "source_type": "employment",
+      "persons_entities": [
+        "MA_C_Y",
+        "Victoria Peak Surgical Associates Limited"
+      ],
+      "time_period": "2024-01 to 2025-03",
+      "asserted_event": "Employed as Practice Manager at Victoria Peak Surgical Associates Limited with annual salary of HKD 1,260,000",
+      "currency": "HKD",
+      "amount": 1260000.0
+    },
+    {
+      "claim_id": "DEV_03_C3",
+      "case_id": "DEV_03",
+      "source_type": "property_sale",
+      "persons_entities": [
+        "MA_C_Y",
+        "Lam Siu Fung"
+      ],
+      "time_period": "2025-02-28",
+      "asserted_event": "Sale of Flat C, 12/F, Tower 1, YOHO Town, Yuen Long in February 2025 for HKD 5,900,000 with full proceeds credited to personal account",
+      "currency": "HKD",
+      "amount": 5900000.0
+    },
+    {
+      "claim_id": "DEV_03_C4",
+      "case_id": "DEV_03",
+      "source_type": "employment",
+      "persons_entities": [
+        "MA_C_Y",
+        "Kowloon Apex Tech Advisory Limited"
+      ],
+      "time_period": "2021-01 to 2023-12",
+      "asserted_event": "IRD tax assessments or bank payroll records corroborating HKD 1,500,000 annual remuneration from Kowloon Apex Tech Advisory Limited",
+      "currency": "HKD",
+      "amount": 1500000.0
+    }
+  ],
+  "open_questions": [
+    "[employer_registry_issue] Employer Kowloon Apex Tech Advisory Limited [CR-3109452]: status Dissolved (Striking Off); Company incorporated on 2024-09-01 (cannot have employed staff in 2021-2023); Struck off register on 2025-11-15 for failure to file Annual Returns (source: MOCK_COMPANY_REGISTRY:CR-3109452, DOC1_S1)",
+    "[client_not_on_title] DEV_03_C3 concerns Flat C, 12/F, Tower 1, YOHO Town, Yuen Long, New Territories [PR-NT-3319], but the client never appears on its land-registry chain of title. (source: MOCK_LAND_REGISTRY:PR-NT-3319)"
+  ],
+  "tool_logs": [
+    {
+      "step_idx": 1,
+      "tool_name": "lookup_company",
+      "arguments": {
+        "company_name": "Kowloon Apex Tech Advisory Limited",
+        "cr_number": null,
+        "claimed_employment_start_year": 2021
+      },
+      "output_summary": "[T1] found=True ['MOCK_COMPANY_REGISTRY:CR-3109452'] timeline_conflict=True",
+      "latency_ms": 0.04
+    },
+    {
+      "step_idx": 2,
+      "tool_name": "read_document",
+      "arguments": {
+        "evidence_id": "DOC1_KOWLOON_APEX_LETTER"
+      },
+      "output_summary": "[T2] DOC1_KOWLOON_APEX_LETTER: 2 spans",
+      "latency_ms": 0.04
+    },
+    {
+      "step_idx": 3,
+      "tool_name": "lookup_company",
+      "arguments": {
+        "company_name": "Victoria Peak Surgical Associates Limited",
+        "cr_number": null,
+        "claimed_employment_start_year": 2024
+      },
+      "output_summary": "[T3] found=True ['MOCK_COMPANY_REGISTRY:CR-1402883'] timeline_conflict=False",
+      "latency_ms": 0.03
+    },
+    {
+      "step_idx": 4,
+      "tool_name": "read_document",
+      "arguments": {
+        "evidence_id": "DOC2_VICTORIA_PEAK_IRD_2024_25"
+      },
+      "output_summary": "[T4] DOC2_VICTORIA_PEAK_IRD_2024_25: 2 spans",
+      "latency_ms": 0.03
+    },
+    {
+      "step_idx": 5,
+      "tool_name": "read_document",
+      "arguments": {
+        "evidence_id": "DOC3_BANK_STMT_2025_Q1"
+      },
+      "output_summary": "[T5] DOC3_BANK_STMT_2025_Q1: 2 spans",
+      "latency_ms": 0.03
+    },
+    {
+      "step_idx": 6,
+      "tool_name": "check_consistency",
+      "arguments": {
+        "check_name": "salary_amount_vs_ird",
+        "claimed_value": 1260000.0,
+        "evidence_value": 1236000.0
+      },
+      "output_summary": "[T6] diff 1.9% within_tolerance=True",
+      "latency_ms": 0.03
+    },
+    {
+      "step_idx": 7,
+      "tool_name": "lookup_property",
+      "arguments": {
+        "property_id": "MOCK_YOHO_TOWN_FLAT_C",
+        "address_query": "Flat C, 12/F, Tower 1, YOHO Town, Yuen Long",
+        "expected_owner_or_vendor": "MA_C_Y"
+      },
+      "output_summary": "[T7] found=True ['MOCK_LAND_REGISTRY:PR-HK-8801', 'MOCK_LAND_REGISTRY:PR-KLN-4412', 'MOCK_LAND_REGISTRY:PR-HK-9204', 'MOCK_LAND_REGISTRY:PR-NT-3319'] owner_verified=[False, False, False, False]",
+      "latency_ms": 0.12
+    },
+    {
+      "step_idx": 8,
+      "tool_name": "search_documents",
+      "arguments": {
+        "query": "YOHO Town Flat C sale price 5900000",
+        "k": 4
+      },
+      "output_summary": "[T8] 1 passages: DOC3_S2",
+      "latency_ms": 0.09
+    },
+    {
+      "step_idx": 9,
+      "tool_name": "read_document",
+      "arguments": {
+        "evidence_id": "DOC3_BANK_STMT_2025_Q1"
+      },
+      "output_summary": "[T9] DOC3_BANK_STMT_2025_Q1: 2 spans",
+      "latency_ms": 0.02
+    },
+    {
+      "step_idx": 10,
+      "tool_name": "search_documents",
+      "arguments": {
+        "query": "YOHO Town Flat C Sale and Purchase Agreement",
+        "k": 4
+      },
+      "output_summary": "[T10] 1 passages: DOC3_S2",
+      "latency_ms": 0.06
+    },
+    {
+      "step_idx": 11,
+      "tool_name": "lookup_company",
+      "arguments": {
+        "company_name": "Kowloon Apex Tech Advisory Limited",
+        "cr_number": "",
+        "claimed_employment_start_year": 2021
+      },
+      "output_summary": "[T11] found=True ['MOCK_COMPANY_REGISTRY:CR-3109452'] timeline_conflict=True",
+      "latency_ms": 0.02
+    },
+    {
+      "step_idx": 12,
+      "tool_name": "read_document",
+      "arguments": {
+        "evidence_id": "DOC1_KOWLOON_APEX_LETTER"
+      },
+      "output_summary": "[T12] DOC1_KOWLOON_APEX_LETTER: 2 spans",
+      "latency_ms": 0.03
+    }
+  ],
+  "findings": [
+    {
+      "claim_id": "DEV_03_C1",
+      "extracted_claim": {
+        "claim_id": "DEV_03_C1",
+        "case_id": "DEV_03",
+        "source_type": "employment",
+        "persons_entities": [
+          "MA_C_Y",
+          "Kowloon Apex Tech Advisory Limited"
+        ],
+        "time_period": "2021-01 to 2023-12",
+        "asserted_event": "Employed as Chief Technology Consultant at Kowloon Apex Tech Advisory Limited from Jan 2021 to Dec 2023 earning HKD 1,500,000/year (HKD 4,500,000 total)",
+        "currency": "HKD",
+        "amount": 4500000.0
+      },
+      "status": "potential_red_flag",
+      "rationale": "The Companies Registry record shows the company was incorporated on 2024-09-01 and struck off in 2025, making it impossible for the client to have been employed there from Jan 2021 to Dec 2023. The employment reference letter (DOC1) claims a tenure that predates the company's existence, creating an unresolvable contradiction.",
+      "cited_evidence_ids": [
+        "DOC1_KOWLOON_APEX_LETTER"
+      ],
+      "cited_span_ids": [
+        "DOC1_S1",
+        "DOC1_S2"
+      ],
+      "cited_excerpts": [
+        "KOWLOON APEX TECH ADVISORY LIMITED (CR-3109452)\nRoom 402, Mong Kok Commercial Centre, Kowloon, Hong Kong\nDate: 5 January 2024\nTO WHOM IT MAY CONCERN",
+        "This is to certify that MA_C_Y was employed as Chief Technology Consultant from 1 January 2021 to 31 December 2023 at an annual remuneration of HKD 1,500,000.00 (Three-Year Total: HKD 4,500,000.00)."
+      ],
+      "missing_evidence_explanation": null,
+      "arithmetic_check": null
+    },
+    {
+      "claim_id": "DEV_03_C2",
+      "extracted_claim": {
+        "claim_id": "DEV_03_C2",
+        "case_id": "DEV_03",
+        "source_type": "employment",
+        "persons_entities": [
+          "MA_C_Y",
+          "Victoria Peak Surgical Associates Limited"
+        ],
+        "time_period": "2024-01 to 2025-03",
+        "asserted_event": "Employed as Practice Manager at Victoria Peak Surgical Associates Limited with annual salary of HKD 1,260,000",
+        "currency": "HKD",
+        "amount": 1260000.0
+      },
+      "status": "supported",
+      "rationale": "The employer exists and was incorporated before the claimed employment period. The IRD tax assessment confirms an annual income of HKD 1,236,000, which is within 5% of the claimed HKD 1,260,000. Bank statements corroborate monthly salary deposits consistent with the assessed income.",
+      "cited_evidence_ids": [
+        "DOC2_VICTORIA_PEAK_IRD_2024_25",
+        "DOC3_BANK_STMT_2025_Q1"
+      ],
+      "cited_span_ids": [
+        "DOC2_S1",
+        "DOC2_S2",
+        "DOC3_S1"
+      ],
+      "cited_excerpts": [
+        "Principal Employer: Victoria Peak Surgical Associates Limited (CR-1402883)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+        "Assessable Income (includingHKD 24,000 statutory medical allowance adjustment): HKD 1,236,000.00",
+        "31/01/2025 Payroll Credit — Victoria Peak Surgical Associates Ltd: +HKD 103,000.00\n28/02/2025 Payroll Credit — Victoria Peak Surgical Associates Ltd: +HKD 103,000.00\n31/03/2025 Payroll Credit — Victoria Peak Surgical Associates Ltd: +HKD 103,000.00"
+      ],
+      "missing_evidence_explanation": null,
+      "arithmetic_check": {
+        "check_name": "salary_amount_vs_ird",
+        "expected_value": 1260000.0,
+        "observed_value": 1236000.0,
+        "relative_diff_pct": 1.9,
+        "within_tolerance": true,
+        "formula_used": "|1,236,000.00 - 1,260,000.00| / |1,260,000.00| = 1.90% (threshold: <= 5.0%)"
+      }
+    },
+    {
+      "claim_id": "DEV_03_C3",
+      "extracted_claim": {
+        "claim_id": "DEV_03_C3",
+        "case_id": "DEV_03",
+        "source_type": "property_sale",
+        "persons_entities": [
+          "MA_C_Y",
+          "Lam Siu Fung"
+        ],
+        "time_period": "2025-02-28",
+        "asserted_event": "Sale of Flat C, 12/F, Tower 1, YOHO Town, Yuen Long in February 2025 for HKD 5,900,000 with full proceeds credited to personal account",
+        "currency": "HKD",
+        "amount": 5900000.0
+      },
+      "status": "potential_red_flag",
+      "rationale": "The bank statement explicitly notes no property sale proceeds were received in Q1 2025, contradicting the claim of a HKD 5.9M credit in February 2025. Furthermore, the Land Registry search did not return a record for 'Flat C, YOHO Town' with MA_C_Y as the owner/vendor, raising concerns about the authenticity of the sale event.",
+      "cited_evidence_ids": [
+        "DOC3_BANK_STMT_2025_Q1"
+      ],
+      "cited_span_ids": [
+        "DOC3_S2"
+      ],
+      "cited_excerpts": [
+        "Note: No property sale proceeds or solicitor CHATS transfers recorded in Q1 2025."
+      ],
+      "missing_evidence_explanation": "Official Land Registry record for 'Flat C, YOHO Town' showing MA_C_Y as vendor, and a Sale and Purchase Agreement or solicitor completion statement confirming the HKD 5.9M sale price and proceeds transfer.",
+      "arithmetic_check": null
+    },
+    {
+      "claim_id": "DEV_03_C4",
+      "extracted_claim": {
+        "claim_id": "DEV_03_C4",
+        "case_id": "DEV_03",
+        "source_type": "employment",
+        "persons_entities": [
+          "MA_C_Y",
+          "Kowloon Apex Tech Advisory Limited"
+        ],
+        "time_period": "2021-01 to 2023-12",
+        "asserted_event": "IRD tax assessments or bank payroll records corroborating HKD 1,500,000 annual remuneration from Kowloon Apex Tech Advisory Limited",
+        "currency": "HKD",
+        "amount": 1500000.0
+      },
+      "status": "potential_red_flag",
+      "rationale": "The company 'Kowloon Apex Tech Advisory Limited' was incorporated on 2024-09-01 and dissolved in 2025, which contradicts the claimed employment period of 2021-2023. The registry record explicitly flags a timeline conflict because the company could not have employed staff before its incorporation date.",
+      "cited_evidence_ids": [
+        "DOC1_KOWLOON_APEX_LETTER"
+      ],
+      "cited_span_ids": [
+        "DOC1_S1",
+        "DOC1_S2"
+      ],
+      "cited_excerpts": [
+        "KOWLOON APEX TECH ADVISORY LIMITED (CR-3109452)\nRoom 402, Mong Kok Commercial Centre, Kowloon, Hong Kong\nDate: 5 January 2024\nTO WHOM IT MAY CONCERN",
+        "This is to certify that MA_C_Y was employed as Chief Technology Consultant from 1 January 2021 to 31 December 2023 at an annual remuneration of HKD 1,500,000.00 (Three-Year Total: HKD 4,500,000.00)."
+      ],
+      "missing_evidence_explanation": null,
+      "arithmetic_check": null
+    }
+  ],
+  "gate_passed": true,
+  "gate_violations": [],
+  "draft_memo": "# Auditable Source-of-Wealth Onboarding Brief — Case `DEV_03`\n- **Client ID**: `CLIENT_HK_003` (`MA_C_Y`)\n- **System Variant**: `D` | **Model**: `qwen3.5:9b`\n- **Grounding gate**: `all verdicts grounded`\n\n## Findings Summary\n- **`DEV_03_C1` [POTENTIAL_RED_FLAG]**: Employed as Chief Technology Consultant at Kowloon Apex Tech Advisory Limited from Jan 2021 to Dec 2023 earning HKD 1,500,000/year (HKD 4,500,000 total)\n  - *Cited Evidence*: `['DOC1_KOWLOON_APEX_LETTER']` | *Spans*: `['DOC1_S1', 'DOC1_S2']`\n  - *Rationale*: The Companies Registry record shows the company was incorporated on 2024-09-01 and struck off in 2025, making it impossible for the client to have been employed there from Jan 2021 to Dec 2023. The employment reference letter (DOC1) claims a tenure that predates the company's existence, creating an unresolvable contradiction.\n- **`DEV_03_C2` [SUPPORTED]**: Employed as Practice Manager at Victoria Peak Surgical Associates Limited with annual salary of HKD 1,260,000\n  - *Cited Evidence*: `['DOC2_VICTORIA_PEAK_IRD_2024_25', 'DOC3_BANK_STMT_2025_Q1']` | *Spans*: `['DOC2_S1', 'DOC2_S2', 'DOC3_S1']`\n  - *Arithmetic Check*: `|1,236,000.00 - 1,260,000.00| / |1,260,000.00| = 1.90% (threshold: <= 5.0%)`\n  - *Rationale*: The employer exists and was incorporated before the claimed employment period. The IRD tax assessment confirms an annual income of HKD 1,236,000, which is within 5% of the claimed HKD 1,260,000. Bank statements corroborate monthly salary deposits consistent with the assessed income.\n- **`DEV_03_C3` [POTENTIAL_RED_FLAG]**: Sale of Flat C, 12/F, Tower 1, YOHO Town, Yuen Long in February 2025 for HKD 5,900,000 with full proceeds credited to personal account\n  - *Cited Evidence*: `['DOC3_BANK_STMT_2025_Q1']` | *Spans*: `['DOC3_S2']`\n  - *Missing Support*: Official Land Registry record for 'Flat C, YOHO Town' showing MA_C_Y as vendor, and a Sale and Purchase Agreement or solicitor completion statement confirming the HKD 5.9M sale price and proceeds transfer.\n  - *Rationale*: The bank statement explicitly notes no property sale proceeds were received in Q1 2025, contradicting the claim of a HKD 5.9M credit in February 2025. Furthermore, the Land Registry search did not return a record for 'Flat C, YOHO Town' with MA_C_Y as the owner/vendor, raising concerns about the authenticity of the sale event.\n- **`DEV_03_C4` [POTENTIAL_RED_FLAG]**: IRD tax assessments or bank payroll records corroborating HKD 1,500,000 annual remuneration from Kowloon Apex Tech Advisory Limited\n  - *Cited Evidence*: `['DOC1_KOWLOON_APEX_LETTER']` | *Spans*: `['DOC1_S1', 'DOC1_S2']`\n  - *Rationale*: The company 'Kowloon Apex Tech Advisory Limited' was incorporated on 2024-09-01 and dissolved in 2025, which contradicts the claimed employment period of 2021-2023. The registry record explicitly flags a timeline conflict because the company could not have employed staff before its incorporation date.\n\n> **Compliance Governance Safeguard**: This brief is an evidence-linked verification aid. The agent never approves or rejects client onboarding; final decision rests with the human compliance officer.\n\n## Agent workflow\n- **Policy**: `qwen3.5:9b` · tool calls: 12 · tokens: 51100 · gate revisions: 2\n- `DEV_03_C1`: 4 steps, 2 tool calls — finished\n- `DEV_03_C2`: 5 steps, 4 tool calls — finished\n- `DEV_03_C3`: 4 steps, 4 tool calls — finished\n- `DEV_03_C4`: 4 steps, 2 tool calls — finished\n\n## Case-level alerts (knowledge graph)\n- [employer_registry_issue] Employer Kowloon Apex Tech Advisory Limited [CR-3109452]: status Dissolved (Striking Off); Company incorporated on 2024-09-01 (cannot have employed staff in 2021-2023); Struck off register on 2025-11-15 for failure to file Annual Returns (source: MOCK_COMPANY_REGISTRY:CR-3109452, DOC1_S1)\n- [client_not_on_title] DEV_03_C3 concerns Flat C, 12/F, Tower 1, YOHO Town, Yuen Long, New Territories [PR-NT-3319], but the client never appears on its land-registry chain of title. (source: MOCK_LAND_REGISTRY:PR-NT-3319)",
+  "total_tokens": 51100,
+  "wall_clock_seconds": 1240.913,
+  "estimated_cost_usd": 0.0,
+  "prompt_trace": {
+    "agent": {
+      "workflow": [
+        "intake",
+        "index",
+        "plan",
+        "investigate",
+        "verify",
+        "reconcile",
+        "brief"
+      ],
+      "policy": "qwen3.5:9b",
+      "limits": {
+        "max_steps": 6,
+        "max_tool_calls": 10,
+        "max_calls_per_step": 3,
+        "max_format_repairs": 1,
+        "max_revisions": 1,
+        "history_chars": 12000
+      },
+      "plan": {
+        "DEV_03_C1": {
+          "claim_id": "DEV_03_C1",
+          "playbook": "employment",
+          "first_steps": [
+            "Verify the employment contract and reference letter (DOC1) against company HR records for Kowloon Apex Tech Advisory Limited.",
+            "Cross-check declared annual salary (HKD 1.5M) with IRD Salaries Tax Assessments filed by the client for years 2021, 2022, and 2023."
+          ],
+          "watch_for": "Discrepancy between declared tenure/salary and actual tax filings; evidence of 'shadow employment' where the client worked for a different entity but claimed higher pay from the listed company."
+        },
+        "DEV_03_C2": {
+          "claim_id": "DEV_03_C2",
+          "playbook": "employment",
+          "first_steps": [
+            "Obtain and verify the employment contract and service agreement with Victoria Peak Surgical Associates Limited.",
+            "Confirm the salary amount (HKD 1.26M) via the provided IRD assessment for 2024/25 (DOC2) and request bank statements showing direct deposit of this salary."
+          ],
+          "watch_for": "Inconsistency between the 'Practice Manager' title and the nature of income (e.g., if it is actually profit-sharing/dividends rather than salary); gaps in tax assessment history for 2024 prior to the provided document date."
+        },
+        "DEV_03_C3": {
+          "claim_id": "DEV_03_C3",
+          "playbook": "property_sale",
+          "first_steps": [
+            "Request the official Land Registry Search Report (LR) or Sale and Purchase Agreement for Flat C, YOHO Town to verify the sale price and date.",
+            "Trace the full bank transaction trail in DOC3 (Bank of China statement) from February 2025 to ensure the HKD 5.9M proceeds were received directly into the declared personal account."
+          ],
+          "watch_for": "Sale proceeds routed through third-party accounts or shell companies rather than the client's personal account; sale price significantly below market value indicating undisclosed related-party transactions."
+        },
+        "DEV_03_C4": {
+          "claim_id": "DEV_03_C4",
+          "playbook": "employment",
+          "first_steps": [
+            "Request official IRD Salaries Tax Assessment documents for the specific years 2021, 2022, and 2023 covering Kowloon Apex Tech Advisory Limited.",
+            "Compare the total declared income (HKD 4.5M) against the sum of assessed salaries in the tax returns."
+          ],
+          "watch_for": "Missing tax assessments for any year within the claimed period; significant difference between declared salary and taxed income suggesting unreported employment or misclassification of income."
+        }
+      },
+      "graph": {
+        "nodes": 19,
+        "edges": 25,
+        "node_types": {
+          "client": 1,
+          "company": 2,
+          "person": 4,
+          "property": 1,
+          "document": 3,
+          "account": 1,
+          "transaction": 3,
+          "claim": 4
+        }
+      },
+      "alerts": [
+        {
+          "kind": "employer_registry_issue",
+          "provenance": [
+            "MOCK_COMPANY_REGISTRY:CR-3109452",
+            "DOC1_S1"
+          ],
+          "message": "Employer Kowloon Apex Tech Advisory Limited [CR-3109452]: status Dissolved (Striking Off); Company incorporated on 2024-09-01 (cannot have employed staff in 2021-2023); Struck off register on 2025-11-15 for failure to file Annual Returns"
+        },
+        {
+          "kind": "client_not_on_title",
+          "provenance": [
+            "MOCK_LAND_REGISTRY:PR-NT-3319"
+          ],
+          "message": "DEV_03_C3 concerns Flat C, 12/F, Tower 1, YOHO Town, Yuen Long, New Territories [PR-NT-3319], but the client never appears on its land-registry chain of title."
+        }
+      ],
+      "tasks": [
+        {
+          "claim_id": "DEV_03_C1",
+          "steps": [
+            {
+              "step": 1,
+              "action": "tool_calls",
+              "thought": "Step 1 of the playbook requires verifying the employer's existence and incorporation date. I will call lookup_company for 'Kowloon Apex Tech Advisory Limited' to check if it exists and if its incorporation precedes Jan 2021.",
+              "calls": [
+                {
+                  "call_id": "T1",
+                  "tool": "lookup_company",
+                  "arguments": {
+                    "company_name": "Kowloon Apex Tech Advisory Limited",
+                    "cr_number": null,
+                    "claimed_employment_start_year": 2021
+                  },
+                  "ok": true,
+                  "summary": "found=True ['MOCK_COMPANY_REGISTRY:CR-3109452'] timeline_conflict=True",
+                  "evidence_ids": [
+                    "MOCK_COMPANY_REGISTRY:CR-3109452"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 2,
+              "action": "finish",
+              "thought": "The lookup_company result shows a critical conflict: the company 'Kowloon Apex Tech Advisory Limited' was incorporated on 2024-09-01 and struck off in 2025, but the client claims employment from Jan 2021 to Dec 2023. This is impossible as the company did not exist during the claimed tenure. The evidence (registry record) directly contradicts the claim. No further checks are needed; this is a poten",
+              "status": "potential_red_flag",
+              "cited": [
+                "DOC1_KOWLOON_APEX_LETTER"
+              ],
+              "check_id": null,
+              "gate_problems": [
+                "'DOC1_KOWLOON_APEX_LETTER' was not returned by any tool in this task; look it up before citing it"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "tool_calls",
+              "thought": "The previous lookup_company call confirmed the company was incorporated in 2024, contradicting the claim of employment starting in 2021. However, I need to read the actual document (DOC1_KOWLOON_APEX_LETTER) to cite it properly as evidence in the final verdict, even though the registry record already invalidates the claim. I will call read_document for DOC1.",
+              "calls": [
+                {
+                  "call_id": "T2",
+                  "tool": "read_document",
+                  "arguments": {
+                    "evidence_id": "DOC1_KOWLOON_APEX_LETTER"
+                  },
+                  "ok": true,
+                  "summary": "DOC1_KOWLOON_APEX_LETTER: 2 spans",
+                  "evidence_ids": [
+                    "DOC1_KOWLOON_APEX_LETTER",
+                    "DOC1_S1",
+                    "DOC1_S2"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 4,
+              "action": "finish",
+              "thought": "The lookup_company result confirmed the company was incorporated on 2024-09-01 and dissolved in 2025, which directly contradicts the claim of employment from Jan 2021 to Dec 2023. The read_document call retrieved DOC1_KOWLOON_APEX_LETTER (span IDs: DOC1_S1, DOC1_S2), which asserts the employment period and salary. Since the company did not exist during the claimed tenure, this is a fundamental con",
+              "status": "potential_red_flag",
+              "cited": [
+                "DOC1_S1",
+                "DOC1_S2",
+                "DOC1_KOWLOON_APEX_LETTER"
+              ],
+              "check_id": null,
+              "gate_problems": []
+            }
+          ],
+          "stop_reason": "finished",
+          "revisions": 1,
+          "format_repairs": 0,
+          "verify_problems": [],
+          "downgraded": false,
+          "tool_calls": 2
+        },
+        {
+          "claim_id": "DEV_03_C2",
+          "steps": [
+            {
+              "step": 1,
+              "action": "tool_calls",
+              "thought": "Step 1 of the playbook requires verifying the employer's existence and incorporation date. I will call lookup_company for 'Victoria Peak Surgical Associates Limited' to confirm it exists and check if its incorporation date precedes the claimed employment start year (2024).",
+              "calls": [
+                {
+                  "call_id": "T3",
+                  "tool": "lookup_company",
+                  "arguments": {
+                    "company_name": "Victoria Peak Surgical Associates Limited",
+                    "cr_number": null,
+                    "claimed_employment_start_year": 2024
+                  },
+                  "ok": true,
+                  "summary": "found=True ['MOCK_COMPANY_REGISTRY:CR-1402883'] timeline_conflict=False",
+                  "evidence_ids": [
+                    "MOCK_COMPANY_REGISTRY:CR-1402883"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 2,
+              "action": "tool_calls",
+              "thought": "The company exists and was incorporated in 2011, which precedes the claimed employment start year of 2024. Next, I need to verify the salary amount using the provided IRD tax assessment (DOC2). I will read the document to extract the assessed income figure.",
+              "calls": [
+                {
+                  "call_id": "T4",
+                  "tool": "read_document",
+                  "arguments": {
+                    "evidence_id": "DOC2_VICTORIA_PEAK_IRD_2024_25"
+                  },
+                  "ok": true,
+                  "summary": "DOC2_VICTORIA_PEAK_IRD_2024_25: 2 spans",
+                  "evidence_ids": [
+                    "DOC2_VICTORIA_PEAK_IRD_2024_25",
+                    "DOC2_S1",
+                    "DOC2_S2"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "action": "tool_calls",
+              "thought": "The IRD tax assessment shows an assessable income of HKD 1,236,000 for the period 01/04/2024 to 31/03/2025. The claim states an annual salary of HKD 1,260,000 for 2024-01 to 2025-03. I need to compare these figures. First, I will calculate the exact difference and check consistency. The claim covers Jan-Mar (13 months? No, Jan to Mar is 3 months? Wait, '2024-01 to 2025-03' implies a period from Ja",
+              "calls": [
+                {
+                  "call_id": "T5",
+                  "tool": "read_document",
+                  "arguments": {
+                    "evidence_id": "DOC3_BANK_STMT_2025_Q1"
+                  },
+                  "ok": true,
+                  "summary": "DOC3_BANK_STMT_2025_Q1: 2 spans",
+                  "evidence_ids": [
+                    "DOC3_BANK_STMT_2025_Q1",
+                    "DOC3_S1",
+                    "DOC3_S2"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 4,
+              "action": "tool_calls",
+              "thought": "I have the IRD assessment showing HKD 1,236,000 for the period Apr 2024 to Mar 2025 (12 months). The bank statement shows monthly credits of HKD 103,000 in Jan-Mar 2025. If annualized, 103k * 12 = 1,236,000, which matches the IRD exactly. The claim states an annual salary of HKD 1,260,000. I need to compare the claimed amount (1,260,000) with the evidence value from the IRD (1,236,000). The differ",
+              "calls": [
+                {
+                  "call_id": "T6",
+                  "tool": "check_consistency",
+                  "arguments": {
+                    "check_name": "salary_amount_vs_ird",
+                    "claimed_value": 1260000.0,
+                    "evidence_value": 1236000.0
+                  },
+                  "ok": true,
+                  "summary": "diff 1.9% within_tolerance=True",
+                  "evidence_ids": [],
+                  "check_id": "CHK-1"
+                }
+              ]
+            },
+            {
+              "step": 5,
+              "action": "finish",
+              "thought": "The company 'Victoria Peak Surgical Associates Limited' exists and was incorporated in 2011, which precedes the claimed employment start year of 2024. The IRD tax assessment (DOC2) confirms an assessable income of HKD 1,236,000 for the period Apr 2024 to Mar 2025. The bank statement (DOC3) shows monthly payroll credits of HKD 103,000 in Q1 2025, which annualizes to HKD 1,236,000. The claimed amoun",
+              "status": "supported",
+              "cited": [
+                "DOC2_S1",
+                "DOC2_S2",
+                "DOC3_S1",
+                "DOC2_VICTORIA_PEAK_IRD_2024_25",
+                "DOC3_BANK_STMT_2025_Q1"
+              ],
+              "check_id": "CHK-1",
+              "gate_problems": []
+            }
+          ],
+          "stop_reason": "finished",
+          "revisions": 0,
+          "format_repairs": 0,
+          "verify_problems": [],
+          "downgraded": false,
+          "tool_calls": 4
+        },
+        {
+          "claim_id": "DEV_03_C3",
+          "steps": [
+            {
+              "step": 1,
+              "action": "tool_calls",
+              "thought": "Step 1 per playbook: verify the client was the registered owner/vendor of Flat C, YOHO Town using lookup_property.",
+              "calls": [
+                {
+                  "call_id": "T7",
+                  "tool": "lookup_property",
+                  "arguments": {
+                    "property_id": "MOCK_YOHO_TOWN_FLAT_C",
+                    "address_query": "Flat C, 12/F, Tower 1, YOHO Town, Yuen Long",
+                    "expected_owner_or_vendor": "MA_C_Y"
+                  },
+                  "ok": true,
+                  "summary": "found=True ['MOCK_LAND_REGISTRY:PR-HK-8801', 'MOCK_LAND_REGISTRY:PR-KLN-4412', 'MOCK_LAND_REGISTRY:PR-HK-9204', 'MOCK_LAND_REGISTRY:PR-NT-3319'] owner_verified=[False, False, False, False]",
+                  "evidence_ids": [
+                    "MOCK_LAND_REGISTRY:PR-HK-8801",
+                    "MOCK_LAND_REGISTRY:PR-KLN-4412",
+                    "MOCK_LAND_REGISTRY:PR-HK-9204",
+                    "MOCK_LAND_REGISTRY:PR-NT-3319"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 2,
+              "action": "tool_calls",
+              "thought": "The lookup_property result did not return the specific record for 'Flat C, YOHO Town'. The returned records are for different properties (Pok Fu Lam, Whampoa Garden, Taikoo Shing). I need to search the documents for the Sale and Purchase Agreement or Land Registry report specifically mentioning 'YOHO Town' or 'Flat C' to find the correct evidence ID.",
+              "calls": [
+                {
+                  "call_id": "T8",
+                  "tool": "search_documents",
+                  "arguments": {
+                    "query": "YOHO Town Flat C sale price 5900000",
+                    "k": 4
+                  },
+                  "ok": true,
+                  "summary": "1 passages: DOC3_S2",
+                  "evidence_ids": [
+                    "DOC3_S2",
+                    "DOC3_BANK_STMT_2025_Q1"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "action": "tool_calls",
+              "thought": "The search_documents result indicates that the Bank of China statement (DOC3) contains no property sale proceeds for Q1 2025, which contradicts the claim of HKD 5.9M credited in February 2025. I need to read the full bank statement (DOC3) to confirm this and check for any other transactions. I also need to verify if there is a Sale and Purchase Agreement or Land Registry record for 'Flat C, YOHO T",
+              "calls": [
+                {
+                  "call_id": "T9",
+                  "tool": "read_document",
+                  "arguments": {
+                    "evidence_id": "DOC3_BANK_STMT_2025_Q1"
+                  },
+                  "ok": true,
+                  "summary": "DOC3_BANK_STMT_2025_Q1: 2 spans",
+                  "evidence_ids": [
+                    "DOC3_BANK_STMT_2025_Q1",
+                    "DOC3_S1",
+                    "DOC3_S2"
+                  ],
+                  "check_id": null
+                },
+                {
+                  "call_id": "T10",
+                  "tool": "search_documents",
+                  "arguments": {
+                    "query": "YOHO Town Flat C Sale and Purchase Agreement",
+                    "k": 4
+                  },
+                  "ok": true,
+                  "summary": "1 passages: DOC3_S2",
+                  "evidence_ids": [
+                    "DOC3_S2",
+                    "DOC3_BANK_STMT_2025_Q1"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 4,
+              "action": "finish",
+              "thought": "The bank statement (DOC3) explicitly states 'No property sale proceeds or solicitor CHATS transfers recorded in Q1 2025', which directly contradicts the claim of HKD 5.9M credited in February 2025. Additionally, the Land Registry lookup did not find a record for 'Flat C, YOHO Town' with MA_C_Y as owner/vendor; it returned records for other properties owned by different clients. The absence of the ",
+              "status": "potential_red_flag",
+              "cited": [
+                "DOC3_S2",
+                "DOC3_BANK_STMT_2025_Q1"
+              ],
+              "check_id": null,
+              "gate_problems": []
+            }
+          ],
+          "stop_reason": "finished",
+          "revisions": 0,
+          "format_repairs": 0,
+          "verify_problems": [],
+          "downgraded": false,
+          "tool_calls": 4
+        },
+        {
+          "claim_id": "DEV_03_C4",
+          "steps": [
+            {
+              "step": 1,
+              "action": "tool_calls",
+              "thought": "Step 1 per playbook: verify the employer 'Kowloon Apex Tech Advisory Limited' exists in the Companies Registry and check its incorporation date against the claimed employment start year (2021).",
+              "calls": [
+                {
+                  "call_id": "T11",
+                  "tool": "lookup_company",
+                  "arguments": {
+                    "company_name": "Kowloon Apex Tech Advisory Limited",
+                    "cr_number": "",
+                    "claimed_employment_start_year": 2021
+                  },
+                  "ok": true,
+                  "summary": "found=True ['MOCK_COMPANY_REGISTRY:CR-3109452'] timeline_conflict=True",
+                  "evidence_ids": [
+                    "MOCK_COMPANY_REGISTRY:CR-3109452"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 2,
+              "action": "finish",
+              "thought": "The lookup_company result shows a critical conflict: the company 'Kowloon Apex Tech Advisory Limited' was incorporated on 2024-09-01 and struck off in 2025, but the client claims employment from 2021 to 2023. This is impossible as the company did not exist during the claimed period. The timeline_conflict flag confirms this. Therefore, the claim cannot be supported.",
+              "status": "potential_red_flag",
+              "cited": [
+                "DOC1_KOWLOON_APEX_LETTER"
+              ],
+              "check_id": null,
+              "gate_problems": [
+                "'DOC1_KOWLOON_APEX_LETTER' was not returned by any tool in this task; look it up before citing it"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "tool_calls",
+              "thought": "The previous lookup_company call revealed a critical timeline conflict: the company was incorporated in 2024 but claimed employment started in 2021. To fully assess the claim and gather all available evidence (including the letter mentioned in the documents list), I need to read the employment reference letter (DOC1_KOWLOON_APEX_LETTER) to see if it contains any corroborating details or if it is a",
+              "calls": [
+                {
+                  "call_id": "T12",
+                  "tool": "read_document",
+                  "arguments": {
+                    "evidence_id": "DOC1_KOWLOON_APEX_LETTER"
+                  },
+                  "ok": true,
+                  "summary": "DOC1_KOWLOON_APEX_LETTER: 2 spans",
+                  "evidence_ids": [
+                    "DOC1_KOWLOON_APEX_LETTER",
+                    "DOC1_S1",
+                    "DOC1_S2"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 4,
+              "action": "finish",
+              "thought": "The lookup_company result confirmed a critical timeline conflict: the company 'Kowloon Apex Tech Advisory Limited' was incorporated on 2024-09-01 and struck off in 2025, but the claim asserts employment from 2021 to 2023. The read_document of DOC1_KOWLOON_APEX_LETTER confirms the letter claims employment start date of 2021-01-01, which is impossible given the incorporation date. This constitutes a",
+              "status": "potential_red_flag",
+              "cited": [
+                "DOC1_S1",
+                "DOC1_S2",
+                "DOC1_KOWLOON_APEX_LETTER"
+              ],
+              "check_id": null,
+              "gate_problems": []
+            }
+          ],
+          "stop_reason": "finished",
+          "revisions": 1,
+          "format_repairs": 0,
+          "verify_problems": [],
+          "downgraded": false,
+          "tool_calls": 2
+        }
+      ],
+      "llm_calls": [
+        {
+          "purpose": "plan",
+          "claim_id": null,
+          "tokens": 1605,
+          "latency_s": 132.591
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_03_C1",
+          "tokens": 2008,
+          "latency_s": 56.753
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_03_C1",
+          "tokens": 2562,
+          "latency_s": 60.348
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_03_C1",
+          "tokens": 2780,
+          "latency_s": 44.153
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_03_C1",
+          "tokens": 3424,
+          "latency_s": 69.665
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_03_C2",
+          "tokens": 1982,
+          "latency_s": 55.65
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_03_C2",
+          "tokens": 2297,
+          "latency_s": 35.09
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_03_C2",
+          "tokens": 3359,
+          "latency_s": 135.573
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_03_C2",
+          "tokens": 4174,
+          "latency_s": 112.467
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_03_C2",
+          "tokens": 4758,
+          "latency_s": 90.332
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_03_C3",
+          "tokens": 1822,
+          "latency_s": 45.416
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_03_C3",
+          "tokens": 2741,
+          "latency_s": 47.5
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_03_C3",
+          "tokens": 3135,
+          "latency_s": 55.254
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_03_C3",
+          "tokens": 3931,
+          "latency_s": 83.081
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_03_C4",
+          "tokens": 1917,
+          "latency_s": 46.67
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_03_C4",
+          "tokens": 2523,
+          "latency_s": 60.526
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_03_C4",
+          "tokens": 2701,
+          "latency_s": 39.273
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_03_C4",
+          "tokens": 3381,
+          "latency_s": 70.563
+        }
+      ],
+      "rag_passages": 11
+    },
+    "system_prompt": "You are a source-of-wealth (SoW) verification agent for Hong Kong bank client onboarding.\nYou verify ONE claim at a time: call tools to gather evidence, read what they return, then give a verdict.\nYou never approve or reject a client; a compliance officer decides.\n\nVERDICTS\n- supported: a cited document span or registry record confirms the claim, and any amount agrees within +/-5% (via check_consistency).\n- unresolved: the evidence needed is missing or insufficient. Name the exact missing document(s) in missing_evidence_explanation.\n- potential_red_flag: evidence or a registry record CONFLICTS with the claim, e.g. an amount differs by more than 5%,\n  the company did not exist at that time, the client is not on the land-registry title, or funds come from an unexplained third party.\n\nRULES\n1. Cite only span ids, document evidence ids and registry ids (MOCK_...) that a tool returned in THIS task.\n2. Numbers come from tools, not from you. If the claim states an amount and the evidence shows a related figure\n   (even zero / nothing received), call check_consistency(claimed_value=<claim amount>, evidence_value=<figure in the evidence>)\n   and put its check id in \"check_id\". A claim with an amount can only be supported with a passing check.\n3. Prefer independent sources: IRD tax assessment and bank records over payslips; registries over letters written by the employer.\n4. If the claim itself asks whether corroborating documents exist, and they are not in the packet, it is unresolved.\n5. At most 3 tool calls per step. Do not repeat a call you already made.\n\nTOOLS\n- search_documents: RAG search over the client's documents. Returns ranked citable passages (span ids). Args: query (str: words to look for, e.g. 'net sale proceeds Whampoa' or an amount), k (int: results, default 4). Required: query.\n- read_document: Full text, spans and extracted fields of one client document. Args: evidence_id (str: a document evidence id from the document index). Required: evidence_id.\n- graph_lookup: Knowledge graph: an entity (client id, company name/CR no., property name/PR no., account) with all its relations and where each relation comes from. Args: entity (str). Required: entity.\n- graph_path: Knowledge graph: shortest chain of registry/transaction relations linking two entities. 'found: false' means no registry or money link exists. Args: source (str), target (str), include_mentions (bool: also walk document mentions, default false). Required: source, target.\n- trace_funds: Knowledge graph: the client's bank accounts with balances and dated credits/debits, what each credit is linked to, and unexplained credits. Args: no arguments.\n- lookup_company: Companies Registry record and employment-date compatibility check. Args: company_name (str), cr_number (str), claimed_employment_start_year (int).\n- lookup_property: Land Registry record and check that the client is or was the registered owner. Args: property_id (str), address_query (str), expected_owner_or_vendor (str: the client id).\n- calc_wealth_timeline: Deterministic calculator: post-tax savings over tenure, net sale proceeds, purchase equity and funding gap. Pass only the figures you have. Args: annual_gross_salary_hkd (float), annual_tax_payable_hkd (float), tenure_years (float), assumed_savings_rate (float), claimed_accumulated_savings_hkd (float), documented_bank_savings_hkd (float), property_sale_gross_hkd (float), redeemed_mortgage_hkd (float), property_purchase_price_hkd (float), new_mortgage_principal_hkd (float).\n- check_consistency: Compare the claimed number with the number the evidence shows (+/-5%). Returns a check id (CHK-n) to quote in your verdict. Args: check_name (str), claimed_value (float), evidence_value (float). Required: check_name, claimed_value, evidence_value.\n- search_policy: RAG search over the HKMA AML / source-of-wealth policy excerpts. Args: query (str). Required: query.\n- read_playbook: Load the verification playbook (skill) for a claim type. Args: source_type (str: employment | property_sale | property_purchase). Required: source_type.\n\nOUTPUT: exactly one JSON object and nothing else. Either\n{\"action\":\"tool_calls\",\"thought\":\"<why these calls>\",\"calls\":[{\"tool\":\"<name>\",\"arguments\":{...}}]}\nor\n{\"action\":\"finish\",\"thought\":\"<reasoning>\",\"status\":\"supported|unresolved|potential_red_flag\",\"cited_span_ids\":[\"...\"],\"cited_evidence_ids\":[\"...\"],\"check_id\":\"CHK-n or null\",\"missing_evidence_explanation\":\"<text or null>\",\"rationale\":\"<2-3 sentences for the compliance officer>\"}"
+  }
+}

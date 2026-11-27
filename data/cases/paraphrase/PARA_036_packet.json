@@ -1,0 +1,205 @@
+{
+  "case_id": "PARA_036",
+  "split": "eval",
+  "scenario_tag": "generated_paraphrase_twin",
+  "client_id": "CLIENT_TEST_036",
+  "client_name_masked": "LAM_K_B",
+  "declaration_narrative": "My employer paid me a bonus of 730,000 Hong Kong dollars in Feb 2025. My purchase of Flat B, 3/F, Tower 1, Emerald Hill Court, Kowloon Tong (August 2025, price HKD 33,090,000) was financed by a HK$17,350,000 home loan from The Hongkong and Shanghai Banking Corporation Limited plus 15,740,000 Hong Kong dollars of my own money from my salary savings and the sale proceeds. In November 2024 I completed the sale of my flat (Flat D, 18/F, Tower 2, Lakeside Residence, Tai Wai) for HK$11,510,000. My employer is Summit Logistics Limited; I joined in May 2016 and work there as Software Architect. For 2024/25 my income came to HK$2.928 million.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Bank of China Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "BANK OF CHINA (HONG KONG) LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: LAM_K_B | Account No.: [MASKED_ACCT_036]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,680,000.00\n20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Lakeside Residence): +HKD 6,430,000.00\n11/02/2025 Bonus Payment — Summit Logistics Limited: +HKD 730,000.00\n28/03/2025 Payroll Credit — Summit Logistics Limited: +HKD 212,060.00\n28/07/2025 Payroll Credit — Summit Logistics Limited: +HKD 212,060.00\n02/08/2025 Cashier's Order Deposit (Ref: CO-80621): +HKD 8,200,000.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Emerald Hill Court Equity): -HKD 15,740,000.00\n30/09/2025 Closing Balance: HKD 592,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 114,
+          "end_char": 187,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,680,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 188,
+          "end_char": 287,
+          "text": "20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Lakeside Residence): +HKD 6,430,000.00",
+          "section_label": "Sale Proceeds Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 288,
+          "end_char": 356,
+          "text": "11/02/2025 Bonus Payment — Summit Logistics Limited: +HKD 730,000.00",
+          "section_label": "Bonus Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 357,
+          "end_char": 426,
+          "text": "28/03/2025 Payroll Credit — Summit Logistics Limited: +HKD 212,060.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 427,
+          "end_char": 496,
+          "text": "28/07/2025 Payroll Credit — Summit Logistics Limited: +HKD 212,060.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S6",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 497,
+          "end_char": 566,
+          "text": "02/08/2025 Cashier's Order Deposit (Ref: CO-80621): +HKD 8,200,000.00",
+          "section_label": "Deposit"
+        },
+        {
+          "span_id": "DOC1_S7",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 567,
+          "end_char": 669,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Emerald Hill Court Equity): -HKD 15,740,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S8",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 670,
+          "end_char": 712,
+          "text": "30/09/2025 Closing Balance: HKD 592,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 1680000.0,
+        "sale_proceeds_credit_hkd": 6430000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: LAM_K_B (HKID: [MASKED_ID])\nPrincipal Employer: Summit Logistics Limited (CR-5893887)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nTotal Assessable Income (as reported by employer on IR56B): HKD 1,624,000.00\nSalaries Tax Payable: HKD 383,300.00",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 150,
+          "end_char": 254,
+          "text": "Principal Employer: Summit Logistics Limited (CR-5893887)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 255,
+          "end_char": 368,
+          "text": "Total Assessable Income (as reported by employer on IR56B): HKD 1,624,000.00\nSalaries Tax Payable: HKD 383,300.00",
+          "section_label": "Assessable Income"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Summit Logistics Limited",
+        "cr_number": "CR-5893887",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 1624000.0,
+        "tax_payable_hkd": 383300.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Summit Logistics Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "SUMMIT LOGISTICS LIMITED (CR-5893887)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: LAM_K_B | Position: Software Architect\nBasic Monthly Salary: HKD 244,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,928,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 121,
+          "end_char": 223,
+          "text": "Basic Monthly Salary: HKD 244,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,928,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Summit Logistics Limited",
+        "monthly_gross_hkd": 244000.0,
+        "ytd_gross_hkd": 2928000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Solicitor Completion Statement — Sale of Lakeside Residence",
+      "issue_date": "2024-11-15",
+      "raw_text": "COMPLETION STATEMENT (SALE)\nVendor: LAM_K_B\nPurchaser: Ho Chi Keung\nProperty: Flat D, 18/F, Tower 2, Lakeside Residence, Tai Wai (PR-NT-3712)\nConsideration: HKD 11,510,000.00\nMortgage Redemption (The Hongkong and Shanghai Banking Corporation Limited): -HKD 5,080,000.00\nNet Sale Proceeds to Vendor: HKD 6,430,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 68,
+          "end_char": 174,
+          "text": "Property: Flat D, 18/F, Tower 2, Lakeside Residence, Tai Wai (PR-NT-3712)\nConsideration: HKD 11,510,000.00",
+          "section_label": "Sale Price"
+        },
+        {
+          "span_id": "DOC4_S2",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 175,
+          "end_char": 315,
+          "text": "Mortgage Redemption (The Hongkong and Shanghai Banking Corporation Limited): -HKD 5,080,000.00\nNet Sale Proceeds to Vendor: HKD 6,430,000.00",
+          "section_label": "Net Proceeds"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-NT-3712",
+        "gross_sale_price_hkd": 11510000.0,
+        "redeemed_mortgage_hkd": 5080000.0,
+        "net_proceeds_hkd": 6430000.0
+      }
+    },
+    {
+      "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Emerald Hill Court",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: LAM_K_B\nProperty: Flat B, 3/F, Tower 1, Emerald Hill Court, Kowloon Tong (PR-KLN-2092)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 33,090,000.00\nFirst Legal Charge (The Hongkong and Shanghai Banking Corporation Limited): HKD 17,350,000.00\nPurchaser Equity Paid at Completion: HKD 15,740,000.00",
+      "spans": [
+        {
+          "span_id": "DOC5_S1",
+          "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+          "start_char": 44,
+          "end_char": 204,
+          "text": "Property: Flat B, 3/F, Tower 1, Emerald Hill Court, Kowloon Tong (PR-KLN-2092)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 33,090,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC5_S2",
+          "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+          "start_char": 205,
+          "end_char": 353,
+          "text": "First Legal Charge (The Hongkong and Shanghai Banking Corporation Limited): HKD 17,350,000.00\nPurchaser Equity Paid at Completion: HKD 15,740,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-KLN-2092",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 33090000.0,
+        "mortgage_principal_hkd": 17350000.0,
+        "equity_paid_hkd": 15740000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

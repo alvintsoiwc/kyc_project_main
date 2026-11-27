@@ -1,0 +1,131 @@
+{
+  "case_id": "CF_006",
+  "split": "counterfactual",
+  "scenario_tag": "generated_counterfactual_twin",
+  "client_id": "CLIENT_TEST_006",
+  "client_name_masked": "LEUNG_J_G",
+  "declaration_narrative": "From August 2017 to December 2021 I worked as Regional Manager at Golden Retail Holdings Limited, earning HKD 3,444,000.00 a year. In May 2024 I sold my flat at Flat B, 25/F, Tower 2, Phoenix Court, Quarry Bay for HKD 8,670,000.00. In August 2025 I bought Flat A, 44/F, Tower 5, Grand Pacific Heights, Tsim Sha Tsui for HKD 2,040,000.00 with a HKD 1,300,000.00 mortgage from The Hongkong and Shanghai Banking Corporation Limited; the HKD 740,000.00 down payment came from my salary savings.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Bank of China Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "BANK OF CHINA (HONG KONG) LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: LEUNG_J_G | Account No.: [MASKED_ACCT_006]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 750,000.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Grand Pacific Heights Equity): -HKD 740,000.00\nNote: No property sale proceeds or solicitor transfers recorded in the period.\n30/09/2025 Closing Balance: HKD 122,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 116,
+          "end_char": 187,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 750,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 188,
+          "end_char": 290,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Grand Pacific Heights Equity): -HKD 740,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 291,
+          "end_char": 369,
+          "text": "Note: No property sale proceeds or solicitor transfers recorded in the period.",
+          "section_label": "Statement Note"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 370,
+          "end_char": 412,
+          "text": "30/09/2025 Closing Balance: HKD 122,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 750000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_EMPLOYMENT_CONTRACT",
+      "doc_type": "employment_contract",
+      "title": "Employment Reference Letter — Golden Retail Holdings Limited",
+      "issue_date": "2022-01-15",
+      "raw_text": "GOLDEN RETAIL HOLDINGS LIMITED (CR-6093090)\nDate: 15 January 2022\nTO WHOM IT MAY CONCERN\nThis is to certify that LEUNG_J_G was employed as Regional Manager from 1 August 2017 to 31 December 2021 at an annual remuneration of HKD 3,444,000.00.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_EMPLOYMENT_CONTRACT",
+          "start_char": 89,
+          "end_char": 241,
+          "text": "This is to certify that LEUNG_J_G was employed as Regional Manager from 1 August 2017 to 31 December 2021 at an annual remuneration of HKD 3,444,000.00.",
+          "section_label": "Employment Assertion"
+        }
+      ],
+      "structured_fields": {
+        "company_name": "Golden Retail Holdings Limited",
+        "cr_number": "CR-6093090",
+        "claimed_start_date": "2017-08-01",
+        "claimed_annual_salary_hkd": 3444000.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PROVISIONAL_ASP",
+      "doc_type": "provisional_asp",
+      "title": "Provisional Agreement for Sale and Purchase — Phoenix Court",
+      "issue_date": "2024-05-01",
+      "raw_text": "PROVISIONAL AGREEMENT FOR SALE AND PURCHASE\nVendor: LEUNG_J_G\nPurchaser: Kwok Lai Fong\nProperty: Flat B, 25/F, Tower 2, Phoenix Court, Quarry Bay (PR-HK-1559)\nPrice: HKD 8,670,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PROVISIONAL_ASP",
+          "start_char": 87,
+          "end_char": 182,
+          "text": "Property: Flat B, 25/F, Tower 2, Phoenix Court, Quarry Bay (PR-HK-1559)\nPrice: HKD 8,670,000.00",
+          "section_label": "Agreed Price"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-HK-1559",
+        "gross_sale_price_hkd": 8670000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Grand Pacific Heights",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: LEUNG_J_G\nProperty: Flat A, 44/F, Tower 5, Grand Pacific Heights, Tsim Sha Tsui (PR-KLN-1888)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 2,040,000.00\nFirst Legal Charge (The Hongkong and Shanghai Banking Corporation Limited): HKD 1,300,000.00\nPurchaser Equity Paid at Completion: HKD 740,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 46,
+          "end_char": 210,
+          "text": "Property: Flat A, 44/F, Tower 5, Grand Pacific Heights, Tsim Sha Tsui (PR-KLN-1888)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 2,040,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC4_S2",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 211,
+          "end_char": 355,
+          "text": "First Legal Charge (The Hongkong and Shanghai Banking Corporation Limited): HKD 1,300,000.00\nPurchaser Equity Paid at Completion: HKD 740,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-KLN-1888",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 2040000.0,
+        "mortgage_principal_hkd": 1300000.0,
+        "equity_paid_hkd": 740000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

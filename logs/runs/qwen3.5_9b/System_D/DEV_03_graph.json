@@ -1,0 +1,461 @@
+{
+ "nodes": [
+  {
+   "id": "CLIENT_HK_003",
+   "type": "client",
+   "label": "MA_C_Y",
+   "props": {
+    "client_id": "CLIENT_HK_003"
+   }
+  },
+  {
+   "id": "CR-3109452",
+   "type": "company",
+   "label": "Kowloon Apex Tech Advisory Limited",
+   "props": {
+    "name_zh": "九龍頂峰科技顧問有限公司",
+    "incorporation_date": "2024-09-01",
+    "status": "Dissolved (Striking Off)",
+    "dissolution_date": "2025-11-15",
+    "business": "IT Consultancy",
+    "filing_anomalies": [
+     "Company incorporated on 2024-09-01 (cannot have employed staff in 2021-2023)",
+     "Struck off register on 2025-11-15 for failure to file Annual Returns"
+    ],
+    "in_registry": true
+   }
+  },
+  {
+   "id": "PERSON:Ho Kin Wah",
+   "type": "person",
+   "label": "Ho Kin Wah",
+   "props": {}
+  },
+  {
+   "id": "CR-1402883",
+   "type": "company",
+   "label": "Victoria Peak Surgical Associates Limited",
+   "props": {
+    "name_zh": "太平山外科醫務有限公司",
+    "incorporation_date": "2011-11-04",
+    "status": "Live",
+    "dissolution_date": null,
+    "business": "Specialist Medical Practice",
+    "filing_anomalies": [],
+    "in_registry": true
+   }
+  },
+  {
+   "id": "PERSON:Dr. Leung Wing Hang",
+   "type": "person",
+   "label": "Dr. Leung Wing Hang",
+   "props": {}
+  },
+  {
+   "id": "PERSON:Dr. Emily Chow",
+   "type": "person",
+   "label": "Dr. Emily Chow",
+   "props": {}
+  },
+  {
+   "id": "PR-NT-3319",
+   "type": "property",
+   "label": "Flat C, 12/F, Tower 1, YOHO Town, Yuen Long, New Territories",
+   "props": {
+    "lot": "DD 118 Lot 492",
+    "acquisition_date": "2020-11-12",
+    "acquisition_price_hkd": 6200000.0,
+    "sale_date": "2025-02-28",
+    "sale_price_hkd": 5900000.0,
+    "encumbrances": [
+     "Note: CLIENT_HK_003 has never appeared on the chain of title for PR-NT-3319"
+    ],
+    "in_registry": true
+   }
+  },
+  {
+   "id": "PERSON:Lam Siu Fung",
+   "type": "person",
+   "label": "Lam Siu Fung",
+   "props": {
+    "note": "Third Party - Unrelated"
+   }
+  },
+  {
+   "id": "DOC1_KOWLOON_APEX_LETTER",
+   "type": "document",
+   "label": "Employment Reference Letter — Kowloon Apex Tech Advisory Limited",
+   "props": {
+    "doc_type": "employment_contract",
+    "issue_date": "2024-01-05"
+   }
+  },
+  {
+   "id": "DOC2_VICTORIA_PEAK_IRD_2024_25",
+   "type": "document",
+   "label": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+   "props": {
+    "doc_type": "tax_assessment",
+    "issue_date": "2025-08-02"
+   }
+  },
+  {
+   "id": "DOC3_BANK_STMT_2025_Q1",
+   "type": "document",
+   "label": "Bank of China (HK) Personal Integrated Account Statement (January - March 2025)",
+   "props": {
+    "doc_type": "bank_statement",
+    "issue_date": "2025-03-31"
+   }
+  },
+  {
+   "id": "ACCOUNT:[MASKED_ACCT_303]",
+   "type": "account",
+   "label": "BANK OF CHINA (HONG KONG) LIMITED [MASKED_ACCT_303]",
+   "props": {
+    "bank": "BANK OF CHINA (HONG KONG) LIMITED",
+    "notes": [
+     {
+      "text": "Note: No property sale proceeds or solicitor CHATS transfers recorded in Q1 2025.",
+      "span": "DOC3_S2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "TXN:DOC3_BANK_STMT_2025_Q1:1",
+   "type": "transaction",
+   "label": "2025-01-31 +HKD 103,000",
+   "props": {
+    "date": "2025-01-31",
+    "direction": "credit",
+    "amount_hkd": 103000.0,
+    "description": "Payroll Credit — Victoria Peak Surgical Associates Ltd"
+   }
+  },
+  {
+   "id": "TXN:DOC3_BANK_STMT_2025_Q1:2",
+   "type": "transaction",
+   "label": "2025-02-28 +HKD 103,000",
+   "props": {
+    "date": "2025-02-28",
+    "direction": "credit",
+    "amount_hkd": 103000.0,
+    "description": "Payroll Credit — Victoria Peak Surgical Associates Ltd"
+   }
+  },
+  {
+   "id": "TXN:DOC3_BANK_STMT_2025_Q1:3",
+   "type": "transaction",
+   "label": "2025-03-31 +HKD 103,000",
+   "props": {
+    "date": "2025-03-31",
+    "direction": "credit",
+    "amount_hkd": 103000.0,
+    "description": "Payroll Credit — Victoria Peak Surgical Associates Ltd"
+   }
+  },
+  {
+   "id": "CLAIM:DEV_03_C1",
+   "type": "claim",
+   "label": "DEV_03_C1",
+   "props": {
+    "text": "Employed as Chief Technology Consultant at Kowloon Apex Tech Advisory Limited from Jan 2021 to Dec 2023 earning HKD 1,500,000/year (HKD 4,500,000 total)",
+    "source_type": "employment",
+    "amount_hkd": 4500000.0,
+    "period": "2021-01 to 2023-12"
+   }
+  },
+  {
+   "id": "CLAIM:DEV_03_C2",
+   "type": "claim",
+   "label": "DEV_03_C2",
+   "props": {
+    "text": "Employed as Practice Manager at Victoria Peak Surgical Associates Limited with annual salary of HKD 1,260,000",
+    "source_type": "employment",
+    "amount_hkd": 1260000.0,
+    "period": "2024-01 to 2025-03"
+   }
+  },
+  {
+   "id": "CLAIM:DEV_03_C3",
+   "type": "claim",
+   "label": "DEV_03_C3",
+   "props": {
+    "text": "Sale of Flat C, 12/F, Tower 1, YOHO Town, Yuen Long in February 2025 for HKD 5,900,000 with full proceeds credited to personal account",
+    "source_type": "property_sale",
+    "amount_hkd": 5900000.0,
+    "period": "2025-02-28"
+   }
+  },
+  {
+   "id": "CLAIM:DEV_03_C4",
+   "type": "claim",
+   "label": "DEV_03_C4",
+   "props": {
+    "text": "IRD tax assessments or bank payroll records corroborating HKD 1,500,000 annual remuneration from Kowloon Apex Tech Advisory Limited",
+    "source_type": "employment",
+    "amount_hkd": 1500000.0,
+    "period": "2021-01 to 2023-12"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "src": "PERSON:Ho Kin Wah",
+   "rel": "DIRECTOR_OF",
+   "dst": "CR-3109452",
+   "provenance": [
+    "MOCK_COMPANY_REGISTRY:CR-3109452"
+   ],
+   "props": {}
+  },
+  {
+   "src": "PERSON:Dr. Leung Wing Hang",
+   "rel": "DIRECTOR_OF",
+   "dst": "CR-1402883",
+   "provenance": [
+    "MOCK_COMPANY_REGISTRY:CR-1402883"
+   ],
+   "props": {}
+  },
+  {
+   "src": "PERSON:Dr. Emily Chow",
+   "rel": "DIRECTOR_OF",
+   "dst": "CR-1402883",
+   "provenance": [
+    "MOCK_COMPANY_REGISTRY:CR-1402883"
+   ],
+   "props": {}
+  },
+  {
+   "src": "PERSON:Lam Siu Fung",
+   "rel": "OWNER_OF",
+   "dst": "PR-NT-3319",
+   "provenance": [
+    "MOCK_LAND_REGISTRY:PR-NT-3319"
+   ],
+   "props": {
+    "since": "2020-11-12"
+   }
+  },
+  {
+   "src": "DOC1_KOWLOON_APEX_LETTER",
+   "rel": "MENTIONS",
+   "dst": "CR-3109452",
+   "provenance": [
+    "DOC1_S1"
+   ],
+   "props": {}
+  },
+  {
+   "src": "DOC1_KOWLOON_APEX_LETTER",
+   "rel": "MENTIONS",
+   "dst": "CLIENT_HK_003",
+   "provenance": [
+    "DOC1_S2"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLIENT_HK_003",
+   "rel": "EMPLOYED_BY",
+   "dst": "CR-3109452",
+   "provenance": [
+    "DOC1_S1"
+   ],
+   "props": {
+    "evidence_type": "employment_contract",
+    "document": "DOC1_KOWLOON_APEX_LETTER",
+    "amounts_hkd": [
+     1500000.0,
+     4500000.0
+    ]
+   }
+  },
+  {
+   "src": "DOC2_VICTORIA_PEAK_IRD_2024_25",
+   "rel": "MENTIONS",
+   "dst": "CR-1402883",
+   "provenance": [
+    "DOC2_S1"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLIENT_HK_003",
+   "rel": "EMPLOYED_BY",
+   "dst": "CR-1402883",
+   "provenance": [
+    "DOC2_S1"
+   ],
+   "props": {
+    "evidence_type": "tax_assessment",
+    "document": "DOC2_VICTORIA_PEAK_IRD_2024_25",
+    "amounts_hkd": [
+     24000.0,
+     1236000.0
+    ]
+   }
+  },
+  {
+   "src": "DOC3_BANK_STMT_2025_Q1",
+   "rel": "MENTIONS",
+   "dst": "CR-1402883",
+   "provenance": [
+    "DOC3_S1"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLIENT_HK_003",
+   "rel": "HOLDS",
+   "dst": "ACCOUNT:[MASKED_ACCT_303]",
+   "provenance": [
+    "DOC3_BANK_STMT_2025_Q1"
+   ],
+   "props": {}
+  },
+  {
+   "src": "ACCOUNT:[MASKED_ACCT_303]",
+   "rel": "CREDITED",
+   "dst": "TXN:DOC3_BANK_STMT_2025_Q1:1",
+   "provenance": [
+    "DOC3_S1"
+   ],
+   "props": {}
+  },
+  {
+   "src": "TXN:DOC3_BANK_STMT_2025_Q1:1",
+   "rel": "RELATES_TO",
+   "dst": "CR-1402883",
+   "provenance": [
+    "DOC3_S1"
+   ],
+   "props": {}
+  },
+  {
+   "src": "ACCOUNT:[MASKED_ACCT_303]",
+   "rel": "CREDITED",
+   "dst": "TXN:DOC3_BANK_STMT_2025_Q1:2",
+   "provenance": [
+    "DOC3_S1"
+   ],
+   "props": {}
+  },
+  {
+   "src": "TXN:DOC3_BANK_STMT_2025_Q1:2",
+   "rel": "RELATES_TO",
+   "dst": "CR-1402883",
+   "provenance": [
+    "DOC3_S1"
+   ],
+   "props": {}
+  },
+  {
+   "src": "ACCOUNT:[MASKED_ACCT_303]",
+   "rel": "CREDITED",
+   "dst": "TXN:DOC3_BANK_STMT_2025_Q1:3",
+   "provenance": [
+    "DOC3_S1"
+   ],
+   "props": {}
+  },
+  {
+   "src": "TXN:DOC3_BANK_STMT_2025_Q1:3",
+   "rel": "RELATES_TO",
+   "dst": "CR-1402883",
+   "provenance": [
+    "DOC3_S1"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLAIM:DEV_03_C1",
+   "rel": "ASSERTS_ABOUT",
+   "dst": "CLIENT_HK_003",
+   "provenance": [
+    "DEV_03_C1"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLAIM:DEV_03_C1",
+   "rel": "ASSERTS_ABOUT",
+   "dst": "CR-3109452",
+   "provenance": [
+    "DEV_03_C1"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLAIM:DEV_03_C2",
+   "rel": "ASSERTS_ABOUT",
+   "dst": "CLIENT_HK_003",
+   "provenance": [
+    "DEV_03_C2"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLAIM:DEV_03_C2",
+   "rel": "ASSERTS_ABOUT",
+   "dst": "CR-1402883",
+   "provenance": [
+    "DEV_03_C2"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLAIM:DEV_03_C3",
+   "rel": "ASSERTS_ABOUT",
+   "dst": "PR-NT-3319",
+   "provenance": [
+    "DEV_03_C3"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLAIM:DEV_03_C3",
+   "rel": "ASSERTS_ABOUT",
+   "dst": "CLIENT_HK_003",
+   "provenance": [
+    "DEV_03_C3"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLAIM:DEV_03_C4",
+   "rel": "ASSERTS_ABOUT",
+   "dst": "CLIENT_HK_003",
+   "provenance": [
+    "DEV_03_C4"
+   ],
+   "props": {}
+  },
+  {
+   "src": "CLAIM:DEV_03_C4",
+   "rel": "ASSERTS_ABOUT",
+   "dst": "CR-3109452",
+   "provenance": [
+    "DEV_03_C4"
+   ],
+   "props": {}
+  }
+ ],
+ "stats": {
+  "nodes": 19,
+  "edges": 25,
+  "node_types": {
+   "client": 1,
+   "company": 2,
+   "person": 4,
+   "property": 1,
+   "document": 3,
+   "account": 1,
+   "transaction": 3,
+   "claim": 4
+  }
+ },
+ "client_id": "CLIENT_HK_003"
+}

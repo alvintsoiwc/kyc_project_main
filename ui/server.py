@@ -1,0 +1,633 @@
+"""Local web UI for the SoW Verification Agent.
+
+Standard library only (http.server). Binds to 127.0.0.1: it can start live LLM
+runs and hold an API key in memory, so it is a local tool, not a network service.
+
+    python ui/server.py [--port 8766] [--no-browser]
+
+JSON API
+  GET  /api/status                 model connection status
+  GET  /api/cases                  case summaries
+  GET  /api/cases/<id>             packet + gold answer key
+  GET  /api/registries             company / land registries + policy corpus
+  GET  /api/saved                  saved run traces under logs/runs
+  GET  /api/saved/<model>          one saved model's traces, scored against gold
+  POST /api/runs                   start a run {cases, systems, mode, model}
+  GET  /api/runs                   jobs this session
+  GET  /api/runs/<id>?since=N      job status, log lines after N, results
+  POST /api/runs/<id>/stop         stop after the current case
+  GET  /api/graph/<case>           the case knowledge graph + alerts (System D)
+  POST /api/search                 RAG search {case_id, query, kind: document|policy|all}
+  POST /api/tool                   run one tool {case_id, tool, args} (verification or agent tools)
+  POST /api/settings               {deepseek_api_key, save}
+"""
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import mimetypes
+import os
+import re
+import subprocess
+import sys
+import threading
+import time
+import traceback
+import urllib.parse
+import urllib.request
+import uuid
+import webbrowser
+from dataclasses import asdict, is_dataclass
+from enum import Enum
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+STATIC_DIR = Path(__file__).resolve().parent / "static"
+sys.path.insert(0, str(ROOT_DIR))
+
+from src.eval import score_case_elvs  # noqa: E402
+from src.llm_config import MODEL_REGISTRY  # noqa: E402
+from src.schemas import (  # noqa: E402
+    ArithmeticCheckResult,
+    AtomicClaim,
+    CaseState,
+    ClaimFinding,
+    ClientPacket,
+    GoldCaseRecord,
+    VerificationStatus,
+)
+from src.agent import AgentRunner, CaseGraph, build_case_index  # noqa: E402
+from src.ask import CaseAssistant  # noqa: E402
+from src.report import build_management, build_report, management_markdown, render_markdown  # noqa: E402
+from src.agent.tools import ToolGateway  # noqa: E402
+from src.systems import SoWVerificationRunner  # noqa: E402
+from src.tools import VerificationToolbox  # noqa: E402
+
+CASES_DIR = ROOT_DIR / "data" / "cases" / "dev"
+CASE_DIRS = [CASES_DIR, ROOT_DIR / "data" / "cases" / "demo",  # demo cases use real public APIs
+             ROOT_DIR / "data" / "cases" / "test"]  # frozen held-out test set (scripts/generate_cases.py)
+LOGS_DIR = ROOT_DIR / "logs" / "runs"
+ENV_FILE = ROOT_DIR / ".env"
+SYSTEMS = ["A", "B", "C", "D", "C_no_calc", "C_no_gate", "C_no_playbooks"]
+TOOLS = ["parse_document", "lookup_company", "lookup_property",
+         "calc_wealth_timeline", "check_consistency", "search_policy"]
+AGENT_TOOLS = ["search_documents", "read_document", "graph_lookup", "graph_path", "trace_funds", "read_playbook"]
+NAME_RE = re.compile(r"^[A-Za-z0-9_.\-]+$")
+
+
+def _load_benchmark_module():
+    """Reuse the offline simulator from scripts/run_dev_benchmark.py (single source of truth)."""
+    spec = importlib.util.spec_from_file_location("run_dev_benchmark", ROOT_DIR / "scripts" / "run_dev_benchmark.py")
+    mod = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(mod)
+    return mod
+
+
+BENCH = _load_benchmark_module()
+
+
+# ----------------------------------------------------------------------------- helpers
+def jsonable(obj: Any) -> Any:
+    if is_dataclass(obj) and not isinstance(obj, type):
+        return jsonable(asdict(obj))
+    if isinstance(obj, Enum):
+        return obj.value
+    if isinstance(obj, dict):
+        return {str(k): jsonable(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [jsonable(v) for v in obj]
+    return obj
+
+
+def read_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def case_ids() -> List[str]:
+    return sorted(p.name[: -len("_packet.json")] for d in CASE_DIRS for p in d.glob("*_packet.json"))
+
+
+def case_dir(cid: str) -> Path:
+    return next(d for d in CASE_DIRS if (d / f"{cid}_packet.json").exists())
+
+
+def load_case(cid: str):
+    if cid not in case_ids():
+        raise KeyError(f"Unknown case '{cid}'")
+    d = case_dir(cid)
+    packet = ClientPacket.model_validate_json((d / f"{cid}_packet.json").read_text(encoding="utf-8"))
+    gold = GoldCaseRecord.model_validate_json((d / f"{cid}_gold.json").read_text(encoding="utf-8"))
+    return packet, gold
+
+
+def registries(split: str = "dev"):
+    from src.registries import load_registries
+    return load_registries(split)
+
+
+def case_gateway(cid: str) -> ToolGateway:
+    packet, gold = load_case(cid)
+    companies, properties, policies = registries(packet.split)
+    graph = CaseGraph.build(packet, companies, properties, [g.gold_claim for g in gold.gold_claims])
+    return ToolGateway(packet, VerificationToolbox(packet), build_case_index(packet, policies), graph)
+
+
+def finding_from_dict(d: Dict[str, Any]) -> ClaimFinding:
+    ac = d.get("arithmetic_check")
+    return ClaimFinding(
+        claim_id=d["claim_id"],
+        extracted_claim=AtomicClaim.from_dict(d["extracted_claim"]),
+        status=VerificationStatus(d["status"]),
+        rationale=d.get("rationale", ""),
+        cited_evidence_ids=list(d.get("cited_evidence_ids") or []),
+        cited_span_ids=list(d.get("cited_span_ids") or []),
+        cited_excerpts=list(d.get("cited_excerpts") or []),
+        missing_evidence_explanation=d.get("missing_evidence_explanation"),
+        arithmetic_check=ArithmeticCheckResult(**ac) if ac else None,
+    )
+
+
+def make_result(source: str, state_dict: Dict[str, Any], gold: GoldCaseRecord, findings: List[ClaimFinding]) -> Dict[str, Any]:
+    return {
+        "source": source,
+        "case_id": state_dict["case_id"],
+        "system": state_dict["system_variant"],
+        "model": state_dict["model_id"],
+        "state": state_dict,
+        "score": jsonable(score_case_elvs(gold, findings)),
+    }
+
+
+def env_file_values() -> Dict[str, str]:
+    vals: Dict[str, str] = {}
+    if ENV_FILE.exists():
+        for line in ENV_FILE.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                vals[k.strip()] = v.strip().strip('"').strip("'")
+    return vals
+
+
+def save_env_value(key: str, value: str) -> None:
+    lines = []
+    if ENV_FILE.exists():
+        lines = [l for l in ENV_FILE.read_text(encoding="utf-8").splitlines() if not l.strip().startswith(f"{key}=")]
+    lines.append(f"{key}={value}")
+    ENV_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def model_status() -> Dict[str, Any]:
+    out = {}
+    for key, cfg in MODEL_REGISTRY.items():
+        info: Dict[str, Any] = {"key": key, "provider": cfg.provider_name, "model_id": cfg.model_id,
+                                "base_url": cfg.base_url}
+        if cfg.api_key_env_var == "DEEPSEEK_API_KEY":
+            k = os.environ.get("DEEPSEEK_API_KEY", "")
+            info.update(kind="api", ready=bool(k), detail=("Key set (…" + k[-4:] + ")") if k else "No API key set")
+        else:
+            try:
+                with urllib.request.urlopen(cfg.base_url.rstrip("/") + "/models", timeout=2) as r:
+                    names = [m.get("id") for m in json.loads(r.read().decode("utf-8")).get("data", [])]
+                has = cfg.model_id in names
+                info.update(kind="local", ready=has,
+                            detail="Running, model available" if has else f"Running, but '{cfg.model_id}' not pulled")
+            except Exception:
+                info.update(kind="local", ready=False, detail="Ollama not reachable")
+        out[key] = info
+    return out
+
+
+# ----------------------------------------------------------------------------- jobs
+class Job:
+    def __init__(self, cases: List[str], systems: List[str], mode: str, model: str) -> None:
+        self.id = time.strftime("%H%M%S-") + uuid.uuid4().hex[:4]
+        self.cases, self.systems, self.mode, self.model = cases, systems, mode, model
+        self.status = "running"
+        self.error: Optional[str] = None
+        self.log: List[str] = []
+        self.results: List[Dict[str, Any]] = []
+        self.stop = False
+        self.current: Optional[str] = None
+        self.started = time.time()
+        self.finished: Optional[float] = None
+        self.lock = threading.Lock()
+
+    def add_log(self, msg: str) -> None:
+        with self.lock:
+            self.log.append(time.strftime("%H:%M:%S ") + msg)
+
+    def summary(self) -> Dict[str, Any]:
+        return {"id": self.id, "status": self.status, "mode": self.mode, "model": self.model,
+                "cases": self.cases, "systems": self.systems, "error": self.error, "current": self.current,
+                "total": len(self.cases) * len(self.systems), "completed": len(self.results),
+                "started": self.started, "finished": self.finished,
+                "label": f"{'Live · ' + self.model if self.mode == 'live' else 'Simulated'} · {time.strftime('%H:%M', time.localtime(self.started))}"}
+
+    def run(self) -> None:
+        try:
+            loaded = {cid: load_case(cid) for cid in self.cases}
+            runner = None
+            if self.mode == "live" and any(s != "D" for s in self.systems):
+                runner = SoWVerificationRunner(model_key=self.model, verbose=True)
+                runner._log = self.add_log  # stream the runner's progress into the UI
+            agent = None
+            if "D" in self.systems:
+                agent = AgentRunner(model_key=self.model, scripted=self.mode != "live", log=self.add_log,
+                                    should_stop=lambda: self.stop)
+            for sys_var in self.systems:
+                for cid in self.cases:
+                    if self.stop:
+                        self.add_log("Stopped by user.")
+                        self.status = "stopped"
+                        return
+                    packet, gold = loaded[cid]
+                    self.current = f"System {sys_var} · {cid}"
+                    self.add_log(f"System {sys_var} · {cid} — started")
+                    if sys_var == "D":
+                        state = agent.run_case(packet, [gc.gold_claim for gc in gold.gold_claims])
+                        findings = state.findings
+                        source = "live" if self.mode == "live" else "scripted_agent"
+                    elif runner is not None:
+                        claims = [gc.gold_claim for gc in gold.gold_claims]
+                        state = runner.run_case(packet, claims, system_variant=sys_var)
+                        findings = state.findings
+                        source = "live"
+                    else:
+                        findings = BENCH.simulate_system_behavior(sys_var, packet, gold)
+                        state = CaseState(case_id=cid, system_variant=sys_var, model_id="scripted simulation",
+                                          extracted_claims=[gc.gold_claim for gc in gold.gold_claims],
+                                          findings=findings, gate_passed=False)
+                        state.draft_memo = SoWVerificationRunner._render_onboarding_memo(packet, state).replace(
+                            "**Citation & Completion Gate Passed**: `False`",
+                            "**Citation & Completion Gate**: `not run (scripted simulation)`")
+                        source = "simulated"
+                    res = make_result(source, jsonable(state), gold, findings)
+                    with self.lock:
+                        self.results.append(res)
+                    n_claims = len(gold.gold_claims)
+                    if len(findings) < n_claims:
+                        self.add_log(f"WARNING: the model returned findings for only {len(findings)} of {n_claims} "
+                                     "claims; missing claims score as wrong (see the report's prompt trace).")
+                    self.add_log(f"System {sys_var} · {cid} — ELVS {res['score']['elvs_score']:.1f}/100")
+            self.status = "done"
+        except Exception as exc:  # surfaced in the UI
+            self.status = "error"
+            self.error = f"{type(exc).__name__}: {exc}"
+            self.add_log("ERROR " + self.error)
+            traceback.print_exc()
+        finally:
+            self.current = None
+            self.finished = time.time()
+
+
+JOBS: Dict[str, Job] = {}
+
+
+# ----------------------------------------------------------------------------- API
+def api_cases() -> List[Dict[str, Any]]:
+    out = []
+    for cid in case_ids():
+        packet, gold = load_case(cid)
+        counts: Dict[str, int] = {}
+        for gc in gold.gold_claims:
+            counts[gc.gold_status.value] = counts.get(gc.gold_status.value, 0) + 1
+        out.append({"case_id": cid, "client_id": packet.client_id, "client_name": packet.client_name_masked,
+                    "scenario": packet.scenario_tag, "documents": len(packet.documents),
+                    "claims": len(gold.gold_claims), "gold_counts": counts,
+                    "narrative": packet.declaration_narrative})
+    return out
+
+
+def api_saved_list() -> List[Dict[str, Any]]:
+    out = []
+    if LOGS_DIR.exists():
+        for mdir in sorted(p for p in LOGS_DIR.iterdir() if p.is_dir()):
+            traces = sorted(mdir.glob("System_*/*_full_trace.json"))
+            if traces:
+                out.append({"model": mdir.name, "traces": len(traces),
+                            "systems": sorted({t.parent.name[len("System_"):] for t in traces}),
+                            "modified": max(t.stat().st_mtime for t in traces)})
+    return out
+
+
+def api_saved(model: str) -> Dict[str, Any]:
+    if not NAME_RE.match(model):
+        raise KeyError("bad model name")
+    mdir = LOGS_DIR / model
+    if not mdir.is_dir():
+        raise KeyError(f"No saved runs for '{model}'")
+    results = []
+    for t in sorted(mdir.glob("System_*/*_full_trace.json")):
+        st = read_json(t)
+        try:
+            _, gold = load_case(st["case_id"])
+        except KeyError:
+            continue
+        findings = [finding_from_dict(f) for f in st.get("findings", [])]
+        results.append(make_result("saved", st, gold, findings))
+    return {"model": model, "results": results}
+
+
+def api_graph(cid: str) -> Dict[str, Any]:
+    gw = case_gateway(cid)
+    return {**gw.graph.to_dict(), "alerts": gw.graph.case_alerts(), "trace_funds": gw.graph.trace_funds()}
+
+
+def find_result(source: str, system: str, cid: str) -> Dict[str, Any]:
+    if source.startswith("job:"):
+        job = JOBS[source[4:]]
+        with job.lock:
+            results = list(job.results)
+    elif source.startswith("saved:"):
+        results = api_saved(source[6:])["results"]
+    else:
+        raise KeyError("unknown result source")
+    for r in results:
+        if r["system"] == system and r["case_id"] == cid:
+            return r
+    raise KeyError(f"No result for System {system} on {cid}")
+
+
+def _read_text(p: Path) -> str:
+    return p.read_text(encoding="utf-8") if p.exists() else ""
+
+
+def _manifest_status(script: str) -> str:
+    try:
+        out = subprocess.run([sys.executable, str(ROOT_DIR / "scripts" / script), "--verify"], capture_output=True,
+                             text=True, timeout=60)
+        return (out.stdout or out.stderr).strip()
+    except Exception as exc:  # the page still works without the check
+        return f"could not check ({exc})"
+
+
+def api_evaluation() -> Dict[str, Any]:
+    """Everything the evaluation scripts wrote under results/, for the Evaluation page."""
+    res = ROOT_DIR / "results"
+    runs = []
+    for d in sorted((res / "eval").glob("*")) if (res / "eval").exists() else []:
+        if (d / "summary.json").exists():
+            runs.append({"name": d.name, "summary": read_json(d / "summary.json"), "markdown": _read_text(d / "summary.md")})
+    def block(sub: str) -> Dict[str, Any]:
+        d = res / sub
+        return {"summary": read_json(d / "summary.json") if (d / "summary.json").exists() else None,
+                "markdown": _read_text(d / "summary.md")}
+    retrieval = block("retrieval")
+    if retrieval["summary"]:  # the per-claim rows are large and not needed on the page
+        for r in retrieval["summary"].get("results", []):
+            r.pop("claims", None)
+    example = {}
+    t, p = ROOT_DIR / "data/cases/test/TEST_001_packet.json", ROOT_DIR / "data/cases/paraphrase/PARA_001_packet.json"
+    if t.exists() and p.exists():
+        example = {"original": read_json(t)["declaration_narrative"], "paraphrase": read_json(p)["declaration_narrative"]}
+    counts = {s: len(list((ROOT_DIR / "data/cases" / s).glob("*_packet.json")))
+              for s in ("dev", "demo", "test", "counterfactual", "paraphrase") if (ROOT_DIR / "data/cases" / s).exists()}
+    return {"runs": runs, "retrieval": retrieval, "fault_injection": block("fault_injection"),
+            "llm_reviewer": block("fault_injection_llm_reviewer"), "paraphrase_example": example, "case_counts": counts,
+            "frozen": {"test": _manifest_status("generate_cases.py"),
+                       "paraphrase": _manifest_status("make_paraphrase_twins.py")}}
+
+
+def api_report(source: str, system: str, cid: str) -> Dict[str, Any]:
+    """Final report (MedScout-style brief) with evidence, linked claims and next actions for one result."""
+    r = find_result(source, system, cid)
+    packet, gold = load_case(cid)
+    companies, properties, policies = registries(packet.split)
+    g = CaseGraph.build(packet, companies, properties, [g.gold_claim for g in gold.gold_claims])
+    graph = g.to_dict()
+    # schema risk-rule alerts come from the case data, so every run's report gets them (System D already has them)
+    state = dict(r["state"])
+    existing = " ".join(state.get("open_questions") or [])
+    extra = [f"[{a['kind']}] {a['message']} (source: {', '.join(a['provenance'])})" for a in g.case_alerts()
+             if a["message"] not in existing]
+    state["open_questions"] = list(state.get("open_questions") or []) + extra
+    rep = build_report(state, packet, companies, properties, policies, graph=graph, source=r["source"],
+                       scoring=r.get("score"))
+    mgmt = build_management(rep)
+    return {"report": rep, "markdown": render_markdown(rep), "management": mgmt,
+            "management_markdown": management_markdown(mgmt), "score": r.get("score")}
+
+
+def api_ask(body: Dict[str, Any]) -> Dict[str, Any]:
+    """One Ask turn: a question about a case (optionally one claim, optionally a run's findings)."""
+    cid = str(body.get("case_id") or "")
+    question = str(body.get("question") or "").strip()[:2000]
+    if not question:
+        raise ValueError("Type a question first.")
+    packet, gold = load_case(cid)
+    claims = [jsonable(g.gold_claim) for g in gold.gold_claims]
+    report = None
+    if body.get("source") and body.get("system"):
+        report = api_report(str(body["source"]), str(body["system"]), cid)["report"]
+    focus = str(body.get("claim_id") or "") or None
+    model = str(body.get("model") or "offline")
+    history = [h for h in (body.get("history") or []) if isinstance(h, dict)][-8:]
+    assistant = CaseAssistant(model_key=None if model == "offline" else model, offline=model == "offline")
+    return assistant.answer(case_gateway(cid), packet, claims, report, question, history, focus)
+
+
+def api_search(body: Dict[str, Any]) -> Dict[str, Any]:
+    gw = case_gateway(str(body.get("case_id")))
+    kind = body.get("kind") if body.get("kind") in ("document", "policy", "all") else "all"
+    query = str(body.get("query", ""))[:300]
+    return {"query": query, "hits": gw.rag.search(query, k=int(body.get("k") or 6), kind=kind),
+            "passages": len(gw.rag.passages)}
+
+
+def api_tool(body: Dict[str, Any]) -> Any:
+    tool = body.get("tool")
+    if tool not in TOOLS and tool not in AGENT_TOOLS:
+        raise ValueError(f"Unknown tool '{tool}'")
+    args = body.get("args") or {}
+    if not isinstance(args, dict):
+        raise ValueError("args must be a JSON object")
+    if tool in AGENT_TOOLS:
+        obs = case_gateway(str(body.get("case_id"))).run(tool, args, task_id="manual")
+        if not obs.ok:
+            raise ValueError(obs.output.get("error", "tool failed"))
+        return {"output": jsonable(obs.output), "latency_ms": obs.latency_ms, "evidence_ids": obs.evidence_ids}
+    packet, _ = load_case(str(body.get("case_id")))
+    t0 = time.perf_counter()
+    out = getattr(VerificationToolbox(packet), tool)(**args)
+    return {"output": jsonable(out), "latency_ms": round((time.perf_counter() - t0) * 1000, 2)}
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "SoWVerifyUI/1.0"
+
+    def log_message(self, fmt: str, *args: Any) -> None:  # quiet console
+        pass
+
+    def _send(self, code: int, payload: Any) -> None:
+        body = json.dumps(payload, ensure_ascii=False, default=str).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _body(self) -> Dict[str, Any]:
+        n = int(self.headers.get("Content-Length") or 0)
+        if n > 1_000_000:
+            raise ValueError("request too large")
+        return json.loads(self.rfile.read(n).decode("utf-8") or "{}") if n else {}
+
+    def _static(self, rel: str) -> None:
+        path = (STATIC_DIR / (rel or "index.html")).resolve()
+        if STATIC_DIR.resolve() not in path.parents or not path.is_file():
+            path = STATIC_DIR / "index.html"
+        data = path.read_bytes()
+        ctype = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+        if ctype.startswith("text/") or ctype.endswith("javascript"):
+            ctype += "; charset=utf-8"
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _check_origin(self) -> bool:
+        # Reject cross-site POSTs: only this page may start runs or set keys.
+        origin = self.headers.get("Origin")
+        host = self.headers.get("Host", "")
+        return origin is None or origin.split("://", 1)[-1] == host
+
+    def do_GET(self) -> None:
+        url = urllib.parse.urlsplit(self.path)
+        parts = [urllib.parse.unquote(p) for p in url.path.split("/") if p]
+        try:
+            if not parts or parts[0] != "api":
+                return self._static("/".join(parts))
+            route = parts[1:]
+            if route == ["status"]:
+                return self._send(200, {"models": model_status(), "systems": SYSTEMS, "tools": TOOLS,
+                                        "agent_tools": AGENT_TOOLS})
+            if route == ["cases"]:
+                return self._send(200, api_cases())
+            if len(route) == 2 and route[0] == "cases":
+                packet, gold = load_case(route[1])
+                return self._send(200, {"packet": jsonable(packet.to_dict()), "gold": jsonable(gold.to_dict())})
+            if route == ["registries"]:
+                return self._send(200, {
+                    "companies": read_json(ROOT_DIR / "data/registries/mock_company_registry.json"),
+                    "properties": read_json(ROOT_DIR / "data/registries/mock_land_registry.json"),
+                    "policies": read_json(ROOT_DIR / "data/policy/aml_sow_policy_corpus.json")})
+            if len(route) == 4 and route[0] == "report":
+                data = api_report(route[1], route[2], route[3])
+                fmt = urllib.parse.parse_qs(url.query).get("format", [""])[0]
+                if fmt in ("md", "summary"):
+                    body = data["markdown" if fmt == "md" else "management_markdown"].encode("utf-8")
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/markdown; charset=utf-8")
+                    self.send_header("Content-Disposition", f'attachment; filename="{route[3]}_System_{route[2]}_{"final_report" if fmt == "md" else "summary"}.md"')
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return None
+                return self._send(200, data)
+            if len(route) == 2 and route[0] == "graph":
+                return self._send(200, api_graph(route[1]))
+            if route == ["evaluation"]:
+                return self._send(200, api_evaluation())
+            if route == ["saved"]:
+                return self._send(200, api_saved_list())
+            if len(route) == 2 and route[0] == "saved":
+                return self._send(200, api_saved(route[1]))
+            if route == ["runs"]:
+                return self._send(200, [j.summary() for j in sorted(JOBS.values(), key=lambda j: -j.started)])
+            if len(route) == 2 and route[0] == "runs":
+                job = JOBS[route[1]]
+                q = urllib.parse.parse_qs(url.query)
+                since = int(q.get("since", ["0"])[0])
+                with job.lock:
+                    return self._send(200, {**job.summary(), "log": job.log[since:], "log_len": len(job.log),
+                                            "results": job.results})
+            self._send(404, {"error": "not found"})
+        except KeyError as exc:
+            self._send(404, {"error": str(exc).strip("'\"")})
+        except Exception as exc:
+            traceback.print_exc()
+            self._send(500, {"error": f"{type(exc).__name__}: {exc}"})
+
+    def do_POST(self) -> None:
+        if not self._check_origin():
+            return self._send(403, {"error": "cross-origin request refused"})
+        parts = [p for p in urllib.parse.urlsplit(self.path).path.split("/") if p][1:]
+        try:
+            body = self._body()
+            if parts == ["runs"]:
+                cases = [c for c in body.get("cases", []) if c in case_ids()]
+                systems = [s for s in body.get("systems", []) if s in SYSTEMS]
+                mode = "live" if body.get("mode") == "live" else "dry-run"
+                model = body.get("model", "deepseek-chat")
+                if not cases or not systems:
+                    raise ValueError("Pick at least one case and one system.")
+                if model not in MODEL_REGISTRY:
+                    raise ValueError(f"Unknown model '{model}'")
+                if any(j.status == "running" and j.mode == "live" for j in JOBS.values()) and mode == "live":
+                    raise ValueError("A live run is already in progress.")
+                job = Job(cases, systems, mode, model)
+                JOBS[job.id] = job
+                threading.Thread(target=job.run, daemon=True).start()
+                return self._send(200, job.summary())
+            if len(parts) == 3 and parts[0] == "runs" and parts[2] == "stop":
+                JOBS[parts[1]].stop = True
+                return self._send(200, {"ok": True})
+            if parts == ["ask"]:
+                return self._send(200, api_ask(body))
+            if parts == ["search"]:
+                return self._send(200, api_search(body))
+            if parts == ["tool"]:
+                return self._send(200, api_tool(body))
+            if parts == ["settings"]:
+                key = str(body.get("deepseek_api_key", "")).strip()
+                if key:
+                    os.environ["DEEPSEEK_API_KEY"] = key
+                    if body.get("save"):
+                        save_env_value("DEEPSEEK_API_KEY", key)
+                return self._send(200, {"models": model_status()})
+            self._send(404, {"error": "not found"})
+        except KeyError as exc:
+            self._send(404, {"error": str(exc).strip("'\"")})
+        except (ValueError, TypeError) as exc:
+            self._send(400, {"error": str(exc)})
+        except Exception as exc:
+            traceback.print_exc()
+            self._send(500, {"error": f"{type(exc).__name__}: {exc}"})
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="SoW Verification Agent web UI")
+    ap.add_argument("--port", type=int, default=8766)
+    ap.add_argument("--no-browser", action="store_true")
+    args = ap.parse_args()
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[attr-defined]
+    except Exception:
+        pass
+    url = f"http://127.0.0.1:{args.port}/"
+    try:
+        httpd = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
+    except OSError:
+        print(f"Port {args.port} is busy — the UI may already be running. Opening {url}")
+        if not args.no_browser:
+            webbrowser.open(url)
+        return
+    print(f"SoW Verification UI running at {url}\nKeep this window open while you work; press Ctrl+C to stop.")
+    if not args.no_browser:
+        threading.Timer(0.6, lambda: webbrowser.open(url)).start()
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        print("\nStopped.")
+
+
+if __name__ == "__main__":
+    main()

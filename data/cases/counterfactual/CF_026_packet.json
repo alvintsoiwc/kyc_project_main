@@ -1,0 +1,189 @@
+{
+  "case_id": "CF_026",
+  "split": "counterfactual",
+  "scenario_tag": "generated_counterfactual_twin",
+  "client_id": "CLIENT_TEST_026",
+  "client_name_masked": "YIP_P_G",
+  "declaration_narrative": "I have worked as Regional Manager at Crestline Trading Limited since December 2019; my income for 2024/25 was HKD 1,452,000.00. In March 2024 I sold my flat at Flat B, 33/F, Tower 6, Emerald Hill Court, Kowloon Tong for HKD 6,680,000.00. In August 2025 I bought Flat D, 23/F, Tower 6, Lotus Bay Court, Tai Po for HKD 10,610,000.00 with a HKD 5,750,000.00 mortgage from Hang Seng Bank Limited; the HKD 4,860,000.00 down payment came from my salary savings and the sale proceeds.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Hongkong and Shanghai Banking Corporation Limited Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE HONGKONG AND SHANGHAI BANKING CORPORATION LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: YIP_P_G | Account No.: [MASKED_ACCT_026]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,500,000.00\n20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Emerald Hill Court): +HKD 3,400,000.00\n28/04/2025 Payroll Credit — Crestline Trading Limited: +HKD 103,000.00\n28/06/2025 Payroll Credit — Crestline Trading Limited: +HKD 103,000.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Lotus Bay Court Equity): -HKD 4,860,000.00\n30/09/2025 Closing Balance: HKD 162,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 134,
+          "end_char": 207,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,500,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 208,
+          "end_char": 307,
+          "text": "20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Emerald Hill Court): +HKD 3,400,000.00",
+          "section_label": "Sale Proceeds Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 308,
+          "end_char": 378,
+          "text": "28/04/2025 Payroll Credit — Crestline Trading Limited: +HKD 103,000.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 379,
+          "end_char": 449,
+          "text": "28/06/2025 Payroll Credit — Crestline Trading Limited: +HKD 103,000.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 450,
+          "end_char": 548,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Lotus Bay Court Equity): -HKD 4,860,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S6",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 549,
+          "end_char": 591,
+          "text": "30/09/2025 Closing Balance: HKD 162,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 1500000.0,
+        "sale_proceeds_credit_hkd": 3400000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: YIP_P_G (HKID: [MASKED_ID])\nPrincipal Employer: Crestline Trading Limited (CR-5679842)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nNet Assessable Salaries Income: HKD 612,000.00\nSalaries Tax Payable: HKD 216,000.00",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 150,
+          "end_char": 255,
+          "text": "Principal Employer: Crestline Trading Limited (CR-5679842)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 256,
+          "end_char": 339,
+          "text": "Net Assessable Salaries Income: HKD 612,000.00\nSalaries Tax Payable: HKD 216,000.00",
+          "section_label": "Assessable Income"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Crestline Trading Limited",
+        "cr_number": "CR-5679842",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 612000.0,
+        "tax_payable_hkd": 216000.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Crestline Trading Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "CRESTLINE TRADING LIMITED (CR-5679842)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: YIP_P_G | Position: Regional Manager\nBasic Monthly Salary: HKD 121,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,452,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 120,
+          "end_char": 222,
+          "text": "Basic Monthly Salary: HKD 121,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,452,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Crestline Trading Limited",
+        "monthly_gross_hkd": 121000.0,
+        "ytd_gross_hkd": 1452000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Solicitor Completion Statement — Sale of Emerald Hill Court",
+      "issue_date": "2024-03-15",
+      "raw_text": "COMPLETION STATEMENT (SALE)\nVendor: YIP_P_G\nPurchaser: Shek Yee Man\nProperty: Flat B, 33/F, Tower 6, Emerald Hill Court, Kowloon Tong (PR-KLN-5197)\nConsideration: HKD 6,680,000.00\nMortgage Redemption (The Hongkong and Shanghai Banking Corporation Limited): -HKD 3,280,000.00\nNet Sale Proceeds to Vendor: HKD 3,400,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 68,
+          "end_char": 179,
+          "text": "Property: Flat B, 33/F, Tower 6, Emerald Hill Court, Kowloon Tong (PR-KLN-5197)\nConsideration: HKD 6,680,000.00",
+          "section_label": "Sale Price"
+        },
+        {
+          "span_id": "DOC4_S2",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 180,
+          "end_char": 320,
+          "text": "Mortgage Redemption (The Hongkong and Shanghai Banking Corporation Limited): -HKD 3,280,000.00\nNet Sale Proceeds to Vendor: HKD 3,400,000.00",
+          "section_label": "Net Proceeds"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-KLN-5197",
+        "gross_sale_price_hkd": 6680000.0,
+        "redeemed_mortgage_hkd": 3280000.0,
+        "net_proceeds_hkd": 3400000.0
+      }
+    },
+    {
+      "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Lotus Bay Court",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: YIP_P_G\nProperty: Flat D, 23/F, Tower 6, Lotus Bay Court, Tai Po (PR-NT-4572)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 10,610,000.00\nFirst Legal Charge (Hang Seng Bank Limited): HKD 5,750,000.00\nPurchaser Equity Paid at Completion: HKD 4,860,000.00",
+      "spans": [
+        {
+          "span_id": "DOC5_S1",
+          "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+          "start_char": 44,
+          "end_char": 195,
+          "text": "Property: Flat D, 23/F, Tower 6, Lotus Bay Court, Tai Po (PR-NT-4572)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 10,610,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC5_S2",
+          "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+          "start_char": 196,
+          "end_char": 311,
+          "text": "First Legal Charge (Hang Seng Bank Limited): HKD 5,750,000.00\nPurchaser Equity Paid at Completion: HKD 4,860,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-NT-4572",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 10610000.0,
+        "mortgage_principal_hkd": 5750000.0,
+        "equity_paid_hkd": 4860000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

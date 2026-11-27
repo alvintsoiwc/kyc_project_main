@@ -1,0 +1,157 @@
+{
+  "case_id": "PARA_021",
+  "split": "eval",
+  "scenario_tag": "generated_paraphrase_twin",
+  "client_id": "CLIENT_TEST_021",
+  "client_name_masked": "LEE_C_A",
+  "declaration_narrative": "I purchased Flat A, 29/F, Tower 2, Emerald Hill Court, Kowloon Tong in Aug 2025 at a price of HK$4.15 million. Hang Seng Bank Limited lent me HK$2,130,000 as a mortgage, and I paid the remaining HK$2.02 million out of my salary savings. My employer paid me a bonus of 705,000 Hong Kong dollars in Jan 2025. I am Senior Analyst at Silverstone Property Services Limited, a position I have held since July 2017. My income in the 2024/25 tax year was 2,112,000 Hong Kong dollars.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Bank of China Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "BANK OF CHINA (HONG KONG) LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: LEE_C_A | Account No.: [MASKED_ACCT_021]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 2,030,000.00\n28/01/2025 Payroll Credit — Silverstone Property Services Limited: +HKD 153,290.00\n28/02/2025 Payroll Credit — Silverstone Property Services Limited: +HKD 153,290.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Emerald Hill Court Equity): -HKD 2,020,000.00\n30/09/2025 Closing Balance: HKD 148,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 114,
+          "end_char": 187,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 2,030,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 188,
+          "end_char": 270,
+          "text": "28/01/2025 Payroll Credit — Silverstone Property Services Limited: +HKD 153,290.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 271,
+          "end_char": 353,
+          "text": "28/02/2025 Payroll Credit — Silverstone Property Services Limited: +HKD 153,290.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 354,
+          "end_char": 455,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Emerald Hill Court Equity): -HKD 2,020,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 456,
+          "end_char": 498,
+          "text": "30/09/2025 Closing Balance: HKD 148,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 2030000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: LEE_C_A (HKID: [MASKED_ID])\nPrincipal Employer: Silverstone Property Services Limited (CR-5741594)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nAssessable Income from Employment: HKD 862,000.00\nSalaries Tax Payable: HKD 272,500.00\nRemark: Discretionary bonus for the year not included; employer amendment outstanding.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 150,
+          "end_char": 267,
+          "text": "Principal Employer: Silverstone Property Services Limited (CR-5741594)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 268,
+          "end_char": 354,
+          "text": "Assessable Income from Employment: HKD 862,000.00\nSalaries Tax Payable: HKD 272,500.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 355,
+          "end_char": 441,
+          "text": "Remark: Discretionary bonus for the year not included; employer amendment outstanding.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Silverstone Property Services Limited",
+        "cr_number": "CR-5741594",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 862000.0,
+        "tax_payable_hkd": 272500.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Silverstone Property Services Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "SILVERSTONE PROPERTY SERVICES LIMITED (CR-5741594)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: LEE_C_A | Position: Senior Analyst\nBasic Monthly Salary: HKD 176,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,112,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 130,
+          "end_char": 232,
+          "text": "Basic Monthly Salary: HKD 176,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,112,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Silverstone Property Services Limited",
+        "monthly_gross_hkd": 176000.0,
+        "ytd_gross_hkd": 2112000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Emerald Hill Court",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: LEE_C_A\nProperty: Flat A, 29/F, Tower 2, Emerald Hill Court, Kowloon Tong (PR-KLN-5863)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 4,150,000.00\nFirst Legal Charge (Hang Seng Bank Limited): HKD 2,130,000.00\nPurchaser Equity Paid at Completion: HKD 2,020,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 44,
+          "end_char": 204,
+          "text": "Property: Flat A, 29/F, Tower 2, Emerald Hill Court, Kowloon Tong (PR-KLN-5863)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 4,150,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC4_S2",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 205,
+          "end_char": 320,
+          "text": "First Legal Charge (Hang Seng Bank Limited): HKD 2,130,000.00\nPurchaser Equity Paid at Completion: HKD 2,020,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-KLN-5863",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 4150000.0,
+        "mortgage_principal_hkd": 2130000.0,
+        "equity_paid_hkd": 2020000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

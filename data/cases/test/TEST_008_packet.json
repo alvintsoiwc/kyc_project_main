@@ -1,0 +1,164 @@
+{
+  "case_id": "TEST_008",
+  "split": "eval",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_TEST_008",
+  "client_name_masked": "LAM_L_Y",
+  "declaration_narrative": "I have worked as Finance Director at Redwood Capital Advisory Limited since December 2019; my income for 2024/25 was HKD 3,180,000.00. In February 2025 I received a bonus of HKD 640,000.00. Over my career I have saved HKD 4,840,000.00 from my salary. In June 2024 I sold my flat at Flat G, 23/F, Tower 4, Grand Pacific Heights, Tsim Sha Tsui for HKD 7,980,000.00. In August 2025 I bought Flat G, 29/F, Tower 2, Starlight Garden, North Point for HKD 3,730,000.00 with a HKD 2,020,000.00 mortgage from The Bank of East Asia, Limited; the HKD 1,710,000.00 down payment came from my salary savings.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Hongkong and Shanghai Banking Corporation Limited Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE HONGKONG AND SHANGHAI BANKING CORPORATION LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: LAM_L_Y | Account No.: [MASKED_ACCT_008]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,730,000.00\n28/03/2025 Payroll Credit — Redwood Capital Advisory Limited: +HKD 228,790.00\n28/06/2025 Payroll Credit — Redwood Capital Advisory Limited: +HKD 228,790.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Starlight Garden Equity): -HKD 1,710,000.00\nNote: No property sale proceeds or solicitor transfers recorded in the period.\n30/09/2025 Closing Balance: HKD 167,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 134,
+          "end_char": 207,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,730,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 208,
+          "end_char": 285,
+          "text": "28/03/2025 Payroll Credit — Redwood Capital Advisory Limited: +HKD 228,790.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 286,
+          "end_char": 363,
+          "text": "28/06/2025 Payroll Credit — Redwood Capital Advisory Limited: +HKD 228,790.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 364,
+          "end_char": 463,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Starlight Garden Equity): -HKD 1,710,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 464,
+          "end_char": 542,
+          "text": "Note: No property sale proceeds or solicitor transfers recorded in the period.",
+          "section_label": "Statement Note"
+        },
+        {
+          "span_id": "DOC1_S6",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 543,
+          "end_char": 585,
+          "text": "30/09/2025 Closing Balance: HKD 167,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 1730000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: LAM_L_Y (HKID: [MASKED_ID])\nPrincipal Employer: Redwood Capital Advisory Limited (CR-6622508)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nNet Assessable Salaries Income: HKD 3,141,200.00\nSalaries Tax Payable: HKD 434,500.00\nRemark: Discretionary bonus for the year not included; employer amendment outstanding.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 150,
+          "end_char": 262,
+          "text": "Principal Employer: Redwood Capital Advisory Limited (CR-6622508)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 263,
+          "end_char": 348,
+          "text": "Net Assessable Salaries Income: HKD 3,141,200.00\nSalaries Tax Payable: HKD 434,500.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 349,
+          "end_char": 435,
+          "text": "Remark: Discretionary bonus for the year not included; employer amendment outstanding.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Redwood Capital Advisory Limited",
+        "cr_number": "CR-6622508",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 3141200.0,
+        "tax_payable_hkd": 434500.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PROVISIONAL_ASP",
+      "doc_type": "provisional_asp",
+      "title": "Provisional Agreement for Sale and Purchase — Grand Pacific Heights",
+      "issue_date": "2024-06-01",
+      "raw_text": "PROVISIONAL AGREEMENT FOR SALE AND PURCHASE\nVendor: LAM_L_Y\nPurchaser: Au Yeung Ming\nProperty: Flat G, 23/F, Tower 4, Grand Pacific Heights, Tsim Sha Tsui (PR-KLN-4561)\nPrice: HKD 7,980,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PROVISIONAL_ASP",
+          "start_char": 85,
+          "end_char": 192,
+          "text": "Property: Flat G, 23/F, Tower 4, Grand Pacific Heights, Tsim Sha Tsui (PR-KLN-4561)\nPrice: HKD 7,980,000.00",
+          "section_label": "Agreed Price"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-KLN-4561",
+        "gross_sale_price_hkd": 7980000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Starlight Garden",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: LAM_L_Y\nProperty: Flat G, 29/F, Tower 2, Starlight Garden, North Point (PR-HK-6099)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 3,730,000.00\nFirst Legal Charge (The Bank of East Asia, Limited): HKD 2,020,000.00\nPurchaser Equity Paid at Completion: HKD 1,710,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 44,
+          "end_char": 200,
+          "text": "Property: Flat G, 29/F, Tower 2, Starlight Garden, North Point (PR-HK-6099)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 3,730,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC4_S2",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 201,
+          "end_char": 324,
+          "text": "First Legal Charge (The Bank of East Asia, Limited): HKD 2,020,000.00\nPurchaser Equity Paid at Completion: HKD 1,710,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-HK-6099",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 3730000.0,
+        "mortgage_principal_hkd": 2020000.0,
+        "equity_paid_hkd": 1710000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

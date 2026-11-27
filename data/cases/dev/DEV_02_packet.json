@@ -1,0 +1,142 @@
+{
+  "case_id": "DEV_02",
+  "split": "dev",
+  "scenario_tag": "payslip_tax_mismatch_and_unexplained_property_funding_gap",
+  "client_id": "CLIENT_HK_002",
+  "client_name_masked": "LUI_T_H",
+  "declaration_narrative": "I have served as Operations Director at Pacific Quantum Logistics Limited since January 2020. For the 2024/25 tax year (April 2024 to March 2025), my annual employment income was HKD 2,400,000 (HKD 200,000 per month). Over my five years at Pacific Quantum Logistics Limited, I accumulated HKD 4,200,000 in personal salary savings. In August 2025, I purchased Flat A, 26/F, Taikoo Shing, Quarry Bay for HKD 16,800,000, funded by an HKD 8,400,000 mortgage from Standard Chartered Bank (HK) Limited and HKD 8,400,000 from my personal salary savings.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_PAYSLIP_2025_03",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Pacific Quantum Logistics Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "PACIFIC QUANTUM LOGISTICS LIMITED (CR-2410988)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: LUI_T_H | Position: Operations Director\nDate Joined: 15 January 2020\nBasic Monthly Salary: HKD 200,000.00\nMPF Employee Deduction: -HKD 1,500.00\nNet Monthly Pay Credited: HKD 198,500.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,400,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_PAYSLIP_2025_03",
+          "start_char": 0,
+          "end_char": 159,
+          "text": "PACIFIC QUANTUM LOGISTICS LIMITED (CR-2410988)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: LUI_T_H | Position: Operations Director\nDate Joined: 15 January 2020",
+          "section_label": "Employee Header"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_PAYSLIP_2025_03",
+          "start_char": 160,
+          "end_char": 341,
+          "text": "Basic Monthly Salary: HKD 200,000.00\nMPF Employee Deduction: -HKD 1,500.00\nNet Monthly Pay Credited: HKD 198,500.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,400,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Pacific Quantum Logistics Limited",
+        "monthly_gross_hkd": 200000.0,
+        "ytd_gross_2024_25_hkd": 2400000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_IRD_2024_25",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-18",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: LUI_T_H (HKID: [MASKED_ID_002])\nPrincipal Employer: Pacific Quantum Logistics Limited (CR-2410988)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nTotal Assessable Employment Income Reported by Employer (IR56B): HKD 960,000.00\nNet Tax Payable: HKD 108,200.00",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_IRD_2024_25",
+          "start_char": 154,
+          "end_char": 267,
+          "text": "Principal Employer: Pacific Quantum Logistics Limited (CR-2410988)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_IRD_2024_25",
+          "start_char": 268,
+          "end_char": 347,
+          "text": "Total Assessable Employment Income Reported by Employer (IR56B): HKD 960,000.00",
+          "section_label": "Assessable Income"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Pacific Quantum Logistics Limited",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 960000.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_TAIKOO_PURCHASE",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Flat A, 26/F, Taikoo Shing, Quarry Bay",
+      "issue_date": "2025-08-01",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: LUI_T_H\nProperty: Flat A, 26/F, Taikoo Shing, Quarry Bay, Hong Kong (IL 9045 / PR-HK-9204)\nCompletion Date: 01 August 2025\nConsideration (Purchase Price): HKD 16,800,000.00\nFirst Legal Charge (Standard Chartered Bank (HK) Limited): HKD 8,400,000.00\nPurchaser Equity Paid at Completion: HKD 8,400,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_TAIKOO_PURCHASE",
+          "start_char": 44,
+          "end_char": 208,
+          "text": "Property: Flat A, 26/F, Taikoo Shing, Quarry Bay, Hong Kong (IL 9045 / PR-HK-9204)\nCompletion Date: 01 August 2025\nConsideration (Purchase Price): HKD 16,800,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC3_S2",
+          "evidence_id": "DOC3_TAIKOO_PURCHASE",
+          "start_char": 209,
+          "end_char": 338,
+          "text": "First Legal Charge (Standard Chartered Bank (HK) Limited): HKD 8,400,000.00\nPurchaser Equity Paid at Completion: HKD 8,400,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-HK-9204",
+        "purchase_date": "2025-08-01",
+        "purchase_price_hkd": 16800000.0,
+        "mortgage_principal_hkd": 8400000.0,
+        "equity_paid_hkd": 8400000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_BANK_STMT_2025_Q3",
+      "doc_type": "bank_statement",
+      "title": "Standard Chartered Priority Banking Statement (July - August 2025)",
+      "issue_date": "2025-08-31",
+      "raw_text": "STANDARD CHARTERED BANK (HK) LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: LUI_T_H | Account No.: [MASKED_ACCT_202]\n01/07/2025 Opening Accumulated Salary Savings Balance: HKD 2,150,000.00\n18/07/2025 Unidentified Third-Party Cashiers Order Deposit (Ref: CO-99281): +HKD 6,300,000.00\n01/08/2025 CHATS Debit — Solicitors Completion Account (Taikoo Shing Equity): -HKD 8,400,000.00\n31/08/2025 Closing Balance: HKD 50,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_BANK_STMT_2025_Q3",
+          "start_char": 117,
+          "end_char": 188,
+          "text": "01/07/2025 Opening Accumulated Salary Savings Balance: HKD 2,150,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC4_S2",
+          "evidence_id": "DOC4_BANK_STMT_2025_Q3",
+          "start_char": 189,
+          "end_char": 282,
+          "text": "18/07/2025 Unidentified Third-Party Cashiers Order Deposit (Ref: CO-99281): +HKD 6,300,000.00",
+          "section_label": "Unexplained Deposit"
+        },
+        {
+          "span_id": "DOC4_S3",
+          "evidence_id": "DOC4_BANK_STMT_2025_Q3",
+          "start_char": 283,
+          "end_char": 420,
+          "text": "01/08/2025 CHATS Debit — Solicitors Completion Account (Taikoo Shing Equity): -HKD 8,400,000.00\n31/08/2025 Closing Balance: HKD 50,000.00",
+          "section_label": "Equity Debit"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 2150000.0,
+        "unexplained_third_party_deposit_hkd": 6300000.0,
+        "taikoo_equity_debit_hkd": 8400000.0,
+        "closing_balance_hkd": 50000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

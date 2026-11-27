@@ -1,0 +1,143 @@
+{
+  "case_id": "CF_001",
+  "split": "counterfactual",
+  "scenario_tag": "generated_counterfactual_twin",
+  "client_id": "CLIENT_TEST_001",
+  "client_name_masked": "CHOW_L_Y",
+  "declaration_narrative": "I have worked as Head of Sales at Orchid Engineering Limited since August 2016; my income for 2024/25 was HKD 1,176,000.00. In January 2025 I received a bonus of HKD 389,000.00. Over my career I have saved HKD 2,010,000.00 from my salary. In August 2025 I bought Flat G, 18/F, Tower 4, Kowloon Harbour Towers, Hung Hom for HKD 7,740,000.00 with a HKD 4,460,000.00 mortgage from Hang Seng Bank Limited; the HKD 3,280,000.00 down payment came from my salary savings.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Bank of East Asia Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE BANK OF EAST ASIA, LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: CHOW_L_Y | Account No.: [MASKED_ACCT_001]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,120,000.00\n28/01/2025 Payroll Credit — Orchid Engineering Limited: +HKD 83,980.00\n28/07/2025 Payroll Credit — Orchid Engineering Limited: +HKD 83,980.00\n02/08/2025 Cashier's Order Deposit (Ref: CO-50903): +HKD 2,260,000.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Kowloon Harbour Towers Equity): -HKD 3,280,000.00\n30/09/2025 Closing Balance: HKD 141,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 112,
+          "end_char": 185,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,120,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 186,
+          "end_char": 256,
+          "text": "28/01/2025 Payroll Credit — Orchid Engineering Limited: +HKD 83,980.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 257,
+          "end_char": 327,
+          "text": "28/07/2025 Payroll Credit — Orchid Engineering Limited: +HKD 83,980.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 328,
+          "end_char": 397,
+          "text": "02/08/2025 Cashier's Order Deposit (Ref: CO-50903): +HKD 2,260,000.00",
+          "section_label": "Deposit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 398,
+          "end_char": 503,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Kowloon Harbour Towers Equity): -HKD 3,280,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S6",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 504,
+          "end_char": 546,
+          "text": "30/09/2025 Closing Balance: HKD 141,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 1120000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: CHOW_L_Y (HKID: [MASKED_ID])\nPrincipal Employer: Orchid Engineering Limited (CR-6923292)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nTotal Assessable Income (as reported by employer on IR56B): HKD 1,182,500.00\nSalaries Tax Payable: HKD 168,300.00\nRemark: Discretionary bonus for the year not included; employer amendment outstanding.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 151,
+          "end_char": 257,
+          "text": "Principal Employer: Orchid Engineering Limited (CR-6923292)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 258,
+          "end_char": 371,
+          "text": "Total Assessable Income (as reported by employer on IR56B): HKD 1,182,500.00\nSalaries Tax Payable: HKD 168,300.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 372,
+          "end_char": 458,
+          "text": "Remark: Discretionary bonus for the year not included; employer amendment outstanding.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Orchid Engineering Limited",
+        "cr_number": "CR-6923292",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 1182500.0,
+        "tax_payable_hkd": 168300.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Kowloon Harbour Towers",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: CHOW_L_Y\nProperty: Flat G, 18/F, Tower 4, Kowloon Harbour Towers, Hung Hom (PR-KLN-4117)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 7,740,000.00\nFirst Legal Charge (Hang Seng Bank Limited): HKD 4,460,000.00\nPurchaser Equity Paid at Completion: HKD 3,280,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 45,
+          "end_char": 205,
+          "text": "Property: Flat G, 18/F, Tower 4, Kowloon Harbour Towers, Hung Hom (PR-KLN-4117)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 7,740,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC3_S2",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 206,
+          "end_char": 321,
+          "text": "First Legal Charge (Hang Seng Bank Limited): HKD 4,460,000.00\nPurchaser Equity Paid at Completion: HKD 3,280,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-KLN-4117",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 7740000.0,
+        "mortgage_principal_hkd": 4460000.0,
+        "equity_paid_hkd": 3280000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

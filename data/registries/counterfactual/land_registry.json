@@ -1,0 +1,679 @@
+{
+  "registry_version": "cf-7607",
+  "properties": [
+    {
+      "property_id": "PR-KLN-4117",
+      "lot_number": "IL 5784",
+      "address": "Flat G, 18/F, Tower 4, Kowloon Harbour Towers, Hung Hom",
+      "current_registered_owner": "CLIENT_TEST_001",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 7740000.0,
+      "previous_owner": "Shek Yee Man",
+      "mortgage_lender": "Hang Seng Bank Limited",
+      "mortgage_principal_hkd": 4460000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of Hang Seng Bank Limited dated 2025-08-15"
+      ]
+    },
+    {
+      "property_id": "PR-NT-6557",
+      "lot_number": "TL 535",
+      "address": "Flat H, 9/F, Tower 2, Cherry Blossom Estate, Ma On Shan",
+      "current_registered_owner": "Kam Lok Yi",
+      "acquisition_date": "2024-03-15",
+      "acquisition_price_hkd": 11700000.0,
+      "previous_owner": "CLIENT_TEST_002",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": "2024-03-15",
+      "sale_price_hkd": 11700000.0,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-HK-9087",
+      "lot_number": "IL 9664",
+      "address": "Flat F, 39/F, Tower 4, Crown Ridge Mansion, Happy Valley",
+      "current_registered_owner": "CLIENT_TEST_002",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 46210000.0,
+      "previous_owner": "Lau Ka Wai",
+      "mortgage_lender": "Hang Seng Bank Limited",
+      "mortgage_principal_hkd": 32040000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of Hang Seng Bank Limited dated 2025-08-15"
+      ]
+    },
+    {
+      "property_id": "PR-HK-7920",
+      "lot_number": "TL 610",
+      "address": "Flat B, 44/F, Tower 2, Crown Ridge Mansion, Happy Valley",
+      "current_registered_owner": "Leung Pui Shan",
+      "acquisition_date": "2020-06-30",
+      "acquisition_price_hkd": 8630000.0,
+      "previous_owner": "Ng Yuk Lan",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-NT-6031",
+      "lot_number": "IL 1747",
+      "address": "Flat B, 15/F, Tower 5, Lotus Bay Court, Tai Po",
+      "current_registered_owner": "CLIENT_TEST_004",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 3280000.0,
+      "previous_owner": "Wan Hoi Ching",
+      "mortgage_lender": "Hang Seng Bank Limited",
+      "mortgage_principal_hkd": 1740000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of Hang Seng Bank Limited dated 2025-08-15"
+      ]
+    },
+    {
+      "property_id": "PR-HK-9195",
+      "lot_number": "TL 487",
+      "address": "Flat B, 17/F, Tower 3, Phoenix Court, Quarry Bay",
+      "current_registered_owner": "Tam Kwok Wah",
+      "acquisition_date": "2024-03-15",
+      "acquisition_price_hkd": 9200000.0,
+      "previous_owner": "CLIENT_TEST_005",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": "2024-03-15",
+      "sale_price_hkd": 9200000.0,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-HK-1559",
+      "lot_number": "TL 808",
+      "address": "Flat B, 25/F, Tower 2, Phoenix Court, Quarry Bay",
+      "current_registered_owner": "Shek Yee Man",
+      "acquisition_date": "2019-06-30",
+      "acquisition_price_hkd": 6940000.0,
+      "previous_owner": "Lau Ka Wai",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-KLN-1888",
+      "lot_number": "IL 8282",
+      "address": "Flat A, 44/F, Tower 5, Grand Pacific Heights, Tsim Sha Tsui",
+      "current_registered_owner": "CLIENT_TEST_006",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 2040000.0,
+      "previous_owner": "Au Yeung Ming",
+      "mortgage_lender": "The Hongkong and Shanghai Banking Corporation Limited",
+      "mortgage_principal_hkd": 1300000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of The Hongkong and Shanghai Banking Corporation Limited dated 2025-08-15"
+      ]
+    },
+    {
+      "property_id": "PR-KLN-5715",
+      "lot_number": "TL 249",
+      "address": "Flat B, 26/F, Tower 5, Kowloon Harbour Towers, Hung Hom",
+      "current_registered_owner": "Ho Chi Keung",
+      "acquisition_date": "2010-06-30",
+      "acquisition_price_hkd": 8440000.0,
+      "previous_owner": "Hui Tsz Ching",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-KLN-4561",
+      "lot_number": "TL 282",
+      "address": "Flat G, 23/F, Tower 4, Grand Pacific Heights, Tsim Sha Tsui",
+      "current_registered_owner": "Au Yeung Ming",
+      "acquisition_date": "2024-06-15",
+      "acquisition_price_hkd": 7980000.0,
+      "previous_owner": "CLIENT_TEST_008",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": "2024-06-15",
+      "sale_price_hkd": 7980000.0,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-HK-6099",
+      "lot_number": "IL 7154",
+      "address": "Flat G, 29/F, Tower 2, Starlight Garden, North Point",
+      "current_registered_owner": "CLIENT_TEST_008",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 12250000.0,
+      "previous_owner": "Pang Chi Ho",
+      "mortgage_lender": "The Bank of East Asia, Limited",
+      "mortgage_principal_hkd": 6280000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of The Bank of East Asia, Limited dated 2025-08-15"
+      ]
+    },
+    {
+      "property_id": "PR-KLN-7584",
+      "lot_number": "TL 411",
+      "address": "Flat D, 27/F, Tower 2, Grand Pacific Heights, Tsim Sha Tsui",
+      "current_registered_owner": "Yip Hoi Yan",
+      "acquisition_date": "2024-09-15",
+      "acquisition_price_hkd": 6760000.0,
+      "previous_owner": "CLIENT_TEST_010",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": "2024-09-15",
+      "sale_price_hkd": 6760000.0,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-KLN-1461",
+      "lot_number": "IL 4509",
+      "address": "Flat E, 17/F, Tower 6, Emerald Hill Court, Kowloon Tong",
+      "current_registered_owner": "CLIENT_TEST_010",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 6870000.0,
+      "previous_owner": "Ng Yuk Lan",
+      "mortgage_lender": "The Bank of East Asia, Limited",
+      "mortgage_principal_hkd": 3630000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of The Bank of East Asia, Limited dated 2025-08-15"
+      ]
+    },
+    {
+      "property_id": "PR-NT-9263",
+      "lot_number": "TL 669",
+      "address": "Flat B, 24/F, Tower 4, Riverside Plaza, Sha Tin",
+      "current_registered_owner": "Kwok Lai Fong",
+      "acquisition_date": "2020-06-30",
+      "acquisition_price_hkd": 4940000.0,
+      "previous_owner": "Ho Chi Keung",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-HK-5550",
+      "lot_number": "IL 5660",
+      "address": "Flat H, 43/F, Tower 5, Victoria Crest, Kennedy Town",
+      "current_registered_owner": "CLIENT_TEST_011",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 4710000.0,
+      "previous_owner": "Hui Tsz Ching",
+      "mortgage_lender": "Bank of China (Hong Kong) Limited",
+      "mortgage_principal_hkd": 2390000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of Bank of China (Hong Kong) Limited dated 2025-08-15"
+      ]
+    },
+    {
+      "property_id": "PR-KLN-5603",
+      "lot_number": "TL 937",
+      "address": "Flat C, 27/F, Tower 1, Emerald Hill Court, Kowloon Tong",
+      "current_registered_owner": "Kwok Lai Fong",
+      "acquisition_date": "2024-07-15",
+      "acquisition_price_hkd": 7080000.0,
+      "previous_owner": "CLIENT_TEST_012",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": "2024-07-15",
+      "sale_price_hkd": 7080000.0,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-NT-9369",
+      "lot_number": "TL 745",
+      "address": "Flat H, 31/F, Tower 4, Riverside Plaza, Sha Tin",
+      "current_registered_owner": "Yip Hoi Yan",
+      "acquisition_date": "2018-06-30",
+      "acquisition_price_hkd": 6540000.0,
+      "previous_owner": "Au Yeung Ming",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-NT-4247",
+      "lot_number": "TL 304",
+      "address": "Flat G, 31/F, Tower 2, Lotus Bay Court, Tai Po",
+      "current_registered_owner": "Pang Chi Ho",
+      "acquisition_date": "2015-06-30",
+      "acquisition_price_hkd": 8420000.0,
+      "previous_owner": "Pang Chi Ho",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-KLN-3364",
+      "lot_number": "IL 5635",
+      "address": "Flat C, 31/F, Tower 6, Kowloon Harbour Towers, Hung Hom",
+      "current_registered_owner": "CLIENT_TEST_014",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 3340000.0,
+      "previous_owner": "To Ka Lun",
+      "mortgage_lender": "Bank of China (Hong Kong) Limited",
+      "mortgage_principal_hkd": 2070000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of Bank of China (Hong Kong) Limited dated 2025-08-15"
+      ]
+    },
+    {
+      "property_id": "PR-HK-7749",
+      "lot_number": "TL 306",
+      "address": "Flat H, 37/F, Tower 6, Silver Mist Terrace, Mid-Levels",
+      "current_registered_owner": "Ho Chi Keung",
+      "acquisition_date": "2024-11-15",
+      "acquisition_price_hkd": 11520000.0,
+      "previous_owner": "CLIENT_TEST_015",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": "2024-11-15",
+      "sale_price_hkd": 11520000.0,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-HK-6670",
+      "lot_number": "TL 297",
+      "address": "Flat H, 28/F, Tower 6, Silver Mist Terrace, Mid-Levels",
+      "current_registered_owner": "Tam Kwok Wah",
+      "acquisition_date": "2024-11-15",
+      "acquisition_price_hkd": 4520000.0,
+      "previous_owner": "CLIENT_TEST_016",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": "2024-11-15",
+      "sale_price_hkd": 4520000.0,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-NT-3454",
+      "lot_number": "IL 4408",
+      "address": "Flat F, 42/F, Tower 4, Lakeside Residence, Tai Wai",
+      "current_registered_owner": "CLIENT_TEST_016",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 5010000.0,
+      "previous_owner": "Chan Siu Ming",
+      "mortgage_lender": "Hang Seng Bank Limited",
+      "mortgage_principal_hkd": 2690000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of Hang Seng Bank Limited dated 2025-08-15"
+      ]
+    },
+    {
+      "property_id": "PR-HK-7255",
+      "lot_number": "TL 827",
+      "address": "Flat H, 38/F, Tower 3, Victoria Crest, Kennedy Town",
+      "current_registered_owner": "Kam Lok Yi",
+      "acquisition_date": "2012-06-30",
+      "acquisition_price_hkd": 3940000.0,
+      "previous_owner": "Au Yeung Ming",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-NT-2977",
+      "lot_number": "TL 634",
+      "address": "Flat B, 38/F, Tower 1, Riverside Plaza, Sha Tin",
+      "current_registered_owner": "Lau Ka Wai",
+      "acquisition_date": "2024-09-15",
+      "acquisition_price_hkd": 7160000.0,
+      "previous_owner": "CLIENT_TEST_018",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": "2024-09-15",
+      "sale_price_hkd": 7160000.0,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-KLN-2878",
+      "lot_number": "IL 2802",
+      "address": "Flat H, 14/F, Tower 2, Maple Grove Heights, Ho Man Tin",
+      "current_registered_owner": "CLIENT_TEST_020",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 27420000.0,
+      "previous_owner": "Kam Lok Yi",
+      "mortgage_lender": "Bank of China (Hong Kong) Limited",
+      "mortgage_principal_hkd": 17860000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of Bank of China (Hong Kong) Limited dated 2025-08-15"
+      ]
+    },
+    {
+      "property_id": "PR-KLN-5863",
+      "lot_number": "IL 7371",
+      "address": "Flat A, 29/F, Tower 2, Emerald Hill Court, Kowloon Tong",
+      "current_registered_owner": "CLIENT_TEST_021",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 4150000.0,
+      "previous_owner": "Tam Kwok Wah",
+      "mortgage_lender": "Hang Seng Bank Limited",
+      "mortgage_principal_hkd": 2130000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of Hang Seng Bank Limited dated 2025-08-15"
+      ]
+    },
+    {
+      "property_id": "PR-NT-4121",
+      "lot_number": "IL 6854",
+      "address": "Flat E, 19/F, Tower 5, Lakeside Residence, Tai Wai",
+      "current_registered_owner": "CLIENT_TEST_022",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 5460000.0,
+      "previous_owner": "Chan Siu Ming",
+      "mortgage_lender": "The Bank of East Asia, Limited",
+      "mortgage_principal_hkd": 3440000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of The Bank of East Asia, Limited dated 2025-08-15"
+      ]
+    },
+    {
+      "property_id": "PR-KLN-5197",
+      "lot_number": "TL 391",
+      "address": "Flat B, 33/F, Tower 6, Emerald Hill Court, Kowloon Tong",
+      "current_registered_owner": "Shek Yee Man",
+      "acquisition_date": "2024-03-15",
+      "acquisition_price_hkd": 6680000.0,
+      "previous_owner": "CLIENT_TEST_026",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": "2024-03-15",
+      "sale_price_hkd": 6680000.0,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-NT-4572",
+      "lot_number": "IL 8676",
+      "address": "Flat D, 23/F, Tower 6, Lotus Bay Court, Tai Po",
+      "current_registered_owner": "CLIENT_TEST_026",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 10610000.0,
+      "previous_owner": "Ho Chi Keung",
+      "mortgage_lender": "Hang Seng Bank Limited",
+      "mortgage_principal_hkd": 5750000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of Hang Seng Bank Limited dated 2025-08-15"
+      ]
+    },
+    {
+      "property_id": "PR-NT-7616",
+      "lot_number": "TL 898",
+      "address": "Flat G, 13/F, Tower 4, Bauhinia Garden, Tsuen Wan",
+      "current_registered_owner": "Au Yeung Ming",
+      "acquisition_date": "2024-01-15",
+      "acquisition_price_hkd": 8090000.0,
+      "previous_owner": "CLIENT_TEST_027",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": "2024-01-15",
+      "sale_price_hkd": 8090000.0,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-HK-7214",
+      "lot_number": "TL 371",
+      "address": "Flat F, 39/F, Tower 6, Victoria Crest, Kennedy Town",
+      "current_registered_owner": "Ho Chi Keung",
+      "acquisition_date": "2024-02-15",
+      "acquisition_price_hkd": 4630000.0,
+      "previous_owner": "CLIENT_TEST_028",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": "2024-02-15",
+      "sale_price_hkd": 4630000.0,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-NT-2715",
+      "lot_number": "IL 2103",
+      "address": "Flat A, 7/F, Tower 5, Lotus Bay Court, Tai Po",
+      "current_registered_owner": "CLIENT_TEST_028",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 9340000.0,
+      "previous_owner": "Kwok Lai Fong",
+      "mortgage_lender": "Standard Chartered Bank (Hong Kong) Limited",
+      "mortgage_principal_hkd": 4870000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of Standard Chartered Bank (Hong Kong) Limited dated 2025-08-15"
+      ]
+    },
+    {
+      "property_id": "PR-HK-6638",
+      "lot_number": "IL 6261",
+      "address": "Flat B, 37/F, Tower 1, Victoria Crest, Kennedy Town",
+      "current_registered_owner": "CLIENT_TEST_029",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 2720000.0,
+      "previous_owner": "Tam Kwok Wah",
+      "mortgage_lender": "Standard Chartered Bank (Hong Kong) Limited",
+      "mortgage_principal_hkd": 1820000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of Standard Chartered Bank (Hong Kong) Limited dated 2025-08-15"
+      ]
+    },
+    {
+      "property_id": "PR-HK-8621",
+      "lot_number": "IL 2598",
+      "address": "Flat B, 36/F, Tower 4, Starlight Garden, North Point",
+      "current_registered_owner": "CLIENT_TEST_030",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 15030000.0,
+      "previous_owner": "Kam Lok Yi",
+      "mortgage_lender": "The Bank of East Asia, Limited",
+      "mortgage_principal_hkd": 8970000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of The Bank of East Asia, Limited dated 2025-08-15"
+      ]
+    },
+    {
+      "property_id": "PR-KLN-9095",
+      "lot_number": "TL 772",
+      "address": "Flat E, 40/F, Tower 4, Grand Pacific Heights, Tsim Sha Tsui",
+      "current_registered_owner": "Pang Chi Ho",
+      "acquisition_date": "2016-06-30",
+      "acquisition_price_hkd": 5180000.0,
+      "previous_owner": "Leung Pui Shan",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-NT-5564",
+      "lot_number": "TL 440",
+      "address": "Flat E, 34/F, Tower 1, Riverside Plaza, Sha Tin",
+      "current_registered_owner": "Tam Kwok Wah",
+      "acquisition_date": "2024-06-15",
+      "acquisition_price_hkd": 11930000.0,
+      "previous_owner": "CLIENT_TEST_032",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": "2024-06-15",
+      "sale_price_hkd": 11930000.0,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-NT-3482",
+      "lot_number": "IL 8340",
+      "address": "Flat H, 36/F, Tower 1, Palm Springs Villa, Yuen Long",
+      "current_registered_owner": "CLIENT_TEST_033",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 18210000.0,
+      "previous_owner": "Cheung Wing Hong",
+      "mortgage_lender": "Bank of China (Hong Kong) Limited",
+      "mortgage_principal_hkd": 11130000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of Bank of China (Hong Kong) Limited dated 2025-08-15"
+      ]
+    },
+    {
+      "property_id": "PR-NT-7233",
+      "lot_number": "TL 961",
+      "address": "Flat H, 41/F, Tower 6, Palm Springs Villa, Yuen Long",
+      "current_registered_owner": "Ho Chi Keung",
+      "acquisition_date": "2024-03-15",
+      "acquisition_price_hkd": 6080000.0,
+      "previous_owner": "CLIENT_TEST_034",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": "2024-03-15",
+      "sale_price_hkd": 6080000.0,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-KLN-1868",
+      "lot_number": "IL 4348",
+      "address": "Flat C, 27/F, Tower 6, Grand Pacific Heights, Tsim Sha Tsui",
+      "current_registered_owner": "CLIENT_TEST_034",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 19010000.0,
+      "previous_owner": "Tam Kwok Wah",
+      "mortgage_lender": "Hang Seng Bank Limited",
+      "mortgage_principal_hkd": 11680000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of Hang Seng Bank Limited dated 2025-08-15"
+      ]
+    },
+    {
+      "property_id": "PR-NT-3999",
+      "lot_number": "TL 944",
+      "address": "Flat G, 19/F, Tower 3, Riverside Plaza, Sha Tin",
+      "current_registered_owner": "Tam Kwok Wah",
+      "acquisition_date": "2024-02-15",
+      "acquisition_price_hkd": 4760000.0,
+      "previous_owner": "CLIENT_TEST_035",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": "2024-02-15",
+      "sale_price_hkd": 4760000.0,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-HK-8739",
+      "lot_number": "IL 6177",
+      "address": "Flat E, 34/F, Tower 4, Phoenix Court, Quarry Bay",
+      "current_registered_owner": "CLIENT_TEST_035",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 58320000.0,
+      "previous_owner": "Lau Ka Wai",
+      "mortgage_lender": "The Bank of East Asia, Limited",
+      "mortgage_principal_hkd": 30710000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of The Bank of East Asia, Limited dated 2025-08-15"
+      ]
+    },
+    {
+      "property_id": "PR-NT-3712",
+      "lot_number": "TL 651",
+      "address": "Flat D, 18/F, Tower 2, Lakeside Residence, Tai Wai",
+      "current_registered_owner": "Ho Chi Keung",
+      "acquisition_date": "2024-11-15",
+      "acquisition_price_hkd": 11510000.0,
+      "previous_owner": "CLIENT_TEST_036",
+      "mortgage_lender": null,
+      "mortgage_principal_hkd": null,
+      "sale_date": "2024-11-15",
+      "sale_price_hkd": 11510000.0,
+      "encumbrances": []
+    },
+    {
+      "property_id": "PR-KLN-2092",
+      "lot_number": "IL 5208",
+      "address": "Flat B, 3/F, Tower 1, Emerald Hill Court, Kowloon Tong",
+      "current_registered_owner": "CLIENT_TEST_036",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 33090000.0,
+      "previous_owner": "Kam Lok Yi",
+      "mortgage_lender": "The Hongkong and Shanghai Banking Corporation Limited",
+      "mortgage_principal_hkd": 17350000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of The Hongkong and Shanghai Banking Corporation Limited dated 2025-08-15"
+      ]
+    },
+    {
+      "property_id": "PR-HK-4743",
+      "lot_number": "IL 1935",
+      "address": "Flat A, 33/F, Tower 3, Phoenix Court, Quarry Bay",
+      "current_registered_owner": "CLIENT_TEST_037",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 3790000.0,
+      "previous_owner": "Kwok Lai Fong",
+      "mortgage_lender": "The Hongkong and Shanghai Banking Corporation Limited",
+      "mortgage_principal_hkd": 2070000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of The Hongkong and Shanghai Banking Corporation Limited dated 2025-08-15"
+      ]
+    },
+    {
+      "property_id": "PR-NT-6034",
+      "lot_number": "IL 2568",
+      "address": "Flat E, 33/F, Tower 6, Cherry Blossom Estate, Ma On Shan",
+      "current_registered_owner": "CLIENT_TEST_039",
+      "acquisition_date": "2025-08-15",
+      "acquisition_price_hkd": 7200000.0,
+      "previous_owner": "Tam Kwok Wah",
+      "mortgage_lender": "Bank of China (Hong Kong) Limited",
+      "mortgage_principal_hkd": 3850000.0,
+      "sale_date": null,
+      "sale_price_hkd": null,
+      "encumbrances": [
+        "Legal Charge in favour of Bank of China (Hong Kong) Limited dated 2025-08-15"
+      ]
+    }
+  ]
+}

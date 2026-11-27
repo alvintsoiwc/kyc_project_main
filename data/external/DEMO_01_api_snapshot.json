@@ -1,0 +1,54 @@
+{
+  "purpose": "Cached answers from real public APIs for DEMO_01 (fictional client). Re-run the queries to refresh.",
+  "retrieved": "2026-11-26",
+  "ofac_sdn": {
+    "source": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
+    "queries": {
+      "SBERBANK OF RUSSIA": [
+        {
+          "uid": "17018",
+          "name": "PUBLIC JOINT STOCK COMPANY SBERBANK OF RUSSIA",
+          "programs": "UKRAINE-EO13662; RUSSIA-EO14024"
+        }
+      ],
+      "VOLGA RIDGE": [],
+      "HENRIK AURELIUS LINDQVIST": [],
+      "AURORA PACIFIC SHIPPING": [],
+      "MERIDIAN HARBOUR": []
+    }
+  },
+  "sec_edgar": {
+    "companyfacts_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+    "issuer": {
+      "name": "Apple Inc.",
+      "cik": 320193
+    },
+    "dividends_declared_per_share_fy2025": {
+      "start": "2024-09-29",
+      "end": "2025-09-27",
+      "val": 1.02,
+      "accn": "0000320193-25-000079",
+      "fy": 2025,
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2025-10-31"
+    },
+    "full_text_search": {
+      "source": "https://efts.sec.gov/LATEST/search-index",
+      "\"Henrik Aurelius Lindqvist\" (all forms)": 0,
+      "\"Henrik Lindqvist\" (Forms 3/4/5, DEF 14A)": 0
+    }
+  },
+  "gleif": {
+    "source": "https://api.gleif.org/api/v1/lei-records/HWUPKR0MPOU8FGXBT394",
+    "lei": "HWUPKR0MPOU8FGXBT394",
+    "legal_name": "Apple Inc.",
+    "status": "ACTIVE",
+    "jurisdiction": "US-CA"
+  },
+  "fx": {
+    "source": "https://api.frankfurter.app/2025-03-28?from=USD&to=HKD (ECB reference rate)",
+    "date": "2025-03-28",
+    "usd_hkd": 7.7788
+  }
+}

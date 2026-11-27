@@ -1,0 +1,1564 @@
+{
+  "case_id": "DEV_02",
+  "system_variant": "D",
+  "model_id": "qwen3.5:9b",
+  "extracted_claims": [
+    {
+      "claim_id": "DEV_02_C1",
+      "case_id": "DEV_02",
+      "source_type": "employment",
+      "persons_entities": [
+        "LUI_T_H",
+        "Pacific Quantum Logistics Limited"
+      ],
+      "time_period": "2020-01 to 2025-03",
+      "asserted_event": "Employed as Operations Director at Pacific Quantum Logistics Limited since January 2020",
+      "currency": "HKD",
+      "amount": null
+    },
+    {
+      "claim_id": "DEV_02_C2",
+      "case_id": "DEV_02",
+      "source_type": "employment",
+      "persons_entities": [
+        "LUI_T_H",
+        "Pacific Quantum Logistics Limited"
+      ],
+      "time_period": "2024-04 to 2025-03",
+      "asserted_event": "Annual employment income of HKD 2,400,000 for the 2024/25 tax year",
+      "currency": "HKD",
+      "amount": 2400000.0
+    },
+    {
+      "claim_id": "DEV_02_C3",
+      "case_id": "DEV_02",
+      "source_type": "employment",
+      "persons_entities": [
+        "LUI_T_H"
+      ],
+      "time_period": "2020-01 to 2025-07",
+      "asserted_event": "Accumulated HKD 4,200,000 in personal salary savings over five years",
+      "currency": "HKD",
+      "amount": 4200000.0
+    },
+    {
+      "claim_id": "DEV_02_C4",
+      "case_id": "DEV_02",
+      "source_type": "property_purchase",
+      "persons_entities": [
+        "LUI_T_H",
+        "Standard Chartered Bank (HK) Limited"
+      ],
+      "time_period": "2025-08-01",
+      "asserted_event": "Purchase of Flat A, 26/F, Taikoo Shing for HKD 16,800,000 with an HKD 8,400,000 mortgage from Standard Chartered Bank",
+      "currency": "HKD",
+      "amount": 16800000.0
+    },
+    {
+      "claim_id": "DEV_02_C5",
+      "case_id": "DEV_02",
+      "source_type": "property_purchase",
+      "persons_entities": [
+        "LUI_T_H"
+      ],
+      "time_period": "2025-08-01",
+      "asserted_event": "Equity down payment of HKD 8,400,000 for Taikoo Shing funded from personal salary savings",
+      "currency": "HKD",
+      "amount": 8400000.0
+    }
+  ],
+  "open_questions": [
+    "[unexplained_credit] Credit of HKD 6,300,000 on 2025-07-18 (Unidentified Third-Party Cashiers Order Deposit (Ref: CO-99281)) is not linked to any declared source of wealth (threshold HKD 1,680,000). (source: DOC4_S2)"
+  ],
+  "tool_logs": [
+    {
+      "step_idx": 1,
+      "tool_name": "lookup_company",
+      "arguments": {
+        "company_name": "Pacific Quantum Logistics Limited",
+        "cr_number": "",
+        "claimed_employment_start_year": 2020
+      },
+      "output_summary": "[T1] found=True ['MOCK_COMPANY_REGISTRY:CR-2410988'] timeline_conflict=False",
+      "latency_ms": 0.03
+    },
+    {
+      "step_idx": 2,
+      "tool_name": "read_document",
+      "arguments": {
+        "evidence_id": "DOC2_IRD_2024_25"
+      },
+      "output_summary": "[T2] DOC2_IRD_2024_25: 2 spans",
+      "latency_ms": 0.03
+    },
+    {
+      "step_idx": 3,
+      "tool_name": "read_document",
+      "arguments": {
+        "evidence_id": "DOC1_PAYSLIP_2025_03"
+      },
+      "output_summary": "[T3] DOC1_PAYSLIP_2025_03: 2 spans",
+      "latency_ms": 0.02
+    },
+    {
+      "step_idx": 4,
+      "tool_name": "check_consistency",
+      "arguments": {
+        "check_name": "employment_period_conflict",
+        "claimed_value": 2020,
+        "evidence_value": 2024
+      },
+      "output_summary": "[T4] diff 0.2% within_tolerance=True",
+      "latency_ms": 0.04
+    },
+    {
+      "step_idx": 5,
+      "tool_name": "check_consistency",
+      "arguments": {
+        "check_name": "salary_amount_conflict",
+        "claimed_value": null,
+        "evidence_value": 960000.0
+      },
+      "output_summary": "[T5] error: check_consistency needs ['claimed_value']",
+      "latency_ms": 0.02
+    },
+    {
+      "step_idx": 6,
+      "tool_name": "check_consistency",
+      "arguments": {
+        "check_name": "salary_amount_conflict",
+        "claimed_value": 2400000.0,
+        "evidence_value": 960000.0
+      },
+      "output_summary": "[T6] diff 60.0% within_tolerance=False",
+      "latency_ms": 0.03
+    },
+    {
+      "step_idx": 7,
+      "tool_name": "read_document",
+      "arguments": {
+        "evidence_id": "DOC4_BANK_STMT_2025_Q3"
+      },
+      "output_summary": "[T7] DOC4_BANK_STMT_2025_Q3: 3 spans",
+      "latency_ms": 0.03
+    },
+    {
+      "step_idx": 8,
+      "tool_name": "lookup_company",
+      "arguments": {
+        "company_name": "Pacific Quantum Logistics Limited",
+        "cr_number": "",
+        "claimed_employment_start_year": 2024
+      },
+      "output_summary": "[T8] found=True ['MOCK_COMPANY_REGISTRY:CR-2410988'] timeline_conflict=False",
+      "latency_ms": 0.03
+    },
+    {
+      "step_idx": 9,
+      "tool_name": "read_document",
+      "arguments": {
+        "evidence_id": "DOC2_IRD_2024_25"
+      },
+      "output_summary": "[T9] DOC2_IRD_2024_25: 2 spans",
+      "latency_ms": 0.02
+    },
+    {
+      "step_idx": 10,
+      "tool_name": "check_consistency",
+      "arguments": {
+        "check_name": "employment_income_2024_25",
+        "claimed_value": 2400000.0,
+        "evidence_value": 960000.0
+      },
+      "output_summary": "[T10] diff 60.0% within_tolerance=False",
+      "latency_ms": 0.03
+    },
+    {
+      "step_idx": 11,
+      "tool_name": "read_document",
+      "arguments": {
+        "evidence_id": "DOC1_PAYSLIP_2025_03"
+      },
+      "output_summary": "[T11] DOC1_PAYSLIP_2025_03: 2 spans",
+      "latency_ms": 0.04
+    },
+    {
+      "step_idx": 12,
+      "tool_name": "read_document",
+      "arguments": {
+        "evidence_id": "DOC4_BANK_STMT_2025_Q3"
+      },
+      "output_summary": "[T12] DOC4_BANK_STMT_2025_Q3: 3 spans",
+      "latency_ms": 0.03
+    },
+    {
+      "step_idx": 13,
+      "tool_name": "lookup_company",
+      "arguments": {
+        "company_name": "Pacific Quantum Logistics Limited",
+        "cr_number": null,
+        "claimed_employment_start_year": 2020
+      },
+      "output_summary": "[T13] found=True ['MOCK_COMPANY_REGISTRY:CR-2410988'] timeline_conflict=False",
+      "latency_ms": 0.03
+    },
+    {
+      "step_idx": 14,
+      "tool_name": "read_document",
+      "arguments": {
+        "evidence_id": "DOC2_IRD_2024_25"
+      },
+      "output_summary": "[T14] DOC2_IRD_2024_25: 2 spans",
+      "latency_ms": 0.02
+    },
+    {
+      "step_idx": 15,
+      "tool_name": "read_document",
+      "arguments": {
+        "evidence_id": "DOC4_BANK_STMT_2025_Q3"
+      },
+      "output_summary": "[T15] DOC4_BANK_STMT_2025_Q3: 3 spans",
+      "latency_ms": 0.02
+    },
+    {
+      "step_idx": 16,
+      "tool_name": "read_document",
+      "arguments": {
+        "evidence_id": "DOC1_PAYSLIP_2025_03"
+      },
+      "output_summary": "[T16] DOC1_PAYSLIP_2025_03: 2 spans",
+      "latency_ms": 0.03
+    },
+    {
+      "step_idx": 17,
+      "tool_name": "read_document",
+      "arguments": {
+        "evidence_id": "DOC3_TAIKOO_PURCHASE"
+      },
+      "output_summary": "[T17] DOC3_TAIKOO_PURCHASE: 2 spans",
+      "latency_ms": 0.01
+    },
+    {
+      "step_idx": 18,
+      "tool_name": "check_consistency",
+      "arguments": {
+        "check_name": "claimed_savings_vs_documented_bank_savings",
+        "claimed_value": 4200000.0,
+        "evidence_value": 2150000.0
+      },
+      "output_summary": "[T18] diff 48.81% within_tolerance=False",
+      "latency_ms": 0.03
+    },
+    {
+      "step_idx": 19,
+      "tool_name": "calc_wealth_timeline",
+      "arguments": {
+        "annual_gross_salary_hkd": 960000.0,
+        "annual_tax_payable_hkd": 108200.0,
+        "tenure_years": 5.0,
+        "assumed_savings_rate": 0.55,
+        "claimed_accumulated_savings_hkd": 4200000.0,
+        "documented_bank_savings_hkd": 2150000.0,
+        "property_sale_gross_hkd": 0.0,
+        "redeemed_mortgage_hkd": 0.0,
+        "property_purchase_price_hkd": 16800000.0,
+        "new_mortgage_principal_hkd": 8400000.0
+      },
+      "output_summary": "[T19] calculated post_tax_salary_analysis, property_purchase_reconciliation",
+      "latency_ms": 0.05
+    },
+    {
+      "step_idx": 20,
+      "tool_name": "lookup_property",
+      "arguments": {
+        "property_id": "DOC3_TAIKOO_PURCHASE",
+        "address_query": "Flat A, 26/F, Taikoo Shing, Quarry Bay",
+        "expected_owner_or_vendor": "LUI_T_H"
+      },
+      "output_summary": "[T20] found=True ['MOCK_LAND_REGISTRY:PR-HK-9204'] owner_verified=[False]",
+      "latency_ms": 0.05
+    },
+    {
+      "step_idx": 21,
+      "tool_name": "read_document",
+      "arguments": {
+        "evidence_id": "DOC3_TAIKOO_PURCHASE"
+      },
+      "output_summary": "[T21] DOC3_TAIKOO_PURCHASE: 2 spans",
+      "latency_ms": 0.02
+    },
+    {
+      "step_idx": 22,
+      "tool_name": "trace_funds",
+      "arguments": {},
+      "output_summary": "[T22] 1 account(s); unexplained credits HKD 6,300,000",
+      "latency_ms": 0.07
+    },
+    {
+      "step_idx": 23,
+      "tool_name": "graph_path",
+      "arguments": {
+        "source": "LUI_T_H",
+        "target": "PR-HK-9204",
+        "include_mentions": true
+      },
+      "output_summary": "[T23] OWNER_OF",
+      "latency_ms": 0.06
+    },
+    {
+      "step_idx": 24,
+      "tool_name": "check_consistency",
+      "arguments": {
+        "check_name": "property_purchase_equity_funding",
+        "claimed_value": 8400000.0,
+        "evidence_value": 8450000.0
+      },
+      "output_summary": "[T24] diff 0.6% within_tolerance=True",
+      "latency_ms": 0.02
+    },
+    {
+      "step_idx": 25,
+      "tool_name": "lookup_property",
+      "arguments": {
+        "property_id": "DOC3_TAIKOO_PURCHASE",
+        "address_query": "Flat A, 26/F, Taikoo Shing, Quarry Bay",
+        "expected_owner_or_vendor": "CLIENT_HK_002"
+      },
+      "output_summary": "[T25] found=True ['MOCK_LAND_REGISTRY:PR-HK-9204'] owner_verified=[True]",
+      "latency_ms": 0.05
+    },
+    {
+      "step_idx": 26,
+      "tool_name": "read_document",
+      "arguments": {
+        "evidence_id": "DOC3_TAIKOO_PURCHASE"
+      },
+      "output_summary": "[T26] DOC3_TAIKOO_PURCHASE: 2 spans",
+      "latency_ms": 0.02
+    },
+    {
+      "step_idx": 27,
+      "tool_name": "read_document",
+      "arguments": {
+        "evidence_id": "DOC4_BANK_STMT_2025_Q3"
+      },
+      "output_summary": "[T27] DOC4_BANK_STMT_2025_Q3: 3 spans",
+      "latency_ms": 0.04
+    },
+    {
+      "step_idx": 28,
+      "tool_name": "read_document",
+      "arguments": {
+        "evidence_id": "DOC2_IRD_2024_25"
+      },
+      "output_summary": "[T28] DOC2_IRD_2024_25: 2 spans",
+      "latency_ms": 0.03
+    },
+    {
+      "step_idx": 29,
+      "tool_name": "search_documents",
+      "arguments": {
+        "query": "CO-99281 third party explanation gift loan family",
+        "k": 4
+      },
+      "output_summary": "[T29] 1 passages: DOC4_S2",
+      "latency_ms": 0.1
+    },
+    {
+      "step_idx": 30,
+      "tool_name": "read_document",
+      "arguments": {
+        "evidence_id": "DOC1_PAYSLIP_2025_03"
+      },
+      "output_summary": "[T30] DOC1_PAYSLIP_2025_03: 2 spans",
+      "latency_ms": 0.02
+    },
+    {
+      "step_idx": 31,
+      "tool_name": "check_consistency",
+      "arguments": {
+        "check_name": "equity_funding_source",
+        "claimed_value": 8400000.0,
+        "evidence_value": 2150000.0
+      },
+      "output_summary": "[T31] diff 74.4% within_tolerance=False",
+      "latency_ms": 0.04
+    }
+  ],
+  "findings": [
+    {
+      "claim_id": "DEV_02_C1",
+      "extracted_claim": {
+        "claim_id": "DEV_02_C1",
+        "case_id": "DEV_02",
+        "source_type": "employment",
+        "persons_entities": [
+          "LUI_T_H",
+          "Pacific Quantum Logistics Limited"
+        ],
+        "time_period": "2020-01 to 2025-03",
+        "asserted_event": "Employed as Operations Director at Pacific Quantum Logistics Limited since January 2020",
+        "currency": "HKD",
+        "amount": null
+      },
+      "status": "potential_red_flag",
+      "rationale": "The IRD tax assessment shows employment only from April 2024 to March 2025, contradicting the claim of continuous employment since January 2020. The salary amount in the payslip (HKD 2.4M YTD) conflicts with the IRD assessment (HKD 960k) by 60%, exceeding the allowed tolerance. An unexplained third-party deposit of HKD 6.3M further complicates the source-of-wealth verification.",
+      "cited_evidence_ids": [
+        "DOC2_IRD_2024_25",
+        "DOC1_PAYSLIP_2025_03",
+        "DOC4_BANK_STMT_2025_Q3"
+      ],
+      "cited_span_ids": [
+        "DOC2_S1",
+        "DOC1_S1"
+      ],
+      "cited_excerpts": [
+        "Principal Employer: Pacific Quantum Logistics Limited (CR-2410988)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+        "PACIFIC QUANTUM LOGISTICS LIMITED (CR-2410988)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: LUI_T_H | Position: Operations Director\nDate Joined: 15 January 2020"
+      ],
+      "missing_evidence_explanation": null,
+      "arithmetic_check": {
+        "check_name": "salary_amount_conflict",
+        "expected_value": 2400000.0,
+        "observed_value": 960000.0,
+        "relative_diff_pct": 60.0,
+        "within_tolerance": false,
+        "formula_used": "|960,000.00 - 2,400,000.00| / |2,400,000.00| = 60.00% (threshold: <= 5.0%)"
+      }
+    },
+    {
+      "claim_id": "DEV_02_C2",
+      "extracted_claim": {
+        "claim_id": "DEV_02_C2",
+        "case_id": "DEV_02",
+        "source_type": "employment",
+        "persons_entities": [
+          "LUI_T_H",
+          "Pacific Quantum Logistics Limited"
+        ],
+        "time_period": "2024-04 to 2025-03",
+        "asserted_event": "Annual employment income of HKD 2,400,000 for the 2024/25 tax year",
+        "currency": "HKD",
+        "amount": 2400000.0
+      },
+      "status": "potential_red_flag",
+      "rationale": "[gate warning: 'CHK-3' is not a span, document or registry id in this case] The official IRD tax assessment (DOC2) reports HKD 960,000 assessable income for the 2024/25 tax year, which conflicts with the claimed HKD 2,400,000 by 60%. Per verification rules, an official registry record (IRD) overrides employer-provided documents like payslips when there is a >5% discrepancy. This conflict classifies the claim as a potential_red_flag.",
+      "cited_evidence_ids": [
+        "DOC2_IRD_2024_25"
+      ],
+      "cited_span_ids": [
+        "DOC2_S2"
+      ],
+      "cited_excerpts": [
+        "Total Assessable Employment Income Reported by Employer (IR56B): HKD 960,000.00"
+      ],
+      "missing_evidence_explanation": null,
+      "arithmetic_check": {
+        "check_name": "employment_income_2024_25",
+        "expected_value": 2400000.0,
+        "observed_value": 960000.0,
+        "relative_diff_pct": 60.0,
+        "within_tolerance": false,
+        "formula_used": "|960,000.00 - 2,400,000.00| / |2,400,000.00| = 60.00% (threshold: <= 5.0%)"
+      }
+    },
+    {
+      "claim_id": "DEV_02_C3",
+      "extracted_claim": {
+        "claim_id": "DEV_02_C3",
+        "case_id": "DEV_02",
+        "source_type": "employment",
+        "persons_entities": [
+          "LUI_T_H"
+        ],
+        "time_period": "2020-01 to 2025-07",
+        "asserted_event": "Accumulated HKD 4,200,000 in personal salary savings over five years",
+        "currency": "HKD",
+        "amount": 4200000.0
+      },
+      "status": "potential_red_flag",
+      "rationale": "The claimed HKD 4.2M savings exceeds the documented bank opening balance of HKD 2.15M by 48.81%, which is outside the +/-5% tolerance. The wealth timeline analysis reveals an implausible implied post-tax savings rate of 98.6% and an unexplained funding gap of HKD 6.25M from a third-party deposit, indicating the funds may not originate solely from salary savings.",
+      "cited_evidence_ids": [
+        "DOC2_IRD_2024_25",
+        "DOC4_BANK_STMT_2025_Q3",
+        "DOC1_PAYSLIP_2025_03",
+        "DOC3_TAIKOO_PURCHASE"
+      ],
+      "cited_span_ids": [
+        "DOC4_S1",
+        "DOC4_S2"
+      ],
+      "cited_excerpts": [
+        "01/07/2025 Opening Accumulated Salary Savings Balance: HKD 2,150,000.00",
+        "18/07/2025 Unidentified Third-Party Cashiers Order Deposit (Ref: CO-99281): +HKD 6,300,000.00"
+      ],
+      "missing_evidence_explanation": null,
+      "arithmetic_check": {
+        "check_name": "claimed_savings_vs_documented_bank_savings",
+        "expected_value": 4200000.0,
+        "observed_value": 2150000.0,
+        "relative_diff_pct": 48.81,
+        "within_tolerance": false,
+        "formula_used": "|2,150,000.00 - 4,200,000.00| / |4,200,000.00| = 48.81% (threshold: <= 5.0%)"
+      }
+    },
+    {
+      "claim_id": "DEV_02_C4",
+      "extracted_claim": {
+        "claim_id": "DEV_02_C4",
+        "case_id": "DEV_02",
+        "source_type": "property_purchase",
+        "persons_entities": [
+          "LUI_T_H",
+          "Standard Chartered Bank (HK) Limited"
+        ],
+        "time_period": "2025-08-01",
+        "asserted_event": "Purchase of Flat A, 26/F, Taikoo Shing for HKD 16,800,000 with an HKD 8,400,000 mortgage from Standard Chartered Bank",
+        "currency": "HKD",
+        "amount": 16800000.0
+      },
+      "status": "potential_red_flag",
+      "rationale": "While the purchase price and mortgage amount match the claim, the equity funding includes a HKD 6,300,000 deposit from an 'Unidentified Third-Party Cashiers Order'. This unexplained third-party source violates AML requirements for source-of-wealth verification, warranting a potential_red_flag status.",
+      "cited_evidence_ids": [
+        "DOC4_BANK_STMT_2025_Q3",
+        "MOCK_LAND_REGISTRY:PR-HK-9204",
+        "DOC3_TAIKOO_PURCHASE"
+      ],
+      "cited_span_ids": [
+        "DOC4_S2"
+      ],
+      "cited_excerpts": [
+        "18/07/2025 Unidentified Third-Party Cashiers Order Deposit (Ref: CO-99281): +HKD 6,300,000.00"
+      ],
+      "missing_evidence_explanation": "Identity and source verification of the third party who issued the HKD 6,300,000 cashier's order (Ref: CO-99281) is missing. The document does not identify the payer or the relationship to the client.",
+      "arithmetic_check": {
+        "check_name": "property_purchase_equity_funding",
+        "expected_value": 8400000.0,
+        "observed_value": 8450000.0,
+        "relative_diff_pct": 0.6,
+        "within_tolerance": true,
+        "formula_used": "|8,450,000.00 - 8,400,000.00| / |8,400,000.00| = 0.60% (threshold: <= 5.0%)"
+      }
+    },
+    {
+      "claim_id": "DEV_02_C5",
+      "extracted_claim": {
+        "claim_id": "DEV_02_C5",
+        "case_id": "DEV_02",
+        "source_type": "property_purchase",
+        "persons_entities": [
+          "LUI_T_H"
+        ],
+        "time_period": "2025-08-01",
+        "asserted_event": "Equity down payment of HKD 8,400,000 for Taikoo Shing funded from personal salary savings",
+        "currency": "HKD",
+        "amount": 8400000.0
+      },
+      "status": "potential_red_flag",
+      "rationale": "The claim states the equity was funded from personal salary savings, but the bank statement shows a large unexplained third-party deposit (HKD 6.3M) arriving before the purchase date. The check_consistency result (CHK-6) confirms the verified salary-derived wealth (HKD 2.15M opening balance) differs significantly from the claimed funding amount, indicating the funds likely came from an unidentified third party rather than salary savings.",
+      "cited_evidence_ids": [
+        "DOC4_BANK_STMT_2025_Q3"
+      ],
+      "cited_span_ids": [
+        "DOC4_S2"
+      ],
+      "cited_excerpts": [
+        "18/07/2025 Unidentified Third-Party Cashiers Order Deposit (Ref: CO-99281): +HKD 6,300,000.00"
+      ],
+      "missing_evidence_explanation": null,
+      "arithmetic_check": {
+        "check_name": "equity_funding_source",
+        "expected_value": 8400000.0,
+        "observed_value": 2150000.0,
+        "relative_diff_pct": 74.4,
+        "within_tolerance": false,
+        "formula_used": "|2,150,000.00 - 8,400,000.00| / |8,400,000.00| = 74.40% (threshold: <= 5.0%)"
+      }
+    }
+  ],
+  "gate_passed": true,
+  "gate_violations": [
+    "[DEV_02_C2] 'CHK-3' is not a span, document or registry id in this case"
+  ],
+  "draft_memo": "# Auditable Source-of-Wealth Onboarding Brief — Case `DEV_02`\n- **Client ID**: `CLIENT_HK_002` (`LUI_T_H`)\n- **System Variant**: `D` | **Model**: `qwen3.5:9b`\n- **Grounding gate**: `all verdicts grounded`\n\n## Findings Summary\n- **`DEV_02_C1` [POTENTIAL_RED_FLAG]**: Employed as Operations Director at Pacific Quantum Logistics Limited since January 2020\n  - *Cited Evidence*: `['DOC2_IRD_2024_25', 'DOC1_PAYSLIP_2025_03', 'DOC4_BANK_STMT_2025_Q3']` | *Spans*: `['DOC2_S1', 'DOC1_S1']`\n  - *Arithmetic Check*: `|960,000.00 - 2,400,000.00| / |2,400,000.00| = 60.00% (threshold: <= 5.0%)`\n  - *Rationale*: The IRD tax assessment shows employment only from April 2024 to March 2025, contradicting the claim of continuous employment since January 2020. The salary amount in the payslip (HKD 2.4M YTD) conflicts with the IRD assessment (HKD 960k) by 60%, exceeding the allowed tolerance. An unexplained third-party deposit of HKD 6.3M further complicates the source-of-wealth verification.\n- **`DEV_02_C2` [POTENTIAL_RED_FLAG]**: Annual employment income of HKD 2,400,000 for the 2024/25 tax year\n  - *Cited Evidence*: `['DOC2_IRD_2024_25']` | *Spans*: `['DOC2_S2']`\n  - *Arithmetic Check*: `|960,000.00 - 2,400,000.00| / |2,400,000.00| = 60.00% (threshold: <= 5.0%)`\n  - *Rationale*: [gate warning: 'CHK-3' is not a span, document or registry id in this case] The official IRD tax assessment (DOC2) reports HKD 960,000 assessable income for the 2024/25 tax year, which conflicts with the claimed HKD 2,400,000 by 60%. Per verification rules, an official registry record (IRD) overrides employer-provided documents like payslips when there is a >5% discrepancy. This conflict classifies the claim as a potential_red_flag.\n- **`DEV_02_C3` [POTENTIAL_RED_FLAG]**: Accumulated HKD 4,200,000 in personal salary savings over five years\n  - *Cited Evidence*: `['DOC2_IRD_2024_25', 'DOC4_BANK_STMT_2025_Q3', 'DOC1_PAYSLIP_2025_03', 'DOC3_TAIKOO_PURCHASE']` | *Spans*: `['DOC4_S1', 'DOC4_S2']`\n  - *Arithmetic Check*: `|2,150,000.00 - 4,200,000.00| / |4,200,000.00| = 48.81% (threshold: <= 5.0%)`\n  - *Rationale*: The claimed HKD 4.2M savings exceeds the documented bank opening balance of HKD 2.15M by 48.81%, which is outside the +/-5% tolerance. The wealth timeline analysis reveals an implausible implied post-tax savings rate of 98.6% and an unexplained funding gap of HKD 6.25M from a third-party deposit, indicating the funds may not originate solely from salary savings.\n- **`DEV_02_C4` [POTENTIAL_RED_FLAG]**: Purchase of Flat A, 26/F, Taikoo Shing for HKD 16,800,000 with an HKD 8,400,000 mortgage from Standard Chartered Bank\n  - *Cited Evidence*: `['DOC4_BANK_STMT_2025_Q3', 'MOCK_LAND_REGISTRY:PR-HK-9204', 'DOC3_TAIKOO_PURCHASE']` | *Spans*: `['DOC4_S2']`\n  - *Arithmetic Check*: `|8,450,000.00 - 8,400,000.00| / |8,400,000.00| = 0.60% (threshold: <= 5.0%)`\n  - *Missing Support*: Identity and source verification of the third party who issued the HKD 6,300,000 cashier's order (Ref: CO-99281) is missing. The document does not identify the payer or the relationship to the client.\n  - *Rationale*: While the purchase price and mortgage amount match the claim, the equity funding includes a HKD 6,300,000 deposit from an 'Unidentified Third-Party Cashiers Order'. This unexplained third-party source violates AML requirements for source-of-wealth verification, warranting a potential_red_flag status.\n- **`DEV_02_C5` [POTENTIAL_RED_FLAG]**: Equity down payment of HKD 8,400,000 for Taikoo Shing funded from personal salary savings\n  - *Cited Evidence*: `['DOC4_BANK_STMT_2025_Q3']` | *Spans*: `['DOC4_S2']`\n  - *Arithmetic Check*: `|2,150,000.00 - 8,400,000.00| / |8,400,000.00| = 74.40% (threshold: <= 5.0%)`\n  - *Rationale*: The claim states the equity was funded from personal salary savings, but the bank statement shows a large unexplained third-party deposit (HKD 6.3M) arriving before the purchase date. The check_consistency result (CHK-6) confirms the verified salary-derived wealth (HKD 2.15M opening balance) differs significantly from the claimed funding amount, indicating the funds likely came from an unidentified third party rather than salary savings.\n\n> **Compliance Governance Safeguard**: This brief is an evidence-linked verification aid. The agent never approves or rejects client onboarding; final decision rests with the human compliance officer.\n\n## Agent workflow\n- **Policy**: `qwen3.5:9b` · tool calls: 31 · tokens: 85084 · gate revisions: 2\n- `DEV_02_C1`: 4 steps, 7 tool calls — finished\n- `DEV_02_C2`: 4 steps, 5 tool calls — finished; gate downgraded the verdict\n- `DEV_02_C3`: 5 steps, 7 tool calls — finished\n- `DEV_02_C4`: 4 steps, 5 tool calls — finished\n- `DEV_02_C5`: 6 steps, 7 tool calls — finished\n\n## Case-level alerts (knowledge graph)\n- [unexplained_credit] Credit of HKD 6,300,000 on 2025-07-18 (Unidentified Third-Party Cashiers Order Deposit (Ref: CO-99281)) is not linked to any declared source of wealth (threshold HKD 1,680,000). (source: DOC4_S2)",
+  "total_tokens": 85084,
+  "wall_clock_seconds": 1842.892,
+  "estimated_cost_usd": 0.0,
+  "prompt_trace": {
+    "agent": {
+      "workflow": [
+        "intake",
+        "index",
+        "plan",
+        "investigate",
+        "verify",
+        "reconcile",
+        "brief"
+      ],
+      "policy": "qwen3.5:9b",
+      "limits": {
+        "max_steps": 6,
+        "max_tool_calls": 10,
+        "max_calls_per_step": 3,
+        "max_format_repairs": 1,
+        "max_revisions": 1,
+        "history_chars": 12000
+      },
+      "plan": {
+        "DEV_02_C1": {
+          "claim_id": "DEV_02_C1",
+          "playbook": "employment",
+          "first_steps": [
+            "Verify the client's employment start date and current title via a direct reference check with Pacific Quantum Logistics Limited.",
+            "Cross-reference the company's business registration status to ensure 'Pacific Quantum Logistics Limited' is an active entity."
+          ],
+          "watch_for": "Discrepancies in job titles, early termination dates, or evidence of the company being a shell entity with no operational history prior to 2020."
+        },
+        "DEV_02_C2": {
+          "claim_id": "DEV_02_C2",
+          "playbook": "employment",
+          "first_steps": [
+            "Obtain and verify the official IRD Salaries Tax Assessment (DOC2) matches the asserted HKD 2,400,000 figure.",
+            "Request the last 12 months of bank statements to confirm salary credits align with the declared monthly rate of HKD 200,000."
+          ],
+          "watch_for": "Gaps in salary deposits, unexplained large withdrawals immediately after deposit (suggesting loan repayment or transfer), or a tax assessment showing significantly lower taxable income than claimed."
+        },
+        "DEV_02_C3": {
+          "claim_id": "DEV_02_C3",
+          "playbook": "employment",
+          "first_steps": [
+            "Analyze the bank statement (DOC4) for the period 2020-2025 to calculate actual net savings after tax and living expenses.",
+            "Request a full history of salary payments since 2020 to reconstruct the cumulative cash flow."
+          ],
+          "watch_for": "The claimed HKD 4.2M savings exceeding the mathematical sum of declared salaries minus estimated taxes and reasonable living costs; unexplained large deposits from third parties (potential gift or loan mislabeled as savings)."
+        },
+        "DEV_02_C4": {
+          "claim_id": "DEV_02_C4",
+          "playbook": "property_purchase",
+          "first_steps": [
+            "Verify the property assignment/mortgage document (DOC3) with the Land Registry to confirm the purchase price and mortgage amount.",
+            "Contact Standard Chartered Bank to verify the existence of the HKD 8,400,000 mortgage facility and its disbursement schedule."
+          ],
+          "watch_for": "The property assignment showing a different buyer name or date; evidence that the mortgage was not drawn down at the time of purchase (funding gap)."
+        },
+        "DEV_02_C5": {
+          "claim_id": "DEV_02_C5",
+          "playbook": "property_purchase",
+          "first_steps": [
+            "Trace the specific bank transactions in DOC4 from the client's savings account to the property seller's account during August 2025.",
+            "Confirm the closing date on the assignment matches the date of the fund transfer."
+          ],
+          "watch_for": "The down payment funds appearing in the client's account only after the purchase date (funding gap), or funds originating from a source other than the verified salary savings (e.g., undisclosed loan, gift, or sale of another asset)."
+        }
+      },
+      "graph": {
+        "nodes": 19,
+        "edges": 26,
+        "node_types": {
+          "client": 1,
+          "company": 2,
+          "person": 2,
+          "property": 1,
+          "institution": 1,
+          "document": 4,
+          "account": 1,
+          "transaction": 2,
+          "claim": 5
+        },
+        "rejected_by_schema": 0,
+        "schema_version": "0.2"
+      },
+      "alerts": [
+        {
+          "kind": "unexplained_credit",
+          "rule_id": "R5",
+          "severity": "high",
+          "rationale": "Funds entering the client's account that cannot be tied to any declared source of wealth (HKMA: unexplained source of funds).",
+          "provenance": [
+            "DOC4_S2"
+          ],
+          "message": "Credit of HKD 6,300,000 on 2025-07-18 (Unidentified Third-Party Cashiers Order Deposit (Ref: CO-99281)) is not linked to any declared source of wealth (threshold HKD 1,680,000)."
+        }
+      ],
+      "tasks": [
+        {
+          "claim_id": "DEV_02_C1",
+          "steps": [
+            {
+              "step": 1,
+              "action": "tool_calls",
+              "thought": "Step 1 requires verifying the employer's existence and incorporation date via Companies Registry, and parsing the provided tax assessment and payslip documents to extract salary figures and employment details.",
+              "calls": [
+                {
+                  "call_id": "T1",
+                  "tool": "lookup_company",
+                  "arguments": {
+                    "company_name": "Pacific Quantum Logistics Limited",
+                    "cr_number": "",
+                    "claimed_employment_start_year": 2020
+                  },
+                  "ok": true,
+                  "summary": "found=True ['MOCK_COMPANY_REGISTRY:CR-2410988'] timeline_conflict=False",
+                  "evidence_ids": [
+                    "MOCK_COMPANY_REGISTRY:CR-2410988"
+                  ],
+                  "check_id": null
+                },
+                {
+                  "call_id": "T2",
+                  "tool": "read_document",
+                  "arguments": {
+                    "evidence_id": "DOC2_IRD_2024_25"
+                  },
+                  "ok": true,
+                  "summary": "DOC2_IRD_2024_25: 2 spans",
+                  "evidence_ids": [
+                    "DOC2_IRD_2024_25",
+                    "DOC2_S1",
+                    "DOC2_S2"
+                  ],
+                  "check_id": null
+                },
+                {
+                  "call_id": "T3",
+                  "tool": "read_document",
+                  "arguments": {
+                    "evidence_id": "DOC1_PAYSLIP_2025_03"
+                  },
+                  "ok": true,
+                  "summary": "DOC1_PAYSLIP_2025_03: 2 spans",
+                  "evidence_ids": [
+                    "DOC1_PAYSLIP_2025_03",
+                    "DOC1_S1",
+                    "DOC1_S2"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 2,
+              "action": "tool_calls",
+              "thought": "I have verified the company exists and was incorporated in 2018 (before 2020). The payslip confirms the title 'Operations Director' and a join date of '15 January 2020'. However, the IRD tax assessment shows an employment period from '01/04/2024 to 31/03/2025', which contradicts the claim of continuous employment since January 2020. I need to check if there is a gap in employment or if the client ",
+              "calls": [
+                {
+                  "call_id": "T4",
+                  "tool": "check_consistency",
+                  "arguments": {
+                    "check_name": "employment_period_conflict",
+                    "claimed_value": 2020,
+                    "evidence_value": 2024
+                  },
+                  "ok": true,
+                  "summary": "diff 0.2% within_tolerance=True",
+                  "evidence_ids": [],
+                  "check_id": "CHK-1"
+                },
+                {
+                  "call_id": "T5",
+                  "tool": "check_consistency",
+                  "arguments": {
+                    "check_name": "salary_amount_conflict",
+                    "claimed_value": null,
+                    "evidence_value": 960000.0
+                  },
+                  "ok": false,
+                  "summary": "error: check_consistency needs ['claimed_value']",
+                  "evidence_ids": [],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "action": "tool_calls",
+              "thought": "The first consistency check (employment period) returned a 'supported' status because the tool treated the years as integers and calculated a relative difference of 0.2% between 2020 and 2024, which is within the 5% tolerance. However, this is logically incorrect for date verification; a 4-year gap is not a 0.2% difference. The second call failed because `claimed_value` was null. I need to calcula",
+              "calls": [
+                {
+                  "call_id": "T6",
+                  "tool": "check_consistency",
+                  "arguments": {
+                    "check_name": "salary_amount_conflict",
+                    "claimed_value": 2400000.0,
+                    "evidence_value": 960000.0
+                  },
+                  "ok": true,
+                  "summary": "diff 60.0% within_tolerance=False",
+                  "evidence_ids": [],
+                  "check_id": "CHK-2"
+                },
+                {
+                  "call_id": "T7",
+                  "tool": "read_document",
+                  "arguments": {
+                    "evidence_id": "DOC4_BANK_STMT_2025_Q3"
+                  },
+                  "ok": true,
+                  "summary": "DOC4_BANK_STMT_2025_Q3: 3 spans",
+                  "evidence_ids": [
+                    "DOC4_BANK_STMT_2025_Q3",
+                    "DOC4_S1",
+                    "DOC4_S2",
+                    "DOC4_S3"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 4,
+              "action": "finish",
+              "thought": "The employment claim is unsupported due to a major conflict between the IRD tax assessment (employment period 2024-2025) and the payslip/claim (employment since Jan 2020). Additionally, the salary amounts conflict by 60% (IRD: HKD 960k vs Payslip YTD: HKD 2.4M), which exceeds the 5% tolerance. The bank statement also shows an unexplained third-party deposit of HKD 6.3M, further raising red flags a",
+              "status": "potential_red_flag",
+              "cited": [
+                "DOC2_S1",
+                "DOC1_S1",
+                "DOC2_IRD_2024_25",
+                "DOC1_PAYSLIP_2025_03",
+                "DOC4_BANK_STMT_2025_Q3"
+              ],
+              "check_id": "CHK-2",
+              "gate_problems": []
+            }
+          ],
+          "stop_reason": "finished",
+          "revisions": 0,
+          "format_repairs": 0,
+          "verify_problems": [],
+          "downgraded": false,
+          "tool_calls": 7
+        },
+        {
+          "claim_id": "DEV_02_C2",
+          "steps": [
+            {
+              "step": 1,
+              "action": "tool_calls",
+              "thought": "Step 1 per playbook: verify employer existence and incorporation date via lookup_company. Then parse the IRD tax assessment (DOC2) to extract the assessed income figure.",
+              "calls": [
+                {
+                  "call_id": "T8",
+                  "tool": "lookup_company",
+                  "arguments": {
+                    "company_name": "Pacific Quantum Logistics Limited",
+                    "cr_number": "",
+                    "claimed_employment_start_year": 2024
+                  },
+                  "ok": true,
+                  "summary": "found=True ['MOCK_COMPANY_REGISTRY:CR-2410988'] timeline_conflict=False",
+                  "evidence_ids": [
+                    "MOCK_COMPANY_REGISTRY:CR-2410988"
+                  ],
+                  "check_id": null
+                },
+                {
+                  "call_id": "T9",
+                  "tool": "read_document",
+                  "arguments": {
+                    "evidence_id": "DOC2_IRD_2024_25"
+                  },
+                  "ok": true,
+                  "summary": "DOC2_IRD_2024_25: 2 spans",
+                  "evidence_ids": [
+                    "DOC2_IRD_2024_25",
+                    "DOC2_S1",
+                    "DOC2_S2"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 2,
+              "action": "tool_calls",
+              "thought": "The IRD tax assessment (DOC2) shows HKD 960,000 assessable income, which conflicts with the claimed HKD 2,400,000. This is a >5% difference, so I must call check_consistency to formally flag this as a potential_red_flag. I will also read the payslip (DOC1) and bank statement (DOC4) to see if they show higher figures that might explain the discrepancy or confirm the red flag.",
+              "calls": [
+                {
+                  "call_id": "T10",
+                  "tool": "check_consistency",
+                  "arguments": {
+                    "check_name": "employment_income_2024_25",
+                    "claimed_value": 2400000.0,
+                    "evidence_value": 960000.0
+                  },
+                  "ok": true,
+                  "summary": "diff 60.0% within_tolerance=False",
+                  "evidence_ids": [],
+                  "check_id": "CHK-3"
+                },
+                {
+                  "call_id": "T11",
+                  "tool": "read_document",
+                  "arguments": {
+                    "evidence_id": "DOC1_PAYSLIP_2025_03"
+                  },
+                  "ok": true,
+                  "summary": "DOC1_PAYSLIP_2025_03: 2 spans",
+                  "evidence_ids": [
+                    "DOC1_PAYSLIP_2025_03",
+                    "DOC1_S1",
+                    "DOC1_S2"
+                  ],
+                  "check_id": null
+                },
+                {
+                  "call_id": "T12",
+                  "tool": "read_document",
+                  "arguments": {
+                    "evidence_id": "DOC4_BANK_STMT_2025_Q3"
+                  },
+                  "ok": true,
+                  "summary": "DOC4_BANK_STMT_2025_Q3: 3 spans",
+                  "evidence_ids": [
+                    "DOC4_BANK_STMT_2025_Q3",
+                    "DOC4_S1",
+                    "DOC4_S2",
+                    "DOC4_S3"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "action": "finish",
+              "thought": "The IRD tax assessment (DOC2) shows HKD 960,000 assessable income, which conflicts with the claimed HKD 2,400,000. The check_consistency tool returned CHK-3 confirming a 60% difference (>5%), triggering a potential_red_flag. The payslip (DOC1) shows a YTD gross of HKD 2,400,000, but the IRD assessment is the authoritative source for taxable income and takes precedence over employer-provided docume",
+              "status": "potential_red_flag",
+              "cited": [
+                "DOC2_S2",
+                "DOC2_IRD_2024_25",
+                "CHK-3"
+              ],
+              "check_id": "CHK-3",
+              "gate_problems": [
+                "'CHK-3' is not a span, document or registry id in this case"
+              ]
+            },
+            {
+              "step": 4,
+              "action": "finish",
+              "thought": "The IRD tax assessment (DOC2) shows HKD 960,000 assessable income, which conflicts with the claimed HKD 2,400,000. The check_consistency tool returned CHK-3 confirming a 60% difference (>5%), triggering a potential_red_flag. The payslip (DOC1) shows a YTD gross of HKD 2,400,000, but the IRD assessment is the authoritative source for taxable income and takes precedence over employer-provided docume",
+              "status": "potential_red_flag",
+              "cited": [
+                "DOC2_S2",
+                "DOC2_IRD_2024_25",
+                "CHK-3"
+              ],
+              "check_id": "CHK-3",
+              "gate_problems": [
+                "'CHK-3' is not a span, document or registry id in this case"
+              ]
+            }
+          ],
+          "stop_reason": "finished; gate downgraded the verdict",
+          "revisions": 1,
+          "format_repairs": 0,
+          "verify_problems": [
+            "'CHK-3' is not a span, document or registry id in this case"
+          ],
+          "downgraded": false,
+          "tool_calls": 5
+        },
+        {
+          "claim_id": "DEV_02_C3",
+          "steps": [
+            {
+              "step": 1,
+              "action": "tool_calls",
+              "thought": "Step 1 of the playbook requires verifying the employer's existence and incorporation date. I will call lookup_company for 'Pacific Quantum Logistics Limited' to confirm it exists and check its employment-date compatibility.",
+              "calls": [
+                {
+                  "call_id": "T13",
+                  "tool": "lookup_company",
+                  "arguments": {
+                    "company_name": "Pacific Quantum Logistics Limited",
+                    "cr_number": null,
+                    "claimed_employment_start_year": 2020
+                  },
+                  "ok": true,
+                  "summary": "found=True ['MOCK_COMPANY_REGISTRY:CR-2410988'] timeline_conflict=False",
+                  "evidence_ids": [
+                    "MOCK_COMPANY_REGISTRY:CR-2410988"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 2,
+              "action": "tool_calls",
+              "thought": "Step 2 of the playbook requires parsing the tax assessment (DOC2_IRD_2024_25) and bank statement (DOC4_BANK_STMT_2025_Q3). I will read these documents to extract salary figures, tax paid, and bank balances for consistency checks.",
+              "calls": [
+                {
+                  "call_id": "T14",
+                  "tool": "read_document",
+                  "arguments": {
+                    "evidence_id": "DOC2_IRD_2024_25"
+                  },
+                  "ok": true,
+                  "summary": "DOC2_IRD_2024_25: 2 spans",
+                  "evidence_ids": [
+                    "DOC2_IRD_2024_25",
+                    "DOC2_S1",
+                    "DOC2_S2"
+                  ],
+                  "check_id": null
+                },
+                {
+                  "call_id": "T15",
+                  "tool": "read_document",
+                  "arguments": {
+                    "evidence_id": "DOC4_BANK_STMT_2025_Q3"
+                  },
+                  "ok": true,
+                  "summary": "DOC4_BANK_STMT_2025_Q3: 3 spans",
+                  "evidence_ids": [
+                    "DOC4_BANK_STMT_2025_Q3",
+                    "DOC4_S1",
+                    "DOC4_S2",
+                    "DOC4_S3"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "action": "tool_calls",
+              "thought": "I need to read the payslip (DOC1) and the property assignment document (DOC3) to gather more evidence on salary amounts and property transaction details for consistency checks.",
+              "calls": [
+                {
+                  "call_id": "T16",
+                  "tool": "read_document",
+                  "arguments": {
+                    "evidence_id": "DOC1_PAYSLIP_2025_03"
+                  },
+                  "ok": true,
+                  "summary": "DOC1_PAYSLIP_2025_03: 2 spans",
+                  "evidence_ids": [
+                    "DOC1_PAYSLIP_2025_03",
+                    "DOC1_S1",
+                    "DOC1_S2"
+                  ],
+                  "check_id": null
+                },
+                {
+                  "call_id": "T17",
+                  "tool": "read_document",
+                  "arguments": {
+                    "evidence_id": "DOC3_TAIKOO_PURCHASE"
+                  },
+                  "ok": true,
+                  "summary": "DOC3_TAIKOO_PURCHASE: 2 spans",
+                  "evidence_ids": [
+                    "DOC3_TAIKOO_PURCHASE",
+                    "DOC3_S1",
+                    "DOC3_S2"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 4,
+              "action": "tool_calls",
+              "thought": "I have gathered salary data (IRD HKD 960k for 2024/25, payslip HKD 2.4M YTD), bank statement showing opening savings of HKD 2.15M and a large unexplained deposit of HKD 6.3M, and property purchase details (HKD 8.4M equity). The claim is HKD 4.2M accumulated savings over 5 years. I need to check consistency between the claimed amount and the evidence values. Since the bank statement shows an openin",
+              "calls": [
+                {
+                  "call_id": "T18",
+                  "tool": "check_consistency",
+                  "arguments": {
+                    "check_name": "claimed_savings_vs_documented_bank_savings",
+                    "claimed_value": 4200000.0,
+                    "evidence_value": 2150000.0
+                  },
+                  "ok": true,
+                  "summary": "diff 48.81% within_tolerance=False",
+                  "evidence_ids": [],
+                  "check_id": "CHK-4"
+                },
+                {
+                  "call_id": "T19",
+                  "tool": "calc_wealth_timeline",
+                  "arguments": {
+                    "annual_gross_salary_hkd": 960000.0,
+                    "annual_tax_payable_hkd": 108200.0,
+                    "tenure_years": 5.0,
+                    "assumed_savings_rate": 0.55,
+                    "claimed_accumulated_savings_hkd": 4200000.0,
+                    "documented_bank_savings_hkd": 2150000.0,
+                    "property_sale_gross_hkd": 0.0,
+                    "redeemed_mortgage_hkd": 0.0,
+                    "property_purchase_price_hkd": 16800000.0,
+                    "new_mortgage_principal_hkd": 8400000.0
+                  },
+                  "ok": true,
+                  "summary": "calculated post_tax_salary_analysis, property_purchase_reconciliation",
+                  "evidence_ids": [],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 5,
+              "action": "finish",
+              "thought": "The evidence shows a significant discrepancy between the claimed HKD 4.2M savings and the documented bank opening balance of HKD 2.15M (difference >5%). The wealth timeline calculation confirms the implied savings rate is implausible (98.6% vs 55% benchmark) and there is an unexplained funding gap of HKD 6.25M from a third-party deposit. This constitutes a potential_red_flag.",
+              "status": "potential_red_flag",
+              "cited": [
+                "DOC4_S1",
+                "DOC4_S2",
+                "DOC2_IRD_2024_25",
+                "DOC4_BANK_STMT_2025_Q3",
+                "DOC1_PAYSLIP_2025_03",
+                "DOC3_TAIKOO_PURCHASE"
+              ],
+              "check_id": "CHK-4",
+              "gate_problems": []
+            }
+          ],
+          "stop_reason": "finished",
+          "revisions": 0,
+          "format_repairs": 0,
+          "verify_problems": [],
+          "downgraded": false,
+          "tool_calls": 7
+        },
+        {
+          "claim_id": "DEV_02_C4",
+          "steps": [
+            {
+              "step": 1,
+              "action": "tool_calls",
+              "thought": "Step 1 requires verifying the property assignment document (DOC3) and checking the Land Registry record to confirm the purchase price and mortgage amount. I will call lookup_property using the evidence_id of the assignment document and read_document to parse its contents.",
+              "calls": [
+                {
+                  "call_id": "T20",
+                  "tool": "lookup_property",
+                  "arguments": {
+                    "property_id": "DOC3_TAIKOO_PURCHASE",
+                    "address_query": "Flat A, 26/F, Taikoo Shing, Quarry Bay",
+                    "expected_owner_or_vendor": "LUI_T_H"
+                  },
+                  "ok": true,
+                  "summary": "found=True ['MOCK_LAND_REGISTRY:PR-HK-9204'] owner_verified=[False]",
+                  "evidence_ids": [
+                    "MOCK_LAND_REGISTRY:PR-HK-9204"
+                  ],
+                  "check_id": null
+                },
+                {
+                  "call_id": "T21",
+                  "tool": "read_document",
+                  "arguments": {
+                    "evidence_id": "DOC3_TAIKOO_PURCHASE"
+                  },
+                  "ok": true,
+                  "summary": "DOC3_TAIKOO_PURCHASE: 2 spans",
+                  "evidence_ids": [
+                    "DOC3_TAIKOO_PURCHASE",
+                    "DOC3_S1",
+                    "DOC3_S2"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 2,
+              "action": "tool_calls",
+              "thought": "The property lookup and document read confirm the purchase price (HKD 16,800,000) and mortgage amount (HKD 8,400,000) match the claim. However, the Land Registry record shows 'owner_or_vendor_verified: false' with a warning that 'LUI_T_H' is neither current nor previous owner on the registry. The document text says 'Purchaser: LUI_T_H'. This discrepancy needs investigation via graph_path to see if",
+              "calls": [
+                {
+                  "call_id": "T22",
+                  "tool": "trace_funds",
+                  "arguments": {},
+                  "ok": true,
+                  "summary": "1 account(s); unexplained credits HKD 6,300,000",
+                  "evidence_ids": [
+                    "DOC4_BANK_STMT_2025_Q3",
+                    "DOC4_S1",
+                    "DOC4_S3",
+                    "DOC4_S2"
+                  ],
+                  "check_id": null
+                },
+                {
+                  "call_id": "T23",
+                  "tool": "graph_path",
+                  "arguments": {
+                    "source": "LUI_T_H",
+                    "target": "PR-HK-9204",
+                    "include_mentions": true
+                  },
+                  "ok": true,
+                  "summary": "OWNER_OF",
+                  "evidence_ids": [
+                    "MOCK_LAND_REGISTRY:PR-HK-9204"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "action": "tool_calls",
+              "thought": "The trace_funds shows a credit of HKD 6,300,000 from an 'Unidentified Third-Party Cashiers Order' which is marked as unexplained. The client's opening balance was HKD 2,150,000. Total available funds before the mortgage debit would be 2,150,000 + 6,300,000 = 8,450,000. The mortgage debit was exactly 8,400,000. This suggests the unidentified third-party deposit covered the funding gap. However, the",
+              "calls": [
+                {
+                  "call_id": "T24",
+                  "tool": "check_consistency",
+                  "arguments": {
+                    "check_name": "property_purchase_equity_funding",
+                    "claimed_value": 8400000.0,
+                    "evidence_value": 8450000.0
+                  },
+                  "ok": true,
+                  "summary": "diff 0.6% within_tolerance=True",
+                  "evidence_ids": [],
+                  "check_id": "CHK-5"
+                }
+              ]
+            },
+            {
+              "step": 4,
+              "action": "finish",
+              "thought": "The property purchase price (HKD 16,800,000) and mortgage amount (HKD 8,400,000) are confirmed by both the Land Registry record (MOCK_LAND_REGISTRY:PR-HK-9204) and the assignment document (DOC3_TAIKOO_PURCHASE). The check_consistency confirms the equity funding amounts are within tolerance (CHK-5). However, the trace_funds reveals a HKD 6,300,000 credit from an 'Unidentified Third-Party Cashiers O",
+              "status": "potential_red_flag",
+              "cited": [
+                "DOC4_S2",
+                "DOC4_BANK_STMT_2025_Q3",
+                "MOCK_LAND_REGISTRY:PR-HK-9204",
+                "DOC3_TAIKOO_PURCHASE"
+              ],
+              "check_id": "CHK-5",
+              "gate_problems": []
+            }
+          ],
+          "stop_reason": "finished",
+          "revisions": 0,
+          "format_repairs": 0,
+          "verify_problems": [],
+          "downgraded": false,
+          "tool_calls": 5
+        },
+        {
+          "claim_id": "DEV_02_C5",
+          "steps": [
+            {
+              "step": 1,
+              "action": "tool_calls",
+              "thought": "Step 1 requires confirming the property details (Purchase Price and Mortgage Principal) from the assignment document and verifying the client's ownership status. I will call lookup_property using the address from DOC3 and read_document for DOC3.",
+              "calls": [
+                {
+                  "call_id": "T25",
+                  "tool": "lookup_property",
+                  "arguments": {
+                    "property_id": "DOC3_TAIKOO_PURCHASE",
+                    "address_query": "Flat A, 26/F, Taikoo Shing, Quarry Bay",
+                    "expected_owner_or_vendor": "CLIENT_HK_002"
+                  },
+                  "ok": true,
+                  "summary": "found=True ['MOCK_LAND_REGISTRY:PR-HK-9204'] owner_verified=[True]",
+                  "evidence_ids": [
+                    "MOCK_LAND_REGISTRY:PR-HK-9204"
+                  ],
+                  "check_id": null
+                },
+                {
+                  "call_id": "T26",
+                  "tool": "read_document",
+                  "arguments": {
+                    "evidence_id": "DOC3_TAIKOO_PURCHASE"
+                  },
+                  "ok": true,
+                  "summary": "DOC3_TAIKOO_PURCHASE: 2 spans",
+                  "evidence_ids": [
+                    "DOC3_TAIKOO_PURCHASE",
+                    "DOC3_S1",
+                    "DOC3_S2"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 2,
+              "action": "tool_calls",
+              "thought": "Step 2 of the playbook requires calculating the required equity down payment and comparing it against verified liquid wealth. I have the purchase price (HKD 16,800,000) and mortgage principal (HKD 8,400,000) from the previous calls. The claim states the equity is HKD 8,400,000. I need to verify the client's liquid wealth (salary savings + property sale proceeds). I will read the bank statement (DO",
+              "calls": [
+                {
+                  "call_id": "T27",
+                  "tool": "read_document",
+                  "arguments": {
+                    "evidence_id": "DOC4_BANK_STMT_2025_Q3"
+                  },
+                  "ok": true,
+                  "summary": "DOC4_BANK_STMT_2025_Q3: 3 spans",
+                  "evidence_ids": [
+                    "DOC4_BANK_STMT_2025_Q3",
+                    "DOC4_S1",
+                    "DOC4_S2",
+                    "DOC4_S3"
+                  ],
+                  "check_id": null
+                },
+                {
+                  "call_id": "T28",
+                  "tool": "read_document",
+                  "arguments": {
+                    "evidence_id": "DOC2_IRD_2024_25"
+                  },
+                  "ok": true,
+                  "summary": "DOC2_IRD_2024_25: 2 spans",
+                  "evidence_ids": [
+                    "DOC2_IRD_2024_25",
+                    "DOC2_S1",
+                    "DOC2_S2"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 3,
+              "action": "tool_calls",
+              "thought": "I have the property details (Purchase Price HKD 16.8M, Mortgage HKD 8.4M, Equity HKD 8.4M) and the bank statement showing a large unexplained deposit of HKD 6.3M from a third party on 18/07/2025. The claim asserts the equity was funded from 'personal salary savings'. However, the opening balance (HKD 2.15M) plus the salary income (HKD 960k/year implies ~HKD 480k for half a year) is far less than H",
+              "calls": [
+                {
+                  "call_id": "T29",
+                  "tool": "search_documents",
+                  "arguments": {
+                    "query": "CO-99281 third party explanation gift loan family",
+                    "k": 4
+                  },
+                  "ok": true,
+                  "summary": "1 passages: DOC4_S2",
+                  "evidence_ids": [
+                    "DOC4_S2",
+                    "DOC4_BANK_STMT_2025_Q3"
+                  ],
+                  "check_id": null
+                },
+                {
+                  "call_id": "T30",
+                  "tool": "read_document",
+                  "arguments": {
+                    "evidence_id": "DOC1_PAYSLIP_2025_03"
+                  },
+                  "ok": true,
+                  "summary": "DOC1_PAYSLIP_2025_03: 2 spans",
+                  "evidence_ids": [
+                    "DOC1_PAYSLIP_2025_03",
+                    "DOC1_S1",
+                    "DOC1_S2"
+                  ],
+                  "check_id": null
+                }
+              ]
+            },
+            {
+              "step": 4,
+              "action": "finish",
+              "thought": "The claim asserts the HKD 8,400,000 equity was funded from 'personal salary savings'. Evidence shows: (1) Opening balance on 01/07/2025 was HKD 2,150,000. (2) A third-party deposit of HKD 6,300,000 arrived on 18/07/2025 (unidentified). (3) The debit for equity on 01/08/2025 was HKD 8,400,000. The only way to reach the required amount is via the third-party deposit, not salary savings. This contrad",
+              "status": "potential_red_flag",
+              "cited": [
+                "DOC4_S2",
+                "DOC4_BANK_STMT_2025_Q3"
+              ],
+              "check_id": "CHK-1",
+              "gate_problems": [
+                "check id 'CHK-1' does not exist in this task; call check_consistency first"
+              ]
+            },
+            {
+              "step": 5,
+              "action": "tool_calls",
+              "thought": "I need to call check_consistency to formally compare the claimed funding source (salary savings) with the evidence showing a third-party deposit. The claim implies the full HKD 8,400,000 came from salary savings, but the bank statement shows only HKD 2,150,000 opening balance and HKD 6,300,000 from an unidentified third party. I will compare the claimed 'salary savings' amount (which would need to",
+              "calls": [
+                {
+                  "call_id": "T31",
+                  "tool": "check_consistency",
+                  "arguments": {
+                    "check_name": "equity_funding_source",
+                    "claimed_value": 8400000.0,
+                    "evidence_value": 2150000.0
+                  },
+                  "ok": true,
+                  "summary": "diff 74.4% within_tolerance=False",
+                  "evidence_ids": [],
+                  "check_id": "CHK-6"
+                }
+              ]
+            },
+            {
+              "step": 6,
+              "action": "finish",
+              "thought": "The claim asserts the HKD 8,400,000 equity was funded from 'personal salary savings'. Evidence shows an opening balance of HKD 2,150,000 and a third-party deposit of HKD 6,300,000. The check_consistency call (CHK-6) confirms the discrepancy between the claimed funding source amount (8.4M) and the verified salary-derived wealth (2.15M) exceeds the 5% tolerance. This constitutes a potential red flag",
+              "status": "potential_red_flag",
+              "cited": [
+                "DOC4_S2",
+                "DOC4_BANK_STMT_2025_Q3"
+              ],
+              "check_id": "CHK-6",
+              "gate_problems": []
+            }
+          ],
+          "stop_reason": "finished",
+          "revisions": 1,
+          "format_repairs": 0,
+          "verify_problems": [],
+          "downgraded": false,
+          "tool_calls": 7
+        }
+      ],
+      "llm_calls": [
+        {
+          "purpose": "plan",
+          "claim_id": null,
+          "tokens": 1835,
+          "latency_s": 143.621
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C1",
+          "tokens": 1982,
+          "latency_s": 52.718
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C1",
+          "tokens": 3255,
+          "latency_s": 79.06
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C1",
+          "tokens": 3853,
+          "latency_s": 85.772
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C1",
+          "tokens": 4817,
+          "latency_s": 87.533
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C2",
+          "tokens": 1999,
+          "latency_s": 49.376
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C2",
+          "tokens": 2910,
+          "latency_s": 72.544
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C2",
+          "tokens": 4269,
+          "latency_s": 97.701
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C2",
+          "tokens": 4659,
+          "latency_s": 81.925
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C3",
+          "tokens": 2010,
+          "latency_s": 53.389
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C3",
+          "tokens": 2352,
+          "latency_s": 38.331
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C3",
+          "tokens": 3313,
+          "latency_s": 51.998
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C3",
+          "tokens": 4609,
+          "latency_s": 129.433
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C3",
+          "tokens": 5745,
+          "latency_s": 93.954
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C4",
+          "tokens": 1910,
+          "latency_s": 52.449
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C4",
+          "tokens": 2923,
+          "latency_s": 68.874
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C4",
+          "tokens": 4028,
+          "latency_s": 101.252
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C4",
+          "tokens": 4645,
+          "latency_s": 93.938
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C5",
+          "tokens": 1882,
+          "latency_s": 51.858
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C5",
+          "tokens": 2833,
+          "latency_s": 64.681
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C5",
+          "tokens": 3937,
+          "latency_s": 85.819
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C5",
+          "tokens": 4760,
+          "latency_s": 82.332
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C5",
+          "tokens": 5004,
+          "latency_s": 52.235
+        },
+        {
+          "purpose": "investigate",
+          "claim_id": "DEV_02_C5",
+          "tokens": 5554,
+          "latency_s": 71.938
+        }
+      ],
+      "rag_passages": 16
+    },
+    "system_prompt": "You are a source-of-wealth (SoW) verification agent for Hong Kong bank client onboarding.\nYou verify ONE claim at a time: call tools to gather evidence, read what they return, then give a verdict.\nYou never approve or reject a client; a compliance officer decides.\n\nVERDICTS\n- supported: a cited document span or registry record confirms the claim, and any amount agrees within +/-5% (via check_consistency).\n- unresolved: the evidence needed is missing or insufficient. Name the exact missing document(s) in missing_evidence_explanation.\n- potential_red_flag: evidence or a registry record CONFLICTS with the claim, e.g. an amount differs by more than 5%,\n  the company did not exist at that time, the client is not on the land-registry title, or funds come from an unexplained third party.\n\nRULES\n1. Cite only span ids, document evidence ids and registry ids (MOCK_...) that a tool returned in THIS task.\n2. Numbers come from tools, not from you. If the claim states an amount and the evidence shows a related figure\n   (even zero / nothing received), call check_consistency(claimed_value=<claim amount>, evidence_value=<figure in the evidence>)\n   and put its check id in \"check_id\". A claim with an amount can only be supported with a passing check.\n3. Prefer independent sources: IRD tax assessment and bank records over payslips; registries over letters written by the employer.\n4. If the claim itself asks whether corroborating documents exist, and they are not in the packet, it is unresolved.\n5. At most 3 tool calls per step. Do not repeat a call you already made.\n\nTOOLS\n- search_documents: RAG search over the client's documents. Returns ranked citable passages (span ids). Args: query (str: words to look for, e.g. 'net sale proceeds Whampoa' or an amount), k (int: results, default 4). Required: query.\n- read_document: Full text, spans and extracted fields of one client document. Args: evidence_id (str: a document evidence id from the document index). Required: evidence_id.\n- graph_lookup: Knowledge graph: an entity (client id, company name/CR no., property name/PR no., account) with all its relations and where each relation comes from. Args: entity (str). Required: entity.\n- graph_path: Knowledge graph: shortest chain of registry/transaction relations linking two entities. 'found: false' means no registry or money link exists. Args: source (str), target (str), include_mentions (bool: also walk document mentions, default false). Required: source, target.\n- trace_funds: Knowledge graph: the client's bank accounts with balances and dated credits/debits, what each credit is linked to, and unexplained credits. Args: no arguments.\n- lookup_company: Companies Registry record and employment-date compatibility check. Args: company_name (str), cr_number (str), claimed_employment_start_year (int).\n- lookup_property: Land Registry record and check that the client is or was the registered owner. Args: property_id (str), address_query (str), expected_owner_or_vendor (str: the client id).\n- calc_wealth_timeline: Deterministic calculator: post-tax savings over tenure, net sale proceeds, purchase equity and funding gap. Pass only the figures you have. Args: annual_gross_salary_hkd (float), annual_tax_payable_hkd (float), tenure_years (float), assumed_savings_rate (float), claimed_accumulated_savings_hkd (float), documented_bank_savings_hkd (float), property_sale_gross_hkd (float), redeemed_mortgage_hkd (float), property_purchase_price_hkd (float), new_mortgage_principal_hkd (float).\n- check_consistency: Compare the claimed number with the number the evidence shows (+/-5%). Returns a check id (CHK-n) to quote in your verdict. Args: check_name (str), claimed_value (float), evidence_value (float). Required: check_name, claimed_value, evidence_value.\n- search_policy: RAG search over the HKMA AML / source-of-wealth policy excerpts. Args: query (str). Required: query.\n- read_playbook: Load the verification playbook (skill) for a claim type. Args: source_type (str: employment | property_sale | property_purchase | business_sale | investment_income). Required: source_type.\n\nOUTPUT: exactly one JSON object and nothing else. Either\n{\"action\":\"tool_calls\",\"thought\":\"<why these calls>\",\"calls\":[{\"tool\":\"<name>\",\"arguments\":{...}}]}\nor\n{\"action\":\"finish\",\"thought\":\"<reasoning>\",\"status\":\"supported|unresolved|potential_red_flag\",\"cited_span_ids\":[\"...\"],\"cited_evidence_ids\":[\"...\"],\"check_id\":\"CHK-n or null\",\"missing_evidence_explanation\":\"<text or null>\",\"rationale\":\"<2-3 sentences for the compliance officer>\"}"
+  }
+}

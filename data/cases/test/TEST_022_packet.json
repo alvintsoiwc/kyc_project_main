@@ -1,0 +1,110 @@
+{
+  "case_id": "TEST_022",
+  "split": "eval",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_TEST_022",
+  "client_name_masked": "LAM_S_K",
+  "declaration_narrative": "From April 2021 to December 2023 I worked as Clinical Specialist at Jade Education Limited, earning HKD 1,920,000.00 a year. In August 2025 I bought Flat E, 19/F, Tower 5, Lakeside Residence, Tai Wai for HKD 13,820,000.00 with a HKD 8,710,000.00 mortgage from The Bank of East Asia, Limited; the HKD 5,110,000.00 down payment came from my salary savings.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Bank of East Asia Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE BANK OF EAST ASIA, LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: LAM_S_K | Account No.: [MASKED_ACCT_022]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 2,050,000.00\n02/08/2025 Counter Cash Deposit (Branch Sha Tin): +HKD 3,220,000.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Lakeside Residence Equity): -HKD 5,110,000.00\n30/09/2025 Closing Balance: HKD 339,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 111,
+          "end_char": 184,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 2,050,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 185,
+          "end_char": 252,
+          "text": "02/08/2025 Counter Cash Deposit (Branch Sha Tin): +HKD 3,220,000.00",
+          "section_label": "Deposit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 253,
+          "end_char": 354,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Lakeside Residence Equity): -HKD 5,110,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 355,
+          "end_char": 397,
+          "text": "30/09/2025 Closing Balance: HKD 339,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 2050000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_EMPLOYMENT_CONTRACT",
+      "doc_type": "employment_contract",
+      "title": "Employment Reference Letter — Jade Education Limited",
+      "issue_date": "2024-01-15",
+      "raw_text": "JADE EDUCATION LIMITED (CR-5898068)\nDate: 15 January 2024\nTO WHOM IT MAY CONCERN\nThis is to certify that LAM_S_K was employed as Clinical Specialist from 1 April 2021 to 31 December 2023 at an annual remuneration of HKD 1,920,000.00.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_EMPLOYMENT_CONTRACT",
+          "start_char": 81,
+          "end_char": 233,
+          "text": "This is to certify that LAM_S_K was employed as Clinical Specialist from 1 April 2021 to 31 December 2023 at an annual remuneration of HKD 1,920,000.00.",
+          "section_label": "Employment Assertion"
+        }
+      ],
+      "structured_fields": {
+        "company_name": "Jade Education Limited",
+        "cr_number": "CR-5898068",
+        "claimed_start_date": "2021-04-01",
+        "claimed_annual_salary_hkd": 1920000.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Lakeside Residence",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: LAM_S_K\nProperty: Flat E, 19/F, Tower 5, Lakeside Residence, Tai Wai (PR-NT-4121)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 13,820,000.00\nFirst Legal Charge (The Bank of East Asia, Limited): HKD 8,710,000.00\nPurchaser Equity Paid at Completion: HKD 5,110,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 44,
+          "end_char": 199,
+          "text": "Property: Flat E, 19/F, Tower 5, Lakeside Residence, Tai Wai (PR-NT-4121)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 13,820,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC3_S2",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 200,
+          "end_char": 323,
+          "text": "First Legal Charge (The Bank of East Asia, Limited): HKD 8,710,000.00\nPurchaser Equity Paid at Completion: HKD 5,110,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-NT-4121",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 13820000.0,
+        "mortgage_principal_hkd": 8710000.0,
+        "equity_paid_hkd": 5110000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

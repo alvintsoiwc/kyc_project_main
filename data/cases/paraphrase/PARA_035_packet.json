@@ -1,0 +1,205 @@
+{
+  "case_id": "PARA_035",
+  "split": "eval",
+  "scenario_tag": "generated_paraphrase_twin",
+  "client_id": "CLIENT_TEST_035",
+  "client_name_masked": "LAU_M_S",
+  "declaration_narrative": "My savings from salary come to HKD 6.94 million in total. A bonus of HK$1,232,000 was paid to me in Feb 2025. My employer is Orchid Marine Services Limited; I joined in June 2017 and work there as Chief Engineer. For 2024/25 my income came to 3,516,000 Hong Kong dollars. I purchased Flat E, 34/F, Tower 4, Phoenix Court, Quarry Bay in Aug 2025 at a price of HKD 58.32 million. The Bank of East Asia, Limited lent me HK$30.71 million as a mortgage, and I paid the remaining HK$27.61 million out of my salary savings and the sale proceeds. In February 2024 I completed the sale of my flat (Flat G, 19/F, Tower 3, Riverside Plaza, Sha Tin) for HK$4,760,000.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Hongkong and Shanghai Banking Corporation Limited Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE HONGKONG AND SHANGHAI BANKING CORPORATION LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: LAU_M_S | Account No.: [MASKED_ACCT_035]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 6,984,000.00\n20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Riverside Plaza): +HKD 3,580,000.00\n24/02/2025 Bonus Payment — Orchid Marine Services Limited: +HKD 1,232,000.00\n28/03/2025 Payroll Credit — Orchid Marine Services Limited: +HKD 252,590.00\n28/06/2025 Payroll Credit — Orchid Marine Services Limited: +HKD 252,590.00\n02/08/2025 Cheque Deposit (Chq No. 78663): +HKD 17,550,000.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Phoenix Court Equity): -HKD 27,610,000.00\n30/09/2025 Closing Balance: HKD 676,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 134,
+          "end_char": 207,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 6,984,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 208,
+          "end_char": 304,
+          "text": "20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Riverside Plaza): +HKD 3,580,000.00",
+          "section_label": "Sale Proceeds Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 305,
+          "end_char": 381,
+          "text": "24/02/2025 Bonus Payment — Orchid Marine Services Limited: +HKD 1,232,000.00",
+          "section_label": "Bonus Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 382,
+          "end_char": 457,
+          "text": "28/03/2025 Payroll Credit — Orchid Marine Services Limited: +HKD 252,590.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 458,
+          "end_char": 533,
+          "text": "28/06/2025 Payroll Credit — Orchid Marine Services Limited: +HKD 252,590.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S6",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 534,
+          "end_char": 595,
+          "text": "02/08/2025 Cheque Deposit (Chq No. 78663): +HKD 17,550,000.00",
+          "section_label": "Deposit"
+        },
+        {
+          "span_id": "DOC1_S7",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 596,
+          "end_char": 693,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Phoenix Court Equity): -HKD 27,610,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S8",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 694,
+          "end_char": 736,
+          "text": "30/09/2025 Closing Balance: HKD 676,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 6984000.0,
+        "sale_proceeds_credit_hkd": 3580000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: LAU_M_S (HKID: [MASKED_ID])\nPrincipal Employer: Orchid Marine Services Limited (CR-5734650)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nNet Assessable Salaries Income: HKD 3,470,800.00\nSalaries Tax Payable: HKD 484,900.00",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 150,
+          "end_char": 260,
+          "text": "Principal Employer: Orchid Marine Services Limited (CR-5734650)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 261,
+          "end_char": 346,
+          "text": "Net Assessable Salaries Income: HKD 3,470,800.00\nSalaries Tax Payable: HKD 484,900.00",
+          "section_label": "Assessable Income"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Orchid Marine Services Limited",
+        "cr_number": "CR-5734650",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 3470800.0,
+        "tax_payable_hkd": 484900.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Orchid Marine Services Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "ORCHID MARINE SERVICES LIMITED (CR-5734650)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: LAU_M_S | Position: Chief Engineer\nBasic Monthly Salary: HKD 293,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 3,516,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 123,
+          "end_char": 225,
+          "text": "Basic Monthly Salary: HKD 293,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 3,516,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Orchid Marine Services Limited",
+        "monthly_gross_hkd": 293000.0,
+        "ytd_gross_hkd": 3516000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Solicitor Completion Statement — Sale of Riverside Plaza",
+      "issue_date": "2024-02-15",
+      "raw_text": "COMPLETION STATEMENT (SALE)\nVendor: LAU_M_S\nPurchaser: Tam Kwok Wah\nProperty: Flat G, 19/F, Tower 3, Riverside Plaza, Sha Tin (PR-NT-3999)\nConsideration: HKD 4,760,000.00\nMortgage Redemption (The Bank of East Asia, Limited): -HKD 1,180,000.00\nNet Sale Proceeds to Vendor: HKD 3,580,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 68,
+          "end_char": 170,
+          "text": "Property: Flat G, 19/F, Tower 3, Riverside Plaza, Sha Tin (PR-NT-3999)\nConsideration: HKD 4,760,000.00",
+          "section_label": "Sale Price"
+        },
+        {
+          "span_id": "DOC4_S2",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 171,
+          "end_char": 288,
+          "text": "Mortgage Redemption (The Bank of East Asia, Limited): -HKD 1,180,000.00\nNet Sale Proceeds to Vendor: HKD 3,580,000.00",
+          "section_label": "Net Proceeds"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-NT-3999",
+        "gross_sale_price_hkd": 4760000.0,
+        "redeemed_mortgage_hkd": 1180000.0,
+        "net_proceeds_hkd": 3580000.0
+      }
+    },
+    {
+      "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Phoenix Court",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: LAU_M_S\nProperty: Flat E, 34/F, Tower 4, Phoenix Court, Quarry Bay (PR-HK-8739)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 58,320,000.00\nFirst Legal Charge (The Bank of East Asia, Limited): HKD 30,710,000.00\nPurchaser Equity Paid at Completion: HKD 27,610,000.00",
+      "spans": [
+        {
+          "span_id": "DOC5_S1",
+          "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+          "start_char": 44,
+          "end_char": 197,
+          "text": "Property: Flat E, 34/F, Tower 4, Phoenix Court, Quarry Bay (PR-HK-8739)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 58,320,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC5_S2",
+          "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+          "start_char": 198,
+          "end_char": 323,
+          "text": "First Legal Charge (The Bank of East Asia, Limited): HKD 30,710,000.00\nPurchaser Equity Paid at Completion: HKD 27,610,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-HK-8739",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 58320000.0,
+        "mortgage_principal_hkd": 30710000.0,
+        "equity_paid_hkd": 27610000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

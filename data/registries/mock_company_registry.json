@@ -1,0 +1,84 @@
+{
+  "registry_version": "2026-11-15-v1",
+  "companies": [
+    {
+      "cr_number": "CR-1892041",
+      "company_name_en": "HarbourView Asset Management Limited",
+      "company_name_zh": "海景資產管理有限公司",
+      "incorporation_date": "2015-03-12",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "Suite 3201, Two International Finance Centre, Central, Hong Kong",
+      "business_nature": "Type 4 & Type 9 Regulated Activities (Asset Management)",
+      "directors": [
+        "Wong Ka Fai",
+        "Sarah Jenkins"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-2410988",
+      "company_name_en": "Pacific Quantum Logistics Limited",
+      "company_name_zh": "太平洋量子物流有限公司",
+      "incorporation_date": "2018-07-19",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "Unit 1104, Kwai Chung Container Terminal Tower, NT, Hong Kong",
+      "business_nature": "Regional Freight Forwarding and Supply Chain Solutions",
+      "directors": [
+        "Chan Tai Man",
+        "Lau Siu Ming"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-3109452",
+      "company_name_en": "Kowloon Apex Tech Advisory Limited",
+      "company_name_zh": "九龍頂峰科技顧問有限公司",
+      "incorporation_date": "2024-09-01",
+      "company_status": "Dissolved (Striking Off)",
+      "dissolution_date": "2025-11-15",
+      "company_type": "Private company limited by shares",
+      "registered_office": "Room 402, Mong Kok Commercial Centre, Kowloon, Hong Kong",
+      "business_nature": "IT Consultancy",
+      "directors": [
+        "Ho Kin Wah"
+      ],
+      "filing_anomalies": [
+        "Company incorporated on 2024-09-01 (cannot have employed staff in 2021-2023)",
+        "Struck off register on 2025-11-15 for failure to file Annual Returns"
+      ]
+    },
+    {
+      "cr_number": "CR-1402883",
+      "company_name_en": "Victoria Peak Surgical Associates Limited",
+      "company_name_zh": "太平山外科醫務有限公司",
+      "incorporation_date": "2011-11-04",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "8/F, Central Medical Building, Queen's Road Central, Hong Kong",
+      "business_nature": "Specialist Medical Practice",
+      "directors": [
+        "Dr. Leung Wing Hang",
+        "Dr. Emily Chow"
+      ],
+      "filing_anomalies": []
+    },
+    {
+      "cr_number": "CR-0846213",
+      "company_name_en": "Aurora Pacific Shipping Holdings Limited",
+      "company_name_zh": "極光太平洋航運控股有限公司",
+      "incorporation_date": "2003-05-20",
+      "company_status": "Live",
+      "company_type": "Private company limited by shares",
+      "registered_office": "28/F, Harbour Centre, 25 Harbour Road, Wan Chai, Hong Kong",
+      "business_nature": "Ship owning, chartering and ship management",
+      "directors": [
+        "Henrik Aurelius Lindqvist"
+      ],
+      "filing_anomalies": [
+        "Return of allotment / transfer of 10,000,000 shares to Volga Ridge Maritime LLC (Russian Federation) filed 2025-04-02"
+      ]
+    }
+  ]
+}

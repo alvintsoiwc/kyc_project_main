@@ -1,0 +1,126 @@
+{
+  "case_id": "CF_015",
+  "split": "counterfactual",
+  "scenario_tag": "generated_counterfactual_twin",
+  "client_id": "CLIENT_TEST_015",
+  "client_name_masked": "KWOK_C_K",
+  "declaration_narrative": "I have worked as Operations Manager at Evergreen Biotech Limited since October 2020; my income for 2024/25 was HKD 3,420,000.00. In January 2025 I received a bonus of HKD 581,000.00. In November 2024 I sold my flat at Flat H, 37/F, Tower 6, Silver Mist Terrace, Mid-Levels for HKD 11,520,000.00.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Hongkong and Shanghai Banking Corporation Limited Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE HONGKONG AND SHANGHAI BANKING CORPORATION LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: KWOK_C_K | Account No.: [MASKED_ACCT_015]\n20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Silver Mist Terrace): +HKD 7,180,000.00\n28/03/2025 Payroll Credit — Evergreen Biotech Limited: +HKD 242,890.00\n28/06/2025 Payroll Credit — Evergreen Biotech Limited: +HKD 242,890.00\n30/09/2025 Closing Balance: HKD 7,217,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 135,
+          "end_char": 235,
+          "text": "20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Silver Mist Terrace): +HKD 7,180,000.00",
+          "section_label": "Sale Proceeds Credit"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 236,
+          "end_char": 306,
+          "text": "28/03/2025 Payroll Credit — Evergreen Biotech Limited: +HKD 242,890.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 307,
+          "end_char": 377,
+          "text": "28/06/2025 Payroll Credit — Evergreen Biotech Limited: +HKD 242,890.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 378,
+          "end_char": 422,
+          "text": "30/09/2025 Closing Balance: HKD 7,217,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "sale_proceeds_credit_hkd": 7180000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: KWOK_C_K (HKID: [MASKED_ID])\nPrincipal Employer: Evergreen Biotech Limited (CR-8815958)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nNet Assessable Salaries Income: HKD 3,467,200.00\nSalaries Tax Payable: HKD 505,300.00\nNote: Supplemental bonus filing pending employer IR56B amendment.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 151,
+          "end_char": 256,
+          "text": "Principal Employer: Evergreen Biotech Limited (CR-8815958)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 257,
+          "end_char": 342,
+          "text": "Net Assessable Salaries Income: HKD 3,467,200.00\nSalaries Tax Payable: HKD 505,300.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 343,
+          "end_char": 408,
+          "text": "Note: Supplemental bonus filing pending employer IR56B amendment.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Evergreen Biotech Limited",
+        "cr_number": "CR-8815958",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 3467200.0,
+        "tax_payable_hkd": 505300.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Solicitor Completion Statement — Sale of Silver Mist Terrace",
+      "issue_date": "2024-11-15",
+      "raw_text": "COMPLETION STATEMENT (SALE)\nVendor: KWOK_C_K\nPurchaser: Ho Chi Keung\nProperty: Flat H, 37/F, Tower 6, Silver Mist Terrace, Mid-Levels (PR-HK-7749)\nConsideration: HKD 11,520,000.00\nMortgage Redemption (Hang Seng Bank Limited): -HKD 4,340,000.00\nNet Sale Proceeds to Vendor: HKD 7,180,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 69,
+          "end_char": 179,
+          "text": "Property: Flat H, 37/F, Tower 6, Silver Mist Terrace, Mid-Levels (PR-HK-7749)\nConsideration: HKD 11,520,000.00",
+          "section_label": "Sale Price"
+        },
+        {
+          "span_id": "DOC3_S2",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 180,
+          "end_char": 289,
+          "text": "Mortgage Redemption (Hang Seng Bank Limited): -HKD 4,340,000.00\nNet Sale Proceeds to Vendor: HKD 7,180,000.00",
+          "section_label": "Net Proceeds"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-HK-7749",
+        "gross_sale_price_hkd": 11520000.0,
+        "redeemed_mortgage_hkd": 4340000.0,
+        "net_proceeds_hkd": 7180000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

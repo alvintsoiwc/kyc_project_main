@@ -17,16 +17,21 @@
     </a>
     <nav class="tabs" aria-label="Sections">
       <a href="#cases" data-section="cases">Cases</a>
-      <a href="#verify" data-section="verify">Verify</a>
-      <a href="#results" data-section="results">Results</a>
+      <a href="#verify" data-section="verify" data-research>Verify</a>
+      <a href="#results" data-section="results" data-research>Results</a>
       <a href="#final" data-section="final">Final report</a>
       <a href="#ask" data-section="ask">Ask</a>
       <a href="#graph" data-section="graph">Graph &amp; search</a>
-      <a href="#evaluation" data-section="evaluation">Evaluation</a>
-      <a href="#registries" data-section="registries">Registries</a>
-      <a href="#tools" data-section="tools">Tools</a>
+      <a href="#evaluation" data-section="evaluation" data-research>Evaluation</a>
+      <a href="#registries" data-section="registries" data-research>Registries</a>
+      <a href="#tools" data-section="tools" data-research>Tools</a>
     </nav>
+    
     <div class="runchip" id="runchip"></div>
+    <div class="mode-switch" role="group" aria-label="Workspace mode">
+      <button type="button" data-mode="officer" title="Screens a compliance officer uses: cases, final report, ask, graph &amp; search">Officer</button>
+      <button type="button" data-mode="research" title="Everything, including benchmarks, evaluation, registries and tools">Research</button>
+    </div>
     <details class="workspace-menu" id="workspace-menu">
       <summary>Settings</summary>
       <nav aria-label="Settings">

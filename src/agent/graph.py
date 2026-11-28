@@ -46,7 +46,7 @@ USD_HKD = 7.8  # HKD is pegged to the USD in a 7.75-7.85 band; used only to size
 # schema type names -> node type codes used in the graph
 TYPE_CODE = {"Client": "client", "Person": "person", "Company": "company", "FinancialInstitution": "institution",
              "Property": "property", "Security": "security", "Account": "account", "Transaction": "transaction",
-             "Document": "document", "Claim": "claim"}
+             "Document": "document", "Claim": "claim", "PublicRecord": "publicrecord"}
 
 
 def _num(s: str) -> float:
@@ -169,7 +169,7 @@ class CaseGraph:
     # ------------------------------------------------------------------ build
     @classmethod
     def build(cls, packet, companies: List[Dict[str, Any]], properties: List[Dict[str, Any]],
-              claims: Optional[List[Any]] = None) -> "CaseGraph":
+              claims: Optional[List[Any]] = None, public_records: Optional[List[Dict[str, Any]]] = None) -> "CaseGraph":
         g = cls()
         g.client_id = packet.client_id
         client_aliases = {packet.client_id.lower(), packet.client_name_masked.lower()}
@@ -249,6 +249,7 @@ class CaseGraph:
 
         if claims:
             g.add_claims(claims)
+        g._add_public_records(public_records or [])
         g._screen_sanctions()
         g._prune()
         g._classify_credits()
@@ -502,6 +503,39 @@ class CaseGraph:
                         targets.add(sec)
             for t in targets:
                 self.edge(cid, "ASSERTS_ABOUT", t, [c.claim_id])
+
+    def _add_public_records(self, records: List[Dict[str, Any]]) -> None:
+        """Public-record nodes and SUBJECT_OF edges (external screening). Records whose subject is not
+        in this case's graph are skipped; _prune() drops any that end up disconnected from the case."""
+        for rec in records:
+            subject = self._resolve_public_subject(rec)
+            if subject is None:
+                continue
+            rid = rec.get("record_id") or rec.get("id")
+            if not rid:
+                continue
+            pub = self.node(f"PUB:{rid}", "publicrecord", rec.get("title", rid),
+                            kind=rec.get("kind"), date=rec.get("date"), source=rec.get("source"),
+                            summary=rec.get("summary"), disposition=rec.get("disposition"),
+                            severity=rec.get("severity"), url=rec.get("url"),
+                            subject_name=rec.get("subject_name"), subject_type=rec.get("subject_type"))
+            self.edge(subject, "SUBJECT_OF", pub, [f"PUB:{rid}"],
+                      kind=rec.get("kind"), severity=rec.get("severity"))
+
+    def _resolve_public_subject(self, rec: Dict[str, Any]) -> Optional[str]:
+        sid = rec.get("subject_id") or ""
+        name = rec.get("subject_name") or ""
+        if sid and sid in self.nodes:
+            return sid
+        low = name.lower()
+        if low:
+            for nid, n in self.nodes.items():
+                if n["label"].lower() == low:
+                    return nid
+        comp = self._match_company(sid) or self._match_company(name)
+        if comp and comp in self.nodes:
+            return comp
+        return None
 
     def _screen_sanctions(self) -> None:
         for nid, n in self.nodes.items():
@@ -774,6 +808,35 @@ class CaseGraph:
                     out.append({"provenance": e["provenance"],
                                 "message": f"Employment at {self._brief(e['dst'])} is supported only by documents the client "
                                            "or employer produced (no IRD assessment or payroll credits)."})
+        return out
+
+    def _rule_R10(self) -> List[Dict[str, Any]]:  # court_or_enforcement_record
+        out = []
+        for e in self.edges:
+            if e["rel"] != "SUBJECT_OF":
+                continue
+            rec = self.nodes[e["dst"]]["props"]
+            if rec.get("kind") not in ("court_case", "bankruptcy", "enforcement_action"):
+                continue
+            out.append({"provenance": e["provenance"],
+                        "message": f"{self._brief(e['src'])} is the subject of a {rec['kind'].replace('_', ' ')}: "
+                                   f"{self._brief(e['dst'])} (source: {rec.get('source', 'public record')}, "
+                                   f"{rec.get('date', 'date unknown')})" + (f" — {rec.get('disposition')}"
+                                                                            if rec.get("disposition") else "") + "."})
+        return out
+
+    def _rule_R11(self) -> List[Dict[str, Any]]:  # adverse_media
+        out = []
+        for e in self.edges:
+            if e["rel"] != "SUBJECT_OF":
+                continue
+            rec = self.nodes[e["dst"]]["props"]
+            if rec.get("kind") != "news_article" or rec.get("severity") not in ("high", "medium"):
+                continue
+            out.append({"provenance": e["provenance"],
+                        "message": f"{self._brief(e['src'])} is the subject of negative news coverage: "
+                                   f"{self._brief(e['dst'])} (source: {rec.get('source', 'press')}, "
+                                   f"{rec.get('date', 'date unknown')})."})
         return out
 
     def stats(self) -> Dict[str, Any]:

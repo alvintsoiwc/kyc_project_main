@@ -1,6 +1,6 @@
 {
-  "schema_version": "0.2",
-  "status": "APPROVED by the team (2026-11-26). src/agent/graph.py reads this file: it only creates the relations listed here and only runs the risk rules listed here.",
+  "schema_version": "0.3",
+  "status": "APPROVED by the team (2026-11-26). v0.3 adds the PublicRecord entity, the SUBJECT_OF relation and rules R10/R11 (public profile: court/enforcement and adverse media). src/agent/graph.py reads this file: it only creates the relations listed here and only runs the risk rules listed here.",
   "decisions": {
     "D1": "R5 threshold = max(HKD 100,000, 10% of the largest declared amount in HKD; USD converted at the 7.8 peg).",
     "D2": "R9 is a low-severity alert.",
@@ -24,7 +24,7 @@
     "T2_regulated_third_party": {"weight": 2, "description": "Issued by a regulated institution that is not the client: bank, broker, solicitor.", "examples": ["bank_statement", "brokerage_statement", "mortgage_statement", "property_assignment", "share_purchase_agreement"]},
     "T3_client_or_employer": {"weight": 1, "description": "Produced by the client or a party close to them; easy to fabricate.", "examples": ["payslip", "employment_contract", "employer reference letter", "provisional_asp"]},
     "T0_assertion": {"weight": 0, "description": "What the client declares. Tells the system what to verify; is never evidence.", "examples": ["declaration narrative", "atomic claim"]},
-    "external_screening": {"weight": 3, "description": "Result of screening against a public list (e.g. OFAC SDN) or public filings (e.g. SEC EDGAR). Planned, see R8.", "examples": ["OFAC_SDN:<uid>", "SEC_EDGAR:<cik>"]}
+    "external_screening": {"weight": 3, "description": "Result of screening against a public list or public record: sanctions (OFAC SDN), public filings (SEC EDGAR), or public records (court, enforcement, news).", "examples": ["OFAC_SDN:<uid>", "SEC_EDGAR:<cik>", "PUB:<record id>"]}
   },
 
   "entity_types": {
@@ -37,7 +37,8 @@
     "Account": {"id": "ACCOUNT:<masked number>", "description": "A bank or custody account.", "properties": ["institution", "currency", "balances[{date, kind, amount, span}]", "notes"], "sources": ["bank_statement", "brokerage_statement"]},
     "Transaction": {"id": "TXN:<document>:<n>", "description": "One dated movement of money on an account statement.", "properties": ["date", "direction (credit|debit)", "amount", "currency", "amount_hkd", "description", "reference"], "sources": ["bank_statement", "brokerage_statement"]},
     "Document": {"id": "evidence id", "description": "A client-supplied document; its tier comes from its type (see source_tiers).", "properties": ["doc_type", "issue_date", "issuer", "tier"], "sources": ["case packet"]},
-    "Claim": {"id": "CLAIM:<claim id>", "description": "One atomic source-of-wealth claim from the declaration.", "properties": ["source_type", "asserted_event", "amount", "currency", "period"], "sources": ["claim extraction (T0)"]}
+    "Claim": {"id": "CLAIM:<claim id>", "description": "One atomic source-of-wealth claim from the declaration.", "properties": ["source_type", "asserted_event", "amount", "currency", "period"], "sources": ["claim extraction (T0)"]},
+    "PublicRecord": {"id": "PUB:<record id>", "description": "A public record about the client or a linked entity: court case, bankruptcy, enforcement action, or news article.", "properties": ["kind", "title", "date", "source", "summary", "disposition", "severity", "url"], "sources": ["public records registry (external screening)", "officer entry"]}
   },
 
   "relations": [
@@ -58,7 +59,8 @@
     {"name": "PROCEEDS_OF", "from": "Transaction", "to": "Property|Company|Security|Company(employer)", "meaning": "This credit is the proceeds of that sale / salary from that employer / dividend from that security.", "allowed_sources": ["bank_statement description matched to a registry or document entity"], "status": "REPLACES the generic RELATES_TO edge with a typed meaning"},
     {"name": "FUNDED", "from": "Transaction", "to": "Transaction|Property", "meaning": "This money was used for that payment or purchase (e.g. equity paid at completion).", "allowed_sources": ["bank_statement", "property_assignment"], "status": "NEW: lets trace_funds follow money in → money out"},
     {"name": "MENTIONS", "from": "Document", "to": "any entity", "meaning": "The document names the entity (navigation only; not evidence of any relationship).", "allowed_sources": ["document"]},
-    {"name": "ASSERTS_ABOUT", "from": "Claim", "to": "Client|Company|Property|Security|Person|FinancialInstitution", "meaning": "The claim makes a statement about this entity (T0). Tells the rules what to check; never evidence.", "allowed_sources": ["claim"], "changelog": "0.2: FinancialInstitution added as a target (claims name their mortgage lender; the schema check refused these edges in DEV_01 and DEV_02)."}
+    {"name": "ASSERTS_ABOUT", "from": "Claim", "to": "Client|Company|Property|Security|Person|FinancialInstitution", "meaning": "The claim makes a statement about this entity (T0). Tells the rules what to check; never evidence.", "allowed_sources": ["claim"], "changelog": "0.2: FinancialInstitution added as a target (claims name their mortgage lender; the schema check refused these edges in DEV_01 and DEV_02)."},
+    {"name": "SUBJECT_OF", "from": "Client|Person|Company|Property", "to": "PublicRecord", "meaning": "Is the subject of this public record (court case, bankruptcy, enforcement action or news article).", "allowed_sources": ["public records registry", "officer entry"], "properties": ["kind", "severity"], "changelog": "0.3: added for the public-profile feature"}
   ],
 
   "risk_rules": [
@@ -99,7 +101,15 @@
     {"id": "R9", "name": "employment_rests_only_on_tier3", "severity": "low",
      "aml_rationale": "Employment supported only by documents the client or employer can produce (payslip, letter) is weak; independent corroboration (IRD, payroll credits) is expected.",
      "pattern": "Client -EMPLOYED_BY-> Company c  AND  every EMPLOYED_BY edge to c has evidence_tier = T3",
-     "evidence_required": "document tiers", "status": "NEW"}
+     "evidence_required": "document tiers", "status": "NEW"},
+    {"id": "R10", "name": "court_or_enforcement_record", "severity": "high",
+     "aml_rationale": "Litigation, bankruptcy or a regulatory/enforcement action against the client or a linked party is material to the client's risk profile and must be explained before onboarding.",
+     "pattern": "Client|Person|Company -SUBJECT_OF-> PublicRecord r  AND  r.kind in {court_case, bankruptcy, enforcement_action}",
+     "evidence_required": "public records registry (external screening)", "status": "implemented"},
+    {"id": "R11", "name": "adverse_media", "severity": "medium",
+     "aml_rationale": "Negative news coverage about the client or a linked party is an adverse-media signal that the reviewer should assess (HKMA: adverse media screening).",
+     "pattern": "Client|Person|Company -SUBJECT_OF-> PublicRecord r  AND  r.kind = news_article  AND  r.severity in {high, medium}",
+     "evidence_required": "public records registry (external screening)", "status": "implemented"}
   ],
 
   "graph_queries": {

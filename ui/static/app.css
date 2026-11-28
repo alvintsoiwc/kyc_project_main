@@ -41,7 +41,7 @@ code, pre, .mono { font-family: var(--mono); }
 /* top bar */
 .topbar { background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
 .topbar .wrap { display: flex; align-items: center; gap: 18px; min-height: 68px; padding-block: 10px; }
-.brand { display: inline-flex; align-items: center; gap: 9px; color: var(--fg); text-decoration: none; }
+.brand { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 9px; color: var(--fg); text-decoration: none; }
 .brand b { font-size: 1.15rem; letter-spacing: -0.035em; }
 .brand-version { color: var(--muted); font-size: 0.8rem; }
 .brand-mark { width: 32px; height: 32px; border-radius: 9px; background: var(--accent); position: relative; flex: none; }
@@ -60,6 +60,19 @@ code, pre, .mono { font-family: var(--mono); }
 .workspace-menu nav a:hover { background: var(--accent-soft); color: var(--accent); }
 .runchip { margin-left: auto; font-size: .9rem; }
 .runchip a { color: var(--muted); text-underline-offset: 3px; }
+
+/* officer / research workspace mode */
+.mode-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--panel-2); flex: none; }
+.mode-switch button { border: 0; background: transparent; color: var(--muted); font: 600 .82rem var(--sans); padding: 5px 11px; border-radius: 6px; cursor: pointer; }
+.mode-switch button:hover { color: var(--fg); }
+.mode-switch button[aria-pressed="true"] { background: var(--panel); color: var(--accent); box-shadow: 0 1px 2px #0002; }
+body[data-mode="officer"] .tabs a[data-research] { display: none; }
+body[data-mode="officer"] .research-only { display: none !important; }
+body[data-mode="research"] .officer-only { display: none !important; }
+.case-filter { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.case-filter input[type=search] { flex: 1; min-width: 220px; }
+.screen-run { display: grid; gap: 12px; }
+.screen-run .row { gap: 10px; }
 
 main.wrap { padding-block: clamp(24px, 4vw, 44px) 48px; }
 section.view, .stack { display: grid; gap: 16px; min-width: 0; }
@@ -82,6 +95,7 @@ section.view, .stack { display: grid; gap: 16px; min-width: 0; }
   .topbar .wrap { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; }
   .tabs { grid-row: 2; grid-column: 1 / 4; margin: 0; }
   .runchip { display: none; }
+  .mode-switch { justify-self: end; }
   .topbar { position: static; }
 }
 
@@ -96,7 +110,7 @@ a.card:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) 
 /* forms & buttons */
 label.field { display: grid; gap: 5px; font-size: 0.9rem; color: var(--muted); min-width: 0; }
 label.field > span.help { font-size: 0.78rem; }
-input[type=text], input[type=password], input[type=search], select, textarea {
+input:not([type]), input[type=text], input[type=password], input[type=search], select, textarea {
   font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; width: 100%; min-width: 0; }
 textarea { resize: vertical; }
 textarea.mono { font-size: 0.82rem; line-height: 1.45; }
@@ -415,3 +429,36 @@ ol.hits { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
 .ev-faults tr.ev-new td { background: var(--info-soft); }
 .ev-cmd { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel-2); padding: 10px 12px; border-radius: 8px; font-size: .8rem; }
 details > summary { cursor: pointer; padding: 6px 0; }
+
+/* officer workspace: new case, dropzone, workflow steps, claim editor */
+.list-heading { font-size: 1.05rem; margin-top: 6px; }
+.new-case > summary { list-style: none; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; cursor: pointer; }
+.new-case > summary::-webkit-details-marker { display: none; }
+.new-case > summary::before { content: "+"; font-weight: 700; color: var(--accent); width: 1ch; }
+.new-case[open] > summary::before { content: "–"; }
+.dropzone { border: 2px dashed var(--line); border-radius: var(--radius); padding: 22px; text-align: center; cursor: pointer;
+  background: var(--panel-2); transition: border-color .15s, background .15s; }
+.dropzone:hover, .dropzone:focus-visible, .dropzone.over { border-color: var(--accent); background: var(--accent-soft); outline: none; }
+.dropzone .link { color: var(--accent); text-decoration: underline; }
+.dropzone .small { margin-top: 4px; }
+.file-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.file-list:empty { display: none; }
+.file-list li { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.file-list .file-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-icon { font: 700 .68rem var(--mono); color: var(--bad); border: 1px solid currentColor; border-radius: 4px; padding: 1px 4px; }
+.workflow-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.workflow-steps li { border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; background: var(--panel); display: grid; gap: 2px; }
+.workflow-steps li span { font-size: .82rem; color: var(--muted); }
+.workflow-steps li.done { border-color: var(--good); }
+.workflow-steps li.done b::after { content: " ✓"; color: var(--good); }
+.workflow-steps li.now { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; background: var(--accent-soft); }
+@media (max-width: 620px) { .workflow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.claim-edit td { vertical-align: top; }
+.claim-edit textarea, .claim-edit input, .claim-edit select { width: 100%; font: inherit; font-size: .9rem; }
+.claim-edit textarea { min-width: 260px; resize: vertical; }
+.claim-edit input[name=entities] { margin-top: 4px; }
+.claim-edit td:nth-child(3) input { min-width: 120px; }
+.claim-edit td:nth-child(4) input { min-width: 110px; text-align: right; }
+.panel .screen-run { border: 0; padding: 0; background: none; }
+.officer-card { border-left: 3px solid var(--accent); }
+.new-case button.big { width: auto; padding-inline: 22px; }

@@ -93,6 +93,30 @@ def _money(v: Optional[float], cur: str = "HKD") -> str:
     return "—" if v is None else f"{cur} {v:,.2f}".replace(".00", "")
 
 
+def _public_records(graph: Optional[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Public records (court, enforcement, news) linked into this case's graph via SUBJECT_OF."""
+    if not graph:
+        return []
+    nodes = {n["id"]: n for n in graph.get("nodes", [])}
+    out = []
+    for e in graph.get("edges", []):
+        if e.get("rel") != "SUBJECT_OF":
+            continue
+        pub, subj = nodes.get(e["dst"]), nodes.get(e["src"])
+        if not pub or pub.get("type") != "publicrecord":
+            continue
+        p = pub.get("props", {})
+        out.append({
+            "record_id": pub["id"].split(":", 1)[-1], "kind": p.get("kind"), "title": pub["label"],
+            "date": p.get("date"), "source": p.get("source"), "summary": p.get("summary"),
+            "disposition": p.get("disposition"), "severity": p.get("severity"), "url": p.get("url"),
+            "subject": subj["label"] if subj else p.get("subject_name"),
+            "subject_id": subj["id"] if subj else p.get("subject_id"),
+        })
+    order = {"court_case": 0, "bankruptcy": 0, "enforcement_action": 1, "news_article": 2}
+    return sorted(out, key=lambda r: (order.get(r["kind"], 3), r["date"] or ""))
+
+
 # ----------------------------------------------------------------------------- linked claims
 def _claim_entities(claim_id: str, graph: Optional[Dict[str, Any]]) -> Dict[str, Dict[str, str]]:
     """Graph entities (company, property, ...) a claim asserts something about, except the client."""
@@ -261,6 +285,11 @@ def build_report(state: Dict[str, Any], packet, companies: List[Dict], propertie
     elif n_u:
         decision = {"tone": "query", "title": "Request more evidence",
                     "reason": f"{n_u} claim{'s' if n_u > 1 else ''} could not be corroborated with the documents provided."}
+    elif alerts:  # every claim supported, but a case alert (e.g. unexplained credit, registry, sanctions) is still open
+        kinds = sorted({a["kind"].replace("_", " ").replace("-", " ") for a in alerts})
+        decision = {"tone": "query", "title": "Review the case alerts before onboarding",
+                    "reason": f"Every claim is supported, but {len(alerts)} case alert{'s are' if len(alerts) > 1 else ' is'} "
+                              f"still open ({', '.join(kinds)}). Resolve or explain {'them' if len(alerts) > 1 else 'it'} first."}
     else:
         decision = {"tone": "clear", "title": "Source of wealth corroborated",
                     "reason": "Every declared claim is supported by cited evidence and passed the arithmetic checks."}
@@ -292,6 +321,7 @@ def build_report(state: Dict[str, Any], packet, companies: List[Dict], propertie
         "declaration": packet.declaration_narrative, "decision": decision,
         "counts": {k: counts.get(k, 0) for k in LABEL} | {"missing": missing},
         "documents": len(packet.documents), "claims": claim_rows, "alerts": alerts, "questions": questions,
+        "public_records": _public_records(graph),
         "source_log": source_log,
         "gate": {"passed": state.get("gate_passed"), "violations": state.get("gate_violations", []),
                  "kind": "grounding gate" if agent else "citation gate"},
@@ -366,6 +396,26 @@ def render_markdown(rep: Dict[str, Any]) -> str:
                 L += ["**Case alerts on this claim:**", *[f"- [{a['kind'].replace('_', ' ')}] {a['message']}" for a in r["alerts"]], ""]
             L += [f"**Next action:** {r['next_action']}", ""]
 
+    n += 1
+    L += [f"## {n}. Public profile", "",
+          "_Court, enforcement and media records about the client and linked parties, from public sources (mock). "
+          "They raise questions for the reviewer; they never change a verdict._", ""]
+    if rep["public_records"]:
+        for rec in rep["public_records"]:
+            head = f"**{rec['kind'].replace('_', ' ')}** · {rec.get('source', 'public record')} · {rec.get('date') or 'date unknown'}"
+            if rec.get("severity"):
+                head += f" · severity {rec['severity']}"
+            if rec.get("subject"):
+                head += f" — subject: {rec['subject']}"
+            L.append(f"- {head}")
+            L.append(f"  {rec['title']}")
+            if rec.get("disposition"):
+                L.append(f"  Disposition: {rec['disposition']}")
+            if rec.get("summary"):
+                L.append(f"  {rec['summary']}")
+    else:
+        L.append("_No public records found._")
+    L.append("")
     n += 1
     L += [f"## {n}. Case-level alerts", "",
           "_From the knowledge graph and cross-claim checks. Alerts never change a verdict; they point the reviewer at "

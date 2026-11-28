@@ -26,6 +26,11 @@ An evidence-linked, human-supervised Source-of-Wealth (SoW) verification agent f
 This opens the **web UI** at <http://127.0.0.1:8766> (keep the black window open; close it to stop). No extra packages needed.
 Requires Python 3.9+. `pydantic` is optional: a built-in fallback is used when it is not installed.
 
+**Two modes** (switch at the top right; the choice is remembered):
+- **Officer** (default): only the screens a compliance officer uses. These are **Cases**, **Final report**, **Ask** and **Graph & search**. There is no answer key, no ELVS/scores, no answer-key simulations and no system letters. An unscreened case can be screened straight from its Final report, either with the connected AI model or offline with rule-based screening (System D, which never sees the answer key).
+- **Working a real client file** (Cases → *New client case*): enter the client's name, paste their declaration or upload it as a PDF, and drop in their documents (text PDFs, .txt or .md). Each document's text is read (`pypdf`), its type is guessed (you can change it) and every line becomes a citable passage. The claims are extracted from the declaration by the AI model or the offline rules; review, edit or add them on the case page, then press **Screen with AI** (or the offline rule-based screening) to run the System D agent. Every screening is saved with the case and opens as a Final report; Ask and Graph & search work on the case too. Cases are stored on this computer under `data/cases/officer/` (git-ignored) and are never scored, because they have no answer key. Notes: an uploaded declaration is never used as evidence; scanned PDFs need OCR first; registry checks use the project's **mock** HK registries, so confirm a "not in the registry" result with the real registries.
+- **Research**: everything, including the benchmark and testing pages (**Verify**, **Results**, **Evaluation**, **Registries**, **Tools**) and the answer key, trace and scoring tabs of each report.
+
 | Page | What it shows |
 | :--- | :--- |
 | **Cases** | Each client's declaration, the claims to verify, and their documents with citable evidence spans highlighted (answer key on request) |

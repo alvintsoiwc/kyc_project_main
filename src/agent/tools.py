@@ -59,6 +59,10 @@ SPECS: List[ToolSpec] = [
              ["check_name", "claimed_value", "evidence_value"]),
     ToolSpec("search_policy", "RAG search over the HKMA AML / source-of-wealth policy excerpts.",
              {"query": "str"}, ["query"]),
+    ToolSpec("lookup_public_records", "Public-records screening: court cases, bankruptcy, enforcement actions and "
+             "news coverage about a client, company or person (adverse media / litigation).",
+             {"subject": "str: a client id, company name or CR number to look up", "kind": "str: court_case | bankruptcy | enforcement_action | news_article", "record_id": "str: a PUB:<id> to fetch one record"},
+             ["subject"]),
     ToolSpec("read_playbook", "Load the verification playbook (skill) for a claim type.",
              {"source_type": "str: employment | property_sale | property_purchase | business_sale | investment_income"}, ["source_type"]),
 ]
@@ -232,6 +236,12 @@ class ToolGateway:
         return ({"query": query, "results": [{"policy_id": h["id"], "title": h["title"], "text": h["text"]} for h in hits]},
                 [h["id"] for h in hits], ", ".join(h["id"] for h in hits) or "none")
 
+    def _t_lookup_public_records(self, subject: str, kind: Optional[str] = None, record_id: Optional[str] = None):
+        res = self.toolbox.lookup_public_records(subject=subject, kind=kind, record_id=record_id)
+        ids = [r["registry_source_id"] for r in res["records"]]
+        kinds = ", ".join(f"{r['kind']} ({r.get('severity', '?')})" for r in res["records"]) or "none"
+        return res, ids, f"found={res['found']} {ids} [{kinds}]"
+
     def _t_read_playbook(self, source_type: str):
         try:
             st = SourceType(source_type.strip().lower())
@@ -257,7 +267,7 @@ def _graph_ids(obj: Any, span_ids: Set[str], doc_ids: Set[str]) -> List[str]:
         elif isinstance(x, list):
             for v in x:
                 walk(v)
-        elif isinstance(x, str) and (x in span_ids or x in doc_ids or x.startswith("MOCK_")):
+        elif isinstance(x, str) and (x in span_ids or x in doc_ids or x.startswith("MOCK_") or x.startswith("PUB:")):
             found.append(x)
 
     walk(obj)

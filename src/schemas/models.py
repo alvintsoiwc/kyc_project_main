@@ -38,6 +38,7 @@ class DocumentType(str, Enum):
     MORTGAGE_STATEMENT = "mortgage_statement"
     SHARE_PURCHASE_AGREEMENT = "share_purchase_agreement"
     BROKERAGE_STATEMENT = "brokerage_statement"
+    OTHER = "other_document"  # officer uploads that fit no listed type (evidence tier T3 by default)
 
 
 @dataclass
@@ -118,7 +119,7 @@ class ClientPacket:
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "ClientPacket":
-        if data["split"] not in ("dev", "eval", "counterfactual", "demo"):
+        if data["split"] not in ("dev", "eval", "counterfactual", "demo", "officer"):
             raise ValueError(f"Invalid split: {data['split']}")
         mem = data.get("client_memory")
         return cls(

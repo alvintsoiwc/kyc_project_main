@@ -18,6 +18,7 @@ RECOMMENDATION = {
     "query": "Pending: request more documents from the client",
     "clear": "Ready to onboard: source of wealth corroborated",
     "incomplete": "Review incomplete: verify the missing claims",
+    "alerts": "Pending: resolve the case alerts before onboarding",
 }
 SANCTION_RE = re.compile(r"sanction|ofac|sdn|designated|un list", re.I)
 
@@ -60,6 +61,8 @@ def build_management(rep: Dict[str, Any]) -> Dict[str, Any]:
     tone = rep["decision"]["tone"]
     if rep["counts"].get("missing"):
         tone_key = "incomplete"
+    elif tone == "query" and not rep["counts"].get("unresolved") and rep["alerts"]:
+        tone_key = "alerts"  # every claim supported, but a case alert is open
     else:
         tone_key = tone
     sanctions = any(SANCTION_RE.search(((r["finding"] or {}).get("rationale") or "")) for r in rows) or \
@@ -105,6 +108,9 @@ def build_management(rep: Dict[str, Any]) -> Dict[str, Any]:
     if tone_key == "clear":
         actions += ["Proceed with onboarding through the normal approval sign-off; keep the cited evidence on file.",
                     "Set the standard periodic review date for this client's risk rating."]
+    if tone_key == "alerts":
+        actions.insert(0, "Review each case alert (see the detailed report): get the client's explanation and "
+                          "documents for it, and record the outcome before sign-off.")
     if tone_key == "incomplete":
         actions.insert(0, "Some claims have no verdict: check them manually or re-run the verification.")
     for r in rows:
@@ -115,7 +121,7 @@ def build_management(rep: Dict[str, Any]) -> Dict[str, Any]:
     return {
         "case_id": rep["case_id"], "client_name": rep["client_name"], "client_id": rep["client_id"],
         "date": rep["generated"], "system": rep["system"], "model": rep["model"], "simulated": rep["simulated"],
-        "tone": "hold" if tone_key == "incomplete" else tone_key, "recommendation": RECOMMENDATION[tone_key],
+        "tone": "hold" if tone_key == "incomplete" else "query" if tone_key == "alerts" else tone_key, "recommendation": RECOMMENDATION[tone_key],
         "reason": rep["decision"]["reason"], "sanctions": sanctions,
         "counts": rep["counts"], "points": points, "actions": actions, "client_requests": requests,
     }

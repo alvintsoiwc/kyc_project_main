@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "data" / "registries"
 TEST = BASE / "test"
 POLICY = ROOT / "data" / "policy" / "aml_sow_policy_corpus.json"
+PUBLIC = BASE / "mock_public_records.json"
 TEST_SPLITS = ("eval", "counterfactual")
 
 
@@ -41,6 +42,17 @@ def load_registries(split: str = "dev") -> Tuple[List[Dict[str, Any]], List[Dict
     companies = [c for p in comp_paths for c in _read(p)["companies"]]
     properties = [x for p in land_paths for x in _read(p)["properties"]]
     return companies, properties, _read(POLICY)["policies"]
+
+
+def load_public_records() -> List[Dict[str, Any]]:
+    """Public records (court, bankruptcy, enforcement, news) from the mock registry.
+
+    Shared by every split, like the base company/land registries. Real officer cases get their own
+    records entered by hand (src/officer/store.py), which are appended to these.
+    """
+    if not PUBLIC.exists():
+        return []
+    return _read(PUBLIC).get("records", [])
 
 
 def all_registry_ids() -> set:

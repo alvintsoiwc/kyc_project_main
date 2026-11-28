@@ -29,7 +29,32 @@ const S = {
   jobs: {}, jobOrder: [], saved: {}, savedList: null,
   showGold: false, activeJob: null, poller: null,
   ask: { chats: {}, busy: false },
+  mode: localStorage.getItem("sow-mode") === "research" ? "research" : "officer",
+  caseQuery: "",
 };
+
+/* ------------------------------------------------------------------ workspace mode
+   Officer: the screens a compliance officer uses (cases, final report, ask, graph & search),
+   with no answer key, scores, simulations or benchmark plumbing.
+   Research: everything, including Verify, Results, Evaluation, Registries and Tools. */
+const OFFICER = () => S.mode === "officer";
+const RESEARCH_ROUTES = new Set(["verify", "results", "evaluation", "registries", "tools"]);
+const OFFICER_REPORT_TABS = new Set(["summary", "findings", "graph", "brief", "sources"]);
+// Benchmark twins (counterfactual / paraphrase) are test fixtures, not clients.
+const isTwinCase = (id) => /^(CF|PARA)_/.test(id);
+// Runs an officer may rely on: real model output or the rule-driven agent; never the answer-key simulation or ablations.
+const officerUsable = (r) => r.source !== "simulated" && !/^(C|D)_no/.test(r.system);
+const screeningLabel = (r) => {
+  const how = r.source === "scripted_agent" ? "Offline rule-based screening (no AI)" : `AI screening · ${r.state?.model_id || r.sourceLabel || ""}`;
+  const when = String(r.sourceLabel || "").replace(/ · (Simulated|Live · [^·]+?) · /, " · ");
+  return `${how} · ${when}`;
+};
+function setMode(m) {
+  S.mode = m === "research" ? "research" : "officer";
+  localStorage.setItem("sow-mode", S.mode);
+  document.body.dataset.mode = S.mode;
+  $$(".mode-switch button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === S.mode)));
+}
 
 const STATUS_LABEL = { supported: "Supported", unresolved: "Unresolved", potential_red_flag: "Red flag" };
 const SYS_INFO = {
@@ -114,6 +139,7 @@ async function route() {
   $("#workspace-menu").classList.toggle("current", view === "connection" || view === "about");
   $("#workspace-menu").open = false;
   try {
+    if (OFFICER() && RESEARCH_ROUTES.has(view)) return researchOnly(view);
     await ROUTES[view](...args);
   } catch (e) {
     VIEW().innerHTML = `<div class="callout bad"><b>Could not load this page.</b> ${esc(e.message)}</div>`;
@@ -121,23 +147,49 @@ async function route() {
 }
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
 
+function researchOnly(view) {
+  const name = { verify: "Verify", results: "Results", evaluation: "Evaluation", registries: "Registries", tools: "Tools" }[view];
+  VIEW().innerHTML = `<div class="page-heading"><h1>${esc(name)}</h1></div>
+    <section class="panel empty stack"><p><b>${esc(name)}</b> is a research page (benchmarks, scoring and testing). It is hidden in Officer mode.</p>
+      <div class="row" style="justify-content:center"><a class="button-link" href="#cases">Back to cases</a>
+      <button type="button" class="primary" id="go-research">Switch to Research mode</button></div></section>`;
+  $("#go-research").onclick = () => { setMode("research"); route(); };
+}
+
 /* ------------------------------------------------------------------ Cases */
 ROUTES.cases = async () => {
-  const cases = await getCases();
+  const all = await getCases();
+  const officer = OFFICER();
+  const pool = officer ? all.filter((c) => !isTwinCase(c.case_id)) : all;
+  const q = S.caseQuery.trim().toLowerCase();
+  const cases = q ? pool.filter((c) => [c.case_id, c.client_id, c.client_name, c.narrative, scenario(c.scenario)].join(" ").toLowerCase().includes(q)) : pool;
   VIEW().innerHTML = `
     <div class="page-heading">
       <h1>Client cases</h1>
-      <p>Each case is a Hong Kong client's source-of-wealth declaration plus the documents they supplied.
-      The agent splits the declaration into atomic claims and checks each one against the documents and the mock company and land registries.</p>
+      <p>${officer ? `Clients awaiting source-of-wealth review. Open a case to read the declaration and documents, then go to its screening report.`
+        : `Each case is a Hong Kong client's source-of-wealth declaration plus the documents they supplied.
+      The agent splits the declaration into atomic claims and checks each one against the documents and the mock company and land registries.`}</p>
     </div>
-    <div class="grid3">${cases.map((c) => `
+    ${await newCasePanel(!all.some((c) => c.officer))}
+    <div class="case-filter"><input type="search" id="case-q" placeholder="Search by client, case id or what they declared…" value="${esc(S.caseQuery)}">
+      <span class="muted small">${cases.length} of ${pool.length} case${pool.length === 1 ? "" : "s"}${officer && pool.length < all.length ? " · benchmark twins hidden" : ""}</span></div>
+    ${cases.some((c) => c.officer) ? `<h2 class="list-heading">Your cases</h2><div class="grid3">${cases.filter((c) => c.officer).map(officerCaseCard).join("")}</div>
+      <h2 class="list-heading">Sample cases <span class="muted small">synthetic, from the project data set</span></h2>` : ""}
+    <div class="grid3">${cases.filter((c) => !c.officer).map((c) => `
       <a class="panel card" href="#case/${esc(c.case_id)}">
         <span class="case-id">${esc(c.case_id)} · ${esc(c.client_id)}</span>
         <h2>${esc(scenario(c.scenario))}</h2>
         <p class="narr">${esc(c.narrative)}</p>
         <div class="meta"><span>Client <b>${esc(c.client_name)}</b></span><span>${c.documents} documents</span><span>${c.claims} claims</span></div>
-      </a>`).join("")}
+      </a>`).join("") || `<p class="muted">No case matches "${esc(S.caseQuery)}".</p>`}
     </div>`;
+  bindNewCase();
+  const input = $("#case-q");
+  input.oninput = () => {
+    S.caseQuery = input.value;
+    const pos = input.selectionStart;
+    ROUTES.cases().then(() => { const i = $("#case-q"); i.focus(); i.setSelectionRange(pos, pos); });
+  };
 };
 
 function highlightDoc(doc) {
@@ -166,8 +218,11 @@ function fieldsKv(obj) {
 }
 
 ROUTES.case = async (id, focusSpan) => {
-  const { packet, gold } = await getCase(id);
-  const g = S.showGold;
+  const data = await getCase(id);
+  if (data.officer) return officerCase(id, data, focusSpan);
+  const { packet, gold } = data;
+  const officer = OFFICER();
+  const g = S.showGold && !officer;
   VIEW().innerHTML = `
     <div class="crumbs"><a href="#cases">Cases</a> › ${esc(id)}</div>
     <div class="page-heading row">
@@ -175,14 +230,16 @@ ROUTES.case = async (id, focusSpan) => {
       <p>${esc(scenario(packet.scenario_tag))}</p></div>
       <span class="spacer"></span>
       <a class="button-link" href="#graph/${esc(id)}">Knowledge graph</a>
-      <a class="button-link primary" href="#verify/${esc(id)}">Verify this case →</a>
+      <a class="button-link" href="#ask/${esc(id)}">Ask about this case</a>
+      ${officer ? `<a class="button-link primary" href="#final/${esc(id)}">Screening report →</a>`
+        : `<a class="button-link primary" href="#verify/${esc(id)}">Verify this case →</a>`}
     </div>
-    <div class="meta"><span>Case <b>${esc(id)}</b></span><span>Client ID <b>${esc(packet.client_id)}</b></span><span>Split <b>${esc(packet.split)}</b></span><span>${packet.documents.length} documents</span></div>
+    <div class="meta"><span>Case <b>${esc(id)}</b></span><span>Client ID <b>${esc(packet.client_id)}</b></span>${officer ? "" : `<span>Split <b>${esc(packet.split)}</b></span>`}<span>${packet.documents.length} documents</span></div>
     <section class="panel"><header><h2>Client declaration</h2><span class="muted small">What the client says about where their wealth came from</span></header>
       <p>${esc(packet.declaration_narrative)}</p></section>
     <section class="panel">
       <header><div><h2>Claims to verify</h2><p class="muted small">Atomic claims extracted from the declaration.</p></div>
-        <button type="button" id="gold-toggle" class="small">${g ? "Hide" : "Show"} answer key</button></header>
+        ${officer ? "" : `<button type="button" id="gold-toggle" class="small">${g ? "Hide" : "Show"} answer key</button>`}</header>
       <div class="table-wrap"><table>
         <thead><tr><th>Claim</th><th>Type</th><th>Asserted event</th><th>Period</th><th class="num">Amount</th>${g ? "<th>Expected verdict</th>" : ""}</tr></thead>
         <tbody>${gold.gold_claims.map((gc) => `<tr>
@@ -206,7 +263,7 @@ ROUTES.case = async (id, focusSpan) => {
           </div>
         </details>`).join("")}
     </section>`;
-  $("#gold-toggle").onclick = () => { S.showGold = !S.showGold; ROUTES.case(id); };
+  if ($("#gold-toggle")) $("#gold-toggle").onclick = () => { S.showGold = !S.showGold; ROUTES.case(id); };
   if (focusSpan) {
     const m = document.getElementById("span-" + focusSpan);
     if (m) {
@@ -215,6 +272,323 @@ ROUTES.case = async (id, focusSpan) => {
     }
   }
 };
+
+/* ------------------------------------------------------------------ Officer workspace: upload a client file, review claims, screen */
+const DOC_TYPES = {
+  payslip: "Payslip", tax_assessment: "Tax assessment (IRD)", bank_statement: "Bank statement",
+  employment_contract: "Employment contract / letter", property_assignment: "Property assignment",
+  provisional_asp: "Provisional sale agreement", mortgage_statement: "Mortgage statement",
+  share_purchase_agreement: "Share purchase agreement", brokerage_statement: "Brokerage statement",
+  other_document: "Other document", narrative_declaration: "Client declaration (not evidence)",
+};
+const fmtBytes = (n) => (n > 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB");
+const invalidateCase = (cid) => { S.cases = null; if (cid) delete S.caseData[cid]; S.screeningList = null; S.saved = {}; S.reports = {}; };
+
+function readFiles(fileList) {
+  return Promise.all([...fileList].map((f) => new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res({ name: f.name, size: f.size, data_b64: String(r.result).split(",")[1] || "" });
+    r.onerror = () => rej(new Error("Could not read " + f.name));
+    r.readAsDataURL(f);
+  })));
+}
+
+/* A drop zone; onFiles(list of {name,size,data_b64}) is called with what was dropped or picked. */
+function dropzoneHtml(id, hint) {
+  return `<div class="dropzone" id="${id}" tabindex="0" role="button" aria-label="Add documents">
+    <input type="file" id="${id}-input" multiple accept=".pdf,.txt,.md,application/pdf,text/plain" hidden>
+    <b>Drop PDF files here</b> or <span class="link">browse</span><div class="small muted">${esc(hint)}</div></div>`;
+}
+function bindDropzone(id, onFiles) {
+  const dz = $("#" + id), input = $("#" + id + "-input");
+  if (!dz) return;
+  const take = async (files) => {
+    const ok = [...files].filter((f) => /\.(pdf|txt|md)$/i.test(f.name));
+    if (ok.length < files.length) toast("Only PDF, .txt and .md files are accepted; others were skipped.", true);
+    if (ok.length) onFiles(await readFiles(ok));
+  };
+  dz.onclick = () => input.click();
+  dz.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } };
+  input.onchange = () => { take(input.files); input.value = ""; };
+  dz.ondragover = (e) => { e.preventDefault(); dz.classList.add("over"); };
+  dz.ondragleave = () => dz.classList.remove("over");
+  dz.ondrop = (e) => { e.preventDefault(); dz.classList.remove("over"); take(e.dataTransfer.files); };
+}
+
+async function modelChoices() {
+  const st = await getStatus();
+  const ready = Object.values(st.models || {}).filter((m) => m.ready);
+  return [...ready.map((m) => [m.key, `AI · ${m.model_id}`]), ["offline", "Offline rules (no AI)"]];
+}
+
+async function newCasePanel(open) {
+  S.newCase = S.newCase || { files: [] };
+  const opts = await modelChoices();
+  return `<details class="panel new-case" id="new-case" ${open || S.newCase.files.length ? "open" : ""}>
+    <summary><h2>New client case</h2><span class="muted small">Upload the client's documents and declaration, then run the agent</span></summary>
+    <form id="nc-form" class="stack" style="margin-top:14px">
+      <div class="grid2">
+        <label class="field">Client name<input name="client" required placeholder="e.g. Chan Tai Man" autocomplete="off"></label>
+        <label class="field">Reference <span class="muted small">(optional)</span><input name="ref" placeholder="e.g. Private banking onboarding · RM Lee" autocomplete="off"></label>
+      </div>
+      <label class="field">Client's source-of-wealth declaration
+        <textarea name="decl" rows="4" placeholder="Paste what the client declared about where their wealth came from, or upload the signed declaration as a PDF below."></textarea>
+        <span class="help">The declaration is what gets checked. It is never used as evidence.</span></label>
+      ${dropzoneHtml("nc-drop", "Payslips, IRD tax notices, bank statements, sale and purchase agreements, the signed declaration… Text PDFs only (scans need OCR first). Max 20 MB per file.")}
+      <ul class="file-list" id="nc-files"></ul>
+      <div class="row">
+        <label class="field" style="min-width:240px">Find the claims with<select name="model">${opts.map(([k, l]) => `<option value="${esc(k)}">${esc(l)}</option>`).join("")}</select></label>
+        <span class="spacer"></span>
+        <button type="submit" class="primary big" id="nc-go">Create case</button>
+      </div>
+      <p class="small muted">Files stay on this computer (<code>data/cases/officer/</code>). Choosing an AI model sends the declaration text to that model to find the claims; the screening later sends document passages to it.</p>
+    </form></details>`;
+}
+
+function renderNewFiles() {
+  const el = $("#nc-files");
+  if (!el) return;
+  el.innerHTML = S.newCase.files.map((f, i) => `<li><span class="file-icon" aria-hidden="true">${/\.pdf$/i.test(f.name) ? "PDF" : "TXT"}</span>
+    <span class="file-name">${esc(f.name)}</span><span class="muted small">${fmtBytes(f.size)}</span>
+    <button type="button" class="small" data-rm="${i}" aria-label="Remove ${esc(f.name)}">Remove</button></li>`).join("");
+  $$("[data-rm]", el).forEach((b) => b.onclick = () => { S.newCase.files.splice(+b.dataset.rm, 1); renderNewFiles(); });
+}
+
+function bindNewCase() {
+  const form = $("#nc-form");
+  if (!form) return;
+  renderNewFiles();
+  bindDropzone("nc-drop", (files) => {
+    for (const f of files) S.newCase.files = S.newCase.files.filter((x) => x.name !== f.name).concat([f]);
+    renderNewFiles();
+  });
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    if (!form.decl.value.trim() && !S.newCase.files.length) { toast("Add the declaration or at least one document.", true); return; }
+    const btn = $("#nc-go");
+    btn.disabled = true;
+    btn.textContent = form.model.value === "offline" ? "Reading documents…" : "Reading documents and finding claims…";
+    try {
+      const r = await post("/officer/cases", { client_name: form.client.value, reference: form.ref.value, declaration: form.decl.value,
+        uploads: S.newCase.files.map(({ name, data_b64 }) => ({ name, data_b64 })), extract_model: form.model.value });
+      S.newCase = { files: [] };
+      invalidateCase();
+      S.officerNotice = { cid: r.case_id, warnings: r.warnings || [], note: r.note, claims: r.claims };
+      location.hash = "case/" + r.case_id;
+    } catch (err) {
+      toast(err.message, true);
+      btn.disabled = false; btn.textContent = "Create case";
+    }
+  };
+}
+
+function screeningSummary(s) {
+  if (!s) return `<span class="pill notready">Not screened</span>`;
+  const c = s.counts || {};
+  return `<span class="small">${c.potential_red_flag ? `<span class="v potential_red_flag">${c.potential_red_flag} red flag</span> ` : ""}${c.unresolved ? `<span class="v unresolved">${c.unresolved} unresolved</span> ` : ""}${!c.potential_red_flag && !c.unresolved ? '<span class="v supported">all supported</span>' : ""}</span>`;
+}
+
+function officerCaseCard(c) {
+  return `<a class="panel card officer-card" href="#case/${esc(c.case_id)}">
+    <span class="case-id">${esc(c.case_id)} · created ${esc(c.created || "")}</span>
+    <h2>${esc(c.client_full_name || c.client_name)}</h2>
+    ${c.reference ? `<p class="small muted">${esc(c.reference)}</p>` : ""}
+    <div class="row">${screeningSummary(c.last_screening)}</div>
+    <div class="meta"><span>${c.documents} documents</span><span>${c.claims} claims</span><span>${c.screenings} screening${c.screenings === 1 ? "" : "s"}</span></div></a>`;
+}
+
+const CLAIM_TYPES = SOURCE_TYPE;
+function claimRowHtml(c, i) {
+  const ents = (c.persons_entities || []).slice(1).join("; ");
+  return `<tr data-row="${i}">
+    <td><select name="source_type">${Object.entries(CLAIM_TYPES).map(([k, l]) => `<option value="${k}" ${k === c.source_type ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></td>
+    <td><textarea name="asserted_event" rows="2" placeholder="What the client asserts">${esc(c.asserted_event || "")}</textarea>
+      <input name="entities" value="${esc(ents)}" placeholder="Organisations / people named (separate with ;)" class="small"></td>
+    <td><input name="time_period" value="${esc(c.time_period || "")}" placeholder="2024-04 to 2025-03" size="14"></td>
+    <td class="num"><input name="amount" value="${c.amount ?? ""}" inputmode="decimal" placeholder="—" size="12"></td>
+    <td><button type="button" class="small" data-del="${i}" aria-label="Delete claim">Delete</button></td></tr>`;
+}
+
+async function officerCase(id, data, focusSpan) {
+  const { packet, gold, officer: meta } = data;
+  const claims = gold.gold_claims.map((g) => g.gold_claim);
+  const screenings = meta.screenings || [];
+  const last = screenings[screenings.length - 1];
+  const notice = S.officerNotice && S.officerNotice.cid === id ? S.officerNotice : null;
+  S.officerNotice = null;
+  const opts = await modelChoices();
+  const step = !packet.documents.length ? 1 : !claims.length ? 2 : !last ? 3 : 4;
+  const steps = [["Documents", packet.documents.length + " uploaded"], ["Claims", claims.length + " to verify"],
+    ["Screen", last ? screenings.length + " run" + (screenings.length > 1 ? "s" : "") : "not yet"], ["Report", last ? "ready" : "—"]];
+  VIEW().innerHTML = `
+    <div class="crumbs"><a href="#cases">Cases</a> › ${esc(id)}</div>
+    <div class="page-heading row">
+      <div><h1>${esc(meta.client_name || packet.client_name_masked)}</h1>
+        <p>${esc(meta.reference || "Uploaded client file")} · created ${esc(meta.created || "")}</p></div>
+      <span class="spacer"></span>
+      <a class="button-link" href="#graph/${esc(id)}">Knowledge graph</a>
+      <a class="button-link" href="#ask/${esc(id)}">Ask about this case</a>
+      ${last ? `<a class="button-link primary" href="#final/${esc(id)}/screening:${esc(last.screening_id)}/D">Screening report →</a>` : ""}
+    </div>
+    <ol class="workflow-steps">${steps.map(([t, d], i) => `<li class="${i + 1 < step ? "done" : i + 1 === step ? "now" : ""}"><b>${i + 1} · ${esc(t)}</b><span>${esc(d)}</span></li>`).join("")}</ol>
+    ${notice ? `<div class="callout ${notice.warnings.length || notice.note ? "warn" : "good"}"><b>Case created.</b> ${notice.claims} claim${notice.claims === 1 ? "" : "s"} found in the declaration. Review them below, then run the screening.
+      ${notice.note ? `<div class="small">${esc(notice.note)}</div>` : ""}${notice.warnings.length ? `<ul class="small">${notice.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}</div>` : ""}
+    <div class="callout info small">Registry checks use the project's <b>mock</b> Hong Kong company and land registries. "Not in the registry" means not found in that mock data: confirm with the real Companies Registry and Land Registry before relying on it.</div>
+
+    <section class="panel stack" id="sec-decl"><header><div><h2>Client declaration</h2><p class="muted small">What the client says about where their wealth came from. Claims are extracted from this text.</p></div>
+        ${meta.declaration_file ? `<a class="small" href="/api/officer/files/${esc(id)}/DECLARATION" target="_blank" rel="noopener">Original: ${esc(meta.declaration_file.name)}</a>` : ""}</header>
+      <form id="decl-form" class="stack"><div class="grid2">
+          <label class="field">Client name<input name="client" value="${esc(meta.client_name || "")}"></label>
+          <label class="field">Reference<input name="ref" value="${esc(meta.reference || "")}"></label></div>
+        <textarea name="decl" rows="5" placeholder="Paste the client's declaration">${esc(packet.declaration_narrative)}</textarea>
+        <div class="row"><button type="submit">Save details</button><span class="muted small" id="decl-msg"></span></div></form></section>
+
+    <section class="panel stack" id="sec-claims"><header><div><h2>Claims to verify</h2><p class="muted small">One row per assertion the agent will check. Fix, delete or add rows before screening.</p></div>
+        <div class="row"><select id="ex-model" aria-label="Extract with">${opts.map(([k, l]) => `<option value="${esc(k)}">${esc(l)}</option>`).join("")}</select>
+          <button type="button" id="ex-go">Re-extract from declaration</button></div></header>
+      <div class="table-wrap"><table class="claim-edit"><thead><tr><th>Type</th><th>Claim</th><th>Period</th><th class="num">Amount (HKD)</th><th></th></tr></thead>
+        <tbody id="claim-rows">${claims.map(claimRowHtml).join("")}</tbody></table></div>
+      ${claims.length ? "" : `<p class="muted small" id="no-claims">No claims yet. Extract them from the declaration or add them by hand.</p>`}
+      <div class="row"><button type="button" id="cl-add">+ Add claim</button><span class="spacer"></span>
+        <span class="muted small" id="cl-msg"></span><button type="button" class="primary" id="cl-save">Save claims</button></div></section>
+
+    <section class="panel stack" id="sec-docs"><header><div><h2>Documents</h2><p class="muted small">Each highlighted line is a passage the agent can cite. Check the detected type; change it if it is wrong.</p></div></header>
+      ${dropzoneHtml("doc-drop", "Add more documents to this case")}
+      ${packet.documents.map((d) => { const f = (meta.files || {})[d.evidence_id];
+        return `<details class="doc" id="doc-${esc(d.evidence_id)}">
+          <summary><span>${esc(d.title)}</span><span class="muted small mono">${esc(d.evidence_id)}</span><span class="spacer"></span>
+            <span class="muted small">${esc(d.issue_date || "")} · ${d.spans.length} passages</span></summary>
+          <div class="doc-body stack">
+            <div class="row small"><label class="field" style="min-width:240px">Document type<select data-doctype="${esc(d.evidence_id)}">${Object.entries(DOC_TYPES).map(([k, l]) =>
+              `<option value="${k}" ${k === d.doc_type ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
+              <span class="spacer"></span>
+              ${f ? `<a class="button-link small" href="/api/officer/files/${esc(id)}/${esc(d.evidence_id)}" target="_blank" rel="noopener">Open original (${esc(f.name)})</a>` : ""}
+              <button type="button" class="small danger" data-rmdoc="${esc(d.evidence_id)}">Remove</button></div>
+            <pre class="doctext">${highlightDoc(d)}</pre>
+            ${Object.keys(d.structured_fields || {}).length ? `<details><summary class="small">Amounts read from the document</summary>${fieldsKv(d.structured_fields)}</details>` : ""}
+          </div></details>`; }).join("") || `<p class="muted">No documents yet.</p>`}
+    </section>
+
+    <section class="panel stack" id="sec-public"><header><div><h2>Public profile</h2>
+        <p class="muted small">Court, enforcement and news records about the client and linked parties. These feed the knowledge graph and the screening report.</p></div></header>
+      ${(meta.public_records || []).length ? `<ul class="file-list" id="pub-list">${meta.public_records.map((r) => `
+        <li><div class="file-name"><b>${esc((r.kind || "").replace(/_/g, " "))}</b> · ${esc(r.title)}
+          <span class="muted small" style="display:block">${esc(r.source || "")}${r.date ? " · " + esc(r.date) : ""} · severity ${esc(r.severity || "?")}${r.disposition ? " · " + esc(r.disposition) : ""}</span></div>
+          <button type="button" class="small danger" data-rmpub="${esc(r.record_id)}">Remove</button></li>`).join("")}</ul>` : `<p class="muted small">No public records yet. Add the court cases, enforcement actions and news coverage you have found.</p>`}
+      <details class="doc"><summary class="small">+ Add a public record</summary>
+        <form id="pub-form" class="stack" style="margin-top:10px">
+          <div class="grid3">
+            <label class="field">Kind<select name="kind">${["court_case", "bankruptcy", "enforcement_action", "news_article"].map((k) => `<option value="${k}">${esc(k.replace(/_/g, " "))}</option>`).join("")}</select></label>
+            <label class="field">Severity<select name="severity">${["high", "medium", "low"].map((s) => `<option value="${s}" ${s === "medium" ? "selected" : ""}>${esc(s)}</option>`).join("")}</select></label>
+            <label class="field">Date<input name="date" placeholder="YYYY-MM-DD"></label></div>
+          <label class="field">Title<input name="title" placeholder="e.g. High Court Action HCMP 1234/2024"></label>
+          <div class="grid2">
+            <label class="field">Source <span class="muted small">(court, regulator, newspaper)</span><input name="source" placeholder="e.g. High Court of the HKSAR"></label>
+            <label class="field">Disposition <span class="muted small">(optional)</span><input name="disposition" placeholder="e.g. Pending trial"></label></div>
+          <label class="field">Summary<textarea name="summary" rows="2" placeholder="One or two lines about the record"></textarea></label>
+          <div class="row"><button type="submit" class="primary">Add record</button><span class="muted small" id="pub-msg"></span></div>
+        </form></details>
+    </section>
+
+    <section class="panel stack" id="sec-screen"><header><div><h2>Agentic screening</h2>
+        <p class="muted small">The agent plans, then checks each claim step by step: it searches the documents, reads the knowledge graph and registries, runs the arithmetic, and every verdict must cite what it found.</p></div></header>
+      ${claims.length ? await screeningPanel(id, !!last) : `<p class="muted">Add at least one claim to screen this case.</p>`}
+      ${screenings.length ? `<h3>Screening history</h3><div class="table-wrap"><table><thead><tr><th>When</th><th>How</th><th>Result</th><th></th></tr></thead><tbody>
+        ${[...screenings].reverse().map((s) => `<tr><td class="small">${esc(s.saved)}</td><td class="small">${s.source === "scripted_agent" ? "Offline rule-based (no AI)" : "AI · " + esc(s.model)}</td>
+          <td>${screeningSummary(s)}</td><td><a href="#final/${esc(id)}/screening:${esc(s.screening_id)}/D">Report →</a></td></tr>`).join("")}</tbody></table></div>` : ""}
+    </section>
+    <div class="row"><span class="spacer"></span><button type="button" class="danger small" id="case-delete">Delete this case</button></div>`;
+
+  // declaration + details
+  $("#decl-form").onsubmit = async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    try {
+      await post(`/officer/cases/${id}/details`, { client_name: f.client.value, reference: f.ref.value, declaration: f.decl.value });
+      invalidateCase(id); toast("Saved. Re-extract the claims if the declaration changed.");
+      route();
+    } catch (err) { toast(err.message, true); }
+  };
+  // claims
+  const rowsEl = $("#claim-rows");
+  const collect = () => $$("tr[data-row]", rowsEl).map((tr) => ({
+    source_type: $("[name=source_type]", tr).value, asserted_event: $("[name=asserted_event]", tr).value,
+    persons_entities: $("[name=entities]", tr).value.split(";").map((x) => x.trim()).filter(Boolean),
+    time_period: $("[name=time_period]", tr).value, amount: $("[name=amount]", tr).value.replace(/[, ]/g, "") || null, currency: "HKD",
+  }));
+  const dirty = () => { $("#cl-msg").textContent = "Unsaved changes"; };
+  const bindRows = () => {
+    $$("[data-del]", rowsEl).forEach((b) => b.onclick = () => { b.closest("tr").remove(); dirty(); });
+    $$("input,textarea,select", rowsEl).forEach((el) => el.oninput = dirty);
+  };
+  bindRows();
+  $("#cl-add").onclick = () => {
+    rowsEl.insertAdjacentHTML("beforeend", claimRowHtml({ source_type: "employment", persons_entities: [] }, Date.now()));
+    if ($("#no-claims")) $("#no-claims").remove();
+    bindRows(); dirty();
+    $("tr:last-child textarea", rowsEl).focus();
+  };
+  $("#cl-save").onclick = async () => {
+    try {
+      const r = await post(`/officer/cases/${id}/claims`, { claims: collect() });
+      invalidateCase(id); toast(`Saved ${r.claims} claim${r.claims === 1 ? "" : "s"}`); route();
+    } catch (err) { toast(err.message, true); }
+  };
+  $("#ex-go").onclick = async () => {
+    if (claims.length && !confirm("Replace the current claims with a fresh extraction from the declaration?")) return;
+    const b = $("#ex-go"); b.disabled = true; b.textContent = "Extracting…";
+    try {
+      const r = await post(`/officer/cases/${id}/extract`, { model: $("#ex-model").value });
+      invalidateCase(id); toast(`${r.claims} claim${r.claims === 1 ? "" : "s"} found` + (r.note ? " — " + r.note : ""), !!r.note); route();
+    } catch (err) { toast(err.message, true); b.disabled = false; b.textContent = "Re-extract from declaration"; }
+  };
+  // documents
+  bindDropzone("doc-drop", async (files) => {
+    toast(`Reading ${files.length} file${files.length > 1 ? "s" : ""}…`);
+    try {
+      const r = await post(`/officer/cases/${id}/documents`, { uploads: files.map(({ name, data_b64 }) => ({ name, data_b64 })) });
+      invalidateCase(id);
+      (r.warnings || []).forEach((w) => toast(w, true));
+      route();
+    } catch (err) { toast(err.message, true); }
+  });
+  $$("[data-doctype]").forEach((sel) => sel.onchange = async () => {
+    if (sel.value === "narrative_declaration" && !confirm("Use this file as the client's declaration? It will be removed from the evidence and its text will replace the declaration.")) { route(); return; }
+    try { await post(`/officer/cases/${id}/doctype`, { evidence_id: sel.dataset.doctype, doc_type: sel.value }); invalidateCase(id); toast("Document type updated"); route(); }
+    catch (err) { toast(err.message, true); }
+  });
+  $$("[data-rmdoc]").forEach((b) => b.onclick = async () => {
+    if (!confirm(`Remove ${b.dataset.rmdoc} from this case? The uploaded file is deleted too.`)) return;
+    try { await post(`/officer/cases/${id}/documents/remove`, { evidence_id: b.dataset.rmdoc }); invalidateCase(id); route(); }
+    catch (err) { toast(err.message, true); }
+  });
+  // public profile
+  $("#pub-form").onsubmit = async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    try {
+      await post(`/officer/cases/${id}/public`, { record: {
+        kind: f.kind.value, severity: f.severity.value, date: f.date.value, title: f.title.value,
+        source: f.source.value, summary: f.summary.value, disposition: f.disposition.value } });
+      invalidateCase(id); toast("Public record added."); route();
+    } catch (err) { toast(err.message, true); }
+  };
+  $$("[data-rmpub]").forEach((b) => b.onclick = async () => {
+    if (!confirm(`Remove the public record "${b.dataset.rmpub}"?`)) return;
+    try { await post(`/officer/cases/${id}/public/remove`, { record_id: b.dataset.rmpub }); invalidateCase(id); route(); }
+    catch (err) { toast(err.message, true); }
+  });
+  $("#case-delete").onclick = async () => {
+    if (!confirm(`Delete ${id} (${meta.client_name || ""}) with all its documents and screenings? This cannot be undone.`)) return;
+    try { await post(`/officer/cases/${id}/delete`, {}); invalidateCase(id); toast("Case deleted"); location.hash = "cases"; }
+    catch (err) { toast(err.message, true); }
+  };
+  if (claims.length) bindScreening(id);
+  if (focusSpan) {
+    const m = document.getElementById("span-" + focusSpan);
+    if (m) { m.closest("details").open = true; requestAnimationFrame(() => { m.scrollIntoView({ block: "center" }); m.classList.add("flash"); }); }
+  }
+}
 
 /* ------------------------------------------------------------------ Verify */
 ROUTES.verify = async (preCase) => {
@@ -303,7 +677,7 @@ function renderProgress() {
       ${job.error ? `<div class="callout bad">${esc(job.error)}</div>` : ""}
       <pre class="feed" id="feed">${job.log.map((l) => (/ERROR|WARNING/.test(l) ? `<span class="err">${esc(l)}</span>` : esc(l))).join("\n") || "Starting…"}</pre>
     </section>
-    ${job.results.length ? `<section class="panel"><header><h2>Scores so far</h2></header>${summaryTable(job.results, "job:" + job.id, true)}</section>` : ""}`;
+    ${job.results.some((r) => r.score) ? `<section class="panel"><header><h2>Scores so far</h2></header>${summaryTable(job.results.filter((r) => r.score), "job:" + job.id, true)}</section>` : ""}`;
   const feed = $("#feed"); feed.scrollTop = feed.scrollHeight;
   const stop = $("#stop");
   if (stop) stop.onclick = async () => { await post(`/runs/${job.id}/stop`, {}); toast("Stopping after the current case…"); };
@@ -319,8 +693,12 @@ function startPolling(id) {
       Object.assign(job, { ...d, log: job.log });
       renderProgress();
       renderRunchip();
+      renderScreenStatus();
       if (d.status === "running") S.poller = setTimeout(tick, 700);
-      else toast(d.status === "done" ? `Run finished — ${d.results.length} result(s)` : `Run ${d.status}`, d.status === "error");
+      else {
+        toast(d.status === "done" ? (OFFICER() ? "Screening finished" : `Run finished — ${d.results.length} result(s)`) : `Run ${d.status}`, d.status === "error");
+        if (S.afterJob && S.afterJob.id === id) { const fn = S.afterJob.fn; S.afterJob = null; fn(d); }
+      }
     } catch (e) { S.poller = setTimeout(tick, 2000); }
   };
   tick();
@@ -329,7 +707,8 @@ function startPolling(id) {
 function renderRunchip() {
   const job = S.jobs[S.activeJob];
   $("#runchip").innerHTML = job && job.status === "running"
-    ? `<a href="#verify"><span class="pill running">Running</span> ${esc(job.current || "")}</a>` : "";
+    ? (OFFICER() ? `<a href="#final/${esc(job.cases[0])}"><span class="pill running">Screening</span> ${esc(job.cases.join(", "))}</a>`
+      : `<a href="#verify"><span class="pill running">Running</span> ${esc(job.current || "")}</a>`) : "";
 }
 
 /* ------------------------------------------------------------------ Results */
@@ -390,11 +769,17 @@ async function listSources() {
     if (j.results.length) src.push({ id: "job:" + id, label: `This session · ${j.label || id}`, kind: j.mode === "live" ? "live" : "sim" });
   }
   for (const s of S.savedList) src.push({ id: "saved:" + s.model, label: `Saved runs · ${s.model} (${s.traces} traces)`, kind: "saved" });
+  if (!S.screeningList) S.screeningList = await api("/officer/screenings");
+  for (const s of [...S.screeningList].reverse()) src.push({ id: "screening:" + s.screening_id, label: `Saved screening · ${s.saved}`, kind: "screening", case_id: s.case_id });
   return src;
 }
 
 async function sourceResults(id) {
   if (id.startsWith("job:")) { const j = S.jobs[id.slice(4)]; if (!j) throw new Error("That run is no longer in this session."); return j.results; }
+  if (id.startsWith("screening:")) {
+    if (!S.saved[id]) S.saved[id] = (await api("/officer/screenings/" + encodeURIComponent(id.slice(10)))).results;
+    return S.saved[id];
+  }
   if (id.startsWith("saved:")) {
     const m = id.slice(6);
     if (!S.saved[m]) S.saved[m] = (await api("/saved/" + encodeURIComponent(m))).results;
@@ -417,13 +802,17 @@ function sourceNoteOne(id, src) {
 }
 
 ROUTES.results = async (sourceId) => {
-  const sources = await listSources();
+  const sources = (await listSources()).filter((s) => s.kind !== "screening");
   if (!sources.length) {
     VIEW().innerHTML = `<div class="page-heading"><h1>Results</h1></div><section class="panel empty">No results yet. <a href="#verify">Run a verification</a>.</section>`;
     return;
   }
   const id = sourceId && sources.some((s) => s.id === sourceId) ? sourceId : sources[0].id;
-  const results = await sourceResults(id);
+  const results = (await sourceResults(id)).filter((r) => r.score);  // officer cases have no answer key
+  if (!results.length) {
+    VIEW().innerHTML = `<div class="page-heading"><h1>Results</h1></div><section class="panel empty">This result set has no benchmark cases (officer cases are not scored).</section>`;
+    return;
+  }
   const cases = [...new Set(results.map((r) => r.case_id))].sort();
   const systems = aggregate(results).map((r) => r.sys);
   VIEW().innerHTML = `
@@ -455,7 +844,7 @@ function caseMatrix(cid, rs, systems, sourceId) {
 }
 
 /* ------------------------------------------------------------------ Report (MedScout-style: summary, findings, claim graph, final report) */
-const REPORT_TABS = [["summary", "Summary"], ["findings", "Findings"], ["graph", "Claim graph"], ["brief", "Final report"],
+const REPORT_TABS = [["summary", "Summary"], ["findings", "Findings"], ["graph", "Claim graph"], ["brief", "Full report"],
   ["sources", "Source log"], ["trace", "Trace"], ["scoring", "Answer key"]];
 const DECISION_ICON = { hold: "!", query: "?", clear: "✓" };
 const REL_LABEL = { depends_on: "Depends on", supports: "Supports", same_entity: "Same entity", shared_evidence: "Shared evidence" };
@@ -475,7 +864,8 @@ ROUTES.report = async (sourceId, sys, cid, tab = "summary", claimId = "") => {
   const { packet } = await getCase(cid);
   const base = `#report/${esc(sourceId)}/${esc(sys)}/${esc(cid)}`;
   const ctx = { r, rep, markdown, packet, cid, sys, sourceId, base, spans: spanMap(packet) };
-  if (!REPORT_TABS.some(([k]) => k === tab)) tab = "summary";
+  const tabs = OFFICER() ? REPORT_TABS.filter(([k]) => OFFICER_REPORT_TABS.has(k)) : REPORT_TABS;
+  if (!tabs.some(([k]) => k === tab)) tab = "summary";
   const body = {
     summary: () => reportSummary(ctx),
     findings: () => (claimId ? claimDetail(ctx, claimId) : findingsTab(ctx)),
@@ -487,14 +877,15 @@ ROUTES.report = async (sourceId, sys, cid, tab = "summary", claimId = "") => {
   }[tab]();
   const simulated = rep.simulated;
   VIEW().innerHTML = `
-    <div class="crumbs no-print"><a href="#results/${esc(sourceId)}">Results</a> › ${esc(sysName(sys))} › ${esc(cid)}</div>
+    <div class="crumbs no-print">${OFFICER() ? `<a href="#final/${esc(cid)}">Final report</a> › ${esc(cid)} › detailed report`
+      : `<a href="#results/${esc(sourceId)}">Results</a> › ${esc(sysName(sys))} › ${esc(cid)}`}</div>
     <div class="page-heading report-head"><div><h1>Onboarding report · ${esc(rep.client_name)}</h1>
       <p>${esc(scenario(rep.scenario))}</p>
       <div class="meta"><span class="pill ${simulated ? "sim" : "live"}">${r.source === "scripted_agent" ? "Rule-driven agent (no AI)" : simulated ? "Scripted simulation" : "Model output"}</span>
-        <span>${esc(sysName(sys))} — ${esc(SYS_INFO[sys] || "")}</span><span>Model <b>${esc(rep.model)}</b></span><span>Case <b>${esc(cid)}</b></span></div></div>
+        ${OFFICER() ? "" : `<span>${esc(sysName(sys))} — ${esc(SYS_INFO[sys] || "")}</span>`}<span>Model <b>${esc(rep.model)}</b></span><span>Case <b>${esc(cid)}</b></span></div></div>
       <div class="row no-print"><a class="button-link" href="/api/report/${encodeURIComponent(sourceId)}/${encodeURIComponent(sys)}/${encodeURIComponent(cid)}?format=md" download>Download report (.md)</a>
         <button type="button" class="primary" id="print-report">Print / Save PDF</button></div></div>
-    <nav class="report-tabs no-print" aria-label="Report views">${REPORT_TABS.map(([k, l]) =>
+    <nav class="report-tabs no-print" aria-label="Report views">${tabs.map(([k, l]) =>
       `<a href="${base}/${k}" ${k === tab ? 'aria-current="page"' : ""}>${esc(l)}${k === "findings" ? ` <b>${rep.claims.length}</b>` : k === "sources" ? ` <b>${rep.source_log.length}</b>` : ""}</a>`).join("")}</nav>
     ${body}`;
   $("#print-report").onclick = () => {
@@ -519,9 +910,15 @@ const SYS_RANK = { D: 0, C: 1, B: 2, A: 3 };
 async function allResults() {
   const out = [];
   for (const s of await listSources()) {
-    try { for (const r of await sourceResults(s.id)) out.push({ ...r, sourceId: s.id, sourceLabel: s.label, order: out.length }); } catch { /* skip */ }
+    try { for (const r of await sourceResults(s.id)) if (!(s.id.startsWith("job:") && r.screening_id)) out.push({ ...r, sourceId: s.id, sourceLabel: s.label, order: out.length }); } catch { /* skip */ }
   }
   return out;
+}
+// Officer mode: one screening per result set (its strongest system), not a choice between benchmark systems.
+function onePerSource(runs) {
+  const by = {};
+  for (const r of runs) (by[r.sourceId] ||= []).push(r);
+  return Object.values(by).map(bestRun);
 }
 function bestRun(runs) {
   const score = (r) => [r.source === "simulated" || r.source === "scripted_agent" ? 1 : 0, SYS_RANK[r.system] ?? 9, r.order];
@@ -530,56 +927,122 @@ function bestRun(runs) {
 
 ROUTES.final = async (cid, sourceId, sys) => {
   VIEW().innerHTML = `<div class="empty">Loading…</div>`;
-  const cases = await getCases();
-  const runs = await allResults();
+  const officer = OFFICER();
+  const cases = (await getCases()).filter((c) => !officer || !isTwinCase(c.case_id) || c.case_id === cid);
+  const runs = (await allResults()).filter((r) => !officer || officerUsable(r));
   const withRuns = new Set(runs.map((r) => r.case_id));
   if (!cid || !cases.some((c) => c.case_id === cid)) cid = (cases.find((c) => withRuns.has(c.case_id)) || cases[0]).case_id;
-  const caseRuns = runs.filter((r) => r.case_id === cid && !r.system.startsWith("C_no"));
+  let caseRuns = runs.filter((r) => r.case_id === cid && !r.system.startsWith("C_no"));
+  if (officer) caseRuns = onePerSource(caseRuns);
   const chosen = (sourceId && caseRuns.find((r) => r.sourceId === sourceId && r.system === sys)) || bestRun(caseRuns);
   const picker = `<label class="field no-print" style="max-width:520px">Case<select onchange="location.hash='final/'+this.value">${cases.map((c) =>
-      `<option value="${esc(c.case_id)}" ${c.case_id === cid ? "selected" : ""}>${esc(c.case_id)} · ${esc(c.client_name)}${withRuns.has(c.case_id) ? "" : " (not run)"}</option>`).join("")}</select></label>`;
+      `<option value="${esc(c.case_id)}" ${c.case_id === cid ? "selected" : ""}>${esc(c.case_id)} · ${esc(c.client_name)}${withRuns.has(c.case_id) ? "" : officer ? " (not screened)" : " (not run)"}</option>`).join("")}</select></label>`;
   const head = `<div class="page-heading no-print"><h1>Final report</h1><p>The screening conclusion for a client and what the compliance officer should do next, built from the verified findings.</p></div>`;
   if (!chosen) {
-    VIEW().innerHTML = `${head}${picker}<section class="panel empty">No verification has been run for ${esc(cid)} yet.
-      <a href="#verify/${esc(cid)}">Run it on the Verify page</a> (Simulated takes a few seconds; Live uses DeepSeek or local Qwen).</section>`;
+    VIEW().innerHTML = `${head}${picker}${officer ? await screeningPanel(cid, false)
+      : `<section class="panel empty">No verification has been run for ${esc(cid)} yet.
+      <a href="#verify/${esc(cid)}">Run it on the Verify page</a> (Simulated takes a few seconds; Live uses DeepSeek or local Qwen).</section>`}`;
+    if (officer) bindScreening(cid);
     return;
   }
   const path = `${encodeURIComponent(chosen.sourceId)}/${encodeURIComponent(chosen.system)}/${encodeURIComponent(cid)}`;
   const data = await api(`/report/${path}`);
-  const m = data.management, rep = data.report;
+  const b = data.brief, rep = data.report;
   const full = `#report/${esc(chosen.sourceId)}/${esc(chosen.system)}/${esc(cid)}`;
   const simulated = chosen.source === "simulated" || chosen.source === "scripted_agent";
   VIEW().innerHTML = `${head}${picker}
     <div class="row no-print"><label class="field" style="min-width:min(100%,520px)">Based on<select id="final-run">${caseRuns.map((r) =>
-        `<option value="${esc(r.sourceId)}|${esc(r.system)}" ${r === chosen ? "selected" : ""}>${esc(sysName(r.system))} · ${esc(r.sourceLabel)}${r === bestRun(caseRuns) ? " (recommended)" : ""}</option>`).join("")}</select></label>
+        `<option value="${esc(r.sourceId)}|${esc(r.system)}" ${r === chosen ? "selected" : ""}>${officer ? esc(screeningLabel(r)) : `${esc(sysName(r.system))} · ${esc(r.sourceLabel)}`}${r === bestRun(caseRuns) ? " (recommended)" : ""}</option>`).join("")}</select></label>
       <span class="spacer"></span>
-      <a class="button-link" href="/api/report/${path}?format=summary" download>Download summary</a>
-      <a class="button-link" href="/api/report/${path}?format=md" download>Download full report</a>
+      <a class="button-link" href="/api/report/${path}?format=brief" download>Download brief</a>
+      <a class="button-link" href="/api/report/${path}?format=md" download>Download audit trail</a>
       <button type="button" class="primary" onclick="window.print()">Print / Save PDF</button></div>
     <article class="management-summary stack">
-      <div class="management-meta"><span>Onboarding screening · ${esc(m.date)}</span><span><b>${esc(m.client_name)}</b> · ${esc(m.client_id)} · ${esc(cid)}</span>
-        <span>${esc(sysName(m.system))} · ${esc(m.model)}</span>${simulated ? '<span class="pill sim">Simulated run</span>' : '<span class="pill live">Model output</span>'}</div>
-      ${simulated ? `<div class="callout warn small">This conclusion comes from a simulated run (no language model). Run the case live on <a href="#verify/${esc(cid)}">Verify</a> for real model findings.</div>` : ""}
-      <section class="decision decision-visual ${esc(m.tone)}"><span class="decision-icon" aria-hidden="true">${DECISION_ICON[m.tone] || "!"}</span>
-        <div><div class="decision-label">Screening conclusion</div><h2>${esc(m.recommendation)}</h2><p>${esc(m.reason)}</p>
-          <div class="row small" style="margin-top:10px">${verdict("supported")} ${m.counts.supported} &nbsp; ${verdict("unresolved")} ${m.counts.unresolved} &nbsp; ${verdict("potential_red_flag")} ${m.counts.potential_red_flag}</div></div></section>
-      ${m.sanctions ? `<div class="callout bad"><b>Possible sanctions exposure.</b> A finding or alert mentions a sanctions list. Do not accept or move the related funds until the MLRO has reviewed it.</div>` : ""}
-      <section class="panel"><header><div><h2>Key findings</h2><p class="small muted">The most important claims, most serious first</p></div><a class="small no-print" href="${full}/findings">All ${rep.claims.length} findings →</a></header>
-        <div class="key-findings">${m.points.map((p) => `<article class="key-finding ${esc(p.verdict || "none")}">
-          <div class="row small"><span class="attention-topic">${esc(p.topic)}</span><span class="spacer"></span>${verdict(p.verdict)}</div>
-          <h3><a href="${full}/findings/${esc(p.claim_id)}">${esc(p.claim_id)}</a> · ${esc(p.status)}</h3>
-          <p class="small muted">Client declared: ${esc(p.claim)}</p><p>${esc(p.detail)}</p>
-          <a class="small no-print" href="#ask/${esc(cid)}/${esc(p.claim_id)}">Ask about this claim →</a>
-          ${p.sources.length ? `<p class="small muted">Sources: ${p.sources.map((s) => `${idLink(s.id, cid)} ${esc(s.name)}`).join("; ")}</p>` : ""}</article>`).join("")}</div></section>
-      <section class="panel next-steps"><header><div><h2>What to do next</h2><p class="small muted">Actions for the compliance officer, in order</p></div><b>${m.actions.length} step${m.actions.length === 1 ? "" : "s"}</b></header>
-        <ol class="next-steps-list">${m.actions.map((a, i) => `<li><span class="next-step-number">${String(i + 1).padStart(2, "0")}</span><span>${esc(a)}</span></li>`).join("")}</ol></section>
-      ${m.client_requests.length ? `<section class="panel"><header><div><h2>Ask the client for</h2><p class="small muted">Documents and explanations to request</p></div></header>
-        <ul class="client-requests">${m.client_requests.map((q) => `<li>${esc(q)}</li>`).join("")}</ul></section>` : ""}
+      <div class="management-meta"><span>Onboarding screening · ${esc(b.date)}</span><span><b>${esc(b.client_name)}</b> · ${esc(b.client_id)} · ${esc(cid)}</span>
+        <span>${officer ? "" : esc(sysName(b.system)) + " · "}${esc(b.model)}</span>${simulated ? `<span class="pill sim">${officer ? "Offline rule-based" : "Simulated run"}</span>` : '<span class="pill live">Model output</span>'}</div>
+      ${simulated ? (officer ? `<div class="callout warn small">This conclusion comes from the offline rule-based screening (no AI model). Treat it as a first pass and re-screen with an AI model below when one is connected.</div>`
+        : `<div class="callout warn small">This conclusion comes from a simulated run (no language model). Run the case live on <a href="#verify/${esc(cid)}">Verify</a> for real model findings.</div>`) : ""}
+      <section class="decision decision-visual ${esc(b.tone)}"><span class="decision-icon" aria-hidden="true">${DECISION_ICON[b.tone] || "!"}</span>
+        <div><div class="decision-label">Screening conclusion</div><h2>${esc(b.conclusion)}</h2><p>${esc(b.reason)}</p>
+          <div class="row small" style="margin-top:10px">${verdict("supported")} ${b.counts.supported} &nbsp; ${verdict("unresolved")} ${b.counts.unresolved} &nbsp; ${verdict("potential_red_flag")} ${b.counts.potential_red_flag}</div></div></section>
+      ${b.sanctions ? `<div class="callout bad"><b>Possible sanctions exposure.</b> A finding or alert mentions a sanctions list. Do not accept or move the related funds until the MLRO has reviewed it.</div>` : ""}
+      <section class="panel"><header><div><h2>What needs attention</h2><p class="small muted">The items that stop or delay onboarding, most serious first</p></div><a class="small no-print" href="${full}/findings">Full evidence trail →</a></header>
+        ${b.findings.length ? `<div class="key-findings">${b.findings.map((f) => `<article class="key-finding ${esc(f.status || "none")}">
+          <div class="row small"><span class="attention-topic">${esc(f.topic)}</span><span class="spacer"></span>${verdict(f.status)}</div>
+          <h3><a href="${full}/findings/${esc(f.claim_id)}">${esc(f.claim_id)}</a> · ${esc(f.label)}</h3>
+          <p>${esc(f.detail)}</p>
+          <a class="small no-print" href="#ask/${esc(cid)}/${esc(f.claim_id)}">Ask about this claim →</a></article>`).join("")}</div>` : `<p class="muted">Nothing needs attention: every claim is confirmed.</p>`}
+        ${b.confirmed.length ? `<p class="small muted" style="margin-top:10px"><b>Also confirmed:</b> ${[...new Set(b.confirmed.map((x) => x.topic))].map(esc).join(" · ")}</p>` : ""}</section>
+      <section class="panel next-steps"><header><div><h2>What to do next</h2><p class="small muted">Follow-up actions for the compliance officer, in order</p></div><b>${b.actions.length} step${b.actions.length === 1 ? "" : "s"}</b></header>
+        <ol class="next-steps-list">${b.actions.map((a, i) => `<li><span class="next-step-number">${String(i + 1).padStart(2, "0")}</span><span>${esc(a)}</span></li>`).join("")}</ol></section>
+      ${b.client_requests.length ? `<section class="panel"><header><div><h2>Ask the client for</h2><p class="small muted">Documents and explanations to request, with a deadline</p></div></header>
+        <ul class="client-requests">${b.client_requests.map((q) => `<li>${esc(q)}</li>`).join("")}</ul></section>` : ""}
+      ${b.alerts.length ? `<section class="panel"><header><div><h2>Case alerts</h2><p class="small muted">Account activity or registry checks that still need an explanation</p></div></header>
+        <ul class="client-requests">${b.alerts.map((a) => `<li><b>${esc(a.kind)}.</b> ${esc(a.message)}</li>`).join("")}</ul></section>` : ""}
+      ${b.public_records.length ? `<section class="panel"><header><div><h2>Public profile</h2><p class="small muted">Court, enforcement and media records about the client and linked parties</p></div></header>
+        <ul class="client-requests">${b.public_records.map((r) => `<li><b>${esc((r.kind || "").replace(/_/g, " "))}</b> (${esc(r.severity || "?")}) · ${esc(r.source || "public record")} · ${esc(r.date || "date unknown")} — ${esc(r.title)}${r.disposition ? ` <span class="muted small">(${esc(r.disposition)})</span>` : ""}</li>`).join("")}</ul></section>` : ""}
       <p class="small muted">Decision support for the compliance officer: the system never approves or rejects onboarding.
-        <a class="no-print" href="${full}">Open the detailed report</a> for every finding, its evidence, linked claims and the claim graph.</p>
-    </article>`;
+        <a class="no-print" href="${full}">Open the detailed report</a> for every finding, its evidence and the claim graph.</p>
+    </article>
+    ${officer ? `<details class="panel no-print"><summary>Re-screen this case</summary>${await screeningPanel(cid, true)}</details>` : ""}`;
+  if (officer) bindScreening(cid);
   $("#final-run").onchange = (e) => { const [s, y] = e.target.value.split("|"); location.hash = `final/${cid}/${s}/${y}`; };
 };
+
+/* Officer mode: screen a case from the Final report page (System D agent; never the answer-key simulation). */
+function runningJobFor(cid) {
+  return S.jobOrder.map((id) => S.jobs[id]).find((j) => j && j.status === "running" && j.cases.includes(cid));
+}
+async function screeningPanel(cid, rescreen) {
+  const status = await getStatus(true);
+  const models = Object.values(status.models || {});
+  const ai = models.find((m) => m.ready && m.key === "deepseek-chat") || models.find((m) => m.ready);
+  const job = runningJobFor(cid);
+  if (job) return `<section class="panel screen-run" id="screen-run"><h2>Screening ${esc(cid)}…</h2>
+    <p class="muted" id="screen-status">${esc(screenStatusText(job))}</p>
+    <div class="row"><button type="button" class="danger small" id="screen-stop" data-job="${esc(job.id)}">Stop</button></div></section>`;
+  return `<section class="panel screen-run" id="screen-run">
+    ${rescreen ? "" : `<h2>${esc(cid)} has not been screened yet</h2>`}
+    <p class="muted">The agent checks each claim in the declaration against the client's documents and the company and land registries,
+      then writes the screening conclusion, key findings and what to ask the client.</p>
+    <div class="row">
+      <button type="button" class="primary" data-screen="live" ${ai ? `data-model="${esc(ai.key)}"` : "disabled"}>Screen with AI${ai ? ` · ${esc(ai.model_id)}` : ""}</button>
+      <button type="button" data-screen="dry-run">Offline rule-based screening (no AI)</button>
+    </div>
+    <p class="small muted">${ai ? (ai.kind === "local" ? "A local model can take several minutes per case." : "Usually takes a minute or two per case.")
+      : `No AI model is connected. <a href="#connection">Set up the model connection</a>, or run the offline screening as a first pass.`}</p></section>`;
+}
+function screenStatusText(job) {
+  const last = [...(job.log || [])].reverse().find((l) => !/ELVS/.test(l));
+  return `${job.mode === "live" ? "AI screening with " + job.model : "Offline rule-based screening"}${last ? " · " + last.replace(/^\d\d:\d\d:\d\d\s*/, "") : ""}`;
+}
+function renderScreenStatus() {
+  const el = $("#screen-status");
+  const job = S.jobs[S.activeJob];
+  if (el && job) el.textContent = screenStatusText(job);
+}
+function bindScreening(cid) {
+  $$("[data-screen]").forEach((b) => b.onclick = async () => {
+    const mode = b.dataset.screen;
+    try {
+      const job = await post("/runs", { cases: [cid], systems: ["D"], mode, model: b.dataset.model || "deepseek-chat" });
+      S.jobs[job.id] = { ...job, log: [], results: [] };
+      S.jobOrder.unshift(job.id);
+      S.activeJob = job.id;
+      S.afterJob = { id: job.id, fn: (d) => {
+        S.screeningList = null; S.cases = null; delete S.caseData[cid];
+        const sid = d.results?.[0]?.screening_id;
+        const here = location.hash.startsWith("#final") || location.hash.startsWith("#case/" + cid);
+        if (d.status === "done" && here) location.hash = sid ? `final/${cid}/screening:${sid}/D` : `final/${cid}/job:${job.id}/D`;
+        else if (here) route();
+      } };
+      startPolling(job.id);
+      route();
+    } catch (err) { toast(err.message, true); }
+  });
+  const stop = $("#screen-stop");
+  if (stop) stop.onclick = async () => { await post(`/runs/${stop.dataset.job}/stop`, {}); toast("Stopping after the current claim…"); };
+}
 
 /* Report tab with no report chosen yet: list every report available, grouped by case. */
 async function reportPicker(sourceId) {
@@ -672,15 +1135,16 @@ function reportSummary(ctx) {
 
 function findingsTab(ctx) {
   const { rep, r } = ctx;
+  const key = !OFFICER();
   const score = Object.fromEntries((r.score?.claim_details || []).map((d) => [d.claim_id, d]));
   return `<section class="panel"><header><div><h2>Findings</h2><p class="small muted">Select a claim to see its evidence, linked claims and next action.</p></div></header>
-    <div class="table-wrap"><table><thead><tr><th>Claim</th><th>Type</th><th>Verdict</th><th>Declared</th><th class="num">Evidence</th><th>Linked claims</th><th>Answer key</th></tr></thead>
+    <div class="table-wrap"><table><thead><tr><th>Claim</th><th>Type</th><th>Verdict</th><th>Declared</th><th class="num">Evidence</th><th>Linked claims</th>${key ? "<th>Answer key</th>" : ""}</tr></thead>
     <tbody>${rep.claims.map((row) => { const c = row.claim, d = score[c.claim_id];
       return `<tr><td>${claimLink(ctx, c.claim_id, c.claim_id + " →")}</td><td><span class="tag">${esc(SOURCE_TYPE[c.source_type] || c.source_type)}</span></td>
         <td>${verdict(findingStatus(row))}${row.downgraded ? ' <span class="tag">gate</span>' : ""}</td><td class="small">${esc(c.asserted_event)}</td>
         <td class="num">${row.records.filter((x) => x.relationships.includes("Cited in assessment")).length}</td>
         <td class="small">${linkedChips(ctx, row) || '<span class="muted">—</span>'}</td>
-        <td>${d ? `<span class="${d.joint_pass ? "cell-pass" : "cell-fail"}">${d.joint_pass ? "✓" : "✗"}</span>` : "—"}</td></tr>`; }).join("")}</tbody></table></div></section>`;
+        ${key ? `<td>${d ? `<span class="${d.joint_pass ? "cell-pass" : "cell-fail"}">${d.joint_pass ? "✓" : "✗"}</span>` : "—"}</td>` : ""}</tr>`; }).join("")}</tbody></table></div></section>`;
 }
 
 function evidenceItem(ctx, x) {
@@ -777,6 +1241,7 @@ function traceTab(ctx) {
 
 function scoringTab(ctx) {
   const { r } = ctx, st = r.state, sc = r.score;
+  if (!sc) return `<div class="callout info">This is an officer case: it has no answer key, so there is nothing to score.</div>`;
   const details = Object.fromEntries(sc.claim_details.map((d) => [d.claim_id, d]));
   return `<div class="callout info">This tab compares the run with the answer key (the benchmark's gold labels). A real compliance report would not have one; it is here for evaluation.</div>
     <div class="stats"><div class="stat"><b>${sc.elvs_score.toFixed(1)}</b><span>ELVS vs answer key</span></div>
@@ -819,7 +1284,7 @@ function briefHtml(src, cid) {
 }
 
 function idLink(x, cid) {
-  if (/^MOCK_/.test(x)) return `<a class="mono" href="#registries">${esc(x)}</a>`;
+  if (/^MOCK_/.test(x)) return OFFICER() ? `<span class="mono" title="Registry record">${esc(x)}</span>` : `<a class="mono" href="#registries">${esc(x)}</a>`;
   if (/^DOC\d+_S\d+$/.test(x)) return `<a class="mono" href="#case/${esc(cid)}/${esc(x)}">${esc(x)}</a>`;
   return `<span class="mono">${esc(x)}</span>`;
 }
@@ -974,7 +1439,8 @@ function layoutGraph(nodes, edges, W, H) {
 }
 
 ROUTES.graph = async (cid, focus) => {
-  const cases = await getCases();
+  const officer = OFFICER();
+  const cases = (await getCases()).filter((c) => !officer || !isTwinCase(c.case_id) || c.case_id === cid);
   cid = cid && cases.some((c) => c.case_id === cid) ? cid : cases[0].case_id;
   const [G, { packet }] = await Promise.all([api("/graph/" + encodeURIComponent(cid)), getCase(cid)]);
   const showMentions = S.graphMentions || false;
@@ -1004,19 +1470,20 @@ ROUTES.graph = async (cid, focus) => {
   </svg>`;
   VIEW().innerHTML = `
     <div class="page-heading row"><div><h1>Knowledge graph & search</h1>
-      <p>What System D's agent can query. The graph is built by Python from the documents and the mock registries, and every edge keeps the span or registry record it came from. Search is the BM25 retriever over the citable passages.</p></div></div>
+      <p>${officer ? "The client's people, companies, properties, accounts and money flows, linked to the document or registry record each link comes from. Use search to find any passage in the client's documents or the AML policy."
+        : "What System D's agent can query. The graph is built by Python from the documents and the mock registries, and every edge keeps the span or registry record it came from. Search is the BM25 retriever over the citable passages."}</p></div></div>
     <div class="row"><label class="field" style="min-width:260px">Case<select id="g-case">${cases.map((c) => `<option value="${esc(c.case_id)}" ${c.case_id === cid ? "selected" : ""}>${esc(c.case_id)} · ${esc(c.client_name)}</option>`).join("")}</select></label>
       <label class="check" style="margin-top:22px"><input type="checkbox" id="g-mentions" ${showMentions ? "checked" : ""}><span>Show document mentions</span></label>
       <span class="spacer"></span><span class="muted small" style="margin-top:22px">${G.stats.nodes} nodes · ${G.stats.edges} edges</span></div>
     ${G.alerts.length ? `<section class="panel"><header><h2>Alerts from the graph</h2><span class="muted small">Computed without a model</span></header>
       <ul class="alerts">${G.alerts.map((a) => `<li><span class="sev ${esc(a.severity || "")}">${esc(a.rule_id || "")} · ${esc(a.severity || "")}</span> <span class="tag">${esc(a.kind.replace(/_/g, " "))}</span> ${esc(a.message)} <span class="muted small">— ${a.provenance.map((x) => idLink(x, cid)).join(", ")}</span>${a.rationale ? `<div class="small muted">Why it matters: ${esc(a.rationale)}</div>` : ""}</li>`).join("")}</ul>
-      <p class="small muted">Rules come from the approved schema (<code>data/kg_schema.json</code>, version ${esc(G.stats?.schema_version || "?")}); relations the schema does not allow are refused (${G.stats?.rejected_by_schema ?? 0} refused for this case).</p></section>`
+      <p class="small muted research-only">Rules come from the approved schema (<code>data/kg_schema.json</code>, version ${esc(G.stats?.schema_version || "?")}); relations the schema does not allow are refused (${G.stats?.rejected_by_schema ?? 0} refused for this case).</p></section>`
       : `<div class="callout good">No graph alerts for this case: every credit is linked to a declared source, and every company and property is in the registries.</div>`}
     <section class="panel kg-wrap">${svg}
         <div class="kg-legend">${Object.entries(NODE_TYPE).filter(([t]) => nodes.some((n) => n.type === t)).map(([t, l]) => `<span><i class="t-${t}"></i>${esc(l)}</span>`).join("")}<span><i class="flag"></i>Flagged</span>
           ${showMentions ? "" : `<span>Documents are hidden; their spans appear as sources below. Tick <b>Show document mentions</b> to draw them.</span>`}</div></section>
     <section class="panel stack" id="g-detail"><p class="muted">Select a node to see its properties and relations, with the evidence each relation comes from.</p></section>
-    <section class="panel stack"><header><div><h2>Retrieval (RAG) search</h2><p class="muted small">The same index the agent's <code>search_documents</code> and <code>search_policy</code> tools use.</p></div></header>
+    <section class="panel stack"><header><div><h2>${officer ? "Search documents and policy" : "Retrieval (RAG) search"}</h2><p class="muted small">${officer ? "Keyword search over this client's documents and the AML / source-of-wealth policy excerpts." : "The same index the agent's <code>search_documents</code> and <code>search_policy</code> tools use."}</p></div></header>
       <form class="row" id="rag-form"><input type="search" name="q" placeholder="e.g. net sale proceeds, 1,500,000, cashier order" style="flex:1;min-width:240px" value="${esc(S.ragQuery || "")}">
         <select name="kind"><option value="all">Documents + policy</option><option value="document">Documents</option><option value="policy">Policy</option></select>
         <button class="primary" type="submit">Search</button></form>
@@ -1053,7 +1520,7 @@ ROUTES.graph = async (cid, focus) => {
     try {
       const r = await post("/search", { case_id: cid, query: rf.q.value, kind: rf.kind.value });
       $("#rag-out").innerHTML = r.hits.length ? `<ol class="hits">${r.hits.map((h) => `<li><div class="small"><b>${h.kind === "document" ? idLink(h.id, cid) : esc(h.id)}</b> · ${esc(h.title)}${h.section ? " · " + esc(h.section) : ""}
-          <span class="muted">score ${h.score} · matched ${esc(h.matched_terms.join(", "))}</span></div><div class="quote">${esc(h.text)}</div></li>`).join("")}</ol>`
+          <span class="muted">${officer ? "" : `score ${h.score} · `}matched ${esc(h.matched_terms.join(", "))}</span></div><div class="quote">${esc(h.text)}</div></li>`).join("")}</ol>`
         : `<p class="muted">No passage matched "${esc(r.query)}". BM25 is lexical: try the words the documents use.</p>`;
     } catch (err) { toast(err.message, true); }
   };
@@ -1075,13 +1542,17 @@ function askSuggestions(claim, row) {
 }
 
 ROUTES.ask = async (cid, claimId = "") => {
-  const [cases, status, runs] = await Promise.all([getCases(), getStatus(), allResults()]);
+  const officer = OFFICER();
+  let [cases, status, runs] = await Promise.all([getCases(), getStatus(), allResults()]);
+  if (officer) { cases = cases.filter((c) => !isTwinCase(c.case_id) || c.case_id === cid); runs = runs.filter(officerUsable); }
   if (!cid || !cases.some((c) => c.case_id === cid)) cid = cases[0].case_id;
   const { gold } = await getCase(cid);
   const claims = gold.gold_claims.map((g) => g.gold_claim);
-  const caseRuns = runs.filter((r) => r.case_id === cid && !r.system.startsWith("C_no"));
+  let caseRuns = runs.filter((r) => r.case_id === cid && !r.system.startsWith("C_no"));
+  if (officer) caseRuns = onePerSource(caseRuns);
   const key = cid;
   const chat = S.ask.chats[key] = S.ask.chats[key] || { messages: [], run: null, model: null };
+  if (chat.run && !caseRuns.some((r) => `${r.sourceId}|${r.system}` === chat.run)) chat.run = null;  // e.g. a simulated run picked in Research mode
   if (chat.run === null) { const b = bestRun(caseRuns); chat.run = b ? `${b.sourceId}|${b.system}` : ""; }
   const models = status.models || {};
   if (!chat.model) chat.model = Object.values(models).find((m) => m.ready)?.key || "offline";
@@ -1095,15 +1566,15 @@ ROUTES.ask = async (cid, claimId = "") => {
   const modelOpts = [["offline", "Offline: retrieval only (no AI)", true], ...Object.values(models).map((m) => [m.key, `${m.model_id} · ${m.kind === "local" ? "local" : "API"}${m.ready ? "" : " (not ready)"}`, m.ready])];
 
   VIEW().innerHTML = `
-    <div class="page-heading"><h1>Ask</h1><p>Dig into a case or one specific claim. The assistant looks things up with the same tools as the System D agent
+    <div class="page-heading"><h1>Ask</h1><p>Dig into a case or one specific claim. The assistant looks things up with the ${officer ? "screening agent's" : "same"} tools${officer ? "" : " as the System D agent"}
       (document search, knowledge graph, registries, consistency checks, policy) and every id it cites is checked against what it actually saw.</p></div>
     <div class="ask-layout">
       <aside class="panel stack ask-side">
         <label class="field">Case<select id="ask-case">${cases.map((c) => `<option value="${esc(c.case_id)}" ${c.case_id === cid ? "selected" : ""}>${esc(c.case_id)} · ${esc(c.client_name)}</option>`).join("")}</select></label>
         <label class="field">Claim in focus<select id="ask-claim"><option value="">Whole case</option>${claims.map((c) => `<option value="${esc(c.claim_id)}" ${c.claim_id === claimId ? "selected" : ""}>${esc(c.claim_id)} · ${esc(c.asserted_event.slice(0, 70))}</option>`).join("")}</select></label>
         <label class="field">Findings from<select id="ask-run"><option value="">No run (documents only)</option>${caseRuns.map((r) => { const v = `${r.sourceId}|${r.system}`;
-          return `<option value="${esc(v)}" ${v === chat.run ? "selected" : ""}>${esc(sysName(r.system))} · ${esc(r.sourceLabel)}</option>`; }).join("")}</select>
-          <span class="help">The assistant sees this run's verdicts, evidence, linked claims and next actions.</span></label>
+          return `<option value="${esc(v)}" ${v === chat.run ? "selected" : ""}>${officer ? esc(screeningLabel(r)) : `${esc(sysName(r.system))} · ${esc(r.sourceLabel)}`}</option>`; }).join("")}</select>
+          <span class="help">The assistant sees this ${officer ? "screening's" : "run's"} verdicts, evidence, linked claims and next actions.</span></label>
         <label class="field">Model<select id="ask-model">${modelOpts.map(([k, l]) => `<option value="${esc(k)}" ${k === chat.model ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>
           <span class="help">Local Qwen takes 1-3 minutes per answer. <a href="#connection">Model connection</a></span></label>
         ${focusClaim ? `<div class="ask-focus ${esc(row?.finding?.status || "none")}"><div class="row small"><b class="mono">${esc(focusClaim.claim_id)}</b><span class="spacer"></span>${verdict(row?.finding?.status)}</div>
@@ -1373,5 +1844,7 @@ ROUTES.about = async () => {
     $("#workspace-menu").open = false;
   };
 })();
+setMode(S.mode);
+$$(".mode-switch button").forEach((b) => b.onclick = () => { if (b.dataset.mode !== S.mode) { setMode(b.dataset.mode); renderRunchip(); route(); } });
 document.addEventListener("click", (e) => { const m = $("#workspace-menu"); if (m.open && !m.contains(e.target)) m.open = false; });
 syncJobs().catch(() => {}).finally(route);

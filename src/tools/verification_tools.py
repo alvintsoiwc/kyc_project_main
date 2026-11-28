@@ -11,6 +11,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 DEFAULT_COMPANY_REG_PATH = ROOT_DIR / "data" / "registries" / "mock_company_registry.json"
 DEFAULT_LAND_REG_PATH = ROOT_DIR / "data" / "registries" / "mock_land_registry.json"
 DEFAULT_POLICY_PATH = ROOT_DIR / "data" / "policy" / "aml_sow_policy_corpus.json"
+DEFAULT_PUBLIC_RECORDS_PATH = ROOT_DIR / "data" / "registries" / "mock_public_records.json"
 
 
 class VerificationToolbox:
@@ -22,6 +23,7 @@ class VerificationToolbox:
         company_registry_path: Path = DEFAULT_COMPANY_REG_PATH,
         land_registry_path: Path = DEFAULT_LAND_REG_PATH,
         policy_corpus_path: Path = DEFAULT_POLICY_PATH,
+        public_records_path: Path = DEFAULT_PUBLIC_RECORDS_PATH,
         numeric_tolerance_pct: float = 5.0,
         max_plausible_savings_rate: float = 0.55,
     ) -> None:
@@ -42,6 +44,11 @@ class VerificationToolbox:
         self._policies: List[Dict[str, Any]] = json.loads(
             policy_corpus_path.read_text(encoding="utf-8")
         ).get("policies", [])
+        self._public_records: List[Dict[str, Any]] = (
+            json.loads(public_records_path.read_text(encoding="utf-8")).get("records", [])
+            if public_records_path.exists()
+            else []
+        )
 
     # ------------------------------------------------------------------
     # Tool 1: parse_document
@@ -370,4 +377,38 @@ class VerificationToolbox:
             "tool": "search_policy",
             "query": query,
             "results": top_matches,
+        }
+
+    # ------------------------------------------------------------------
+    # Tool 7: lookup_public_records
+    # ------------------------------------------------------------------
+    def lookup_public_records(
+        self,
+        subject: Optional[str] = None,
+        kind: Optional[str] = None,
+        record_id: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Search the mock public-records registry (court cases, bankruptcy, enforcement, news).
+
+        Matches on the subject's id or name, the record id, and optionally the record kind
+        (court_case | bankruptcy | enforcement_action | news_article).
+        """
+        results = []
+        q = (subject or "").lower()
+        for rec in self._public_records:
+            if record_id and rec.get("record_id") != record_id:
+                continue
+            if kind and rec.get("kind") != kind:
+                continue
+            hay = f"{rec.get('subject_id', '')} {rec.get('subject_name', '')}".lower()
+            if subject and q not in hay:
+                continue
+            results.append({
+                **rec,
+                "registry_source_id": f"PUB:{rec.get('record_id')}",
+            })
+        return {
+            "tool": "lookup_public_records",
+            "found": len(results) > 0,
+            "records": results,
         }

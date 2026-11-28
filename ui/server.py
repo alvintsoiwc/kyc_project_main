@@ -20,6 +20,19 @@ JSON API
   POST /api/search                 RAG search {case_id, query, kind: document|policy|all}
   POST /api/tool                   run one tool {case_id, tool, args} (verification or agent tools)
   POST /api/settings               {deepseek_api_key, save}
+
+Officer workspace (uploaded client files; stored under data/cases/officer, git-ignored)
+  POST /api/officer/cases                      create {client_name, reference, declaration, uploads, extract_model}
+  POST /api/officer/cases/<id>/documents       add files {uploads: [{name, data_b64, doc_type?}]}
+  POST /api/officer/cases/<id>/documents/remove {evidence_id}
+  POST /api/officer/cases/<id>/doctype         {evidence_id, doc_type}
+  POST /api/officer/cases/<id>/details         {client_name, reference, declaration}
+  POST /api/officer/cases/<id>/claims          replace the claims {claims: [...]}
+  POST /api/officer/cases/<id>/extract         re-extract claims from the declaration {model}
+  POST /api/officer/cases/<id>/delete
+  GET  /api/officer/files/<id>/<evidence_id>   the original uploaded file
+  GET  /api/officer/screenings                 saved screenings (all officer cases)
+  GET  /api/officer/screenings/<screening_id>  one saved screening, as a result list
 """
 from __future__ import annotations
 
@@ -61,10 +74,19 @@ from src.schemas import (  # noqa: E402
 )
 from src.agent import AgentRunner, CaseGraph, build_case_index  # noqa: E402
 from src.ask import CaseAssistant  # noqa: E402
-from src.report import build_management, build_report, management_markdown, render_markdown  # noqa: E402
+from src.report import (  # noqa: E402
+    build_management,
+    build_officer_brief,
+    build_report,
+    management_markdown,
+    officer_brief_markdown,
+    render_markdown,
+)
 from src.agent.tools import ToolGateway  # noqa: E402
 from src.systems import SoWVerificationRunner  # noqa: E402
 from src.tools import VerificationToolbox  # noqa: E402
+from src.officer import store as officer  # noqa: E402
+from src.officer.intake import DOC_TYPE_LABEL  # noqa: E402
 
 CASES_DIR = ROOT_DIR / "data" / "cases" / "dev"
 CASE_DIRS = [CASES_DIR, ROOT_DIR / "data" / "cases" / "demo",  # demo cases use real public APIs
@@ -73,7 +95,7 @@ LOGS_DIR = ROOT_DIR / "logs" / "runs"
 ENV_FILE = ROOT_DIR / ".env"
 SYSTEMS = ["A", "B", "C", "D", "C_no_calc", "C_no_gate", "C_no_playbooks"]
 TOOLS = ["parse_document", "lookup_company", "lookup_property",
-         "calc_wealth_timeline", "check_consistency", "search_policy"]
+         "calc_wealth_timeline", "check_consistency", "search_policy", "lookup_public_records"]
 AGENT_TOOLS = ["search_documents", "read_document", "graph_lookup", "graph_path", "trace_funds", "read_playbook"]
 NAME_RE = re.compile(r"^[A-Za-z0-9_.\-]+$")
 
@@ -108,7 +130,7 @@ def read_json(path: Path) -> Any:
 
 
 def case_ids() -> List[str]:
-    return sorted(p.name[: -len("_packet.json")] for d in CASE_DIRS for p in d.glob("*_packet.json"))
+    return officer.case_ids() + sorted(p.name[: -len("_packet.json")] for d in CASE_DIRS for p in d.glob("*_packet.json"))
 
 
 def case_dir(cid: str) -> Path:
@@ -116,6 +138,8 @@ def case_dir(cid: str) -> Path:
 
 
 def load_case(cid: str):
+    if officer.is_officer_case(cid):
+        return officer.load(cid)
     if cid not in case_ids():
         raise KeyError(f"Unknown case '{cid}'")
     d = case_dir(cid)
@@ -129,10 +153,21 @@ def registries(split: str = "dev"):
     return load_registries(split)
 
 
+def case_public_records(packet, cid: str) -> List[Dict[str, Any]]:
+    """Mock public records for this split, plus the officer's hand-entered records for real cases."""
+    from src.registries import load_public_records
+    recs = load_public_records()
+    if packet.split == officer.SPLIT:
+        recs = recs + officer.public_records(cid)
+    return recs
+
+
 def case_gateway(cid: str) -> ToolGateway:
     packet, gold = load_case(cid)
     companies, properties, policies = registries(packet.split)
-    graph = CaseGraph.build(packet, companies, properties, [g.gold_claim for g in gold.gold_claims])
+    pub = case_public_records(packet, cid)
+    graph = CaseGraph.build(packet, companies, properties, [g.gold_claim for g in gold.gold_claims],
+                            public_records=pub)
     return ToolGateway(packet, VerificationToolbox(packet), build_case_index(packet, policies), graph)
 
 
@@ -158,7 +193,8 @@ def make_result(source: str, state_dict: Dict[str, Any], gold: GoldCaseRecord, f
         "system": state_dict["system_variant"],
         "model": state_dict["model_id"],
         "state": state_dict,
-        "score": jsonable(score_case_elvs(gold, findings)),
+        # officer cases are real work with no answer key: nothing to score
+        "score": None if gold.split == officer.SPLIT else jsonable(score_case_elvs(gold, findings)),
     }
 
 
@@ -267,13 +303,19 @@ class Job:
                             "**Citation & Completion Gate**: `not run (scripted simulation)`")
                         source = "simulated"
                     res = make_result(source, jsonable(state), gold, findings)
+                    if packet.split == officer.SPLIT:  # keep the officer's screening on disk with the case
+                        res["screening_id"] = officer.save_screening(cid, res)
+                        self.add_log(f"Screening saved with the case ({res['screening_id']})")
                     with self.lock:
                         self.results.append(res)
                     n_claims = len(gold.gold_claims)
                     if len(findings) < n_claims:
                         self.add_log(f"WARNING: the model returned findings for only {len(findings)} of {n_claims} "
                                      "claims; missing claims score as wrong (see the report's prompt trace).")
-                    self.add_log(f"System {sys_var} · {cid} — ELVS {res['score']['elvs_score']:.1f}/100")
+                    if res["score"]:
+                        self.add_log(f"System {sys_var} · {cid} — ELVS {res['score']['elvs_score']:.1f}/100")
+                    else:
+                        self.add_log(f"System {sys_var} · {cid} — done")
             self.status = "done"
         except Exception as exc:  # surfaced in the UI
             self.status = "error"
@@ -292,15 +334,92 @@ JOBS: Dict[str, Job] = {}
 def api_cases() -> List[Dict[str, Any]]:
     out = []
     for cid in case_ids():
-        packet, gold = load_case(cid)
+        try:
+            packet, gold = load_case(cid)
+        except Exception:  # a damaged officer case must not hide every other case
+            traceback.print_exc()
+            continue
+        is_off = packet.split == officer.SPLIT
         counts: Dict[str, int] = {}
-        for gc in gold.gold_claims:
-            counts[gc.gold_status.value] = counts.get(gc.gold_status.value, 0) + 1
-        out.append({"case_id": cid, "client_id": packet.client_id, "client_name": packet.client_name_masked,
-                    "scenario": packet.scenario_tag, "documents": len(packet.documents),
-                    "claims": len(gold.gold_claims), "gold_counts": counts,
-                    "narrative": packet.declaration_narrative})
+        if not is_off:
+            for gc in gold.gold_claims:
+                counts[gc.gold_status.value] = counts.get(gc.gold_status.value, 0) + 1
+        row = {"case_id": cid, "client_id": packet.client_id, "client_name": packet.client_name_masked,
+               "scenario": packet.scenario_tag, "documents": len(packet.documents),
+               "claims": len(gold.gold_claims), "gold_counts": counts,
+               "narrative": packet.declaration_narrative}
+        if is_off:
+            m = officer.meta(cid)
+            row.update(officer.summary(cid), client_full_name=m.get("client_name"), reference=m.get("reference"))
+        out.append(row)
     return out
+
+
+def api_case(cid: str) -> Dict[str, Any]:
+    packet, gold = load_case(cid)
+    out = {"packet": jsonable(packet.to_dict()), "gold": jsonable(gold.to_dict())}
+    if packet.split == officer.SPLIT:
+        m = officer.meta(cid)
+        out["officer"] = {**m, "screenings": officer.list_screenings(cid, full=False), "doc_types": DOC_TYPE_LABEL,
+                          "public_records": officer.public_records(cid)}
+    return out
+
+
+def extract_claims(cid: str, model: str) -> Dict[str, Any]:
+    """Claims from the declaration (model if chosen and reachable, else the no-AI rules), then saved to the case."""
+    from src.extract.claims import LLMClaimExtractor, RuleClaimExtractor
+    packet, _ = load_case(cid)
+    if not packet.declaration_narrative.strip():
+        raise ValueError("Add the client's declaration first: claims are extracted from it.")
+    note = ""
+    if model and model != "offline":
+        try:
+            claims, info = LLMClaimExtractor(model).extract(packet)
+        except Exception as exc:  # fall back so the officer is never stuck
+            claims, info = RuleClaimExtractor().extract(packet)
+            note = f"The model could not be used ({type(exc).__name__}: {str(exc)[:160]}); the offline rules were used instead."
+    else:
+        claims, info = RuleClaimExtractor().extract(packet)
+    saved = officer.save_claims(cid, [jsonable(asdict(c)) for c in claims])
+    if not saved and not note:
+        note = "No claims were found in the declaration. Add them by hand below."
+    return {"claims": len(saved), "extractor": info.get("extractor"), "note": note}
+
+
+def officer_post(cid: str, action: str, body: Dict[str, Any]) -> Dict[str, Any]:
+    if action == "documents":
+        return {"warnings": officer.add_documents(cid, list(body.get("uploads") or []))}
+    if action == "documents/remove":
+        officer.remove_document(cid, str(body.get("evidence_id") or ""))
+        return {"ok": True}
+    if action == "doctype":
+        officer.set_doc_type(cid, str(body.get("evidence_id") or ""), str(body.get("doc_type") or ""))
+        return {"ok": True}
+    if action == "details":
+        officer.update_details(cid, body.get("client_name"), body.get("declaration"), body.get("reference"))
+        return {"ok": True}
+    if action == "claims":
+        return {"claims": len(officer.save_claims(cid, list(body.get("claims") or [])))}
+    if action == "extract":
+        return extract_claims(cid, str(body.get("model") or "offline"))
+    if action == "public":
+        return {"record": officer.add_public_record(cid, body.get("record") or {})}
+    if action == "public/remove":
+        officer.remove_public_record(cid, str(body.get("record_id") or ""))
+        return {"ok": True}
+    if action == "delete":
+        if any(j.status == "running" and cid in j.cases for j in JOBS.values()):
+            raise ValueError("This case is being screened; stop the screening first.")
+        officer.delete(cid)
+        return {"ok": True}
+    raise KeyError("not found")
+
+
+def find_screening(sid: str) -> Dict[str, Any]:
+    for r in officer.all_screenings():
+        if r.get("screening_id") == sid:
+            return r
+    raise KeyError(f"No saved screening '{sid}'")
 
 
 def api_saved_list() -> List[Dict[str, Any]]:
@@ -345,6 +464,8 @@ def find_result(source: str, system: str, cid: str) -> Dict[str, Any]:
             results = list(job.results)
     elif source.startswith("saved:"):
         results = api_saved(source[6:])["results"]
+    elif source.startswith("screening:"):
+        results = [find_screening(source[10:])]
     else:
         raise KeyError("unknown result source")
     for r in results:
@@ -398,7 +519,9 @@ def api_report(source: str, system: str, cid: str) -> Dict[str, Any]:
     r = find_result(source, system, cid)
     packet, gold = load_case(cid)
     companies, properties, policies = registries(packet.split)
-    g = CaseGraph.build(packet, companies, properties, [g.gold_claim for g in gold.gold_claims])
+    pub = case_public_records(packet, cid)
+    g = CaseGraph.build(packet, companies, properties, [g.gold_claim for g in gold.gold_claims],
+                        public_records=pub)
     graph = g.to_dict()
     # schema risk-rule alerts come from the case data, so every run's report gets them (System D already has them)
     state = dict(r["state"])
@@ -409,8 +532,10 @@ def api_report(source: str, system: str, cid: str) -> Dict[str, Any]:
     rep = build_report(state, packet, companies, properties, policies, graph=graph, source=r["source"],
                        scoring=r.get("score"))
     mgmt = build_management(rep)
+    brief = build_officer_brief(rep)
     return {"report": rep, "markdown": render_markdown(rep), "management": mgmt,
-            "management_markdown": management_markdown(mgmt), "score": r.get("score")}
+            "management_markdown": management_markdown(mgmt),
+            "brief": brief, "brief_markdown": officer_brief_markdown(brief), "score": r.get("score")}
 
 
 def api_ask(body: Dict[str, Any]) -> Dict[str, Any]:
@@ -472,10 +597,10 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def _body(self) -> Dict[str, Any]:
+    def _body(self, limit: int = 1_000_000) -> Dict[str, Any]:
         n = int(self.headers.get("Content-Length") or 0)
-        if n > 1_000_000:
-            raise ValueError("request too large")
+        if n > limit:
+            raise ValueError("request too large" + (" (uploads are limited to about 60 MB at a time)" if limit > 1_000_000 else ""))
         return json.loads(self.rfile.read(n).decode("utf-8") or "{}") if n else {}
 
     def _static(self, rel: str) -> None:
@@ -512,8 +637,24 @@ class Handler(BaseHTTPRequestHandler):
             if route == ["cases"]:
                 return self._send(200, api_cases())
             if len(route) == 2 and route[0] == "cases":
-                packet, gold = load_case(route[1])
-                return self._send(200, {"packet": jsonable(packet.to_dict()), "gold": jsonable(gold.to_dict())})
+                return self._send(200, api_case(route[1]))
+            if route == ["officer", "screenings"]:
+                return self._send(200, [{k: v for k, v in r.items() if k not in ("state", "score")}
+                                        for r in officer.all_screenings()])
+            if len(route) == 3 and route[:2] == ["officer", "screenings"]:
+                return self._send(200, {"results": [find_screening(route[2])]})
+            if len(route) == 4 and route[:2] == ["officer", "files"]:
+                path, name = officer.original_file(route[2], route[3])
+                data = path.read_bytes()
+                ctype = mimetypes.guess_type(name)[0] or "application/octet-stream"
+                self.send_response(200)
+                self.send_header("Content-Type", ctype + ("; charset=utf-8" if ctype.startswith("text/") else ""))
+                self.send_header("Content-Disposition", "inline; filename*=UTF-8''" + urllib.parse.quote(name))
+                self.send_header("X-Content-Type-Options", "nosniff")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return None
             if route == ["registries"]:
                 return self._send(200, {
                     "companies": read_json(ROOT_DIR / "data/registries/mock_company_registry.json"),
@@ -522,11 +663,11 @@ class Handler(BaseHTTPRequestHandler):
             if len(route) == 4 and route[0] == "report":
                 data = api_report(route[1], route[2], route[3])
                 fmt = urllib.parse.parse_qs(url.query).get("format", [""])[0]
-                if fmt in ("md", "summary"):
-                    body = data["markdown" if fmt == "md" else "management_markdown"].encode("utf-8")
+                if fmt in ("md", "summary", "brief"):
+                    body = data["markdown" if fmt == "md" else "brief_markdown"].encode("utf-8")
                     self.send_response(200)
                     self.send_header("Content-Type", "text/markdown; charset=utf-8")
-                    self.send_header("Content-Disposition", f'attachment; filename="{route[3]}_System_{route[2]}_{"final_report" if fmt == "md" else "summary"}.md"')
+                    self.send_header("Content-Disposition", f'attachment; filename="{route[3]}_System_{route[2]}_{"full_report" if fmt == "md" else "officer_brief"}.md"')
                     self.send_header("Content-Length", str(len(body)))
                     self.end_headers()
                     self.wfile.write(body)
@@ -561,7 +702,19 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(403, {"error": "cross-origin request refused"})
         parts = [p for p in urllib.parse.urlsplit(self.path).path.split("/") if p][1:]
         try:
-            body = self._body()
+            body = self._body(60_000_000 if parts[:1] == ["officer"] else 1_000_000)
+            if parts == ["officer", "cases"]:
+                cid, warnings = officer.create(str(body.get("client_name") or ""), str(body.get("declaration") or ""),
+                                               list(body.get("uploads") or []), str(body.get("reference") or ""))
+                ext = {"claims": 0, "note": ""}
+                try:
+                    ext = extract_claims(cid, str(body.get("extract_model") or "offline"))
+                except ValueError as exc:
+                    ext["note"] = str(exc)
+                return self._send(200, {"case_id": cid, "warnings": warnings, **ext})
+            if len(parts) >= 4 and parts[:2] == ["officer", "cases"]:
+                officer.case_path(parts[2])  # 404 for unknown ids
+                return self._send(200, officer_post(parts[2], "/".join(parts[3:]), body))
             if parts == ["runs"]:
                 cases = [c for c in body.get("cases", []) if c in case_ids()]
                 systems = [s for s in body.get("systems", []) if s in SYSTEMS]
@@ -569,6 +722,9 @@ class Handler(BaseHTTPRequestHandler):
                 model = body.get("model", "deepseek-chat")
                 if not cases or not systems:
                     raise ValueError("Pick at least one case and one system.")
+                for c in cases:
+                    if officer.is_officer_case(c) and not load_case(c)[1].gold_claims:
+                        raise ValueError(f"{c} has no claims to verify yet: extract or add the claims first.")
                 if model not in MODEL_REGISTRY:
                     raise ValueError(f"Unknown model '{model}'")
                 if any(j.status == "running" and j.mode == "live" for j in JOBS.values()) and mode == "live":

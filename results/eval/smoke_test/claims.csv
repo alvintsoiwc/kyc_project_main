@@ -1,0 +1,13 @@
+split,system,repeat,case_id,claim_id,gold,pred,S,E,A,joint,num_err_pct,tokens,cost,seconds,unsupported_facts,arith_errors,model
+test,C,1,TEST_001,TEST_001_C1,supported,supported,1,1,1,1,,6970,0.002928,4.316,0,0,deepseek-chat
+test,C,1,TEST_001,TEST_001_C2,supported,supported,1,1,1,1,0.0,6970,0.002928,4.316,0,0,deepseek-chat
+test,C,1,TEST_001,TEST_001_C3,unresolved,unresolved,1,1,1,1,,6970,0.002928,4.316,0,0,deepseek-chat
+test,C,1,TEST_001,TEST_001_C4,supported,supported,1,1,1,1,0.0,6970,0.002928,4.316,0,0,deepseek-chat
+test,C,1,TEST_001,TEST_001_C5,supported,supported,1,1,1,1,0.0,6970,0.002928,4.316,0,0,deepseek-chat
+test,C,1,TEST_001,TEST_001_C6,potential_red_flag,potential_red_flag,1,1,1,1,0.0,6970,0.002928,4.316,0,0,deepseek-chat
+test,D,1,TEST_001,TEST_001_C1,supported,supported,1,1,1,1,,63922,0.021112,32.436,0,0,deepseek-chat
+test,D,1,TEST_001,TEST_001_C2,supported,supported,1,1,1,1,0.0,63922,0.021112,32.436,0,0,deepseek-chat
+test,D,1,TEST_001,TEST_001_C3,unresolved,potential_red_flag,0,1,1,0,,63922,0.021112,32.436,0,0,deepseek-chat
+test,D,1,TEST_001,TEST_001_C4,supported,supported,1,1,1,1,0.0,63922,0.021112,32.436,0,0,deepseek-chat
+test,D,1,TEST_001,TEST_001_C5,supported,potential_red_flag,0,1,1,0,0.0,63922,0.021112,32.436,0,0,deepseek-chat
+test,D,1,TEST_001,TEST_001_C6,potential_red_flag,potential_red_flag,1,1,1,1,0.0,63922,0.021112,32.436,0,0,deepseek-chat

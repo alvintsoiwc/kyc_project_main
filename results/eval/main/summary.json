@@ -1,0 +1,652 @@
+{
+  "name": "main",
+  "models": [
+    "deepseek-chat"
+  ],
+  "generated": "2026-11-28T21:15:20",
+  "test_set": "Test set intact: 163 files match the manifest frozen on 2026-11-26T16:30:44 (seed 7607, generator v1.2).",
+  "splits": {
+    "test": {
+      "A": {
+        "repeats": 3,
+        "ELVS_per_case_mean": 71.19,
+        "ELVS_per_case_sd": 0.89,
+        "ELVS_per_case_CI95": [
+          67.8,
+          76.3
+        ],
+        "ELVS_claim_mean": 70.05,
+        "ELVS_claim_sd": 0.92,
+        "ELVS_claim_CI95": [
+          67.5,
+          74.0
+        ],
+        "n_claims": 187,
+        "ELVS": 70.59,
+        "S": 74.33,
+        "E": 100.0,
+        "A": 94.65,
+        "red_flag_recall": 100.0,
+        "false_flag_rate": 9.63,
+        "false_resolution_rate": 0.0,
+        "no_verdict": 0.0,
+        "macro_F1": 72.25,
+        "unsupported_facts_per_case": 0.0,
+        "arithmetic_errors_per_case": 0.28,
+        "median_numeric_error_pct": 0.0,
+        "tokens_per_case": 17783,
+        "cost_usd_per_case": 0.00566,
+        "seconds_per_case": 5.6,
+        "confusion": {
+          "supported": {
+            "supported": 70,
+            "unresolved": 33,
+            "potential_red_flag": 10,
+            "none": 0
+          },
+          "unresolved": {
+            "supported": 0,
+            "unresolved": 19,
+            "potential_red_flag": 3,
+            "none": 0
+          },
+          "potential_red_flag": {
+            "supported": 0,
+            "unresolved": 0,
+            "potential_red_flag": 52,
+            "none": 0
+          }
+        }
+      },
+      "B": {
+        "repeats": 3,
+        "ELVS_per_case_mean": 88.31,
+        "ELVS_per_case_sd": 0.63,
+        "ELVS_per_case_CI95": [
+          83.3,
+          92.4
+        ],
+        "ELVS_claim_mean": 88.95,
+        "ELVS_claim_sd": 0.31,
+        "ELVS_claim_CI95": [
+          84.8,
+          92.6
+        ],
+        "n_claims": 187,
+        "ELVS": 88.77,
+        "S": 88.77,
+        "E": 100.0,
+        "A": 100.0,
+        "red_flag_recall": 100.0,
+        "false_flag_rate": 2.96,
+        "false_resolution_rate": 0.0,
+        "no_verdict": 0.0,
+        "macro_F1": 84.97,
+        "unsupported_facts_per_case": 0.0,
+        "arithmetic_errors_per_case": 0.0,
+        "median_numeric_error_pct": 0.0,
+        "tokens_per_case": 5565,
+        "cost_usd_per_case": 0.00233,
+        "seconds_per_case": 4.9,
+        "confusion": {
+          "supported": {
+            "supported": 94,
+            "unresolved": 17,
+            "potential_red_flag": 2,
+            "none": 0
+          },
+          "unresolved": {
+            "supported": 0,
+            "unresolved": 20,
+            "potential_red_flag": 2,
+            "none": 0
+          },
+          "potential_red_flag": {
+            "supported": 0,
+            "unresolved": 0,
+            "potential_red_flag": 52,
+            "none": 0
+          }
+        }
+      },
+      "C": {
+        "repeats": 3,
+        "ELVS_per_case_mean": 98.53,
+        "ELVS_per_case_sd": 0.24,
+        "ELVS_per_case_CI95": [
+          96.8,
+          99.6
+        ],
+        "ELVS_claim_mean": 98.04,
+        "ELVS_claim_sd": 0.31,
+        "ELVS_claim_CI95": [
+          95.8,
+          99.5
+        ],
+        "n_claims": 187,
+        "ELVS": 97.86,
+        "S": 97.86,
+        "E": 100.0,
+        "A": 100.0,
+        "red_flag_recall": 100.0,
+        "false_flag_rate": 2.96,
+        "false_resolution_rate": 0.0,
+        "no_verdict": 0.0,
+        "macro_F1": 96.88,
+        "unsupported_facts_per_case": 0.0,
+        "arithmetic_errors_per_case": 0.0,
+        "median_numeric_error_pct": 0.0,
+        "tokens_per_case": 5936,
+        "cost_usd_per_case": 0.0024,
+        "seconds_per_case": 4.7,
+        "confusion": {
+          "supported": {
+            "supported": 111,
+            "unresolved": 0,
+            "potential_red_flag": 2,
+            "none": 0
+          },
+          "unresolved": {
+            "supported": 0,
+            "unresolved": 20,
+            "potential_red_flag": 2,
+            "none": 0
+          },
+          "potential_red_flag": {
+            "supported": 0,
+            "unresolved": 0,
+            "potential_red_flag": 52,
+            "none": 0
+          }
+        }
+      },
+      "D": {
+        "repeats": 3,
+        "ELVS_per_case_mean": 65.72,
+        "ELVS_per_case_sd": 2.42,
+        "ELVS_per_case_CI95": [
+          56.8,
+          70.4
+        ],
+        "ELVS_claim_mean": 62.92,
+        "ELVS_claim_sd": 1.88,
+        "ELVS_claim_CI95": [
+          55.1,
+          67.2
+        ],
+        "n_claims": 187,
+        "ELVS": 60.96,
+        "S": 69.52,
+        "E": 100.0,
+        "A": 93.58,
+        "red_flag_recall": 100.0,
+        "false_flag_rate": 33.33,
+        "false_resolution_rate": 0.0,
+        "no_verdict": 0.0,
+        "macro_F1": 53.53,
+        "unsupported_facts_per_case": 0.0,
+        "arithmetic_errors_per_case": 0.3,
+        "median_numeric_error_pct": 0.0,
+        "tokens_per_case": 50615,
+        "cost_usd_per_case": 0.01684,
+        "seconds_per_case": 30.3,
+        "confusion": {
+          "supported": {
+            "supported": 70,
+            "unresolved": 17,
+            "potential_red_flag": 26,
+            "none": 0
+          },
+          "unresolved": {
+            "supported": 0,
+            "unresolved": 3,
+            "potential_red_flag": 19,
+            "none": 0
+          },
+          "potential_red_flag": {
+            "supported": 0,
+            "unresolved": 0,
+            "potential_red_flag": 52,
+            "none": 0
+          }
+        }
+      },
+      "_paired": [
+        {
+          "a": "A",
+          "b": "B",
+          "claims": 187,
+          "mcnemar": {
+            "only_first": 0,
+            "only_second": 34,
+            "p_value": 1.1641532182693481e-10
+          },
+          "mcnemar_holm": 3.4924596548080444e-10,
+          "cases": 40,
+          "wilcoxon": {
+            "n_nonzero": 27,
+            "first_better": 0,
+            "second_better": 27,
+            "p_value": 1.4901161193847656e-08
+          },
+          "wilcoxon_holm": 4.470348358154297e-08
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "claims": 187,
+          "mcnemar": {
+            "only_first": 0,
+            "only_second": 17,
+            "p_value": 1.52587890625e-05
+          },
+          "mcnemar_holm": 3.0517578125e-05,
+          "cases": 40,
+          "wilcoxon": {
+            "n_nonzero": 17,
+            "first_better": 0,
+            "second_better": 17,
+            "p_value": 1.52587890625e-05
+          },
+          "wilcoxon_holm": 3.0517578125e-05
+        },
+        {
+          "a": "C",
+          "b": "D",
+          "claims": 187,
+          "mcnemar": {
+            "only_first": 71,
+            "only_second": 2,
+            "p_value": 5.721707558702799e-19
+          },
+          "mcnemar_holm": 2.2886830234811195e-18,
+          "cases": 40,
+          "wilcoxon": {
+            "n_nonzero": 33,
+            "first_better": 32,
+            "second_better": 1,
+            "p_value": 4.656612873077393e-10
+          },
+          "wilcoxon_holm": 1.862645149230957e-09
+        },
+        {
+          "a": "A",
+          "b": "D",
+          "claims": 187,
+          "mcnemar": {
+            "only_first": 37,
+            "only_second": 19,
+            "p_value": 0.022241389472860112
+          },
+          "mcnemar_holm": 0.022241389472860112,
+          "cases": 40,
+          "wilcoxon": {
+            "n_nonzero": 26,
+            "first_better": 20,
+            "second_better": 6,
+            "p_value": 0.06114226579666138
+          },
+          "wilcoxon_holm": 0.06114226579666138
+        }
+      ]
+    },
+    "counterfactual": {
+      "A": {
+        "repeats": 3,
+        "ELVS_per_case_mean": 70.8,
+        "ELVS_per_case_sd": 1.41,
+        "ELVS_per_case_CI95": [
+          64.7,
+          76.6
+        ],
+        "ELVS_claim_mean": 71.15,
+        "ELVS_claim_sd": 1.65,
+        "ELVS_claim_CI95": [
+          66.3,
+          75.8
+        ],
+        "n_claims": 186,
+        "ELVS": 70.97,
+        "S": 75.27,
+        "E": 100.0,
+        "A": 95.16,
+        "red_flag_recall": 95.0,
+        "false_flag_rate": 10.27,
+        "false_resolution_rate": 0.0,
+        "no_verdict": 0.0,
+        "macro_F1": 70.22,
+        "unsupported_facts_per_case": 0.0,
+        "arithmetic_errors_per_case": 0.24,
+        "median_numeric_error_pct": 0.0,
+        "tokens_per_case": 17762,
+        "cost_usd_per_case": 0.00566,
+        "seconds_per_case": 5.4,
+        "confusion": {
+          "supported": {
+            "supported": 81,
+            "unresolved": 32,
+            "potential_red_flag": 13,
+            "none": 0
+          },
+          "unresolved": {
+            "supported": 0,
+            "unresolved": 18,
+            "potential_red_flag": 2,
+            "none": 0
+          },
+          "potential_red_flag": {
+            "supported": 2,
+            "unresolved": 0,
+            "potential_red_flag": 38,
+            "none": 0
+          }
+        }
+      },
+      "B": {
+        "repeats": 3,
+        "ELVS_per_case_mean": 90.32,
+        "ELVS_per_case_sd": 1.16,
+        "ELVS_per_case_CI95": [
+          87.6,
+          93.9
+        ],
+        "ELVS_claim_mean": 90.14,
+        "ELVS_claim_sd": 0.82,
+        "ELVS_claim_CI95": [
+          87.4,
+          93.4
+        ],
+        "n_claims": 186,
+        "ELVS": 90.32,
+        "S": 89.25,
+        "E": 100.0,
+        "A": 100.0,
+        "red_flag_recall": 100.0,
+        "false_flag_rate": 2.74,
+        "false_resolution_rate": 0.0,
+        "no_verdict": 0.0,
+        "macro_F1": 86.57,
+        "unsupported_facts_per_case": 0.0,
+        "arithmetic_errors_per_case": 0.0,
+        "median_numeric_error_pct": 0.0,
+        "tokens_per_case": 5677,
+        "cost_usd_per_case": 0.00238,
+        "seconds_per_case": 5.0,
+        "confusion": {
+          "supported": {
+            "supported": 109,
+            "unresolved": 14,
+            "potential_red_flag": 3,
+            "none": 0
+          },
+          "unresolved": {
+            "supported": 0,
+            "unresolved": 19,
+            "potential_red_flag": 1,
+            "none": 0
+          },
+          "potential_red_flag": {
+            "supported": 0,
+            "unresolved": 0,
+            "potential_red_flag": 40,
+            "none": 0
+          }
+        }
+      },
+      "C": {
+        "repeats": 3,
+        "ELVS_per_case_mean": 97.59,
+        "ELVS_per_case_sd": 0.83,
+        "ELVS_per_case_CI95": [
+          95.7,
+          99.6
+        ],
+        "ELVS_claim_mean": 97.13,
+        "ELVS_claim_sd": 0.82,
+        "ELVS_claim_CI95": [
+          95.2,
+          99.4
+        ],
+        "n_claims": 186,
+        "ELVS": 97.31,
+        "S": 96.24,
+        "E": 100.0,
+        "A": 100.0,
+        "red_flag_recall": 100.0,
+        "false_flag_rate": 3.42,
+        "false_resolution_rate": 0.0,
+        "no_verdict": 0.0,
+        "macro_F1": 97.36,
+        "unsupported_facts_per_case": 0.0,
+        "arithmetic_errors_per_case": 0.0,
+        "median_numeric_error_pct": 0.0,
+        "tokens_per_case": 6053,
+        "cost_usd_per_case": 0.00245,
+        "seconds_per_case": 5.8,
+        "confusion": {
+          "supported": {
+            "supported": 121,
+            "unresolved": 0,
+            "potential_red_flag": 5,
+            "none": 0
+          },
+          "unresolved": {
+            "supported": 0,
+            "unresolved": 20,
+            "potential_red_flag": 0,
+            "none": 0
+          },
+          "potential_red_flag": {
+            "supported": 0,
+            "unresolved": 0,
+            "potential_red_flag": 40,
+            "none": 0
+          }
+        }
+      },
+      "D": {
+        "repeats": 3,
+        "ELVS_per_case_mean": 70.25,
+        "ELVS_per_case_sd": 2.12,
+        "ELVS_per_case_CI95": [
+          64.5,
+          77.3
+        ],
+        "ELVS_claim_mean": 69.36,
+        "ELVS_claim_sd": 2.46,
+        "ELVS_claim_CI95": [
+          63.3,
+          76.0
+        ],
+        "n_claims": 186,
+        "ELVS": 69.35,
+        "S": 74.73,
+        "E": 100.0,
+        "A": 96.77,
+        "red_flag_recall": 100.0,
+        "false_flag_rate": 23.29,
+        "false_resolution_rate": 0.0,
+        "no_verdict": 0.0,
+        "macro_F1": 59.48,
+        "unsupported_facts_per_case": 0.0,
+        "arithmetic_errors_per_case": 0.17,
+        "median_numeric_error_pct": 0.0,
+        "tokens_per_case": 51943,
+        "cost_usd_per_case": 0.01727,
+        "seconds_per_case": 31.4,
+        "confusion": {
+          "supported": {
+            "supported": 91,
+            "unresolved": 16,
+            "potential_red_flag": 19,
+            "none": 0
+          },
+          "unresolved": {
+            "supported": 0,
+            "unresolved": 5,
+            "potential_red_flag": 15,
+            "none": 0
+          },
+          "potential_red_flag": {
+            "supported": 0,
+            "unresolved": 0,
+            "potential_red_flag": 40,
+            "none": 0
+          }
+        }
+      },
+      "_paired": [
+        {
+          "a": "A",
+          "b": "B",
+          "claims": 186,
+          "mcnemar": {
+            "only_first": 0,
+            "only_second": 36,
+            "p_value": 2.9103830456733704e-11
+          },
+          "mcnemar_holm": 8.731149137020111e-11,
+          "cases": 39,
+          "wilcoxon": {
+            "n_nonzero": 25,
+            "first_better": 0,
+            "second_better": 25,
+            "p_value": 5.960464477539063e-08
+          },
+          "wilcoxon_holm": 2.384185791015625e-07
+        },
+        {
+          "a": "B",
+          "b": "C",
+          "claims": 186,
+          "mcnemar": {
+            "only_first": 2,
+            "only_second": 15,
+            "p_value": 0.002349853515625
+          },
+          "mcnemar_holm": 0.00469970703125,
+          "cases": 39,
+          "wilcoxon": {
+            "n_nonzero": 17,
+            "first_better": 2,
+            "second_better": 15,
+            "p_value": 0.0027008056640625
+          },
+          "wilcoxon_holm": 0.005401611328125
+        },
+        {
+          "a": "C",
+          "b": "D",
+          "claims": 186,
+          "mcnemar": {
+            "only_first": 55,
+            "only_second": 3,
+            "p_value": 2.2598589666245061e-13
+          },
+          "mcnemar_holm": 9.039435866498025e-13,
+          "cases": 39,
+          "wilcoxon": {
+            "n_nonzero": 31,
+            "first_better": 30,
+            "second_better": 1,
+            "p_value": 6.239861249923706e-08
+          },
+          "wilcoxon_holm": 2.384185791015625e-07
+        },
+        {
+          "a": "A",
+          "b": "D",
+          "claims": 186,
+          "mcnemar": {
+            "only_first": 24,
+            "only_second": 21,
+            "p_value": 0.765991824244793
+          },
+          "mcnemar_holm": 0.765991824244793,
+          "cases": 39,
+          "wilcoxon": {
+            "n_nonzero": 20,
+            "first_better": 12,
+            "second_better": 8,
+            "p_value": 0.8896541595458984
+          },
+          "wilcoxon_holm": 0.8896541595458984
+        }
+      ]
+    }
+  },
+  "counterfactual": {
+    "A": {
+      "flipped_claims": 39,
+      "CCR": 76.92,
+      "unchanged_claims": 147,
+      "stability": 68.03,
+      "by_edit": {
+        "bonus: credited -> pending": "5/5",
+        "bonus: pending -> credited": "6/6",
+        "equity: gap_deposit -> covered": "3/6",
+        "income: ird_lower -> match": "5/5",
+        "income: match -> ird_lower": "3/6",
+        "sale: docs_missing -> ok": "0/1",
+        "sale: not_on_title -> ok": "4/5",
+        "sale: ok -> not_on_title": "1/1",
+        "savings: bank_lower -> match": "2/3",
+        "savings: match -> bank_lower": "1/1"
+      }
+    },
+    "B": {
+      "flipped_claims": 39,
+      "CCR": 97.44,
+      "unchanged_claims": 147,
+      "stability": 83.67,
+      "by_edit": {
+        "bonus: credited -> pending": "5/5",
+        "bonus: pending -> credited": "6/6",
+        "equity: gap_deposit -> covered": "6/6",
+        "income: ird_lower -> match": "5/5",
+        "income: match -> ird_lower": "6/6",
+        "sale: docs_missing -> ok": "0/1",
+        "sale: not_on_title -> ok": "5/5",
+        "sale: ok -> not_on_title": "1/1",
+        "savings: bank_lower -> match": "3/3",
+        "savings: match -> bank_lower": "1/1"
+      }
+    },
+    "C": {
+      "flipped_claims": 39,
+      "CCR": 94.87,
+      "unchanged_claims": 147,
+      "stability": 96.6,
+      "by_edit": {
+        "bonus: credited -> pending": "5/5",
+        "bonus: pending -> credited": "6/6",
+        "equity: gap_deposit -> covered": "5/6",
+        "income: ird_lower -> match": "5/5",
+        "income: match -> ird_lower": "6/6",
+        "sale: docs_missing -> ok": "0/1",
+        "sale: not_on_title -> ok": "5/5",
+        "sale: ok -> not_on_title": "1/1",
+        "savings: bank_lower -> match": "3/3",
+        "savings: match -> bank_lower": "1/1"
+      }
+    },
+    "D": {
+      "flipped_claims": 39,
+      "CCR": 74.36,
+      "unchanged_claims": 147,
+      "stability": 56.46,
+      "by_edit": {
+        "bonus: credited -> pending": "1/5",
+        "bonus: pending -> credited": "0/6",
+        "equity: gap_deposit -> covered": "6/6",
+        "income: ird_lower -> match": "5/5",
+        "income: match -> ird_lower": "6/6",
+        "sale: docs_missing -> ok": "1/1",
+        "sale: not_on_title -> ok": "5/5",
+        "sale: ok -> not_on_title": "1/1",
+        "savings: bank_lower -> match": "3/3",
+        "savings: match -> bank_lower": "1/1"
+      }
+    }
+  }
+}

@@ -240,7 +240,8 @@ def model_status() -> Dict[str, Any]:
 
 # ----------------------------------------------------------------------------- jobs
 class Job:
-    def __init__(self, cases: List[str], systems: List[str], mode: str, model: str) -> None:
+    def __init__(self, cases: List[str], systems: List[str], mode: str, model: str, review: bool = False,
+                 extract_first: bool = False) -> None:
         self.id = time.strftime("%H%M%S-") + uuid.uuid4().hex[:4]
         self.cases, self.systems, self.mode, self.model = cases, systems, mode, model
         self.status = "running"
@@ -252,20 +253,79 @@ class Job:
         self.started = time.time()
         self.finished: Optional[float] = None
         self.lock = threading.Lock()
+        self.review_enabled = review
+        self.extract_first = extract_first
+        self.demo_source = (officer.meta(cases[0]).get("demo_source") if len(cases) == 1 and officer.is_officer_case(cases[0])
+                            else cases[0] if len(cases) == 1 and re.match(r"^(DEV|DEMO)_", cases[0]) else None)
+        self.pending_review: Optional[Dict[str, Any]] = None
+        self.review_event = threading.Event()
+        self.pace_event = threading.Event()
+        self.agent_log_wait = 0.0
+        self.review_history: List[Dict[str, Any]] = []
+        self.review_decision = None
+
+    def wait_for_review(self, kind: str, payload: Dict[str, Any]) -> Any:
+        with self.lock:
+            if self.stop:
+                return False
+            self.review_event.clear()
+            self.review_decision = None
+            self.pending_review = {"id": uuid.uuid4().hex, "kind": kind, **jsonable(payload)}
+            if self.demo_source:
+                self.pending_review["approved_ids"] = []
+        self.add_log(f"[Review] Waiting for officer to review {kind}.")
+        self.review_event.wait()
+        with self.lock:
+            stopped = self.stop
+            decision = self.review_decision
+            if not stopped and self.demo_source:
+                self.log.append(time.strftime("%H:%M:%S ") + f"[Review] Officer continued after {kind} review.")
+            self.pending_review = None
+        if not stopped and not self.demo_source:
+            self.add_log(f"[Review] Officer continued after {kind} review.")
+        return False if stopped else (decision if self.demo_source else True)
 
     def add_log(self, msg: str) -> None:
         with self.lock:
             self.log.append(time.strftime("%H:%M:%S ") + msg)
 
+    def agent_activity(self, msg: str) -> None:
+        self.add_log(msg)
+        # Reviewed offline runs deliberately pace real events for demonstration.
+        # The event releases the delay immediately when the user stops the run.
+        if self.review_enabled and self.mode == "dry-run" and not self.stop:
+            started = time.perf_counter()
+            self.pace_event.wait(0.5 if self.demo_source else 0.25)
+            self.agent_log_wait += time.perf_counter() - started
+
     def summary(self) -> Dict[str, Any]:
         return {"id": self.id, "status": self.status, "mode": self.mode, "model": self.model,
                 "cases": self.cases, "systems": self.systems, "error": self.error, "current": self.current,
                 "total": len(self.cases) * len(self.systems), "completed": len(self.results),
-                "started": self.started, "finished": self.finished,
+                "started": self.started, "finished": self.finished, "pending_review": self.pending_review,
+                "demo_source": self.demo_source, "review_enabled": self.review_enabled, "extract_first": self.extract_first,
                 "label": f"{'Live · ' + self.model if self.mode == 'live' else 'Simulated'} · {time.strftime('%H:%M', time.localtime(self.started))}"}
 
     def run(self) -> None:
         try:
+            if self.extract_first:
+                cid = self.cases[0]
+                self.current = f"Extracting statements · {cid}"
+                self.agent_activity("[Extraction] Reading the declaration using offline rules (no AI).")
+                if self.stop:
+                    raise InterruptedError("Stopped before statement extraction")
+                def extraction_progress(done: int, total: int) -> None:
+                    if self.stop:
+                        raise InterruptedError("Stopped during statement extraction")
+                    self.agent_activity(f"[Extraction progress] {done}/{total} declaration sentences processed")
+                extraction = extract_claims(cid, "offline", progress=extraction_progress)
+                if extraction.get("note"):
+                    self.agent_activity("[Extraction] " + extraction["note"])
+                self.agent_activity(f"[Extraction] Found {extraction['claims']} statements; preparing them for review.")
+                if self.stop:
+                    raise InterruptedError("Stopped after statement extraction")
+                if not extraction["claims"]:
+                    raise ValueError("No statements were found. Open the case and add or extract statements before screening.")
             loaded = {cid: load_case(cid) for cid in self.cases}
             runner = None
             if self.mode == "live" and any(s != "D" for s in self.systems):
@@ -273,8 +333,12 @@ class Job:
                 runner._log = self.add_log  # stream the runner's progress into the UI
             agent = None
             if "D" in self.systems:
-                agent = AgentRunner(model_key=self.model, scripted=self.mode != "live", log=self.add_log,
-                                    should_stop=lambda: self.stop)
+                agent = AgentRunner(model_key=self.model, scripted=self.mode != "live", log=self.agent_activity,
+                                    should_stop=lambda: self.stop,
+                                    review=self.wait_for_review if self.review_enabled else None,
+                                    log_wait_seconds=lambda: self.agent_log_wait,
+                                    claims_origin="extracted" if self.extract_first else "saved",
+                                    review_extra=bool(self.review_enabled and self.demo_source))
             for sys_var in self.systems:
                 for cid in self.cases:
                     if self.stop:
@@ -285,7 +349,10 @@ class Job:
                     self.current = f"System {sys_var} · {cid}"
                     self.add_log(f"System {sys_var} · {cid} — started")
                     if sys_var == "D":
+                        self.agent_log_wait = 0.0
                         state = agent.run_case(packet, [gc.gold_claim for gc in gold.gold_claims])
+                        if self.review_history:
+                            state.prompt_trace.setdefault("agent", {})["human_reviews"] = list(self.review_history)
                         findings = state.findings
                         source = "live" if self.mode == "live" else "scripted_agent"
                     elif runner is not None:
@@ -317,6 +384,9 @@ class Job:
                     else:
                         self.add_log(f"System {sys_var} · {cid} — done")
             self.status = "done"
+        except InterruptedError as exc:
+            self.status = "stopped"
+            self.add_log(str(exc))
         except Exception as exc:  # surfaced in the UI
             self.status = "error"
             self.error = f"{type(exc).__name__}: {exc}"
@@ -350,7 +420,7 @@ def api_cases() -> List[Dict[str, Any]]:
                "narrative": packet.declaration_narrative}
         if is_off:
             m = officer.meta(cid)
-            row.update(officer.summary(cid), client_full_name=m.get("client_name"), reference=m.get("reference"))
+            row.update(officer.summary(cid), client_full_name=m.get("client_name"), reference=m.get("reference"), demo_source=m.get("demo_source"))
         out.append(row)
     return out
 
@@ -365,7 +435,7 @@ def api_case(cid: str) -> Dict[str, Any]:
     return out
 
 
-def extract_claims(cid: str, model: str) -> Dict[str, Any]:
+def extract_claims(cid: str, model: str, progress=None) -> Dict[str, Any]:
     """Claims from the declaration (model if chosen and reachable, else the no-AI rules), then saved to the case."""
     from src.extract.claims import LLMClaimExtractor, RuleClaimExtractor
     packet, _ = load_case(cid)
@@ -376,10 +446,10 @@ def extract_claims(cid: str, model: str) -> Dict[str, Any]:
         try:
             claims, info = LLMClaimExtractor(model).extract(packet)
         except Exception as exc:  # fall back so the officer is never stuck
-            claims, info = RuleClaimExtractor().extract(packet)
+            claims, info = RuleClaimExtractor().extract(packet, progress=progress)
             note = f"The model could not be used ({type(exc).__name__}: {str(exc)[:160]}); the offline rules were used instead."
     else:
-        claims, info = RuleClaimExtractor().extract(packet)
+        claims, info = RuleClaimExtractor().extract(packet, progress=progress)
     saved = officer.save_claims(cid, [jsonable(asdict(c)) for c in claims])
     if not saved and not note:
         note = "No claims were found in the declaration. Add them by hand below."
@@ -531,11 +601,24 @@ def api_report(source: str, system: str, cid: str) -> Dict[str, Any]:
     state["open_questions"] = list(state.get("open_questions") or []) + extra
     rep = build_report(state, packet, companies, properties, policies, graph=graph, source=r["source"],
                        scoring=r.get("score"))
+    reviews = ((state.get("prompt_trace") or {}).get("agent") or {}).get("human_reviews") or []
+    not_approved = {entry["checkpoint"]: entry.get("not_approved_ids", []) for entry in reviews if entry.get("not_approved_ids")}
+    if not_approved:
+        warning = "Human review incomplete: " + "; ".join(f"{kind}: {', '.join(ids)}" for kind, ids in not_approved.items()) + ". Unselected statements or plans were not assessed; unselected findings retain their original status but were not approved."
+        if rep["decision"]["tone"] == "clear":
+            rep["decision"]["tone"] = "query"
+            rep["decision"]["title"] = "Human review incomplete"
+        rep["decision"]["reason"] += " " + warning
+        rep["questions"].insert(0, {"claim_ids": [], "text": warning, "status": None})
     mgmt = build_management(rep)
     brief = build_officer_brief(rep)
-    return {"report": rep, "markdown": render_markdown(rep), "management": mgmt,
-            "management_markdown": management_markdown(mgmt),
-            "brief": brief, "brief_markdown": officer_brief_markdown(brief), "score": r.get("score")}
+    demo_source = officer.meta(cid).get("demo_source") if packet.split == officer.SPLIT else None
+    notice = f"> Synthetic guided demo based on {demo_source}. Materials were reprocessed from sample text; results are for demonstration.\n\n" if demo_source else ""
+    if not_approved:
+        notice += "> " + warning + "\n\n"
+    return {"report": rep, "markdown": notice + render_markdown(rep), "management": mgmt,
+            "management_markdown": notice + management_markdown(mgmt),
+            "brief": brief, "brief_markdown": notice + officer_brief_markdown(brief), "score": r.get("score"), "review_unapproved": not_approved}
 
 
 def api_ask(body: Dict[str, Any]) -> Dict[str, Any]:
@@ -704,13 +787,17 @@ class Handler(BaseHTTPRequestHandler):
         try:
             body = self._body(60_000_000 if parts[:1] == ["officer"] else 1_000_000)
             if parts == ["officer", "cases"]:
+                demo_source = str(body.get("demo_source") or "")
+                if demo_source and demo_source not in {"DEV_01", "DEV_02", "DEV_03"}:
+                    raise ValueError("Unknown guided demo case.")
                 cid, warnings = officer.create(str(body.get("client_name") or ""), str(body.get("declaration") or ""),
-                                               list(body.get("uploads") or []), str(body.get("reference") or ""))
+                                               list(body.get("uploads") or []), str(body.get("reference") or ""), demo_source=demo_source)
                 ext = {"claims": 0, "note": ""}
-                try:
-                    ext = extract_claims(cid, str(body.get("extract_model") or "offline"))
-                except ValueError as exc:
-                    ext["note"] = str(exc)
+                if body.get("defer_extract") is not True:
+                    try:
+                        ext = extract_claims(cid, str(body.get("extract_model") or "offline"))
+                    except ValueError as exc:
+                        ext["note"] = str(exc)
                 return self._send(200, {"case_id": cid, "warnings": warnings, **ext})
             if len(parts) >= 4 and parts[:2] == ["officer", "cases"]:
                 officer.case_path(parts[2])  # 404 for unknown ids
@@ -722,20 +809,62 @@ class Handler(BaseHTTPRequestHandler):
                 model = body.get("model", "deepseek-chat")
                 if not cases or not systems:
                     raise ValueError("Pick at least one case and one system.")
+                extract_first = body.get("extract_first") is True
+                review = body.get("review") is True
+                if extract_first and (len(cases) != 1 or systems != ["D"] or mode != "dry-run" or not review or not officer.is_officer_case(cases[0])):
+                    raise ValueError("Fresh extraction requires one officer case, System D, offline mode and review.")
+                if any(j.status == "running" and (extract_first or j.extract_first) and set(cases).intersection(j.cases) for j in JOBS.values()):
+                    raise ValueError("A fresh extraction or screening is already running for this case.")
                 for c in cases:
-                    if officer.is_officer_case(c) and not load_case(c)[1].gold_claims:
+                    existing_claims = load_case(c)[1].gold_claims if officer.is_officer_case(c) else []
+                    if extract_first and existing_claims:
+                        raise ValueError("Fresh extraction cannot overwrite existing statements; open a new case.")
+                    if officer.is_officer_case(c) and not existing_claims and not extract_first:
                         raise ValueError(f"{c} has no claims to verify yet: extract or add the claims first.")
                 if model not in MODEL_REGISTRY:
                     raise ValueError(f"Unknown model '{model}'")
                 if any(j.status == "running" and j.mode == "live" for j in JOBS.values()) and mode == "live":
                     raise ValueError("A live run is already in progress.")
-                job = Job(cases, systems, mode, model)
+                if review and (len(cases) != 1 or systems != ["D"]):
+                    raise ValueError("Review checkpoints require one case and System D.")
+                job = Job(cases, systems, mode, model, review=review, extract_first=extract_first)
                 JOBS[job.id] = job
                 threading.Thread(target=job.run, daemon=True).start()
                 return self._send(200, job.summary())
             if len(parts) == 3 and parts[0] == "runs" and parts[2] == "stop":
-                JOBS[parts[1]].stop = True
+                job = JOBS[parts[1]]
+                with job.lock:
+                    job.stop = True
+                    job.review_event.set()
+                    job.pace_event.set()
                 return self._send(200, {"ok": True})
+            if len(parts) == 3 and parts[0] == "runs" and parts[2] == "continue":
+                job = JOBS[parts[1]]
+                with job.lock:
+                    pending = job.pending_review
+                    if job.stop or not pending or body.get("review_id") != pending["id"]:
+                        raise ValueError("This review is no longer pending. Refresh the run before continuing.")
+                    if job.demo_source:
+                        ids = body.get("approved_ids")
+                        allowed = {str(item.get("claim_id")) for item in pending.get("claims", [])}
+                        approved = set(pending.get("approved_ids", []))
+                        if not isinstance(ids, list) or not ids or any(not isinstance(x, str) for x in ids):
+                            raise ValueError("Select at least one item to approve.")
+                        selected = set(ids)
+                        if len(selected) != len(ids) or not selected <= allowed or selected & approved:
+                            raise ValueError("Selection contains an invalid or already approved item. Refresh and try again.")
+                        approved.update(selected)
+                        not_approved = [item["claim_id"] for item in pending["claims"] if item["claim_id"] not in approved]
+                        job.review_decision = {"approved_ids":[item["claim_id"] for item in pending["claims"] if item["claim_id"] in approved], "not_approved_ids":not_approved}
+                        job.review_history.append({"checkpoint":pending["kind"], **job.review_decision, "at":time.time()})
+                        job.log.append(time.strftime("%H:%M:%S ") + f"[Review] Approved {len(approved)} {pending['kind']} item(s); {len(not_approved)} not approved for this run.")
+                        remaining = len(not_approved)
+                        job.review_event.set()
+                    else:
+                        remaining = 0
+                        job.pending_review = None
+                        job.review_event.set()
+                return self._send(200, {"ok": True, "not_approved":remaining})
             if parts == ["ask"]:
                 return self._send(200, api_ask(body))
             if parts == ["search"]:

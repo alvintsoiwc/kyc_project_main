@@ -274,7 +274,10 @@ class TaskTrace:
 class AgentRunner:
     def __init__(self, model_key: Optional[str] = None, scripted: bool = False,
                  log: Callable[[str], None] = print, should_stop: Callable[[], bool] = lambda: False,
-                 limits: Optional[Limits] = None, ablate: Iterable[str] = ()) -> None:
+                 limits: Optional[Limits] = None, ablate: Iterable[str] = (),
+                 review: Optional[Callable[[str, Dict[str, Any]], Any]] = None,
+                 log_wait_seconds: Callable[[], float] = lambda: 0.0, claims_origin: str = "saved",
+                 review_extra: bool = False) -> None:
         # Ablations switch one component off entirely (for measuring what it contributes):
         #   rag -> no search_documents / search_policy   graph -> no graph tools, no graph alerts
         #   gate -> no grounding gate                    playbooks -> no playbook text, no read_playbook
@@ -289,6 +292,10 @@ class AgentRunner:
         self.policy = ScriptedPolicy() if scripted else LLMPolicy(self.config)
         self.model_id = "scripted-policy (no AI)" if scripted else self.config.model_id
         self.log, self.should_stop = log, should_stop
+        self.review = review
+        self.log_wait_seconds = log_wait_seconds
+        self.claims_origin = claims_origin
+        self.review_extra = review_extra
         self.L = limits or Limits()
         reg = ROOT_DIR / "data"
         self.companies = json.loads((reg / "registries/mock_company_registry.json").read_text(encoding="utf-8"))["companies"]
@@ -307,15 +314,34 @@ class AgentRunner:
     # ------------------------------------------------------------------ run
     def run_case(self, packet: ClientPacket, claims: List[AtomicClaim], save: bool = True) -> CaseState:
         t_start = time.perf_counter()
+        review_seconds = 0.0
         state = CaseState(case_id=packet.case_id, system_variant=self.variant, model_id=self.model_id, extracted_claims=claims)
         llm_calls: List[Dict[str, Any]] = []
         self.log(f"[Intake] {packet.case_id}: {len(packet.documents)} documents, {len(claims)} claims")
+        claim_selection = {c.claim_id for c in claims}
+        if self.review:
+            source = "Extracted from declaration" if self.claims_origin == "extracted" else ("Saved client statement" if packet.split == "officer" else "Supplied sample statement")
+            for claim in claims:
+                if self.should_stop():
+                    raise InterruptedError("Stopped during statement review")
+                self.log(f"[Statement {claim.claim_id}] {source}: {claim.asserted_event}")
+            review_start = time.perf_counter()
+            proceed = self.review("claims", {"case_id": packet.case_id, "split": packet.split, "origin": self.claims_origin,
+                "claims": [{"claim_id": c.claim_id, "source_type": c.source_type.value,
+                            "asserted_event": c.asserted_event, "period": c.time_period,
+                            "amount": c.amount} for c in claims]})
+            review_seconds += time.perf_counter() - review_start
+            if not proceed:
+                raise InterruptedError("Stopped during statement review")
+            if isinstance(proceed, dict):
+                claim_selection = set(proceed.get("approved_ids", []))
 
         # index: RAG + knowledge graph
         from src.registries import load_registries
         companies, properties, policies = load_registries(packet.split)  # test cases bring their own records
         rag = build_case_index(packet, policies)
-        graph = CaseGraph.build(packet, companies, properties, claims)
+        selected_claims = [c for c in claims if c.claim_id in claim_selection]
+        graph = CaseGraph.build(packet, companies, properties, selected_claims)
         gs = graph.stats()
         self.log(f"[Index] RAG: {len(rag.passages)} passages · Knowledge graph: {gs['nodes']} nodes, {gs['edges']} edges")
         gw = ToolGateway(packet, VerificationToolbox(packet), rag, graph, log=self.log)
@@ -325,7 +351,18 @@ class AgentRunner:
         system = SYSTEM_PROMPT.format(max_calls=self.L.max_calls_per_step, catalog=catalog_text(self.allowed_tools))
 
         # plan (model) + coverage (python)
-        plan = self._plan(packet, claims, doc_index, graph, state, llm_calls)
+        plan = self._plan(packet, selected_claims, doc_index, graph, state, llm_calls)
+        plan_selection = {c.claim_id for c in selected_claims}
+        if self.review:
+            review_start = time.perf_counter()
+            proceed = self.review("plan", {"case_id": packet.case_id,
+                "claims": [{"claim_id": c.claim_id, "asserted_event": c.asserted_event} for c in selected_claims],
+                "plan": plan})
+            review_seconds += time.perf_counter() - review_start
+            if not proceed:
+                raise InterruptedError("Stopped during plan review")
+            if isinstance(proceed, dict):
+                plan_selection = set(proceed.get("approved_ids", []))
 
         # investigate each claim
         tasks: List[TaskTrace] = []
@@ -336,9 +373,18 @@ class AgentRunner:
                     state.findings.append(self._handoff_finding(c, "run stopped by user"))
                     tasks.append(TaskTrace(c.claim_id, stop_reason="run stopped by user"))
                 break
-            finding, tt = self._investigate(packet, claim, plan.get(claim.claim_id, {}), doc_index, system, gw, state, llm_calls)
+            if claim.claim_id not in claim_selection or claim.claim_id not in plan_selection:
+                reason = "statement not selected for approval" if claim.claim_id not in claim_selection else "verification plan not selected for approval"
+                self.log(f"[Skipped {claim.claim_id}] {reason}; not assessed")
+                finding = self._handoff_finding(claim, reason)
+                finding.rationale = f"Not assessed: {reason}."
+                tt = TaskTrace(claim.claim_id, stop_reason=reason, verify_problems=[reason], downgraded=True)
+            else:
+                finding, tt = self._investigate(packet, claim, plan.get(claim.claim_id, {}), doc_index, system, gw, state, llm_calls)
             state.findings.append(finding)
             tasks.append(tt)
+            if self.review:
+                self.log(f"[Evidence progress] {len(tasks)}/{len(claims)} statements processed")
 
         # gate summary + reconcile
         state.gate_violations = [f"[{t.claim_id}] {p}" for t in tasks for p in t.verify_problems]
@@ -347,6 +393,20 @@ class AgentRunner:
         state.open_questions = self._reconcile(alerts, state.findings)
         for q in state.open_questions:
             self.log(f"[Reconcile] {q}")
+        if self.review and self.review_extra:
+            review_start = time.perf_counter()
+            proceed = self.review("findings", {"case_id": packet.case_id,
+                "claims": [{"claim_id": f.claim_id, "asserted_event": f.extracted_claim.asserted_event,
+                            "status": f.status.value, "rationale": f.rationale,
+                            "citations": f.cited_span_ids + f.cited_evidence_ids} for f in state.findings]})
+            review_seconds += time.perf_counter() - review_start
+            if not proceed:
+                raise InterruptedError("Stopped during findings review")
+            if isinstance(proceed, dict) and proceed.get("not_approved_ids"):
+                ids = ", ".join(proceed["not_approved_ids"])
+                state.open_questions.append(f"[human_review_pending] Findings not approved by reviewer: {ids}. Review these findings before relying on the report.")
+        if self.review:
+            self.log("[Report progress] 1/3 findings reconciled")
 
         state.tool_logs = [ToolCallLog(step_idx=i + 1, tool_name=o.tool, arguments=o.arguments,
                                        output_summary=f"[{o.call_id}] {o.summary}", latency_ms=o.latency_ms)
@@ -361,9 +421,13 @@ class AgentRunner:
             },
             "system_prompt": system,
         }
+        if self.review:
+            self.log("[Report progress] 2/3 evidence trace assembled")
         state.estimated_cost_usd = round(state.estimated_cost_usd, 6)
         state.draft_memo = self._memo(packet, state, alerts, tasks)
-        state.wall_clock_seconds = round(time.perf_counter() - t_start, 3)
+        if self.review:
+            self.log("[Report progress] 3/3 draft report prepared")
+        state.wall_clock_seconds = round(max(0.0, time.perf_counter() - t_start - review_seconds - self.log_wait_seconds()), 3)
         self.log(f"[Brief] {sum(f.status.value == 'supported' for f in state.findings)} supported, "
                  f"{sum(f.status.value == 'unresolved' for f in state.findings)} unresolved, "
                  f"{sum(f.status.value == 'potential_red_flag' for f in state.findings)} red flags · "
@@ -390,10 +454,12 @@ class AgentRunner:
                     plan[item["claim_id"]] = item
         except Exception as exc:  # the plan is advisory; investigation still runs
             self.log(f"WARNING: plan step failed ({exc}); using default playbooks")
-        for c in claims:  # coverage: every claim gets a task and a valid playbook
+        for plan_index, c in enumerate(claims, 1):  # coverage: every claim gets a task and a valid playbook
             p = plan.setdefault(c.claim_id, {"claim_id": c.claim_id, "added_by": "coverage check"})
             if p.get("playbook") not in {st.value for st in PLAYBOOKS}:
                 p["playbook"] = c.source_type.value
+            if self.review:
+                self.log(f"[Planning progress] {plan_index}/{len(claims)} plan entries checked")
         self.log(f"[Plan] {len(plan)} tasks: " + ", ".join(f"{k}→{v['playbook']}" for k, v in plan.items()))
         return plan
 

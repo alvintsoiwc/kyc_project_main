@@ -174,7 +174,7 @@ def _add_files(cid: str, packet: ClientPacket, m: Dict[str, Any], uploads: List[
     return warnings
 
 
-def create(client_name: str, declaration: str, uploads: List[Dict[str, Any]], reference: str = "") -> Tuple[str, List[str]]:
+def create(client_name: str, declaration: str, uploads: List[Dict[str, Any]], reference: str = "", demo_source: str = "") -> Tuple[str, List[str]]:
     if not uploads and not declaration.strip():
         raise ValueError("Add the client's declaration or at least one document.")
     cid = f"CASE_{time.strftime('%y%m%d')}_{uuid.uuid4().hex[:4].upper()}"
@@ -184,6 +184,8 @@ def create(client_name: str, declaration: str, uploads: List[Dict[str, Any]], re
                           declaration_narrative=declaration.strip(), documents=[])
     m: Dict[str, Any] = {"created": time.strftime("%Y-%m-%d %H:%M"), "client_name": client_name.strip(),
                          "reference": reference.strip(), "files": {}}
+    if demo_source:
+        m["demo_source"] = demo_source
     (OFFICER_DIR / cid).mkdir(parents=True, exist_ok=False)
     try:
         warnings = _add_files(cid, packet, m, uploads)

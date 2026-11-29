@@ -132,9 +132,11 @@ const ROUTES = {};
 const TAB_OF = { case: "cases", report: "final" };
 
 async function route() {
-  const [name = "cases", ...args] = location.hash.slice(1).split("/").map(decodeURIComponent);
-  const view = ROUTES[name] ? name : "cases";
+  const [name = "start", ...args] = location.hash.slice(1).split("/").map(decodeURIComponent);
+  const view = ROUTES[name] ? name : "start";
+  if (["case", "final", "ask", "graph"].includes(view) && args[0]) S.selectedCase = args[0];
   const tab = TAB_OF[view] || view;
+  renderJourney(tab);
   $$(".tabs a").forEach((a) => { if (a.dataset.section === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   $("#workspace-menu").classList.toggle("current", view === "connection" || view === "about");
   $("#workspace-menu").open = false;
@@ -156,6 +158,295 @@ function researchOnly(view) {
   $("#go-research").onclick = () => { setMode("research"); route(); };
 }
 
+/* A navigation aid only: the underlying case and report routes stay unchanged. */
+function renderJourney(tab) {
+  const nav = $("#journey");
+  const steps = [["start", "Start", "Choose or create a case"], ["progress", "Progress", "Follow screening activity"], ["final", "Report", "Review findings and evidence"]];
+  nav.hidden = !steps.some(([key]) => key === tab);
+  if (!nav.hidden) nav.innerHTML = steps.map(([key, title, detail], i) => `<a href="#${key === "final" && S.selectedCase ? "final/" + encodeURIComponent(S.selectedCase) : key}" class="journey-step ${tab === key ? "current" : ""}" ${tab === key ? 'aria-current="step"' : ""}><span class="journey-number">${i + 1}</span><span><b>${title}</b><small>${detail}</small></span></a>`).join("");
+}
+
+/* The progress view presents the actual System D events and optional review checkpoints. */
+const JOURNEY_STAGES = [
+  ["Find statements", /\[Extraction\]/i], ["Review statements", /\[Intake\]/i], ["Plan checks", /\[Plan\]/i],
+  ["Check evidence", /\[(Investigate|Gate|Verdict)(?:\s|\])/i], ["Prepare report", /\[Brief\]/i],
+];
+ROUTES.progress = async () => {
+  await syncJobs();
+  VIEW().innerHTML = `<div class="page-heading"><h1>Verification progress</h1><p>Review the statements and plan, then follow the agent's evidence checks.</p></div><div id="journey-progress"></div>`;
+  renderJourneyProgress();
+};
+function activityEvent(line) {
+  const text = String(line).replace(/^\d\d:\d\d:\d\d\s*/, "");
+  let m;
+  if ((m = text.match(/^\[(Extraction|Planning|Evidence|Report) progress\]\s*(.*)/))) return [{Extraction:"Statement extraction",Planning:"Plan coverage",Evidence:"Evidence checks",Report:"Report preparation"}[m[1]], m[2]];
+  if ((m = text.match(/^\[Extraction\]\s*(.*)/))) return ["Statement extraction", m[1]];
+  if ((m = text.match(/^\[Statement (.+?)\]\s*(.*)/))) return ["Statement · " + m[1], m[2]];
+  if ((m = text.match(/^\[Investigate (.+?)\]\s*(.*)/))) return ["Checking statement", `${m[1]} · ${m[2]}`];
+  if ((m = text.match(/^\[([^\]]+?)\s*·\s*([^\]]+)\]\s*(\S+)\s*(.*?)\s*->\s*(.*)$/))) return ["Tool · " + m[3].replace(/_/g, " "), `${m[1]} · ${m[2]} · ${m[4]} → ${m[5]}`];
+  if ((m = text.match(/^\[Plan\]\s*(.*)/))) return ["Plan", m[1]];
+  if ((m = text.match(/^\[Verdict (.+?)\]\s*(.*)/))) return ["Finding · " + m[1], m[2]];
+  if ((m = text.match(/^\[Gate (.+?)\]\s*(.*)/))) return ["Evidence check · " + m[1], m[2]];
+  if ((m = text.match(/^\[(Intake|Index|Brief|Reconcile|Review)\]\s*(.*)/))) return [{Intake:"Case materials",Index:"Evidence index",Brief:"Report",Reconcile:"Reconciliation",Review:"Human review"}[m[1]], m[2]];
+  return [/ERROR|WARNING/.test(text) ? "Attention" : "Activity", text];
+}
+function reviewMark(c, enabled, approved = []) {
+  const done = approved.includes(c.claim_id);
+  return enabled ? `<label class="demo-review-mark"><input type="checkbox" data-review-mark="${esc(c.claim_id)}" ${done || S.demoReviewMarks?.[c.claim_id] ? "checked" : ""} ${done ? "disabled" : ""}> ${done ? "Approved" : "Select to continue"}</label>` : "";
+}
+function reviewHtml(pending, demo = false) {
+  if (!pending) return "";
+  const approved = pending.approved_ids || [];
+  const selected = (pending.claims || []).filter((c) => !approved.includes(c.claim_id) && S.demoReviewMarks?.[c.claim_id]).length;
+  const consequence = pending.kind === "findings" ? "Unchecked findings remain in the report and will be identified as not approved." : "Unchecked items will not be investigated in this run and will be shown as not assessed in the report.";
+  const controls = demo ? `<p class="small muted">Select at least one item, then continue. ${consequence} Approving an item does not establish that it is true.</p><div class="row"><button type="button" id="review-select-all">Select all</button><button type="button" class="primary" id="review-continue" ${selected ? "" : "disabled"}>Continue with selected (${selected})</button><button type="button" class="danger" id="review-stop">Stop screening</button></div>` : "";
+  if (pending.kind === "claims") return `<section class="panel review-request"><div class="review-heading"><span class="review-icon">!</span><div><h2>Your review: statements to check</h2><p>Read these statements before the agent plans its checks.</p></div></div>
+    <p class="small muted">${pending.origin === "extracted" ? "These statements were extracted from the declaration during this run using offline rules. Check them carefully before continuing." : pending.split === "officer" ? "These are the statements currently saved for this client." : "This sample uses statements supplied with the test case; they were not newly extracted during this run."}</p>
+    <div class="review-cards">${(pending.claims || []).map((c) => `<article class="review-card"><b>${esc(c.claim_id)} · ${esc(SOURCE_TYPE[c.source_type] || c.source_type)}</b><p>${esc(c.asserted_event)}</p><span class="small muted">${esc(c.period || "Period not stated")}${c.amount != null ? " · " + esc(hkd(c.amount)) : ""}</span>${reviewMark(c, demo, approved)}</article>`).join("") || "<p>No statements were supplied.</p>"}</div>
+    <p class="small muted">${pending.split === "officer" ? "To change statements, stop this run and edit the case." : "These original sample statements are read-only. To edit statements, start a guided sample from the Start page."}</p>${demo ? controls : '<div class="row"><button type="button" class="primary" id="review-continue">Confirm statements and plan checks →</button><button type="button" class="danger" id="review-stop">Stop screening</button></div>'}</section>`;
+  if (pending.kind === "plan") return `<section class="panel review-request"><div class="review-heading"><span class="review-icon">!</span><div><h2>Your review: verification plan</h2><p>The agent has proposed the following checks. Review them before evidence research starts.</p></div></div>
+    <div class="review-cards">${(pending.claims || []).map((c) => { const p = pending.plan?.[c.claim_id] || {}; const steps = Array.isArray(p.first_steps) ? p.first_steps : []; return `<article class="review-card"><b>${esc(c.claim_id)} · ${esc(c.asserted_event)}</b><p>Playbook: ${esc(SOURCE_TYPE[p.playbook] || p.playbook || "Not specified")}</p>${steps.length ? `<ul>${steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : '<p class="small muted">The agent will select tools during the investigation.</p>'}${p.watch_for ? `<p class="small">Watch for: ${esc(p.watch_for)}</p>` : ""}${reviewMark(c, demo, approved)}</article>`; }).join("")}</div>
+    <p class="small muted">Approving the plan does not change it. Tools may be selected during the investigation.</p>${demo ? controls : '<div class="row"><button type="button" class="primary" id="review-continue">Confirm plan and check evidence →</button><button type="button" class="danger" id="review-stop">Stop screening</button></div>'}</section>`;
+  if (pending.kind === "findings") return `<section class="panel review-request"><div class="review-heading"><span class="review-icon">!</span><div><h2>Your review: evidence findings</h2><p>Review the findings and their citations before the report is prepared.</p></div></div><div class="review-cards">${(pending.claims || []).map((c) => `<article class="review-card"><b>${esc(c.claim_id)} · ${esc(c.asserted_event)}</b><p>${verdict(c.status)}</p><p>${esc(c.rationale)}</p><p class="small muted">Citations: ${(c.citations || []).length ? c.citations.map((id) => idLink(id, pending.case_id)).join(", ") : "None supplied"}</p>${reviewMark(c, demo, approved)}</article>`).join("")}</div>${controls}</section>`;
+  return "";
+}
+// Completed milestones are the prepared plan, each finding logged, and the
+// prepared brief. This is work recorded, not an estimate of remaining time.
+function milestoneProgress(job) {
+  if (!job?.systems?.includes("D") || job.systems.length !== 1 || job.cases?.length !== 1) return null;
+  const logs = job.log || [];
+  const intake = logs.map((line) => line.match(/\[Intake\].*?:\s*\d+ documents,\s*(\d+) claims/)).find(Boolean);
+  if (!intake) return null;
+  const claims = Number(intake[1]);
+  const plan = logs.some((line) => /\[Plan\]\s*\d+ tasks:/.test(line)) ? 1 : 0;
+  const findings = new Set(logs.map((line) => line.match(/\[Verdict ([^\]]+)\]/)?.[1]).filter(Boolean)).size;
+  const brief = logs.some((line) => /\[Brief\]/.test(line)) ? 1 : 0;
+  const total = claims + 2;
+  const completed = Math.min(total, plan + Math.min(findings, claims) + brief);
+  // A finished run may include failed or unresolved tasks; 100% means that
+  // processing ended, not that all statements were verified successfully.
+  return {percent: job.status === "done" ? 100 : Math.round(100 * completed / total), completed, total};
+}
+// A demo's line shows stages reached; approvals and events come from the run.
+function demoJourney(job) {
+  const logs = job.log || [], pending = job.pending_review;
+  const has = (re) => logs.some((line) => re.test(line));
+  const extracted = has(/\[Extraction\].*Found [1-9]\d* statements/);
+  const noneExtracted = has(/\[Extraction\].*Found 0 statements/);
+  const intake = has(/\[Intake\]/), plan = has(/\[Plan\]\s*\d+ tasks:/);
+  const claimsApproved = has(/\[Review\] Officer continued after claims review/);
+  const planApproved = has(/\[Review\] Officer continued after plan review/);
+  const investigating = has(/\[(Investigate|Verdict|Gate)\s/);
+  const brief = has(/\[Brief\]/), reportStarted = has(/\[Report progress\]/);
+  const extractionStarted = has(/\[Extraction\]/);
+  const reviewRequested = job.review_enabled === true || !!pending || has(/\[Review\]/);
+  const states = [
+    extracted ? ["done", "Extracted"] : noneExtracted ? ["interrupted", "No statements found"] : intake && !extractionStarted ? ["used", "Existing statements"] : extractionStarted ? ["active", "Finding statements"] : ["waiting", "Not started"],
+    pending?.kind === "claims" ? ["attention", "Your selection needed"] : claimsApproved ? ["done", "Selection confirmed"] : intake && !reviewRequested && (plan || investigating || job.status === "done") ? ["used", "No review requested"] : intake ? ["active", "Preparing review"] : ["waiting", "Not started"],
+    pending?.kind === "plan" ? ["attention", "Your selection needed"] : planApproved ? ["done", "Selection confirmed"] : plan && !reviewRequested && (investigating || brief || job.status === "done") ? ["used", "No review requested"] : plan || has(/\[Plan\]/) ? ["active", "Preparing plan"] : ["waiting", "Not started"],
+    pending?.kind === "findings" ? ["attention", "Your approval needed"] : brief || reportStarted ? ["done", "Checks finished"] : investigating ? ["active", "Checking evidence"] : ["waiting", "Not started"],
+    job.status === "done" ? ["done", "Report ready"] : brief || reportStarted ? ["active", "Preparing report"] : ["waiting", "Not started"],
+  ];
+  if (job.status === "error" || job.status === "stopped") {
+    for (const state of states) if (state[0] === "active" || state[0] === "attention") { state[0] = "interrupted"; state[1] = job.status === "error" ? "Stopped by error" : "Stopped"; }
+  }
+  const reached = states.reduce((n, state, i) => state[0] !== "waiting" ? i : n, -1);
+  return {states, reached, width:Math.max(0, reached) * 25};
+}
+function demoStageLines(logs, stage) {
+  return logs.filter((line) => {
+    if (stage === 0) return /\[Extraction(?: progress)?\]|\[Statement [^\]]+\].*Extracted from declaration/.test(line);
+    if (stage === 1) return /\[Intake\]|\[Statement |\[Review\].*claims/.test(line);
+    if (stage === 2) return /\[Index\]|\[Plan\]|\[Planning progress\]|\[Review\].*plan/.test(line);
+    if (stage === 3) return /\[(Investigate|Gate|Verdict)\s|\[Evidence progress\]|\[[^\]]+ · [^\]]+\]|\[Reconcile\]|\[Review\].*findings/.test(line);
+    return /\[Report progress\]|\[Brief\]|\[Saved Trace\]|Screening saved|System .* — (done|ELVS)|\[Review\].*report/.test(line);
+  });
+}
+// Percentages count work actually performed; review marks are local until approval.
+function demoStageProgress(job, journey, stage) {
+  const [state] = journey.states[stage];
+  if (state === "used") return null;
+  const logs = job.log || [];
+  const counter = (tag) => {
+    const re = new RegExp(`\\[${tag} progress\\] (\\d+)\\/(\\d+)`);
+    const m = [...logs].reverse().map((line) => line.match(re)).find(Boolean);
+    return m ? {done:Number(m[1]), total:Number(m[2])} : null;
+  };
+  const selected = job.pending_review?.claims?.filter((c) => S.demoReviewMarks?.[c.claim_id]).length || 0;
+  if (state === "done" && stage !== 3) return {percent:100, label:stage === 4 ? "report ready" : "completed"};
+  if (stage === 0) {
+    const n = counter("Extraction");
+    if (n && n.total) return {percent:Math.round(100 * Math.min(n.done,n.total) / (n.total + 1)), label:`${n.done}/${n.total} sentences processed · save included`};
+  }
+  if (stage === 1 && job.pending_review?.kind === "claims") {
+    const n = job.pending_review.claims.length;
+    return {percent:n ? Math.round(100 * selected / n) : 0, label:`${selected}/${n} selected`};
+  }
+  if (stage === 2) {
+    const n = counter("Planning");
+    const total = n?.total || (job.pending_review?.kind === "plan" ? job.pending_review.claims.length : 0);
+    if (total) {
+      const checked = n ? Math.min(n.done,total) : total;
+      const reviewed = job.pending_review?.kind === "plan" ? Math.min(selected,total) : 0;
+      return {percent:Math.round(100 * (checked + reviewed) / (2 * total)), label:`${checked}/${total} plan entries checked${job.pending_review?.kind === "plan" ? ` · ${reviewed}/${total} selected` : ""}`};
+    }
+  }
+  if (stage === 3) {
+    const n = counter("Evidence");
+    if (n && n.total) { const findingsApproved = logs.some((line) => /\[Review\] Officer continued after findings review/.test(line)); const reviewed = job.pending_review?.kind === "findings" ? selected : (state === "done" || findingsApproved ? n.total : 0); return {percent:Math.round(100 * (Math.min(n.done,n.total) + Math.min(reviewed,n.total)) / (2 * n.total)), label:`${n.done}/${n.total} processed${job.pending_review?.kind === "findings" ? ` · ${reviewed}/${n.total} selected` : findingsApproved ? " · review completed" : " · review follows"}`}; }
+    const intake = logs.map((line) => line.match(/\[Intake\].*?:\s*\d+ documents,\s*(\d+) claims/)).find(Boolean);
+    if (!intake || !Number(intake[1])) return null;
+    const total = Number(intake[1]);
+    const verdicts = new Set(logs.map((line) => line.match(/\[Verdict ([^\]]+)\]/)?.[1]).filter(Boolean)).size;
+    return {percent:Math.round(Math.min(verdicts,total) * 100 / total), label:`${Math.min(verdicts,total)}/${total} findings reported`};
+  }
+  if (stage === 4) {
+    const n = counter("Report");
+    if (n && n.total) return {percent:Math.round(100 * Math.min(n.done,n.total) / (n.total + 1)), label:`${n.done}/${n.total} preparation steps · final save included`};
+  }
+  if (state === "waiting" || state === "attention") return {percent:0, label:state === "attention" ? "awaiting approval" : "not started"};
+  return null;
+}
+function demoLineWidth(job, journey) {
+  const stage = journey.reached;
+  if (stage < 0) return 0;
+  const state = journey.states[stage][0];
+  const measure = demoStageProgress(job, journey, stage);
+  const fraction = state === "used" ? 1 : Math.max(0, Math.min(1, (measure?.percent || 0) / 100));
+  // Five stages share four intervals: extraction and review each use half of
+  // the first interval, then planning, evidence and report each use one.
+  if (stage === 0) return 12.5 * fraction;
+  if (stage === 1) return 12.5 + 12.5 * fraction;
+  return (stage - 1) * 25 + fraction * 25;
+}
+function demoStagePanel(job, journey, stage) {
+  const names = ["Find statements", "Review statements", "Plan checks", "Check evidence", "Prepare report"];
+  const lines = demoStageLines(job.log || [], stage);
+  let empty = "No activity has been recorded for this step yet.";
+  if (stage === 0 && journey.states[0][0] === "used") empty = "This screening used existing statements. Extraction was not run as part of this screening.";
+  if (stage === 1 && journey.states[1][0] === "used") empty = "A human statement approval was not requested for this run.";
+  if (stage === 2 && journey.states[2][0] === "used") empty = "A human plan approval was not requested for this run.";
+  const current = Math.max(0, journey.reached);
+  const currentLines = demoStageLines(job.log || [], current);
+  const reviewMessage = {claims:"Review the statements to continue", plan:"Review the plan to continue", findings:"Review the findings to continue", report:"Review the draft report to continue"};
+  const latest = job.status === "done" ? ["Screening complete", "Report is ready to review"] : job.pending_review ? ["Your review is needed", reviewMessage[job.pending_review.kind] || "Review the pending items"] : currentLines.length ? activityEvent(currentLines[currentLines.length - 1]) : [names[current], journey.states[current][1]];
+  const activityState = job.pending_review ? "waiting" : job.status === "running" ? "live" : job.status === "done" ? "complete" : "stopped";
+  const activityLabel = {waiting:"Review needed",live:"Working",complete:"Complete",stopped:"Stopped"}[activityState];
+  return `<details class="demo-stage-detail activity-strip ${activityState}" id="demo-stage-activity" ${S.demoActivityOpen ? "open" : ""}><summary><span class="agent-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M7 7h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3Zm1 5h.01M16 12h.01M9 16h6"/></svg></span><span class="demo-activity-line"><b>Agent activity</b><span>${esc(latest[0])} · ${esc(latest[1])}</span></span><span class="activity-state">${esc(activityLabel)}</span><span class="demo-activity-toggle">Details</span></summary>
+    <div class="demo-activity-details"><div class="demo-detail-head"><div><h3>${esc(names[stage])}</h3><p class="small muted">${esc(journey.states[stage][1])} · latest recorded activity</p></div><button type="button" class="small" id="follow-stage">Follow current step</button></div>
+    ${lines.length ? `<ol class="demo-stage-events">${lines.slice(-6).reverse().map(activityEvent).map(([title,detail],i) => `<li class="${i === 0 ? "latest" : ""}"><span class="activity-dot"></span><div><b>${esc(title)}</b><p>${esc(detail)}</p></div></li>`).join("")}</ol>${lines.length > 6 ? `<p class="small muted">Showing the latest 6 of ${lines.length} updates; the full activity is below.</p>` : ""}` : `<p class="small muted">${esc(empty)}</p>`}</div></details>`;
+}
+function renderJourneyProgress() {
+  const el = $("#journey-progress"); if (!el) return;
+  const oldTimeline = $(".agent-timeline", el);
+  const oldJobId = el.dataset.jobId;
+  const oldDemoLine = $(".demo-line", el);
+  const previousDemoWidth = oldDemoLine ? Number(oldDemoLine.dataset.progress) || 0 : 0;
+  const oldMeter = $("#milestone-progress", el);
+  const oldPercent = oldMeter ? Number(oldMeter.getAttribute("aria-valuenow")) || 0 : 0;
+  const atBottom = !oldTimeline || oldTimeline.scrollHeight - oldTimeline.scrollTop - oldTimeline.clientHeight < 48;
+  const scrollPosition = oldTimeline?.scrollTop || 0;
+  const jobs = S.jobOrder.map((id) => S.jobs[id]).filter(Boolean);
+  const job = S.jobs[S.progressJob] || S.jobs[S.activeJob] || jobs[0];
+  if (!job) { el.innerHTML = `<section class="panel empty"><h2>No screening started</h2><p>Choose a case and start screening to follow its progress.</p><a class="button-link primary" href="#cases">Choose a case</a></section>`; return; }
+  if (S.demoStageJob !== job.id) { S.demoStageJob = job.id; S.demoStageSelection = null; S.demoActivityOpen = false; S.demoLogOpen = false; }
+  const logs = job.log || [];
+  const pending = job.pending_review;
+  const markKey = pending ? job.id + ":" + pending.id : null;
+  S.demoReviewMarksByKey = S.demoReviewMarksByKey || {};
+  S.demoReviewMarks = markKey ? (S.demoReviewMarksByKey[markKey] ||= {}) : {};
+  const options = jobs.map((j) => `<option value="${esc(j.id)}" ${j.id === job.id ? "selected" : ""}>${esc((j.cases || []).join(", "))} · ${esc(j.status)} · ${esc(j.id)}</option>`).join("");
+  const stages = JOURNEY_STAGES.map(([name, pattern]) => { const observed = job.systems?.includes("D") && logs.some((line) => pattern.test(line)); const existing = name === "Find statements" && !observed && logs.some((line) => /\[Intake\]/.test(line)); const waiting = (pending?.kind === "claims" && name === "Review statements") || (pending?.kind === "plan" && name === "Plan checks"); return `<li class="journey-stage ${observed ? "observed" : ""} ${waiting ? "waiting" : ""}"><span class="stage-number">${waiting ? "!" : observed ? "✓" : existing ? "–" : "·"}</span><b>${esc(name)}</b><small>${waiting ? "Your review needed" : observed ? "Activity recorded" : existing ? "Existing statements" : "Waiting"}</small></li>`; }).join("");
+  const lines = logs.map(activityEvent);
+  const progress = milestoneProgress(job);
+  const demo = !!job.demo_source && job.systems?.length === 1 && job.systems[0] === "D" && job.cases?.length === 1;
+  const demoState = demo ? demoJourney(job) : null;
+  const demoWidth = demo ? demoLineWidth(job, demoState) : 0;
+  const demoStartWidth = oldJobId === job.id ? previousDemoWidth : 0;
+  const selectedStage = demo ? (Number.isInteger(S.demoStageSelection) ? S.demoStageSelection : Math.max(0, demoState.reached)) : null;
+  const demoSteps = demo ? JOURNEY_STAGES.map(([name], i) => {
+    const [state, label] = demoState.states[i];
+    const measure = demoStageProgress(job, demoState, i);
+    const loading = state === "active" && job.status === "running" && !pending;
+    return `<li class="demo-step ${esc(state)}"><button type="button" data-demo-stage="${i}" aria-pressed="${selectedStage === i}" ${i === demoState.reached && state === "active" ? 'aria-current="step"' : ""}><span class="demo-step-dot">${state === "done" ? "✓" : state === "attention" ? "!" : state === "used" ? "–" : i + 1}</span><b>${esc(name)}</b><small>${esc(label)}</small><small class="demo-step-measure">${loading ? '<span class="demo-stage-spinner" role="img" aria-label="Working"></span>' : ""}${measure ? `${measure.percent}% · ${esc(measure.label)}` : state === "active" ? "Working · progress unavailable" : ""}</small></button></li>`;
+  }).join("") : "";
+  el.dataset.jobId = job.id;
+  el.innerHTML = `<label class="field progress-picker">Screening<select id="progress-job">${options}</select></label>
+    <section class="panel progress-panel stack"><header><div><h2>${pending ? "Waiting for your review" : job.status === "running" ? "Screening in progress" : job.status === "done" ? "Screening complete" : "Screening " + esc(job.status)}</h2><p class="muted small">${job.mode === "live" ? "AI screening" : "Offline rule-based screening (no AI)"} · ${esc((job.cases || []).join(", "))}</p></div>${pending ? "" : `<span class="pill ${esc(job.status)}">${esc(job.status)}</span>`}</header>
+      ${demo ? `<div class="meter-heading"><b>Screening progress</b></div>
+      <div class="demo-journey"><div class="demo-line" aria-hidden="true" data-progress="${demoWidth}" style="--demo-vertical-fill:${demoStartWidth}%"><span class="demo-line-fill" style="width:${demoStartWidth}%"></span></div><ol class="demo-step-list">${demoSteps}</ol></div>
+      ${demoStagePanel(job, demoState, selectedStage)}
+      <p class="small muted">The line follows measured stage work and submitted selections. Unchecked items are not approved; percentages do not imply verification success.</p>` : progress ? `<div class="meter-heading"><b>Screening progress</b><strong>${progress.percent}%</strong></div>
+      <div class="milestone-track" id="milestone-progress" role="progressbar" aria-label="Recorded screening milestone progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress.percent}"><div id="milestone-fill" class="milestone-fill ${job.status === "running" && !pending ? "moving" : ""}" style="width:${oldJobId === job.id ? oldPercent : 0}%"></div></div>
+      <p class="small muted">${job.status === "done" ? "Processing finished. Review the report for supported, unresolved or flagged statements." : `${progress.completed} of ${progress.total} milestones recorded · the plan, findings and report update this percentage.`}</p>` : job.status === "running" && !pending ? '<div class="live-track" role="status" aria-label="Screening is running; completion percentage is unavailable"><div></div></div>' : ""}
+      ${demo ? "" : `<ol class="journey-stages">${stages}</ol>`}
+      <p class="small muted">${demo ? "Synthetic sample. " : "Highlighted steps reflect recorded activity. "}${job.mode === "dry-run" ? "This screening uses offline rules, not an AI model. The activity is paced; duration varies by case and review time." : "The agent is working on this run now."}</p>
+      ${job.error ? `<div class="callout bad">${esc(job.error)}</div>` : ""}</section>
+    ${reviewHtml(pending, demo)}
+    ${demo ? `<details class="panel full-activity" id="demo-full-activity" ${S.demoLogOpen ? "open" : ""}><summary>All agent activity · ${lines.length} updates</summary><p class="small muted">Recorded statements, plans, tools, checks and outcomes from this run.</p>${lines.length ? `<ol class="agent-timeline">${lines.map(([title,detail]) => `<li><span class="activity-dot"></span><div><b>${esc(title)}</b><p>${esc(detail)}</p></div></li>`).join("")}</ol>` : '<p class="muted">Waiting for activity…</p>'}</details>` : `<section class="panel stack"><header><div><h2>Agent activity ${job.status === "running" && !pending ? '<span class="streaming-indicator">● Live</span>' : ""}</h2><p class="small muted">Recorded statements, plans, tools, checks and outcomes from this run.${job.mode === "dry-run" ? " Offline activity is deliberately paced so you can follow it; no AI model is used." : ""}</p></div><span class="small muted">${lines.length} updates</span></header>${lines.length ? `<ol class="agent-timeline">${lines.map(([title, detail]) => `<li><span class="activity-dot"></span><div><b>${esc(title)}</b><p>${esc(detail)}</p></div></li>`).join("")}</ol>` : '<p class="muted">Waiting for the agent to start…</p>'}</section>`}
+    <div class="row">${job.status === "running" && !pending ? '<button type="button" class="danger" id="progress-stop">Stop screening</button>' : ""}
+      ${(job.cases || []).map((cid) => { const r = (job.results || []).find((x) => x.case_id === cid && (!OFFICER() || officerUsable(x))); const src = r?.screening_id ? "screening:" + r.screening_id : "job:" + job.id; return `<a class="button-link" href="#case/${encodeURIComponent(cid)}">Open case</a>${r ? `<a class="button-link primary" href="#final/${encodeURIComponent(cid)}/${encodeURIComponent(src)}/${encodeURIComponent(r.system)}">View report →</a>` : ""}`; }).join("")}</div>`;
+  const timeline = $(".agent-timeline", el);
+  if (timeline) timeline.scrollTop = oldJobId !== job.id || atBottom ? timeline.scrollHeight : scrollPosition;
+  if (demo) requestAnimationFrame(() => { const line = $(".demo-line", el); const fill = $(".demo-line-fill", el); if (line && fill) { line.style.setProperty("--demo-vertical-fill", demoWidth + "%"); fill.style.width = demoWidth + "%"; } });
+  if (progress) requestAnimationFrame(() => { const fill = $("#milestone-fill", el); if (fill) fill.style.width = progress.percent + "%"; });
+  $("#progress-job").onchange = (e) => { S.progressJob = e.target.value; renderJourneyProgress(); };
+  $$("[data-demo-stage]", el).forEach((button) => button.onclick = () => { const i = Number(button.dataset.demoStage); S.demoStageSelection = i; renderJourneyProgress(); $(`[data-demo-stage="${i}"]`, el)?.focus(); });
+  const follow = $("#follow-stage", el);
+  if (follow) follow.onclick = () => { S.demoStageSelection = null; renderJourneyProgress(); };
+  const detail = $("#demo-stage-activity", el); if (detail) detail.ontoggle = () => { S.demoActivityOpen = detail.open; };
+  const full = $("#demo-full-activity", el); if (full) full.ontoggle = () => { S.demoLogOpen = full.open; };
+  $$("[data-review-mark]", el).forEach((checkbox) => checkbox.onchange = () => { const id = checkbox.dataset.reviewMark; S.demoReviewMarks[id] = checkbox.checked; renderJourneyProgress(); $$("[data-review-mark]", el).find((c) => c.dataset.reviewMark === id)?.focus(); });
+  const selectAll = $("#review-select-all", el);
+  if (selectAll && pending) selectAll.onclick = () => { for (const c of pending.claims || []) if (!(pending.approved_ids || []).includes(c.claim_id)) S.demoReviewMarks[c.claim_id] = true; renderJourneyProgress(); $("#review-select-all", el)?.focus(); };
+  const stop = $("#review-stop") || $("#progress-stop");
+  if (stop) stop.onclick = async () => { stop.disabled = true; try { await post(`/runs/${encodeURIComponent(job.id)}/stop`, {}); toast("Stopping screening…"); } catch (e) { stop.disabled = false; toast(e.message, true); } };
+  const next = $("#review-continue");
+  if (next && pending) next.onclick = async () => { next.disabled = true; try {
+    const ids = demo ? (pending.claims || []).filter((c) => !(pending.approved_ids || []).includes(c.claim_id) && S.demoReviewMarks[c.claim_id]).map((c) => c.claim_id) : null;
+    const response = await post(`/runs/${encodeURIComponent(job.id)}/continue`, demo ? {review_id:pending.id, approved_ids:ids} : {review_id:pending.id});
+    if (demo && response.not_approved) toast(`Continuing with selected items; ${response.not_approved} not approved`);
+    else toast("Review confirmed");
+  } catch (e) { next.disabled = false; toast(e.message, true); } };
+  const reviewKey = demo && pending ? job.id + ":" + pending.id : null;
+  if (reviewKey && S.demoReviewKey !== reviewKey) requestAnimationFrame(() => $(".review-request", el)?.scrollIntoView({behavior:"smooth", block:"nearest"}));
+  S.demoReviewKey = reviewKey;
+}
+
+
+/* The entry screen keeps case setup separate from the case library. */
+ROUTES.start = async () => {
+  VIEW().innerHTML = `<div class="page-heading"><h1>Start a source-of-wealth check</h1><p>Check what a client has declared against supporting documents. Create a case or explore the sample cases.</p></div>
+    <div class="start-options"><button type="button" class="start-option" id="start-upload"><span class="start-option-icon" aria-hidden="true">＋</span><span><b>Upload client documents</b><small>Add a declaration and supporting evidence</small></span><span aria-hidden="true">→</span></button><a class="start-option" href="#cases"><span class="start-option-icon" aria-hidden="true">▤</span><span><b>Open existing cases</b><small>Return to cases and reports</small></span><span aria-hidden="true">→</span></a></div>
+    <section class="panel guided-demo"><header><div><h2>Try a guided sample</h2><p class="small muted">Fill the form with synthetic material, review it, then run extraction and screening from the beginning.</p></div></header><div class="row"><label class="field">Sample case<select id="demo-select"><option value="DEV_01">DEV_01 · Employment and property</option><option value="DEV_02">DEV_02</option><option value="DEV_03">DEV_03</option></select></label><button type="button" id="demo-load">Load sample materials</button></div><p class="small muted">Sample materials are reconstructed from synthetic text. A new editable case is created, with no benchmark score; results can differ from the original sample because documents are reprocessed and mock registries are used.</p></section>
+    ${await newCasePanel(false)}`;
+  bindNewCase();
+  $("#start-upload").onclick = () => { $("#new-case").open = true; $("#new-case").scrollIntoView({behavior:"smooth", block:"start"}); };
+  $("#demo-load").onclick = async () => {
+    const button = $("#demo-load"); button.disabled = true;
+    try {
+      const current = $("#nc-form");
+      if ((current.client.value.trim() || current.decl.value.trim() || S.newCase.files.length) && !confirm("Replace the unsaved case details and materials with this sample?")) return;
+      const id = $("#demo-select").value;
+      const {packet} = await getCase(id);
+      const synthetic = packet.documents.map((d, i) => new File([d.raw_text || ""], `${id}_${i + 1}_${String(d.evidence_id).replace(/[^A-Za-z0-9_-]/g, "_")}.txt`, {type:"text/plain"}));
+      const files = await readFiles(synthetic);
+      files.forEach((f, i) => { f.doc_type = packet.documents[i].doc_type; });
+      S.newCase = {files, demoSource:id};
+      const form = $("#nc-form");
+      form.client.value = packet.client_name_masked;
+      form.ref.value = `Synthetic guided demo · ${id}`;
+      form.decl.value = packet.declaration_narrative;
+      form.model.value = "offline"; form.model.disabled = true; form.model.onchange();
+      $("#demo-setup-note").hidden = false;
+      $("#nc-go").textContent = "Create case and start demo";
+      renderNewFiles(); $("#new-case").open = true;
+      $("#new-case").scrollIntoView({behavior:"smooth", block:"start"});
+    } catch (e) { toast("Could not load sample materials: " + e.message, true); }
+    finally { button.disabled = false; }
+  };
+};
+
 /* ------------------------------------------------------------------ Cases */
 ROUTES.cases = async () => {
   const all = await getCases();
@@ -165,13 +456,13 @@ ROUTES.cases = async () => {
   const cases = q ? pool.filter((c) => [c.case_id, c.client_id, c.client_name, c.narrative, scenario(c.scenario)].join(" ").toLowerCase().includes(q)) : pool;
   VIEW().innerHTML = `
     <div class="page-heading">
-      <h1>Client cases</h1>
+      <h1>Cases</h1>
       <p>${officer ? `Clients awaiting source-of-wealth review. Open a case to read the declaration and documents, then go to its screening report.`
         : `Each case is a Hong Kong client's source-of-wealth declaration plus the documents they supplied.
       The agent splits the declaration into atomic claims and checks each one against the documents and the mock company and land registries.`}</p>
     </div>
-    ${await newCasePanel(!all.some((c) => c.officer))}
-    <div class="case-filter"><input type="search" id="case-q" placeholder="Search by client, case id or what they declared…" value="${esc(S.caseQuery)}">
+    <div class="row"><a class="button-link primary" href="#start">+ Create a case</a></div>
+    <div class="case-filter" id="sample-cases"><input type="search" id="case-q" placeholder="Search by client, case id or what they declared…" value="${esc(S.caseQuery)}">
       <span class="muted small">${cases.length} of ${pool.length} case${pool.length === 1 ? "" : "s"}${officer && pool.length < all.length ? " · benchmark twins hidden" : ""}</span></div>
     ${cases.some((c) => c.officer) ? `<h2 class="list-heading">Your cases</h2><div class="grid3">${cases.filter((c) => c.officer).map(officerCaseCard).join("")}</div>
       <h2 class="list-heading">Sample cases <span class="muted small">synthetic, from the project data set</span></h2>` : ""}
@@ -183,7 +474,6 @@ ROUTES.cases = async () => {
         <div class="meta"><span>Client <b>${esc(c.client_name)}</b></span><span>${c.documents} documents</span><span>${c.claims} claims</span></div>
       </a>`).join("") || `<p class="muted">No case matches "${esc(S.caseQuery)}".</p>`}
     </div>`;
-  bindNewCase();
   const input = $("#case-q");
   input.oninput = () => {
     S.caseQuery = input.value;
@@ -231,7 +521,7 @@ ROUTES.case = async (id, focusSpan) => {
       <span class="spacer"></span>
       <a class="button-link" href="#graph/${esc(id)}">Knowledge graph</a>
       <a class="button-link" href="#ask/${esc(id)}">Ask about this case</a>
-      ${officer ? `<a class="button-link primary" href="#final/${esc(id)}">Screening report →</a>`
+      ${officer ? `<a class="button-link" href="#final/${esc(id)}">Existing report →</a>`
         : `<a class="button-link primary" href="#verify/${esc(id)}">Verify this case →</a>`}
     </div>
     <div class="meta"><span>Case <b>${esc(id)}</b></span><span>Client ID <b>${esc(packet.client_id)}</b></span>${officer ? "" : `<span>Split <b>${esc(packet.split)}</b></span>`}<span>${packet.documents.length} documents</span></div>
@@ -262,7 +552,9 @@ ROUTES.case = async (id, focusSpan) => {
             ${Object.keys(d.structured_fields || {}).length ? `<details><summary class="small">Structured fields</summary>${fieldsKv(d.structured_fields)}</details>` : ""}
           </div>
         </details>`).join("")}
-    </section>`;
+    </section>
+    ${officer ? `<section class="panel stack"><header><div><h2>Start a new sample screening</h2><p class="small muted">This is a synthetic sample. Its supplied statements will be reviewed before the agent plans or checks evidence.</p></div></header>${await screeningPanel(id, false)}</section>` : ""}`;
+  if (officer) bindScreening(id);
   if ($("#gold-toggle")) $("#gold-toggle").onclick = () => { S.showGold = !S.showGold; ROUTES.case(id); };
   if (focusSpan) {
     const m = document.getElementById("span-" + focusSpan);
@@ -325,23 +617,27 @@ async function newCasePanel(open) {
   S.newCase = S.newCase || { files: [] };
   const opts = await modelChoices();
   return `<details class="panel new-case" id="new-case" ${open || S.newCase.files.length ? "open" : ""}>
-    <summary><h2>New client case</h2><span class="muted small">Upload the client's documents and declaration, then run the agent</span></summary>
+    <summary><h2>New client case</h2><span class="muted small">Add client details, a declaration and supporting documents</span></summary>
     <form id="nc-form" class="stack" style="margin-top:14px">
+      <div class="callout info small" id="demo-setup-note" hidden>Guided sample: edit the details or materials before starting. The demo runs offline extraction and screening without AI and asks for your review before checking evidence.</div>
+      <h3>1 · Client details</h3>
       <div class="grid2">
         <label class="field">Client name<input name="client" required placeholder="e.g. Chan Tai Man" autocomplete="off"></label>
         <label class="field">Reference <span class="muted small">(optional)</span><input name="ref" placeholder="e.g. Private banking onboarding · RM Lee" autocomplete="off"></label>
       </div>
+      <h3>2 · Client declaration</h3>
       <label class="field">Client's source-of-wealth declaration
         <textarea name="decl" rows="4" placeholder="Paste what the client declared about where their wealth came from, or upload the signed declaration as a PDF below."></textarea>
         <span class="help">The declaration is what gets checked. It is never used as evidence.</span></label>
+      <h3>3 · Supporting documents</h3>
       ${dropzoneHtml("nc-drop", "Payslips, IRD tax notices, bank statements, sale and purchase agreements, the signed declaration… Text PDFs only (scans need OCR first). Max 20 MB per file.")}
       <ul class="file-list" id="nc-files"></ul>
       <div class="row">
-        <label class="field" style="min-width:240px">Find the claims with<select name="model">${opts.map(([k, l]) => `<option value="${esc(k)}">${esc(l)}</option>`).join("")}</select></label>
+        <details class="setup-advanced"><summary>Advanced: choose how to find statements</summary><label class="field">Find statements with<select name="model">${opts.map(([k, l]) => `<option value="${esc(k)}">${esc(l)}</option>`).join("")}</select></label></details>
         <span class="spacer"></span>
-        <button type="submit" class="primary big" id="nc-go">Create case</button>
+        <button type="submit" class="primary big" id="nc-go">Create case and review</button>
       </div>
-      <p class="small muted">Files stay on this computer (<code>data/cases/officer/</code>). Choosing an AI model sends the declaration text to that model to find the claims; the screening later sends document passages to it.</p>
+      <p class="small muted" id="nc-model-info">Statements will be found using: <b>${esc(opts[0]?.[1] || "Offline rules (no AI)")}</b>. Files stay on this computer. If an AI model is selected, the declaration is sent to that model; AI screening later sends document passages to it. Offline rules use no AI.</p>
     </form></details>`;
 }
 
@@ -357,6 +653,7 @@ function renderNewFiles() {
 function bindNewCase() {
   const form = $("#nc-form");
   if (!form) return;
+  form.model.onchange = () => { $("#nc-model-info").textContent = `Statements will be found using: ${form.model.selectedOptions[0]?.textContent || form.model.value}. Files stay on this computer. If an AI model is selected, the declaration is sent to that model; AI screening later sends document passages to it. Offline rules use no AI.`; };
   renderNewFiles();
   bindDropzone("nc-drop", (files) => {
     for (const f of files) S.newCase.files = S.newCase.files.filter((x) => x.name !== f.name).concat([f]);
@@ -368,16 +665,28 @@ function bindNewCase() {
     const btn = $("#nc-go");
     btn.disabled = true;
     btn.textContent = form.model.value === "offline" ? "Reading documents…" : "Reading documents and finding claims…";
+    let created = null;
     try {
+      const guided = !!S.newCase.demoSource;
       const r = await post("/officer/cases", { client_name: form.client.value, reference: form.ref.value, declaration: form.decl.value,
-        uploads: S.newCase.files.map(({ name, data_b64 }) => ({ name, data_b64 })), extract_model: form.model.value });
+        uploads: S.newCase.files.map(({ name, data_b64, doc_type }) => ({ name, data_b64, doc_type })), extract_model: form.model.value, defer_extract: guided, demo_source:S.newCase.demoSource || "" });
+      created = r.case_id;
+      if (guided) {
+        const job = await post("/runs", {cases:[r.case_id], systems:["D"], mode:"dry-run", model:"deepseek-chat", review:true, extract_first:true});
+        S.jobs[job.id] = {...job, log:[], results:[]}; S.jobOrder.unshift(job.id); S.activeJob = job.id; S.progressJob = job.id; S.selectedCase = r.case_id;
+        S.afterJob = {id:job.id, fn:() => invalidateCase(r.case_id)};
+        S.newCase = {files:[]}; invalidateCase();
+        if (r.warnings?.length) toast(r.warnings.join(" · "), true);
+        startPolling(job.id); location.hash = "progress"; return;
+      }
       S.newCase = { files: [] };
       invalidateCase();
       S.officerNotice = { cid: r.case_id, warnings: r.warnings || [], note: r.note, claims: r.claims };
       location.hash = "case/" + r.case_id;
     } catch (err) {
+      if (created) { S.newCase = {files:[]}; invalidateCase(); toast("Case created, but the demo could not start: " + err.message, true); location.hash = "case/" + created; return; }
       toast(err.message, true);
-      btn.disabled = false; btn.textContent = "Create case";
+      btn.disabled = false; btn.textContent = "Create case and review";
     }
   };
 }
@@ -390,7 +699,7 @@ function screeningSummary(s) {
 
 function officerCaseCard(c) {
   return `<a class="panel card officer-card" href="#case/${esc(c.case_id)}">
-    <span class="case-id">${esc(c.case_id)} · created ${esc(c.created || "")}</span>
+    <span class="case-id">${esc(c.case_id)} · created ${esc(c.created || "")}${c.demo_source ? ` · synthetic demo ${esc(c.demo_source)}` : ""}</span>
     <h2>${esc(c.client_full_name || c.client_name)}</h2>
     ${c.reference ? `<p class="small muted">${esc(c.reference)}</p>` : ""}
     <div class="row">${screeningSummary(c.last_screening)}</div>
@@ -422,6 +731,7 @@ async function officerCase(id, data, focusSpan) {
     ["Screen", last ? screenings.length + " run" + (screenings.length > 1 ? "s" : "") : "not yet"], ["Report", last ? "ready" : "—"]];
   VIEW().innerHTML = `
     <div class="crumbs"><a href="#cases">Cases</a> › ${esc(id)}</div>
+    ${meta.demo_source ? `<div class="callout info">Synthetic guided demo based on ${esc(meta.demo_source)}. Documents were reprocessed from sample text and results are for demonstration.</div>` : ""}
     <div class="page-heading row">
       <div><h1>${esc(meta.client_name || packet.client_name_masked)}</h1>
         <p>${esc(meta.reference || "Uploaded client file")} · created ${esc(meta.created || "")}</p></div>
@@ -430,12 +740,17 @@ async function officerCase(id, data, focusSpan) {
       <a class="button-link" href="#ask/${esc(id)}">Ask about this case</a>
       ${last ? `<a class="button-link primary" href="#final/${esc(id)}/screening:${esc(last.screening_id)}/D">Screening report →</a>` : ""}
     </div>
-    <ol class="workflow-steps">${steps.map(([t, d], i) => `<li class="${i + 1 < step ? "done" : i + 1 === step ? "now" : ""}"><b>${i + 1} · ${esc(t)}</b><span>${esc(d)}</span></li>`).join("")}</ol>
+    <section class="panel case-checklist"><header><div><h2>Review this case</h2><p class="muted small">Check the information below, then start screening.</p></div></header>
+      <div class="checklist-row"><div><b>Client declaration</b><small>${packet.declaration_narrative ? "Added" : "Not added"}</small></div><button type="button" data-review="sec-decl">View or edit</button></div>
+      <div class="checklist-row"><div><b>Supporting documents</b><small>${packet.documents.length} uploaded</small></div><button type="button" data-review="sec-docs">Review documents</button></div>
+      <div class="checklist-row"><div><b>Statements to check</b><small>${claims.length} found</small></div><button type="button" data-review="sec-claims">Review statements</button></div>
+      <div class="checklist-row"><div><b>Screening</b><small>${last ? "Report available" : "Not started"}</small></div>${last ? `<a class="button-link primary" href="#final/${encodeURIComponent(id)}/screening:${encodeURIComponent(last.screening_id)}/D">View report</a>` : '<button type="button" class="primary" data-review="sec-screen">Start screening</button>'}</div>
+    </section>
     ${notice ? `<div class="callout ${notice.warnings.length || notice.note ? "warn" : "good"}"><b>Case created.</b> ${notice.claims} claim${notice.claims === 1 ? "" : "s"} found in the declaration. Review them below, then run the screening.
       ${notice.note ? `<div class="small">${esc(notice.note)}</div>` : ""}${notice.warnings.length ? `<ul class="small">${notice.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}</div>` : ""}
     <div class="callout info small">Registry checks use the project's <b>mock</b> Hong Kong company and land registries. "Not in the registry" means not found in that mock data: confirm with the real Companies Registry and Land Registry before relying on it.</div>
 
-    <section class="panel stack" id="sec-decl"><header><div><h2>Client declaration</h2><p class="muted small">What the client says about where their wealth came from. Claims are extracted from this text.</p></div>
+    <details class="case-detail" id="detail-decl"><summary>Client declaration</summary><section class="panel stack" id="sec-decl"><header><div><h2>Client declaration</h2><p class="muted small">What the client says about where their wealth came from. Claims are extracted from this text.</p></div>
         ${meta.declaration_file ? `<a class="small" href="/api/officer/files/${esc(id)}/DECLARATION" target="_blank" rel="noopener">Original: ${esc(meta.declaration_file.name)}</a>` : ""}</header>
       <form id="decl-form" class="stack"><div class="grid2">
           <label class="field">Client name<input name="client" value="${esc(meta.client_name || "")}"></label>
@@ -443,16 +758,18 @@ async function officerCase(id, data, focusSpan) {
         <textarea name="decl" rows="5" placeholder="Paste the client's declaration">${esc(packet.declaration_narrative)}</textarea>
         <div class="row"><button type="submit">Save details</button><span class="muted small" id="decl-msg"></span></div></form></section>
 
-    <section class="panel stack" id="sec-claims"><header><div><h2>Claims to verify</h2><p class="muted small">One row per assertion the agent will check. Fix, delete or add rows before screening.</p></div>
+    </details><details class="case-detail" id="detail-claims"><summary>Statements to check · ${claims.length}</summary><section class="panel stack" id="sec-claims"><header><div><h2>Statements to check</h2><p class="muted small">Review what the client said before screening. You can change or add statements below.</p></div></header>
+      <div class="statement-cards">${claims.length ? claims.map((c) => `<article class="statement-card"><b>${esc(SOURCE_TYPE[c.source_type] || c.source_type || "Statement")}</b><p>${esc(c.asserted_event || "No description")}</p><div class="small muted">${esc(c.time_period || "Period not stated")}${c.amount != null ? " · " + esc(hkd(c.amount)) : ""}</div></article>`).join("") : '<p class="muted small">No statements found yet. Add one below or extract them from the declaration.</p>'}</div>
+      <details class="statement-editor"><summary>Edit or add statements</summary><header class="row">
         <div class="row"><select id="ex-model" aria-label="Extract with">${opts.map(([k, l]) => `<option value="${esc(k)}">${esc(l)}</option>`).join("")}</select>
           <button type="button" id="ex-go">Re-extract from declaration</button></div></header>
       <div class="table-wrap"><table class="claim-edit"><thead><tr><th>Type</th><th>Claim</th><th>Period</th><th class="num">Amount (HKD)</th><th></th></tr></thead>
         <tbody id="claim-rows">${claims.map(claimRowHtml).join("")}</tbody></table></div>
       ${claims.length ? "" : `<p class="muted small" id="no-claims">No claims yet. Extract them from the declaration or add them by hand.</p>`}
       <div class="row"><button type="button" id="cl-add">+ Add claim</button><span class="spacer"></span>
-        <span class="muted small" id="cl-msg"></span><button type="button" class="primary" id="cl-save">Save claims</button></div></section>
+        <span class="muted small" id="cl-msg"></span><button type="button" class="primary" id="cl-save">Save statements</button></div></details></section>
 
-    <section class="panel stack" id="sec-docs"><header><div><h2>Documents</h2><p class="muted small">Each highlighted line is a passage the agent can cite. Check the detected type; change it if it is wrong.</p></div></header>
+    </details><details class="case-detail" id="detail-docs"><summary>Supporting documents · ${packet.documents.length}</summary><section class="panel stack" id="sec-docs"><header><div><h2>Documents</h2><p class="muted small">Each highlighted line is a passage the agent can cite. Check the detected type; change it if it is wrong.</p></div></header>
       ${dropzoneHtml("doc-drop", "Add more documents to this case")}
       ${packet.documents.map((d) => { const f = (meta.files || {})[d.evidence_id];
         return `<details class="doc" id="doc-${esc(d.evidence_id)}">
@@ -469,7 +786,7 @@ async function officerCase(id, data, focusSpan) {
           </div></details>`; }).join("") || `<p class="muted">No documents yet.</p>`}
     </section>
 
-    <section class="panel stack" id="sec-public"><header><div><h2>Public profile</h2>
+    </details><details class="case-detail" id="detail-public"><summary>Public records · ${(meta.public_records || []).length}</summary><section class="panel stack" id="sec-public"><header><div><h2>Public profile</h2>
         <p class="muted small">Court, enforcement and news records about the client and linked parties. These feed the knowledge graph and the screening report.</p></div></header>
       ${(meta.public_records || []).length ? `<ul class="file-list" id="pub-list">${meta.public_records.map((r) => `
         <li><div class="file-name"><b>${esc((r.kind || "").replace(/_/g, " "))}</b> · ${esc(r.title)}
@@ -490,15 +807,21 @@ async function officerCase(id, data, focusSpan) {
         </form></details>
     </section>
 
-    <section class="panel stack" id="sec-screen"><header><div><h2>Agentic screening</h2>
+    </details><details class="case-detail" id="detail-screen"><summary>Screening and history</summary><section class="panel stack" id="sec-screen"><header><div><h2>Start screening</h2>
         <p class="muted small">The agent plans, then checks each claim step by step: it searches the documents, reads the knowledge graph and registries, runs the arithmetic, and every verdict must cite what it found.</p></div></header>
       ${claims.length ? await screeningPanel(id, !!last) : `<p class="muted">Add at least one claim to screen this case.</p>`}
       ${screenings.length ? `<h3>Screening history</h3><div class="table-wrap"><table><thead><tr><th>When</th><th>How</th><th>Result</th><th></th></tr></thead><tbody>
         ${[...screenings].reverse().map((s) => `<tr><td class="small">${esc(s.saved)}</td><td class="small">${s.source === "scripted_agent" ? "Offline rule-based (no AI)" : "AI · " + esc(s.model)}</td>
           <td>${screeningSummary(s)}</td><td><a href="#final/${esc(id)}/screening:${esc(s.screening_id)}/D">Report →</a></td></tr>`).join("")}</tbody></table></div>` : ""}
     </section>
-    <div class="row"><span class="spacer"></span><button type="button" class="danger small" id="case-delete">Delete this case</button></div>`;
+    </details><div class="row"><span class="spacer"></span><button type="button" class="danger small" id="case-delete">Delete this case</button></div>`;
 
+  $$("[data-review]").forEach((button) => button.onclick = () => {
+    const section = document.getElementById(button.dataset.review);
+    const details = section.closest("details.case-detail");
+    if (details) details.open = true;
+    section.scrollIntoView({behavior:"smooth", block:"start"});
+  });
   // declaration + details
   $("#decl-form").onsubmit = async (e) => {
     e.preventDefault();
@@ -586,7 +909,7 @@ async function officerCase(id, data, focusSpan) {
   if (claims.length) bindScreening(id);
   if (focusSpan) {
     const m = document.getElementById("span-" + focusSpan);
-    if (m) { m.closest("details").open = true; requestAnimationFrame(() => { m.scrollIntoView({ block: "center" }); m.classList.add("flash"); }); }
+    if (m) { m.closest("details").open = true; const section = m.closest("details.case-detail"); if (section) section.open = true; requestAnimationFrame(() => { m.scrollIntoView({ block: "center" }); m.classList.add("flash"); }); }
   }
 }
 
@@ -689,12 +1012,14 @@ function startPolling(id) {
     const job = S.jobs[id];
     try {
       const d = await api(`/runs/${id}?since=${job.log.length}`);
+      const progressChanged = d.log.length > 0 || d.status !== job.status || d.pending_review?.id !== job.pending_review?.id || d.results?.length !== job.results?.length;
       job.log.push(...d.log);
       Object.assign(job, { ...d, log: job.log });
       renderProgress();
       renderRunchip();
       renderScreenStatus();
-      if (d.status === "running") S.poller = setTimeout(tick, 700);
+      if (progressChanged) renderJourneyProgress();
+      if (d.status === "running") S.poller = setTimeout(tick, 250);
       else {
         toast(d.status === "done" ? (OFFICER() ? "Screening finished" : `Run finished — ${d.results.length} result(s)`) : `Run ${d.status}`, d.status === "error");
         if (S.afterJob && S.afterJob.id === id) { const fn = S.afterJob.fn; S.afterJob = null; fn(d); }
@@ -707,7 +1032,7 @@ function startPolling(id) {
 function renderRunchip() {
   const job = S.jobs[S.activeJob];
   $("#runchip").innerHTML = job && job.status === "running"
-    ? (OFFICER() ? `<a href="#final/${esc(job.cases[0])}"><span class="pill running">Screening</span> ${esc(job.cases.join(", "))}</a>`
+    ? (OFFICER() ? `<a href="#progress"><span class="pill running">Screening</span> ${esc(job.cases.join(", "))} · View progress</a>`
       : `<a href="#verify"><span class="pill running">Running</span> ${esc(job.current || "")}</a>`) : "";
 }
 
@@ -849,6 +1174,12 @@ const REPORT_TABS = [["summary", "Summary"], ["findings", "Findings"], ["graph",
 const DECISION_ICON = { hold: "!", query: "?", clear: "✓" };
 const REL_LABEL = { depends_on: "Depends on", supports: "Supports", same_entity: "Same entity", shared_evidence: "Shared evidence" };
 
+function unapprovedWarning(data) {
+  const groups = Object.entries(data.review_unapproved || {}).filter(([, ids]) => ids.length);
+  if (!groups.length) return "";
+  const labels = {claims:"Statements not assessed", plan:"Plans not assessed", findings:"Findings not approved"};
+  return `<div class="callout warn"><b>Human review incomplete.</b> ${groups.map(([kind, ids]) => `${esc(labels[kind] || kind)}: ${ids.map(esc).join(", ")}`).join(" · ")}. Unselected statements and plans were not assessed. Unselected findings keep their original status but have not been approved by the reviewer.</div>`;
+}
 ROUTES.report = async (sourceId, sys, cid, tab = "summary", claimId = "") => {
   if (!sourceId || !sys || !cid) return reportPicker(sourceId);
   const results = await sourceResults(sourceId);
@@ -861,7 +1192,7 @@ ROUTES.report = async (sourceId, sys, cid, tab = "summary", claimId = "") => {
     S.reports[key] = { v: r.state, data: await api(`/report/${encodeURIComponent(sourceId)}/${encodeURIComponent(sys)}/${encodeURIComponent(cid)}`) };
   }
   const { report: rep, markdown } = S.reports[key].data;
-  const { packet } = await getCase(cid);
+  const { packet, officer: caseMeta } = await getCase(cid);
   const base = `#report/${esc(sourceId)}/${esc(sys)}/${esc(cid)}`;
   const ctx = { r, rep, markdown, packet, cid, sys, sourceId, base, spans: spanMap(packet) };
   const tabs = OFFICER() ? REPORT_TABS.filter(([k]) => OFFICER_REPORT_TABS.has(k)) : REPORT_TABS;
@@ -879,6 +1210,8 @@ ROUTES.report = async (sourceId, sys, cid, tab = "summary", claimId = "") => {
   VIEW().innerHTML = `
     <div class="crumbs no-print">${OFFICER() ? `<a href="#final/${esc(cid)}">Final report</a> › ${esc(cid)} › detailed report`
       : `<a href="#results/${esc(sourceId)}">Results</a> › ${esc(sysName(sys))} › ${esc(cid)}`}</div>
+    ${caseMeta?.demo_source ? `<div class="callout info">Synthetic guided demo based on ${esc(caseMeta.demo_source)}. Documents were reprocessed from sample text; results are for demonstration.</div>` : ""}
+    ${unapprovedWarning(S.reports[key].data)}
     <div class="page-heading report-head"><div><h1>Onboarding report · ${esc(rep.client_name)}</h1>
       <p>${esc(scenario(rep.scenario))}</p>
       <div class="meta"><span class="pill ${simulated ? "sim" : "live"}">${r.source === "scripted_agent" ? "Rule-driven agent (no AI)" : simulated ? "Scripted simulation" : "Model output"}</span>
@@ -928,8 +1261,14 @@ function bestRun(runs) {
 ROUTES.final = async (cid, sourceId, sys) => {
   VIEW().innerHTML = `<div class="empty">Loading…</div>`;
   const officer = OFFICER();
+  if (!cid && S.selectedCase) cid = S.selectedCase;
   const cases = (await getCases()).filter((c) => !officer || !isTwinCase(c.case_id) || c.case_id === cid);
   const runs = (await allResults()).filter((r) => !officer || officerUsable(r));
+  if (!cases.length) { VIEW().innerHTML = `<div class="page-heading"><h1>Report</h1><p>Create a case to begin.</p></div><a class="button-link primary" href="#start">Start a case</a>`; return; }
+  if (!cid || !cases.some((c) => c.case_id === cid)) {
+    VIEW().innerHTML = `<div class="page-heading"><h1>Report</h1><p>Choose a case to see its screening report or start screening.</p></div><div class="grid3">${cases.map((c) => `<a class="panel card" href="#final/${encodeURIComponent(c.case_id)}"><h2>${esc(c.client_name)}</h2><span class="muted small">${esc(c.case_id)} · ${runs.some((r) => r.case_id === c.case_id) ? "Report available" : "Not screened"}</span></a>`).join("")}</div>`;
+    return;
+  }
   const withRuns = new Set(runs.map((r) => r.case_id));
   if (!cid || !cases.some((c) => c.case_id === cid)) cid = (cases.find((c) => withRuns.has(c.case_id)) || cases[0]).case_id;
   let caseRuns = runs.filter((r) => r.case_id === cid && !r.system.startsWith("C_no"));
@@ -937,7 +1276,7 @@ ROUTES.final = async (cid, sourceId, sys) => {
   const chosen = (sourceId && caseRuns.find((r) => r.sourceId === sourceId && r.system === sys)) || bestRun(caseRuns);
   const picker = `<label class="field no-print" style="max-width:520px">Case<select onchange="location.hash='final/'+this.value">${cases.map((c) =>
       `<option value="${esc(c.case_id)}" ${c.case_id === cid ? "selected" : ""}>${esc(c.case_id)} · ${esc(c.client_name)}${withRuns.has(c.case_id) ? "" : officer ? " (not screened)" : " (not run)"}</option>`).join("")}</select></label>`;
-  const head = `<div class="page-heading no-print"><h1>Final report</h1><p>The screening conclusion for a client and what the compliance officer should do next, built from the verified findings.</p></div>`;
+  const head = `<div class="page-heading no-print"><h1>Report</h1><p>The screening conclusion for a client and what the compliance officer should do next, built from the verified findings.</p></div>`;
   if (!chosen) {
     VIEW().innerHTML = `${head}${picker}${officer ? await screeningPanel(cid, false)
       : `<section class="panel empty">No verification has been run for ${esc(cid)} yet.
@@ -950,13 +1289,16 @@ ROUTES.final = async (cid, sourceId, sys) => {
   const b = data.brief, rep = data.report;
   const full = `#report/${esc(chosen.sourceId)}/${esc(chosen.system)}/${esc(cid)}`;
   const simulated = chosen.source === "simulated" || chosen.source === "scripted_agent";
+  const demoSource = cases.find((c) => c.case_id === cid)?.demo_source;
   VIEW().innerHTML = `${head}${picker}
+    ${demoSource ? `<div class="callout info">Synthetic guided demo based on ${esc(demoSource)}. Documents were reprocessed from sample text; results are for demonstration.</div>` : ""}
+    ${unapprovedWarning(data)}
     <div class="row no-print"><label class="field" style="min-width:min(100%,520px)">Based on<select id="final-run">${caseRuns.map((r) =>
         `<option value="${esc(r.sourceId)}|${esc(r.system)}" ${r === chosen ? "selected" : ""}>${officer ? esc(screeningLabel(r)) : `${esc(sysName(r.system))} · ${esc(r.sourceLabel)}`}${r === bestRun(caseRuns) ? " (recommended)" : ""}</option>`).join("")}</select></label>
       <span class="spacer"></span>
       <a class="button-link" href="/api/report/${path}?format=brief" download>Download brief</a>
       <a class="button-link" href="/api/report/${path}?format=md" download>Download audit trail</a>
-      <button type="button" class="primary" onclick="window.print()">Print / Save PDF</button></div>
+      <button type="button" class="primary" id="print-final">Print / Save PDF</button></div>
     <article class="management-summary stack">
       <div class="management-meta"><span>Onboarding screening · ${esc(b.date)}</span><span><b>${esc(b.client_name)}</b> · ${esc(b.client_id)} · ${esc(cid)}</span>
         <span>${officer ? "" : esc(sysName(b.system)) + " · "}${esc(b.model)}</span>${simulated ? `<span class="pill sim">${officer ? "Offline rule-based" : "Simulated run"}</span>` : '<span class="pill live">Model output</span>'}</div>
@@ -964,27 +1306,40 @@ ROUTES.final = async (cid, sourceId, sys) => {
         : `<div class="callout warn small">This conclusion comes from a simulated run (no language model). Run the case live on <a href="#verify/${esc(cid)}">Verify</a> for real model findings.</div>`) : ""}
       <section class="decision decision-visual ${esc(b.tone)}"><span class="decision-icon" aria-hidden="true">${DECISION_ICON[b.tone] || "!"}</span>
         <div><div class="decision-label">Screening conclusion</div><h2>${esc(b.conclusion)}</h2><p>${esc(b.reason)}</p>
-          <div class="row small" style="margin-top:10px">${verdict("supported")} ${b.counts.supported} &nbsp; ${verdict("unresolved")} ${b.counts.unresolved} &nbsp; ${verdict("potential_red_flag")} ${b.counts.potential_red_flag}</div></div></section>
+          <div class="row small" style="margin-top:10px">${verdict("supported")} ${b.counts.supported} &nbsp; ${verdict("unresolved")} ${b.counts.unresolved} &nbsp; ${verdict("potential_red_flag")} ${b.counts.potential_red_flag}</div>
+          <div class="no-print" style="margin-top:14px"><a class="button-link" id="ask-report-case" href="#ask/${encodeURIComponent(cid)}">Ask about this case →</a></div></div></section>
       ${b.sanctions ? `<div class="callout bad"><b>Possible sanctions exposure.</b> A finding or alert mentions a sanctions list. Do not accept or move the related funds until the MLRO has reviewed it.</div>` : ""}
       <section class="panel"><header><div><h2>What needs attention</h2><p class="small muted">The items that stop or delay onboarding, most serious first</p></div><a class="small no-print" href="${full}/findings">Full evidence trail →</a></header>
-        ${b.findings.length ? `<div class="key-findings">${b.findings.map((f) => `<article class="key-finding ${esc(f.status || "none")}">
-          <div class="row small"><span class="attention-topic">${esc(f.topic)}</span><span class="spacer"></span>${verdict(f.status)}</div>
-          <h3><a href="${full}/findings/${esc(f.claim_id)}">${esc(f.claim_id)}</a> · ${esc(f.label)}</h3>
+        ${b.findings.length ? `<div class="key-findings">${b.findings.map((f) => `<details class="key-finding ${esc(f.status || "none")}">
+          <summary><span><span class="attention-topic">${esc(f.topic)}</span><strong>${esc(f.label)}</strong><span class="muted small">${esc(f.claim_id)}</span></span>${verdict(f.status)}</summary>
           <p>${esc(f.detail)}</p>
-          <a class="small no-print" href="#ask/${esc(cid)}/${esc(f.claim_id)}">Ask about this claim →</a></article>`).join("")}</div>` : `<p class="muted">Nothing needs attention: every claim is confirmed.</p>`}
+          <div class="row small no-print"><a href="${full}/findings/${esc(f.claim_id)}">View evidence →</a><a href="#ask/${esc(cid)}/${esc(f.claim_id)}">Ask about this claim →</a></div></details>`).join("")}</div>` : `<p class="muted">No items needing attention were listed in this summary. Review the full evidence trail for all findings.</p>`}
         ${b.confirmed.length ? `<p class="small muted" style="margin-top:10px"><b>Also confirmed:</b> ${[...new Set(b.confirmed.map((x) => x.topic))].map(esc).join(" · ")}</p>` : ""}</section>
       <section class="panel next-steps"><header><div><h2>What to do next</h2><p class="small muted">Follow-up actions for the compliance officer, in order</p></div><b>${b.actions.length} step${b.actions.length === 1 ? "" : "s"}</b></header>
         <ol class="next-steps-list">${b.actions.map((a, i) => `<li><span class="next-step-number">${String(i + 1).padStart(2, "0")}</span><span>${esc(a)}</span></li>`).join("")}</ol></section>
-      ${b.client_requests.length ? `<section class="panel"><header><div><h2>Ask the client for</h2><p class="small muted">Documents and explanations to request, with a deadline</p></div></header>
-        <ul class="client-requests">${b.client_requests.map((q) => `<li>${esc(q)}</li>`).join("")}</ul></section>` : ""}
-      ${b.alerts.length ? `<section class="panel"><header><div><h2>Case alerts</h2><p class="small muted">Account activity or registry checks that still need an explanation</p></div></header>
-        <ul class="client-requests">${b.alerts.map((a) => `<li><b>${esc(a.kind)}.</b> ${esc(a.message)}</li>`).join("")}</ul></section>` : ""}
-      ${b.public_records.length ? `<section class="panel"><header><div><h2>Public profile</h2><p class="small muted">Court, enforcement and media records about the client and linked parties</p></div></header>
-        <ul class="client-requests">${b.public_records.map((r) => `<li><b>${esc((r.kind || "").replace(/_/g, " "))}</b> (${esc(r.severity || "?")}) · ${esc(r.source || "public record")} · ${esc(r.date || "date unknown")} — ${esc(r.title)}${r.disposition ? ` <span class="muted small">(${esc(r.disposition)})</span>` : ""}</li>`).join("")}</ul></section>` : ""}
+      ${b.client_requests.length || b.alerts.length || b.public_records.length ? `<section class="panel report-support"><h2>Supporting details</h2><p class="small muted">Open a section for the underlying requests, alerts and records.</p>` : ""}
+      ${b.client_requests.length ? `<details class="report-disclosure"><summary>Ask the client for <span class="muted small">${b.client_requests.length} item(s)</span></summary><p class="small muted">Documents and explanations to request, with a deadline</p>
+        <ul class="client-requests">${b.client_requests.map((q) => `<li>${esc(q)}</li>`).join("")}</ul></details>` : ""}
+      ${b.alerts.length ? `<details class="report-disclosure"><summary>Case alerts <span class="muted small">${b.alerts.length} item(s)</span></summary><p class="small muted">Account activity or registry checks that still need an explanation</p>
+        <ul class="client-requests">${b.alerts.map((a) => `<li><b>${esc(a.kind)}.</b> ${esc(a.message)}</li>`).join("")}</ul></details>` : ""}
+      ${b.public_records.length ? `<details class="report-disclosure"><summary>Public profile <span class="muted small">${b.public_records.length} item(s)</span></summary><p class="small muted">Court, enforcement and media records about the client and linked parties</p>
+        <ul class="client-requests">${b.public_records.map((r) => `<li><b>${esc((r.kind || "").replace(/_/g, " "))}</b> (${esc(r.severity || "?")}) · ${esc(r.source || "public record")} · ${esc(r.date || "date unknown")} — ${esc(r.title)}${r.disposition ? ` <span class="muted small">(${esc(r.disposition)})</span>` : ""}</li>`).join("")}</ul></details>` : ""}
+      ${b.client_requests.length || b.alerts.length || b.public_records.length ? `</section>` : ""}
       <p class="small muted">Decision support for the compliance officer: the system never approves or rejects onboarding.
         <a class="no-print" href="${full}">Open the detailed report</a> for every finding, its evidence and the claim graph.</p>
     </article>
     ${officer ? `<details class="panel no-print"><summary>Re-screen this case</summary>${await screeningPanel(cid, true)}</details>` : ""}`;
+  $("#print-final").onclick = () => {
+    const disclosures = [...document.querySelectorAll(".management-summary details")];
+    const previouslyOpen = disclosures.map((d) => d.open);
+    disclosures.forEach((d) => { d.open = true; });
+    const restore = () => disclosures.forEach((d, i) => { d.open = previouslyOpen[i]; });
+    try { window.print(); } finally { restore(); }
+  };
+  $("#ask-report-case").onclick = () => {
+    S.ask.chats[cid] = S.ask.chats[cid] || { messages: [], run: null, model: null };
+    S.ask.chats[cid].run = `${chosen.sourceId}|${chosen.system}`;
+  };
   if (officer) bindScreening(cid);
   $("#final-run").onchange = (e) => { const [s, y] = e.target.value.split("|"); location.hash = `final/${cid}/${s}/${y}`; };
 };
@@ -1003,8 +1358,9 @@ async function screeningPanel(cid, rescreen) {
     <div class="row"><button type="button" class="danger small" id="screen-stop" data-job="${esc(job.id)}">Stop</button></div></section>`;
   return `<section class="panel screen-run" id="screen-run">
     ${rescreen ? "" : `<h2>${esc(cid)} has not been screened yet</h2>`}
-    <p class="muted">The agent checks each claim in the declaration against the client's documents and the company and land registries,
+    <p class="muted">The agent checks each statement in the declaration against the client's documents and the project’s mock company and land registries,
       then writes the screening conclusion, key findings and what to ask the client.</p>
+    <p class="small muted">AI screening sends document passages to the selected model. Offline rules use no AI and are a first pass.</p>
     <div class="row">
       <button type="button" class="primary" data-screen="live" ${ai ? `data-model="${esc(ai.key)}"` : "disabled"}>Screen with AI${ai ? ` · ${esc(ai.model_id)}` : ""}</button>
       <button type="button" data-screen="dry-run">Offline rule-based screening (no AI)</button>
@@ -1025,7 +1381,7 @@ function bindScreening(cid) {
   $$("[data-screen]").forEach((b) => b.onclick = async () => {
     const mode = b.dataset.screen;
     try {
-      const job = await post("/runs", { cases: [cid], systems: ["D"], mode, model: b.dataset.model || "deepseek-chat" });
+      const job = await post("/runs", { cases: [cid], systems: ["D"], mode, model: b.dataset.model || "deepseek-chat", review: true });
       S.jobs[job.id] = { ...job, log: [], results: [] };
       S.jobOrder.unshift(job.id);
       S.activeJob = job.id;
@@ -1036,8 +1392,9 @@ function bindScreening(cid) {
         if (d.status === "done" && here) location.hash = sid ? `final/${cid}/screening:${sid}/D` : `final/${cid}/job:${job.id}/D`;
         else if (here) route();
       } };
+      S.progressJob = job.id;
       startPolling(job.id);
-      route();
+      location.hash = "progress";
     } catch (err) { toast(err.message, true); }
   });
   const stop = $("#screen-stop");
@@ -1473,16 +1830,19 @@ ROUTES.graph = async (cid, focus) => {
       <p>${officer ? "The client's people, companies, properties, accounts and money flows, linked to the document or registry record each link comes from. Use search to find any passage in the client's documents or the AML policy."
         : "What System D's agent can query. The graph is built by Python from the documents and the mock registries, and every edge keeps the span or registry record it came from. Search is the BM25 retriever over the citable passages."}</p></div></div>
     <div class="row"><label class="field" style="min-width:260px">Case<select id="g-case">${cases.map((c) => `<option value="${esc(c.case_id)}" ${c.case_id === cid ? "selected" : ""}>${esc(c.case_id)} · ${esc(c.client_name)}</option>`).join("")}</select></label>
-      <label class="check" style="margin-top:22px"><input type="checkbox" id="g-mentions" ${showMentions ? "checked" : ""}><span>Show document mentions</span></label>
       <span class="spacer"></span><span class="muted small" style="margin-top:22px">${G.stats.nodes} nodes · ${G.stats.edges} edges</span></div>
     ${G.alerts.length ? `<section class="panel"><header><h2>Alerts from the graph</h2><span class="muted small">Computed without a model</span></header>
       <ul class="alerts">${G.alerts.map((a) => `<li><span class="sev ${esc(a.severity || "")}">${esc(a.rule_id || "")} · ${esc(a.severity || "")}</span> <span class="tag">${esc(a.kind.replace(/_/g, " "))}</span> ${esc(a.message)} <span class="muted small">— ${a.provenance.map((x) => idLink(x, cid)).join(", ")}</span>${a.rationale ? `<div class="small muted">Why it matters: ${esc(a.rationale)}</div>` : ""}</li>`).join("")}</ul>
       <p class="small muted research-only">Rules come from the approved schema (<code>data/kg_schema.json</code>, version ${esc(G.stats?.schema_version || "?")}); relations the schema does not allow are refused (${G.stats?.rejected_by_schema ?? 0} refused for this case).</p></section>`
-      : `<div class="callout good">No graph alerts for this case: every credit is linked to a declared source, and every company and property is in the registries.</div>`}
-    <section class="panel kg-wrap">${svg}
+      : `<div class="callout good">No graph alerts were generated for the available data. This does not establish that every item has been verified.</div>`}
+    <section class="panel relationship-explorer stack"><header><div><h2>Explore relationships</h2><p class="small muted">Choose an item to see its recorded connections and sources. Select a connected item to follow the trail.</p></div></header>
+      <label class="field">Focus on<select id="graph-entity">${G.nodes.map((n) => `<option value="${esc(n.id)}">${esc(n.label)} · ${esc(NODE_TYPE[n.type] || n.type)}</option>`).join("")}</select></label>
+      <div id="graph-focus-map"></div></section>
+    <details class="panel advanced-network"><summary>Full network (advanced)</summary><p class="small muted">This overview can be crowded for cases with many connections. Choose a node to inspect it above.</p>
+      <label class="check"><input type="checkbox" id="g-mentions" ${showMentions ? "checked" : ""}><span>Show document mentions</span></label><div class="kg-wrap">${svg}
         <div class="kg-legend">${Object.entries(NODE_TYPE).filter(([t]) => nodes.some((n) => n.type === t)).map(([t, l]) => `<span><i class="t-${t}"></i>${esc(l)}</span>`).join("")}<span><i class="flag"></i>Flagged</span>
-          ${showMentions ? "" : `<span>Documents are hidden; their spans appear as sources below. Tick <b>Show document mentions</b> to draw them.</span>`}</div></section>
-    <section class="panel stack" id="g-detail"><p class="muted">Select a node to see its properties and relations, with the evidence each relation comes from.</p></section>
+          ${showMentions ? "" : `<span>Documents are hidden; their spans appear as sources below. Tick <b>Show document mentions</b> to draw them.</span>`}</div></div></details>
+    <details class="panel graph-details"><summary>Item properties and complete relationship list</summary><div class="stack" id="g-detail"><p class="muted">Select an item to see its properties and relations.</p></div></details>
     <section class="panel stack"><header><div><h2>${officer ? "Search documents and policy" : "Retrieval (RAG) search"}</h2><p class="muted small">${officer ? "Keyword search over this client's documents and the AML / source-of-wealth policy excerpts." : "The same index the agent's <code>search_documents</code> and <code>search_policy</code> tools use."}</p></div></header>
       <form class="row" id="rag-form"><input type="search" name="q" placeholder="e.g. net sale proceeds, 1,500,000, cashier order" style="flex:1;min-width:240px" value="${esc(S.ragQuery || "")}">
         <select name="kind"><option value="all">Documents + policy</option><option value="document">Documents</option><option value="policy">Policy</option></select>
@@ -1492,6 +1852,16 @@ ROUTES.graph = async (cid, focus) => {
   $("#g-mentions").onchange = (e) => { S.graphMentions = e.target.checked; ROUTES.graph(cid, focus); };
   const select = (id) => {
     const n = G.nodes.find((x) => x.id === id); if (!n) return;
+    $("#graph-entity").value = id;
+    const connected = G.edges.filter((e) => e.src === id || e.dst === id);
+    const byId = Object.fromEntries(G.nodes.map((node) => [node.id, node]));
+    const cards = connected.map((e) => {
+      const outgoing = e.src === id, otherId = outgoing ? e.dst : e.src, other = byId[otherId];
+      const relation = esc(e.rel.replace(/_/g, " ").toLowerCase());
+      return `<article class="relationship-card"><div class="relationship-direction">${outgoing ? "From this item" : "To this item"} · ${relation}</div><button type="button" class="relationship-target" data-focus-node="${esc(otherId)}">${esc(other?.label || otherId)} <span aria-hidden="true">→</span></button><div class="small muted">${esc(NODE_TYPE[other?.type] || other?.type || "Item")}</div>${(e.provenance || []).length ? `<div class="small relationship-source">Source: ${e.provenance.map((x) => idLink(x, cid)).join(", ")}</div>` : `<div class="small muted">No source reference recorded</div>`}</article>`;
+    });
+    $("#graph-focus-map").innerHTML = `<div class="relationship-focus"><span class="tag">${esc(NODE_TYPE[n.type] || n.type)}</span><strong>${esc(n.label)}</strong><span class="small muted">${connected.length} recorded connection${connected.length === 1 ? "" : "s"}</span></div>${cards.length ? `<div class="relationship-grid">${cards.slice(0, 6).join("")}</div>${cards.length > 6 ? `<details class="more-relationships"><summary>Show ${cards.length - 6} more connections</summary><div class="relationship-grid">${cards.slice(6).join("")}</div></details>` : ""}` : `<p class="muted small">No connections recorded for this item.</p>`}`;
+    $$("#graph-focus-map [data-focus-node]").forEach((button) => { button.onclick = () => select(button.dataset.focusNode); });
     $$(".kg-node").forEach((g) => g.classList.toggle("sel", g.dataset.id === id));
     $$(".kg-edge").forEach((g) => g.classList.toggle("hi", g.dataset.src === id || g.dataset.dst === id));
     const rels = G.edges.filter((e) => e.src === id || e.dst === id);
@@ -1502,7 +1872,7 @@ ROUTES.graph = async (cid, focus) => {
     $("#g-detail").innerHTML = `<div><span class="tag">${esc(NODE_TYPE[n.type] || n.type)}</span> <span class="mono small muted">${esc(n.id)}</span></div>
       <h2>${esc(n.label)}</h2>
       ${n.props.unexplained ? `<div class="callout bad small">Unexplained credit: not linked to any declared source of wealth.</div>` : ""}
-      ${n.props.in_registry === false ? `<div class="callout warn small">Appears in the documents but has no registry record.</div>` : ""}
+      ${n.props.in_registry === false ? `<div class="callout warn small">No match found in the project’s mock registry; check an authoritative source.</div>` : ""}
       ${fieldsKv(props)}
       ${balances.length ? `<div class="small"><b>Balances</b>${balances.map((b) => `<div>${esc(b.date)} · ${esc(b.description)}: ${esc(hkd(b.amount_hkd))} — ${idLink(b.span, cid)}</div>`).join("")}</div>` : ""}
       ${notes.length ? `<div class="small"><b>Statement notes</b>${notes.map((b) => `<div>${esc(b.text)} — ${idLink(b.span, cid)}</div>`).join("")}</div>` : ""}
@@ -1511,6 +1881,7 @@ ROUTES.graph = async (cid, focus) => {
         ${e.provenance.length ? `<div class="muted small">source: ${e.provenance.map((x) => idLink(x, cid)).join(", ")}</div>` : ""}</li>`).join("")}</ul></div>`;
     $$("#g-detail [data-go]").forEach((a) => (a.onclick = (ev) => { ev.preventDefault(); select(a.dataset.go); }));
   };
+  $("#graph-entity").onchange = (e) => select(e.target.value);
   $$(".kg-node").forEach((g) => { g.onclick = () => select(g.dataset.id); g.onkeydown = (e) => { if (e.key === "Enter") select(g.dataset.id); }; });
   select(focus && G.nodes.some((n) => n.id === focus) ? focus : G.client_id);
   const rf = $("#rag-form");

@@ -10,23 +10,28 @@
 <body>
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="#cases">
+    <a class="brand" href="#start">
       <span class="brand-mark" aria-hidden="true"></span>
       <b>SoW Verify</b>
       <span class="brand-version">HK onboarding</span>
     </a>
     <nav class="tabs" aria-label="Sections">
-      <a href="#cases" data-section="cases">Cases</a>
-      <a href="#verify" data-section="verify" data-research>Verify</a>
-      <a href="#results" data-section="results" data-research>Results</a>
-      <a href="#final" data-section="final">Final report</a>
-      <a href="#ask" data-section="ask">Ask</a>
-      <a href="#graph" data-section="graph">Graph &amp; search</a>
-      <a href="#evaluation" data-section="evaluation" data-research>Evaluation</a>
-      <a href="#registries" data-section="registries" data-research>Registries</a>
-      <a href="#tools" data-section="tools" data-research>Tools</a>
+      <a href="#start" data-section="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4z"/></svg>Start</a>
+      <a href="#progress" data-section="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V12h4v7M10 19V5h4v14M16 19V9h4v10"/></svg>Progress</a>
+
+
+      <a href="#final" data-section="final"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg>Report</a>
+      <a href="#cases" data-section="cases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4m0 4h4M4 8a8 8 0 1 1-1 7M12 7v5l3 2"/></svg>Cases</a>
+      <a href="#ask" data-section="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM8 9h8M8 12h5"/></svg>Ask</a>
+
+
+
+
     </nav>
     
+    <details class="research-menu" id="research-menu"><summary>Research tools</summary><nav aria-label="Research tools">
+      <a href="#verify">Run comparisons</a><a href="#results">Results</a><a href="#evaluation">Evaluation</a><a href="#registries">Registries &amp; policy</a><a href="#tools">Tools</a><a href="#graph">Graph &amp; search</a>
+    </nav></details>
     <div class="runchip" id="runchip"></div>
     <div class="mode-switch" role="group" aria-label="Workspace mode">
       <button type="button" data-mode="officer" title="Screens a compliance officer uses: cases, final report, ask, graph &amp; search">Officer</button>
@@ -43,6 +48,7 @@
   </div>
 </header>
 <main class="wrap" id="main">
+  <nav class="journey" id="journey" aria-label="Verification journey" hidden></nav>
   <section class="view" id="view"></section>
 </main>
 <div id="toasts" aria-live="polite"></div>

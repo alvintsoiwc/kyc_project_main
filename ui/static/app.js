@@ -1258,6 +1258,49 @@ function bestRun(runs) {
   return [...runs].sort((a, b) => { const x = score(a), y = score(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; })[0];
 }
 
+// Use the selected screening's claims as recorded, without inferring balances or dates.
+function wealthTimeline(rows, reportLink) {
+  const dateKey = (row) => {
+    const period = String(row.claim?.time_period || "").trim();
+    const match = period.match(/^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?(?:\b|$)/);
+    return match ? `${match[1]}-${match[2] || "01"}-${match[3] || "01"}` : "9999-99-99";
+  };
+  const entries = [...(rows || [])].filter((row) => row.claim).sort((a, b) => dateKey(a).localeCompare(dateKey(b)));
+  if (!entries.length) return `<p class="muted small">No statements were recorded for this screening.</p>`;
+  return `<p class="muted small">Statements from this screening, ordered by their recorded period. Amounts are as declared; this is not a calculated balance.</p>
+    <ol class="wealth-timeline">${entries.map((row) => {
+      const c = row.claim, entities = (c.persons_entities || []).filter(Boolean);
+      const amount = c.amount == null || c.amount === "" ? "Amount not recorded" : `${c.currency || "Currency not recorded"} ${Number.isFinite(Number(c.amount)) ? Number(c.amount).toLocaleString() : c.amount}`;
+      return `<li><div class="wealth-date">${esc(c.time_period || "Date not recorded")}</div><div class="wealth-event"><div class="row"><strong>${esc(SOURCE_TYPE[c.source_type] || c.source_type || "Statement")}</strong>${row.finding?.status ? verdict(row.finding.status) : `<span class="tag">Not assessed</span>`}</div><p>${esc(c.asserted_event || "Event not recorded")}</p><p class="small muted">${esc(entities.length ? entities.join(" · ") : "Entity not recorded")} · ${esc(amount)}</p><a class="small no-print" href="${reportLink}/findings/${encodeURIComponent(c.claim_id)}">Review ${esc(c.claim_id)} and evidence →</a></div></li>`;
+    }).join("")}</ol>`;
+}
+
+async function loadReportGraph(cid, container) {
+  container.innerHTML = `<p class="muted small">Loading the current case graph…</p>`;
+  try {
+    const graph = await api("/graph/" + encodeURIComponent(cid));
+    if (!container.isConnected) return;
+    if (!(graph.nodes || []).length) { container.innerHTML = `<p class="muted small">No graph items are available for this case.</p>`; return; }
+    container.innerHTML = `<p class="small muted">This network reflects current case materials and mock registry data, which may have changed since this screening. Connections are recorded relationships, not confirmed findings. Select a node to inspect its sources on the graph page.</p>
+      <label class="check"><input type="checkbox" class="report-graph-mentions"><span>Show document mentions</span></label>
+      <div class="kg-wrap report-network"></div><p class="small no-print"><a href="#graph/${encodeURIComponent(cid)}">Open knowledge graph details →</a></p>`;
+    const toggle = container.querySelector(".report-graph-mentions"), network = container.querySelector(".report-network");
+    const draw = () => {
+      const { svg, nodes } = renderFullNetwork(graph, cid, toggle.checked);
+      network.innerHTML = `${svg}<div class="kg-legend">${Object.entries(NODE_TYPE).filter(([type]) => nodes.some((n) => n.type === type)).map(([type, label]) => `<span><i class="t-${esc(type)}"></i>${esc(label)}</span>`).join("")}<span><i class="flag"></i>Flagged</span>${toggle.checked ? "" : `<span>Document mentions are hidden.</span>`}</div>`;
+      network.querySelectorAll(".kg-node").forEach((node) => {
+        const open = () => { location.hash = `graph/${encodeURIComponent(cid)}/${encodeURIComponent(node.dataset.id)}`; };
+        node.onclick = open;
+        node.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } };
+      });
+    };
+    toggle.onchange = draw;
+    draw();
+  } catch (err) {
+    if (container.isConnected) container.innerHTML = `<p class="small muted">The graph could not be loaded: ${esc(err.message)}. <a href="#graph/${encodeURIComponent(cid)}">Open the graph page</a>.</p>`;
+  }
+}
+
 ROUTES.final = async (cid, sourceId, sys) => {
   VIEW().innerHTML = `<div class="empty">Loading…</div>`;
   const officer = OFFICER();
@@ -1317,18 +1360,24 @@ ROUTES.final = async (cid, sourceId, sys) => {
         ${b.confirmed.length ? `<p class="small muted" style="margin-top:10px"><b>Also confirmed:</b> ${[...new Set(b.confirmed.map((x) => x.topic))].map(esc).join(" · ")}</p>` : ""}</section>
       <section class="panel next-steps"><header><div><h2>What to do next</h2><p class="small muted">Follow-up actions for the compliance officer, in order</p></div><b>${b.actions.length} step${b.actions.length === 1 ? "" : "s"}</b></header>
         <ol class="next-steps-list">${b.actions.map((a, i) => `<li><span class="next-step-number">${String(i + 1).padStart(2, "0")}</span><span>${esc(a)}</span></li>`).join("")}</ol></section>
-      ${b.client_requests.length || b.alerts.length || b.public_records.length ? `<section class="panel report-support"><h2>Supporting details</h2><p class="small muted">Open a section for the underlying requests, alerts and records.</p>` : ""}
+      <section class="panel report-support"><h2>Supporting details</h2><p class="small muted">Open a section for the underlying requests, alerts, records and case context.</p>
       ${b.client_requests.length ? `<details class="report-disclosure"><summary>Ask the client for <span class="muted small">${b.client_requests.length} item(s)</span></summary><p class="small muted">Documents and explanations to request, with a deadline</p>
         <ul class="client-requests">${b.client_requests.map((q) => `<li>${esc(q)}</li>`).join("")}</ul></details>` : ""}
       ${b.alerts.length ? `<details class="report-disclosure"><summary>Case alerts <span class="muted small">${b.alerts.length} item(s)</span></summary><p class="small muted">Account activity or registry checks that still need an explanation</p>
         <ul class="client-requests">${b.alerts.map((a) => `<li><b>${esc(a.kind)}.</b> ${esc(a.message)}</li>`).join("")}</ul></details>` : ""}
       ${b.public_records.length ? `<details class="report-disclosure"><summary>Public profile <span class="muted small">${b.public_records.length} item(s)</span></summary><p class="small muted">Court, enforcement and media records about the client and linked parties</p>
         <ul class="client-requests">${b.public_records.map((r) => `<li><b>${esc((r.kind || "").replace(/_/g, " "))}</b> (${esc(r.severity || "?")}) · ${esc(r.source || "public record")} · ${esc(r.date || "date unknown")} — ${esc(r.title)}${r.disposition ? ` <span class="muted small">(${esc(r.disposition)})</span>` : ""}</li>`).join("")}</ul></details>` : ""}
-      ${b.client_requests.length || b.alerts.length || b.public_records.length ? `</section>` : ""}
+      <details class="report-disclosure" id="report-graph"><summary>Knowledge graph</summary><div id="report-graph-content"><p class="small muted">Open to load the current case graph.</p></div></details>
+      <details class="report-disclosure"><summary>Source of wealth timeline <span class="muted small">${(rep.claims || []).length} statement(s)</span></summary>${wealthTimeline(rep.claims, full)}</details>
+      </section>
       <p class="small muted">Decision support for the compliance officer: the system never approves or rejects onboarding.
         <a class="no-print" href="${full}">Open the detailed report</a> for every finding, its evidence and the claim graph.</p>
     </article>
     ${officer ? `<details class="panel no-print"><summary>Re-screen this case</summary>${await screeningPanel(cid, true)}</details>` : ""}`;
+  let graphLoaded = false;
+  $("#report-graph").ontoggle = (e) => {
+    if (e.currentTarget.open && !graphLoaded) { graphLoaded = true; loadReportGraph(cid, $("#report-graph-content")); }
+  };
   $("#print-final").onclick = () => {
     const disclosures = [...document.querySelectorAll(".management-summary details")];
     const previouslyOpen = disclosures.map((d) => d.open);
@@ -1795,12 +1844,7 @@ function layoutGraph(nodes, edges, W, H) {
   }
 }
 
-ROUTES.graph = async (cid, focus) => {
-  const officer = OFFICER();
-  const cases = (await getCases()).filter((c) => !officer || !isTwinCase(c.case_id) || c.case_id === cid);
-  cid = cid && cases.some((c) => c.case_id === cid) ? cid : cases[0].case_id;
-  const [G, { packet }] = await Promise.all([api("/graph/" + encodeURIComponent(cid)), getCase(cid)]);
-  const showMentions = S.graphMentions || false;
+function renderFullNetwork(G, cid, showMentions) {
   const W = 1120, H = 600;
   const edges = G.edges.filter((e) => showMentions || e.rel !== "MENTIONS");
   const linked = new Set(edges.flatMap((e) => [e.src, e.dst]));
@@ -1821,10 +1865,20 @@ ROUTES.graph = async (cid, focus) => {
       return `<g class="kg-edge ${e.rel === "MENTIONS" ? "weak" : ""} ${/ASSERTS/.test(e.rel) ? "claim" : ""}" data-i="${i}" data-src="${esc(e.src)}" data-dst="${esc(e.dst)}">
         <line x1="${a.x + (dx / d) * r}" y1="${a.y + (dy / d) * r}" x2="${b.x - (dx / d) * r}" y2="${b.y - (dy / d) * r}" marker-end="url(#arr)"/>
         ${e.rel !== "MENTIONS" ? `<text x="${(a.x + b.x) / 2}" y="${(a.y + b.y) / 2 - 3}">${esc([...new Set(e.rels)].map((r) => r.replace(/_/g, " ").toLowerCase()).join(" · "))}</text>` : ""}</g>`; }).join("")}
-    ${nodes.map((n) => `<g class="kg-node t-${esc(n.type)} ${flagged(n) ? "flag" : ""}" data-id="${esc(n.id)}" tabindex="0" transform="translate(${n.x},${n.y})">
+    ${nodes.map((n) => `<g class="kg-node t-${esc(n.type)} ${flagged(n) ? "flag" : ""}" data-id="${esc(n.id)}" tabindex="0" role="button" aria-label="Inspect ${esc(n.label)}" transform="translate(${n.x},${n.y})">
       <circle r="${n.type === "client" ? 16 : n.type === "transaction" || n.type === "person" ? 9 : 12}"/>
       <text y="${n.type === "client" ? 30 : 25}">${esc(short(n.type === "claim" ? n.label.replace(/^DEV_\d+_/, "") : n.label))}</text></g>`).join("")}
   </svg>`;
+  return { svg, nodes };
+}
+
+ROUTES.graph = async (cid, focus) => {
+  const officer = OFFICER();
+  const cases = (await getCases()).filter((c) => !officer || !isTwinCase(c.case_id) || c.case_id === cid);
+  cid = cid && cases.some((c) => c.case_id === cid) ? cid : cases[0].case_id;
+  const [G, { packet }] = await Promise.all([api("/graph/" + encodeURIComponent(cid)), getCase(cid)]);
+  const showMentions = S.graphMentions || false;
+  const { svg, nodes } = renderFullNetwork(G, cid, showMentions);
   VIEW().innerHTML = `
     <div class="page-heading row"><div><h1>Knowledge graph & search</h1>
       <p>${officer ? "The client's people, companies, properties, accounts and money flows, linked to the document or registry record each link comes from. Use search to find any passage in the client's documents or the AML policy."

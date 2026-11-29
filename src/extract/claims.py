@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import re
 import time
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from src.schemas import AtomicClaim, SourceType
 
@@ -154,7 +154,7 @@ class RuleClaimExtractor:
     """Keyword/regex baseline. Deliberately simple: no model, no access to documents or answers."""
     name = "rules (no AI)"
 
-    def extract(self, packet) -> Tuple[List[AtomicClaim], Dict[str, Any]]:
+    def extract(self, packet, progress: Optional[Callable[[int, int], None]] = None) -> Tuple[List[AtomicClaim], Dict[str, Any]]:
         client = packet.client_name_masked
         text = re.sub(r"\s+", " ", packet.declaration_narrative)
         sentences = [s.strip() for s in re.split(r"(?<=[.;])\s+(?=[A-Z])|;\s*", text) if s.strip()]
@@ -164,7 +164,9 @@ class RuleClaimExtractor:
             raw.append({"source_type": st, "persons_entities": ents, "time_period": period, "currency": cur,
                         "amount": amt, "asserted_event": event.strip().rstrip(".;")})
 
-        for s in sentences:
+        if progress:
+            progress(0, len(sentences))
+        for sentence_index, s in enumerate(sentences, 1):
             low = s.lower()
             money = _money(s)
             orgs = list(dict.fromkeys(o.strip() for o in ORG.findall(s)))
@@ -205,6 +207,8 @@ class RuleClaimExtractor:
                     add("employment", [client] + orgs, period, None, "HKD", s.split(";")[0])
                 if money and re.search(r"income|salary|earn", low):
                     add("employment", [client] + orgs, _period(s) or period, first[1], first[0], s)
+            if progress:
+                progress(sentence_index, len(sentences))
         return _to_claims(raw, packet.case_id, client), {"extractor": self.name, "tokens": 0, "cost_usd": 0.0,
                                                         "seconds": 0.0}
 

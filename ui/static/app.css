@@ -304,10 +304,20 @@ ol.hits { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
 .key-finding p { margin-top: 12px; }
 .report-support > p { margin-bottom: 12px; }
 .report-disclosure { border-top: 1px solid var(--line); padding: 12px 0; }
-.report-disclosure > summary { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.report-disclosure > summary { display: flex; justify-content: flex-start; align-items: center; flex-wrap: wrap; gap: 8px; }
 .report-disclosure > summary::before { content: "▸"; color: var(--accent); }
 .report-disclosure[open] > summary::before { content: "▾"; }
 .report-disclosure > summary > span { margin-left: auto; }
+.report-graph-select { max-width: 650px; }
+#report-graph-content > .field { margin: 12px 0; max-width: 650px; }
+.wealth-timeline { list-style: none; margin: 18px 0 4px 7px; padding: 0 0 0 20px; border-left: 2px solid var(--line); display: grid; gap: 20px; }
+.wealth-timeline > li { position: relative; display: grid; grid-template-columns: minmax(120px, 170px) minmax(0, 1fr); gap: 12px; }
+.wealth-timeline > li::before { content: ""; position: absolute; top: .38em; left: -27px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.wealth-date { font-weight: 700; overflow-wrap: anywhere; }
+.wealth-event { min-width: 0; overflow-wrap: anywhere; }
+.wealth-event .row { justify-content: flex-start; gap: 8px; }
+.wealth-event p { margin: 6px 0; }
+@media (max-width: 600px) { .wealth-timeline > li { grid-template-columns: 1fr; gap: 3px; } }
 
 /* report (MedScout-style) */
 .report-head { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }

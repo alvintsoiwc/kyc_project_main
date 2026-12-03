@@ -62,7 +62,9 @@ MODEL_REGISTRY = {
         base_url=os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com/v1"),
         api_key_env_var="DEEPSEEK_API_KEY",
         temperature=0.0,
-        max_tokens=2048,
+        # System C returns one JSON object for every claim. 2048 tokens truncates it
+        # mid-object on this model (completion_tokens hits the cap; json.loads fails).
+        max_tokens=8192,
         supports_native_tools=True,
         supports_json_schema=True,
         input_cost_per_1m_usd=0.27,

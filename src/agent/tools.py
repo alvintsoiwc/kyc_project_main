@@ -53,8 +53,10 @@ SPECS: List[ToolSpec] = [
               "documented_bank_savings_hkd": "float", "property_sale_gross_hkd": "float",
               "redeemed_mortgage_hkd": "float", "property_purchase_price_hkd": "float",
               "new_mortgage_principal_hkd": "float"}),
-    ToolSpec("check_consistency", "Compare the claimed number with the number the evidence shows (+/-5%). Returns a check "
-             "id (CHK-n) to quote in your verdict.",
+    ToolSpec("check_consistency", "Compare the claim's stated amount (claimed_value) against the independently verified "
+             "evidence figure (evidence_value) (+/-5%). For equity funding claims, evidence_value must be "
+             "total_verified_liquid_wealth_hkd from calc_wealth_timeline (NOT the bank CHATS debit or completion equity paid). "
+             "Returns a check id (CHK-n) to quote in your verdict.",
              {"check_name": "str", "claimed_value": "float", "evidence_value": "float"},
              ["check_name", "claimed_value", "evidence_value"]),
     ToolSpec("search_policy", "RAG search over the HKMA AML / source-of-wealth policy excerpts.",

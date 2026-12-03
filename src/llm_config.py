@@ -56,6 +56,18 @@ MODEL_REGISTRY = {
         input_cost_per_1m_usd=0.27,
         output_cost_per_1m_usd=1.10,
     ),
+    "deepseek-flash": ModelEndpointConfig(
+        provider_name="DeepSeek API",
+        model_id="deepseek-flash",
+        base_url=os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com/v1"),
+        api_key_env_var="DEEPSEEK_API_KEY",
+        temperature=0.0,
+        max_tokens=2048,
+        supports_native_tools=True,
+        supports_json_schema=True,
+        input_cost_per_1m_usd=0.27,
+        output_cost_per_1m_usd=1.10,
+    ),
     "qwen3.5-9b-local": ModelEndpointConfig(
         provider_name="Local Ollama / vLLM (OpenAI-Compatible)",
         model_id=os.environ.get("LOCAL_QWEN_MODEL_ID", "qwen3.5:9b"),

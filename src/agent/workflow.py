@@ -57,18 +57,16 @@ You never approve or reject a client; a compliance officer decides.
 
 VERDICTS
 - supported: a cited document span or registry record confirms the claim, and any amount agrees within +/-5% (via check_consistency).
-- unresolved: the evidence needed is missing or insufficient. Name the exact missing document(s) in missing_evidence_explanation.
-- potential_red_flag: evidence or a registry record CONFLICTS with the claim, e.g. an amount differs by more than 5%,
-  the company did not exist at that time, the client is not on the land-registry title, or funds come from an unexplained third party.
+- unresolved: the evidence needed is missing, incomplete, or still pending (for example, a bonus whose IRD filing/amendment is outstanding and not yet credited on the bank statement). Name the exact missing document(s) in missing_evidence_explanation.
+- potential_red_flag: an authoritative document or registry record ACTIVELY CONFLICTS with the claim, e.g. a reported salary or verified savings/wealth figure differs by more than 5%, the company did not exist at that time, the client is not on the land-registry title, or purchase equity is bridged by an unexplained third-party deposit.
 
 RULES
 1. Cite only span ids, document evidence ids and registry ids (MOCK_...) that a tool returned in THIS task.
-2. Numbers come from tools, not from you. If the claim states an amount and the evidence shows a related figure
-   (even zero / nothing received), call check_consistency(claimed_value=<claim amount>, evidence_value=<figure in the evidence>)
-   and put its check id in "check_id". A claim with an amount can only be supported with a passing check.
+2. Numbers come from tools, not from you. If the claim states an amount and an authoritative document or calc_wealth_timeline provides a corresponding verified figure, call check_consistency(claimed_value=<claim amount>, evidence_value=<verified figure>) and put its check id in "check_id". Do NOT pass evidence_value=0 when a document or bonus filing is simply missing or pending (that is unresolved, not a 100% mismatch). Always pass claimed_value = the claim's stated amount and evidence_value = the independent verified figure (for equity funding claims, use total_verified_liquid_wealth_hkd from calc_wealth_timeline, NOT the CHATS debit or completion equity paid). A claim with an amount can only be supported with a passing check.
 3. Prefer independent sources: IRD tax assessment and bank records over payslips; registries over letters written by the employer.
-4. If the claim itself asks whether corroborating documents exist, and they are not in the packet, it is unresolved.
+4. If the claim asks whether corroborating documents exist (or asserts a bonus/income whose filing is pending with no receipt in the packet), it is unresolved.
 5. At most {max_calls} tool calls per step. Do not repeat a call you already made.
+6. Scope your verdict strictly to THIS claim's specific assertion. You are given 'other_claims_in_case' for context: do NOT flag this claim for a conflict that belongs to a different claim (e.g., do not flag a property purchase price/mortgage claim for an equity funding gap when equity funding is a separate claim, and do not flag an employer-existence claim for a salary-amount discrepancy).
 
 TOOLS
 {catalog}
@@ -166,8 +164,30 @@ def verify_finish(d: Dict[str, Any], claim: AtomicClaim, observed: set, task_che
     elif st == "unresolved":
         if not (d.get("missing_evidence_explanation") or "").strip() or len(str(d.get("missing_evidence_explanation"))) < 5:
             p.append("an unresolved verdict must name the missing document(s) in missing_evidence_explanation")
-    elif st == "potential_red_flag" and not cited:
-        p.append("a red flag must cite the conflicting span or registry record")
+    elif st == "potential_red_flag":
+        if not cited:
+            p.append("a red flag must cite the conflicting span or registry record")
+        ev_l = claim.asserted_event.lower()
+        is_equity_claim = claim.source_type.value == "property_purchase" and ("equity" in ev_l or "down payment" in ev_l)
+        if is_equity_claim and claim.amount is not None:
+            if not chk:
+                p.append(
+                    f"equity funding red flag requires calling check_consistency(claimed_value={claim.amount}, "
+                    "evidence_value=<total_verified_liquid_wealth_hkd from calc_wealth_timeline>) and quoting its check_id"
+                )
+            elif chk in task_checks and gw.checks[chk]["within_tolerance"]:
+                p.append(
+                    f"{chk} passed within 5% tolerance; for an equity funding gap red flag, pass "
+                    "evidence_value=total_verified_liquid_wealth_hkd from calc_wealth_timeline (NOT the CHATS debit or completion equity paid)"
+                )
+    if chk in task_checks and claim.amount is not None:
+        rec = gw.checks[chk]
+        denom = max(abs(claim.amount), 1.0)
+        if abs(rec["claimed_value"] - claim.amount) / denom > 0.05 and abs(rec["evidence_value"] - claim.amount) / denom <= 0.05:
+            p.append(
+                f"{chk} swapped claimed_value and evidence_value; re-run check_consistency with "
+                f"claimed_value={claim.amount} and evidence_value={rec['claimed_value']}"
+            )
     return p
 
 
@@ -380,7 +400,7 @@ class AgentRunner:
                 finding.rationale = f"Not assessed: {reason}."
                 tt = TaskTrace(claim.claim_id, stop_reason=reason, verify_problems=[reason], downgraded=True)
             else:
-                finding, tt = self._investigate(packet, claim, plan.get(claim.claim_id, {}), doc_index, system, gw, state, llm_calls)
+                finding, tt = self._investigate(packet, claim, plan.get(claim.claim_id, {}), doc_index, system, gw, state, llm_calls, all_claims=claims)
             state.findings.append(finding)
             tasks.append(tt)
             if self.review:
@@ -465,14 +485,19 @@ class AgentRunner:
 
     # ------------------------------------------------------------------ investigate one claim (bounded ReAct loop)
     def _investigate(self, packet, claim: AtomicClaim, plan_item, doc_index, system, gw: ToolGateway,
-                     state: CaseState, llm_calls) -> Tuple[ClaimFinding, TaskTrace]:
+                     state: CaseState, llm_calls, all_claims: Optional[List[AtomicClaim]] = None) -> Tuple[ClaimFinding, TaskTrace]:
         L, tt = self.L, TaskTrace(claim.claim_id)
         from src.schemas import SourceType
         playbook = "" if "playbooks" in self.ablate else PLAYBOOKS.get(SourceType(plan_item["playbook"]), "")
+        other_claims = [
+            {"claim_id": c.claim_id, "source_type": c.source_type.value, "asserted_event": c.asserted_event}
+            for c in (all_claims or []) if c.claim_id != claim.claim_id
+        ]
         brief = {"client_id": packet.client_id, "client_name": packet.client_name_masked,
                  "claim": {"claim_id": claim.claim_id, "source_type": claim.source_type.value,
                            "asserted_event": claim.asserted_event, "amount_hkd": claim.amount,
                            "period": claim.time_period, "entities": claim.persons_entities},
+                 "other_claims_in_case": other_claims,
                  "documents": doc_index,
                  "plan": {k: v for k, v in plan_item.items() if k in ("first_steps", "watch_for")}}
         brief_text = ("TASK: verify this claim.\n" + json.dumps(brief, ensure_ascii=False) +

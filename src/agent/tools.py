@@ -137,6 +137,7 @@ class ToolGateway:
         self.doc_ids = {d.evidence_id for d in packet.documents}
         self.checks: Dict[str, Dict[str, Any]] = {}
         self.history: List[Observation] = []
+        self._cache: Dict[str, Any] = {}
         self._n = 0
 
     # ------------------------------------------------------------------ execution
@@ -152,7 +153,15 @@ class ToolGateway:
             if not isinstance(arguments, dict):
                 raise ValueError("arguments must be a JSON object")
             args = _coerce(spec, arguments)
-            out, ids, summary = getattr(self, "_t_" + tool)(**args)
+            cache_key = None if tool == "check_consistency" else f"{tool}:{json.dumps(args, sort_keys=True)}"
+            if cache_key and cache_key in self._cache:
+                out, ids, base_summary = self._cache[cache_key]
+                ids = list(ids)
+                summary = f"{base_summary} (cached)"
+            else:
+                out, ids, summary = getattr(self, "_t_" + tool)(**args)
+                if cache_key:
+                    self._cache[cache_key] = (out, list(ids), summary)
             if tool == "check_consistency":
                 check_id = f"CHK-{len(self.checks) + 1}"
                 self.checks[check_id] = {**out, "task_id": task_id}

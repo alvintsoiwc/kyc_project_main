@@ -12,6 +12,7 @@
 An evidence-linked, human-supervised Source-of-Wealth (SoW) verification agent for Hong Kong AML/CFT client onboarding. The system extracts atomic SoW claims, reconciles them against client-supplied documentary evidence and mock Hong Kong company/land registries using 6 deterministic verification tools, enforces a Citation & Completion Gate, and produces an auditable onboarding brief for a human compliance officer.
 
 - **Final Project Report**: See [`report/SoW_Verification_Final_Report.pdf`](report/SoW_Verification_Final_Report.pdf) ([LaTeX source](report/SoW_Verification_Final_Report.tex))
+- **Milestone Presentation (30 Nov 2026)**: See [`Team63_SoW_Verification_Immersive_Anime_v5_ELVS_Robot.pptx`](Team63_SoW_Verification_Immersive_Anime_v5_ELVS_Robot.pptx)
 - **Detailed AI & Team Progress Log**: See [`AI_PROGRESS_LOG.md`](AI_PROGRESS_LOG.md)
 - **Project Proposal**: See [`SoW_Verification_NeurIPS_Proposal_v7.pdf`](SoW_Verification_NeurIPS_Proposal_v7.pdf)
 

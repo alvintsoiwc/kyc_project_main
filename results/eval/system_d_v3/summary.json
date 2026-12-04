@@ -3,7 +3,7 @@
   "models": [
     "deepseek-flash"
   ],
-  "generated": "2026-12-03T19:27:05",
+  "generated": "2026-12-04T13:33:11",
   "test_set": "Test set intact: 163 files match the manifest frozen on 2026-11-26T16:30:44 (seed 7607, generator v1.2).",
   "splits": {
     "test": {
@@ -109,6 +109,210 @@
           }
         }
       },
+      "D_no_rag": {
+        "repeats": 3,
+        "ELVS_per_case_mean": 98.94,
+        "ELVS_per_case_sd": 0.26,
+        "ELVS_per_case_CI95": [
+          98.0,
+          100.0
+        ],
+        "ELVS_claim_mean": 98.58,
+        "ELVS_claim_sd": 0.31,
+        "ELVS_claim_CI95": [
+          97.4,
+          100.0
+        ],
+        "n_claims": 187,
+        "ELVS": 98.93,
+        "S": 98.93,
+        "E": 99.47,
+        "A": 98.93,
+        "red_flag_recall": 100.0,
+        "false_flag_rate": 0.74,
+        "false_resolution_rate": 0.0,
+        "no_verdict": 0.0,
+        "macro_F1": 99.53,
+        "unsupported_facts_per_case": 0.01,
+        "arithmetic_errors_per_case": 0.05,
+        "median_numeric_error_pct": 0.0,
+        "tokens_per_case": 57220,
+        "cost_usd_per_case": 0.02231,
+        "seconds_per_case": 49.4,
+        "confusion": {
+          "supported": {
+            "supported": 112,
+            "unresolved": 0,
+            "potential_red_flag": 1,
+            "none": 0
+          },
+          "unresolved": {
+            "supported": 0,
+            "unresolved": 22,
+            "potential_red_flag": 0,
+            "none": 0
+          },
+          "potential_red_flag": {
+            "supported": 0,
+            "unresolved": 0,
+            "potential_red_flag": 52,
+            "none": 0
+          }
+        }
+      },
+      "D_no_graph": {
+        "repeats": 3,
+        "ELVS_per_case_mean": 98.04,
+        "ELVS_per_case_sd": 0.73,
+        "ELVS_per_case_CI95": [
+          98.0,
+          100.0
+        ],
+        "ELVS_claim_mean": 97.51,
+        "ELVS_claim_sd": 0.82,
+        "ELVS_claim_CI95": [
+          97.4,
+          100.0
+        ],
+        "n_claims": 187,
+        "ELVS": 98.93,
+        "S": 98.4,
+        "E": 98.4,
+        "A": 97.86,
+        "red_flag_recall": 100.0,
+        "false_flag_rate": 0.0,
+        "false_resolution_rate": 4.55,
+        "no_verdict": 0.0,
+        "macro_F1": 99.08,
+        "unsupported_facts_per_case": 0.05,
+        "arithmetic_errors_per_case": 0.06,
+        "median_numeric_error_pct": 0.0,
+        "tokens_per_case": 53607,
+        "cost_usd_per_case": 0.02105,
+        "seconds_per_case": 47.8,
+        "confusion": {
+          "supported": {
+            "supported": 113,
+            "unresolved": 0,
+            "potential_red_flag": 0,
+            "none": 0
+          },
+          "unresolved": {
+            "supported": 1,
+            "unresolved": 21,
+            "potential_red_flag": 0,
+            "none": 0
+          },
+          "potential_red_flag": {
+            "supported": 0,
+            "unresolved": 0,
+            "potential_red_flag": 52,
+            "none": 0
+          }
+        }
+      },
+      "D_no_gate": {
+        "repeats": 3,
+        "ELVS_per_case_mean": 98.37,
+        "ELVS_per_case_sd": 1.27,
+        "ELVS_per_case_CI95": [
+          98.9,
+          100.0
+        ],
+        "ELVS_claim_mean": 98.04,
+        "ELVS_claim_sd": 1.54,
+        "ELVS_claim_CI95": [
+          98.4,
+          100.0
+        ],
+        "n_claims": 187,
+        "ELVS": 99.47,
+        "S": 100.0,
+        "E": 100.0,
+        "A": 98.93,
+        "red_flag_recall": 100.0,
+        "false_flag_rate": 0.0,
+        "false_resolution_rate": 0.0,
+        "no_verdict": 0.0,
+        "macro_F1": 100.0,
+        "unsupported_facts_per_case": 0.01,
+        "arithmetic_errors_per_case": 0.07,
+        "median_numeric_error_pct": 0.0,
+        "tokens_per_case": 58310,
+        "cost_usd_per_case": 0.02227,
+        "seconds_per_case": 48.2,
+        "confusion": {
+          "supported": {
+            "supported": 113,
+            "unresolved": 0,
+            "potential_red_flag": 0,
+            "none": 0
+          },
+          "unresolved": {
+            "supported": 0,
+            "unresolved": 22,
+            "potential_red_flag": 0,
+            "none": 0
+          },
+          "potential_red_flag": {
+            "supported": 0,
+            "unresolved": 0,
+            "potential_red_flag": 52,
+            "none": 0
+          }
+        }
+      },
+      "D_no_playbooks": {
+        "repeats": 3,
+        "ELVS_per_case_mean": 78.11,
+        "ELVS_per_case_sd": 0.22,
+        "ELVS_per_case_CI95": [
+          74.2,
+          83.1
+        ],
+        "ELVS_claim_mean": 78.61,
+        "ELVS_claim_sd": 0.54,
+        "ELVS_claim_CI95": [
+          76.2,
+          82.6
+        ],
+        "n_claims": 187,
+        "ELVS": 79.68,
+        "S": 80.75,
+        "E": 99.47,
+        "A": 97.86,
+        "red_flag_recall": 100.0,
+        "false_flag_rate": 0.74,
+        "false_resolution_rate": 0.0,
+        "no_verdict": 0.0,
+        "macro_F1": 79.04,
+        "unsupported_facts_per_case": 0.03,
+        "arithmetic_errors_per_case": 0.13,
+        "median_numeric_error_pct": 0.0,
+        "tokens_per_case": 65316,
+        "cost_usd_per_case": 0.02557,
+        "seconds_per_case": 58.5,
+        "confusion": {
+          "supported": {
+            "supported": 78,
+            "unresolved": 34,
+            "potential_red_flag": 1,
+            "none": 0
+          },
+          "unresolved": {
+            "supported": 0,
+            "unresolved": 22,
+            "potential_red_flag": 0,
+            "none": 0
+          },
+          "potential_red_flag": {
+            "supported": 0,
+            "unresolved": 0,
+            "potential_red_flag": 52,
+            "none": 0
+          }
+        }
+      },
       "_paired": [
         {
           "a": "C",
@@ -119,7 +323,7 @@
             "only_second": 4,
             "p_value": 0.125
           },
-          "mcnemar_holm": 0.125,
+          "mcnemar_holm": 0.5,
           "cases": 40,
           "wilcoxon": {
             "n_nonzero": 4,
@@ -127,7 +331,83 @@
             "second_better": 4,
             "p_value": 0.125
           },
-          "wilcoxon_holm": 0.125
+          "wilcoxon_holm": 0.5
+        },
+        {
+          "a": "D",
+          "b": "D_no_rag",
+          "claims": 187,
+          "mcnemar": {
+            "only_first": 2,
+            "only_second": 0,
+            "p_value": 0.5
+          },
+          "mcnemar_holm": 1.0,
+          "cases": 40,
+          "wilcoxon": {
+            "n_nonzero": 2,
+            "first_better": 2,
+            "second_better": 0,
+            "p_value": 0.5
+          },
+          "wilcoxon_holm": 1.0
+        },
+        {
+          "a": "D",
+          "b": "D_no_graph",
+          "claims": 187,
+          "mcnemar": {
+            "only_first": 2,
+            "only_second": 0,
+            "p_value": 0.5
+          },
+          "mcnemar_holm": 1.0,
+          "cases": 40,
+          "wilcoxon": {
+            "n_nonzero": 2,
+            "first_better": 2,
+            "second_better": 0,
+            "p_value": 0.5
+          },
+          "wilcoxon_holm": 1.0
+        },
+        {
+          "a": "D",
+          "b": "D_no_gate",
+          "claims": 187,
+          "mcnemar": {
+            "only_first": 1,
+            "only_second": 0,
+            "p_value": 1.0
+          },
+          "mcnemar_holm": 1.0,
+          "cases": 40,
+          "wilcoxon": {
+            "n_nonzero": 1,
+            "first_better": 1,
+            "second_better": 0,
+            "p_value": 1.0
+          },
+          "wilcoxon_holm": 1.0
+        },
+        {
+          "a": "D",
+          "b": "D_no_playbooks",
+          "claims": 187,
+          "mcnemar": {
+            "only_first": 38,
+            "only_second": 0,
+            "p_value": 7.275957614183426e-12
+          },
+          "mcnemar_holm": 3.637978807091713e-11,
+          "cases": 40,
+          "wilcoxon": {
+            "n_nonzero": 34,
+            "first_better": 34,
+            "second_better": 0,
+            "p_value": 1.1641532182693481e-10
+          },
+          "wilcoxon_holm": 5.820766091346741e-10
         }
       ]
     },

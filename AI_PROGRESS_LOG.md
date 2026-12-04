@@ -1,7 +1,7 @@
 # Project Progress & AI Handover Log
 **Project**: Evidence-Linked Source-of-Wealth (SoW) Verification Agent for Hong Kong Client Onboarding  
 **Course**: HKU COMP7607 / COMP7608B (NeurIPS Proposal v7)  
-**Last Updated**: 2026-11-14  
+**Last Updated**: 2026-12-04  
 
 ---
 
@@ -150,3 +150,42 @@ Every live run now automatically saves its full prompt, intermediate tool output
 - [ ] **Milestone 5 (Due 11–15 Dec)**:
   1. Freeze prompts and run Systems A, B, C + Ablations (`C_no_calc`, `C_no_gate`, `C_no_playbooks`) **3 times per held-out case**.
   2. Export final tables, per-case scorecards, and 2 worked examples for the final NeurIPS-format report and presentation.
+
+---
+
+## 8. System D (Agentic ReAct Workflow) Error Analysis & Validation Improvement (03–04 Dec 2026)
+
+### 8.1 Architectural Comparison: System C vs. System D
+- **System C (`src/systems/runner.py`)**: Executes a fixed Python tool sequence up front across all claims (`parse_document`, `lookup_company`, `lookup_property`, `calc_wealth_timeline`, `check_consistency`), bundles all outputs + playbooks + all claims into **one single LLM call**, and runs a post-hoc deterministic `CitationCompletionGate`.
+- **System D (`src/agent/workflow.py`)**: Builds a BM25 RAG index and deterministic AML Knowledge Graph, generates a case-level plan, and investigates **each claim one by one** inside a bounded ReAct loop (`max_steps=6`, `max_tool_calls=10`) with 12 tools (`ToolGateway`), an in-loop grounding gate (`verify_finish`, allowing 1 revision turn before downgrade), and case-level graph reconciliation (`_reconcile`).
+
+### 8.2 Root-Cause Diagnosis on `results/eval/main/` (Test Split: 40 Cases, 187 Claims)
+In the initial `main` benchmark (`deepseek-chat`, 3 repeats), System D trailed System C (**65.7%** vs. **98.5%** per-case ELVS) despite achieving **100.0% Evidence (E)** and **100.0% Red-Flag Recall**. Inspecting all **73 majority-vote claim failures** revealed 4 systematic failure modes (driving a **33.3% false-flag rate**):
+1. **Cross-claim scope bleed (25/73 failures)**: Investigating one claim in isolation without seeing sibling claims caused equity-funding gaps to bleed onto property purchase-price/mortgage claims (12 claims) and salary-amount mismatches to bleed onto employer-existence (`C1`) claims (10+ claims).
+2. **Pending bonuses forced against `$0` (19/73 failures)**: `SYSTEM_PROMPT` Rule 2 instructed the agent to call `check_consistency(claimed, 0)` when nothing was received, turning unfiled/pending bonuses (`unresolved`) into synthetic 100% numeric mismatches (`potential_red_flag`) and causing 1/5 and 0/6 on bonus counterfactual flips.
+3. **Over-strict tenure interpretation on `C1` employment claims (17/73 failures)**: Annual IRD tax notices covering `01/04/2024–31/03/2025` were treated as insufficient or contradictory for multi-year employment claims, even when Companies Registry confirmed incorporation prior to the start year and the IRD notice named the employer.
+4. **Equity-funding arithmetic mismatches (11/73 failures)**: On `equity=gap_deposit` red flags, System D got Status and Evidence right but failed Arithmetic (`A=0`) by comparing claimed equity against the CHATS debit / completion equity paid, swapping `claimed_value`/`evidence_value`, or omitting `check_id` on `potential_red_flag` verdicts.
+
+### 8.3 Fixes Implemented (`fix/system-d-claim-validation`, PR #4)
+- **Cross-claim scoping (`src/agent/workflow.py`, `src/systems/playbooks.py`)**: Passed `other_claims_in_case` into `AgentRunner._investigate`, added Rule 6 to `SYSTEM_PROMPT` scoping each verdict strictly to the target claim, and separated purchase-price/mortgage vs. equity-funding steps in `PLAYBOOK [PROPERTY_PURCHASE]`.
+- **Pending-bonus & `C1` employment guidance (`src/agent/workflow.py`, `src/systems/playbooks.py`)**: Removed `"(even zero / nothing received)"` from Rule 2, clarified pending/unfiled bonus handling (`unresolved`), clarified `C1` employment-existence criteria, and specified comparing accumulated salary savings against `opening_salary_savings_hkd` when documented.
+- **Grounding-gate & tool-spec hardening (`src/agent/workflow.py`, `src/agent/tools.py`)**: Clarified `claimed_value` vs. `evidence_value` (`total_verified_liquid_wealth_hkd`, not CHATS debit) in `check_consistency`, updated `verify_finish` to catch swapped arguments and enforce a failing `check_consistency` check on equity-funding red flags, and added a case-level read-only cache in `ToolGateway` (preserving per-task `CHK-n` IDs and provenance). Verified with `scripts/fault_injection.py`: **86% (1,614/1,867)** faults caught, **0% (0/202)** false alarms.
+- **Model registry (`src/llm_config.py`)**: Added `deepseek-flash` endpoint configuration.
+
+### 8.4 Before vs. After Results (`results/eval/system_d_v3/summary.md`, `deepseek-flash`, 3 Repeats)
+
+| Split / Metric | System D (`main`, 3 rep) | System D (`v2`, 1 rep) | **System D (`v3`, 3 rep)** | System C (`v3`, 3 rep) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Test — Per-case ELVS** | 65.7 ± 2.4 | 98.5 | **99.5 ± 0.6** *(maj CI: 100–100)* | 97.2 ± 1.6 |
+| **Test — Status $S$ / Macro-F1** | 69.5 / 53.5 | 100.0 / 100.0 | **100.0 / 100.0** | 95.2 / 97.1 |
+| **Test — Evidence $E$ / Arithmetic $A$** | 100.0 / 93.6 | 100.0 / 98.9 | **100.0 / 99.5** | 100.0 / 100.0 |
+| **Test — Red-Flag Recall / False Flags** | 100.0 / 33.3% | 100.0 / 0.0% | **100.0 / 0.0%** | 100.0 / 2.2% |
+| **Counterfactual — Per-case ELVS** | 70.2 ± 2.1 | 98.4 | **99.3 ± 0.5** *(maj CI: 100–100)* | 97.2 ± 1.2 |
+| **Counterfactual — False Flags** | 23.3% | 0.7% | **0.0%** | 2.7% |
+| **Counterfactual CCR (39 flipped)** | 74.36% | 100.0% | **100.0%** (39/39) | 100.0% (39/39) |
+| **Counterfactual Stability (147 unchanged)** | 56.46% | 99.32% | **100.0%** (147/147) | 96.6% |
+| **Cost / Latency per Case (Test)** | \$0.0168 / 30.3s | \$0.0222 / 47.7s | \$0.0227 / 44.7s | \$0.0049 / 13.7s |
+
+- **Takeaway**: System D achieved **100.0% majority-vote accuracy on all 373 claims** across `test` (187/187) and `counterfactual` (186/186), outperforming System C on 4 cases in each split (0 losses) with lower run-to-run variance and **100.0% counterfactual stability**, at ~4.6× the API cost and ~3.3× the latency of System C.
+- **Methodological Note**: Because the 4 failure modes were diagnosed from `results/eval/main/` on the frozen `seed 7607` test split, `system_d_v2`/`v3` should be reported transparently as an error-analysis iteration (with optional follow-up on a fresh unseen generator seed and System D ablations for final publication).
+

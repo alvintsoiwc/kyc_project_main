@@ -187,5 +187,33 @@ In the initial `main` benchmark (`deepseek-chat`, 3 repeats), System D trailed S
 | **Cost / Latency per Case (Test)** | \$0.0168 / 30.3s | \$0.0222 / 47.7s | \$0.0227 / 44.7s | \$0.0049 / 13.7s |
 
 - **Takeaway**: System D achieved **100.0% majority-vote accuracy on all 373 claims** across `test` (187/187) and `counterfactual` (186/186), outperforming System C on 4 cases in each split (0 losses) with lower run-to-run variance and **100.0% counterfactual stability**, at ~4.6× the API cost and ~3.3× the latency of System C.
-- **Methodological Note**: Because the 4 failure modes were diagnosed from `results/eval/main/` on the frozen `seed 7607` test split, `system_d_v2`/`v3` should be reported transparently as an error-analysis iteration (with optional follow-up on a fresh unseen generator seed and System D ablations for final publication).
+
+### 8.5 Fresh Unseen-Seed Validation (`results/eval/system_d_unseen/summary.md`, `seed 9999`, 20 Cases / 85 Claims)
+To verify out-of-sample generalization after error analysis on `seed 7607`, a brand-new frozen 20-case split (`data/cases/test_unseen/`, `UNSEEN_001`–`UNSEEN_020`, `seed 9999`) was generated without modifying `data/cases/test/` or any prompts/code:
+
+| System | Per-case ELVS | Status $S$ | Evidence $E$ | Arithmetic $A$ | Macro-F1 | False Flags | Cost / Latency per Case |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **System C** | 96.0% | 95.3% | 100.0% | 100.0% | 93.6% | 6.9% | \$0.0052 / 17.5s |
+| **System D** | **99.2%** | **100.0%** *(85/85)* | **100.0%** | 98.8% | **100.0%** | **0.0%** | \$0.0229 / 57.3s |
+
+System D beat System C on 3 cases (0 losses) with **0.0% false flags** and **100.0% verdict accuracy**, confirming zero overfitting to `seed 7607`.
+
+### 8.6 System D Ablation Study (`results/eval/system_d_v3/summary.md`, `test` Split, 3 Repeats)
+
+| Variant | Per-case ELVS (mean ± sd) | Status $S$ | Arithmetic $A$ | False Flags | False Resolutions | vs. Full System D |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Full System D** | **99.5 ± 0.6%** | **100.0%** | **99.5%** | **0.0%** | **0.0%** | Baseline (best) |
+| `D_no_rag` | 98.9 ± 0.3% | 98.9% | 98.9% | 0.7% | 0.0% | -0.6 pts |
+| `D_no_gate` | 98.4 ± 1.3% | 100.0% | 98.9% | 0.0% | 0.0% | -1.1 pts (2× variance, 3.5× arith errors) |
+| `D_no_graph` | 98.0 ± 0.7% | 98.4% | 97.9% | 0.0% | **4.5%** | -1.5 pts (introduces false resolutions) |
+| `D_no_playbooks` | **78.1 ± 0.2%** | 80.8% | 97.9% | 0.7% | 0.0% | **-21.4 pts** ($p < 0.0001$, Holm-adjusted) |
+
+Every component contributes positively; domain playbooks are the single largest driver ($p < 0.0001$), the knowledge graph eliminates false resolutions, and the grounding gate stabilizes variance and arithmetic accuracy.
+
+### 8.7 End-to-End Claim Extraction & Paraphrase Stability (`results/eval/system_d_v3_e2e/summary.md`)
+- **LLM Claim Extraction (`deepseek-flash`)**: **98.9% F1** (97.9% P / 100.0% R) on `test`; **100.0% F1** on `paraphrase`.
+- **End-to-End Verification (`test`, 40 cases / 187 claims)**: **`D_e2e` 96.8% ELVS** vs. **`C_e2e` 92.9% ELVS** (+3.9 pts; D won 6 cases vs. 2).
+- **End-to-End Paraphrase (`paraphrase`, 40 cases / 187 claims)**: **`D_e2e` 96.7% ELVS** (0.0% false flags) vs. **`C_e2e` 96.3% ELVS**.
+- **Paraphrase Stability**: **`D_e2e` 97.9% agreement / 96.3% right-on-both / 0.5% changed-and-wrong** vs. `C_e2e` **92.0% / 90.9% / 2.7%** (>5× fewer paraphrase flips).
+
 

@@ -1,0 +1,509 @@
+\documentclass{article}
+
+\usepackage[preprint]{neurips_2024}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds}
+
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\title{Evidence-Linked Source-of-Wealth Verification Agent\\for Hong Kong Client Onboarding}
+
+\author{%
+  Fung Chin Chun \\
+  The University of Hong Kong\\
+  \texttt{u3665702@connect.hku.hk}
+  \And
+  Tsoi Wai Chit Alvin \\
+  The University of Hong Kong\\
+  \texttt{u3666009@connect.hku.hk}
+  \And
+  Lam Leung Fong \\
+  The University of Hong Kong\\
+  \texttt{u3665643@connect.hku.hk}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Risk-based anti-money-laundering (AML) onboarding in Hong Kong requires financial institutions to verify a prospective client's \emph{source of wealth} (SoW) by reconciling free-text declarations against documentary records and external registries. Generic large language models (LLMs) frequently fail compliance standards due to ungrounded claims, brittle arithmetic, and lack of an auditable evidence trail. We design, implement, and evaluate four progressively structured SoW verification architectures---direct single-prompt synthesis (\textbf{System A}), deterministic tool-assisted verification (\textbf{System B}), playbook-guided verification with a post-hoc citation gate (\textbf{System C}), and a per-claim ReAct agent integrating amount-normalized BM25 retrieval, a schema-constrained AML knowledge graph, and an in-loop grounding gate (\textbf{System D})---under strict human-only onboarding governance. On a frozen 40-case synthetic Hong Kong AML benchmark (187 claims, 3 repeats), deterministic tools and playbooks raise primary Evidence-Linked Verification Score (ELVS) from 71.2\% (A) to 88.3\% (B) and 97.2--98.5\% (C, $p < 0.0001$). Crucially, our initial autonomous agent (System D v1) dropped to 65.7\% ELVS (33.3\% false flags) despite 100\% red-flag recall. Exhaustive error analysis of all 73 failures uncovered four general agentic failure modes---cross-claim scope bleed, pending bonuses compared against zero, annual tax-period tenure over-strictness, and equity-funding argument confusion. Addressing these via sibling-claim scoping, refined AML playbooks, and grounding-gate checks lifted \textbf{System D v3} to \textbf{99.5$\pm$0.6\% ELVS} on \texttt{test} (\textbf{0.0\% false flags}, 100\% Macro-F1), \textbf{99.3$\pm$0.5\% ELVS} with \textbf{100.0\% counterfactual consistency and stability} across 39 single-fact twins, and \textbf{99.2\% ELVS} (vs.\ C's 96.0\%) on a fresh 20-case unseen validation split (\texttt{seed 9999}). System D also leads end-to-end claim extraction (96.8\% vs.\ 92.9\% ELVS) with $5\times$ fewer paraphrase flips (0.5\% vs.\ 2.7\%), while ablations confirm that domain playbooks ($-21.4$ pts, $p < 0.0001$), the knowledge graph (eliminating 4.5\% false resolutions), and the grounding gate (catching 86\% of 1,867 injected faults vs.\ 45\% for System C) each contribute measurably.
+\end{abstract}
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ==============================================================================
+
+Under Hong Kong's risk-based anti-money-laundering and counter-financing-of-terrorism (AML/CFT) framework, authorized institutions must establish a client's \emph{source of wealth} (SoW)---the origin of a client's overall net worth---distinct from the \emph{source of funds} for a specific transfer \citep{hkma2023}. Rising cross-border wealth inflows into Hong Kong \citep{yiu2025,chan2026} alongside tightened regulatory scrutiny over client funding origins \citep{caixin2026} have intensified the compliance bottleneck. Reviewers must cross-check free-text declarations against Inland Revenue Department (IRD) salaries tax assessments, payslips, bank statements, solicitor property assignments, and Companies and Land Registry records. Missed discrepancies carry regulatory risk, whereas excessive false alarms trigger costly client follow-up and onboarding delays.
+
+Generic LLMs can ingest full client packets, yet direct prompting fails regulated compliance standards: models hallucinate citations, err on multi-step post-tax wealth arithmetic, conflate missing paperwork with active fraud, and leave no auditable provenance chain. Conversely, unconstrained ReAct loops introduce their own failure modes---context tunnel vision, excessive tool calls, and run-to-run variance---when runtime boundaries and domain rules are underspecified \citep{yao2023,comp7608b2026}.
+
+We build an end-to-end, human-supervised SoW verification system and test three pre-specified hypotheses:
+\begin{itemize}[leftmargin=1.4em, itemsep=1pt, topsep=2pt]
+  \item \textbf{H1 (Deterministic Tools):} Tool-assisted verification with registry lookups and Python arithmetic (\textbf{System B}) significantly improves joint correctness and eliminates arithmetic errors over direct prompting with identical text access (\textbf{System A}).
+  \item \textbf{H2 (Domain Playbooks \& Gate):} Adding AML verification playbooks and a deterministic citation/completion gate (\textbf{System C}) further improves reliability and reduces false flags and unsupported claims relative to System B.
+  \item \textbf{H3 (Counterfactual Sensitivity \& Paraphrase Stability):} Well-grounded systems flip their verdict when a single material fact changes in evidence (high Counterfactual Consistency Rate, CCR) while remaining invariant to harmless paraphrases of the declaration.
+\end{itemize}
+
+\paragraph{Contributions.} (1) \textbf{Multi-Split HK AML SoW Benchmark:} 3 hand-authored \texttt{dev} cases (15 claims), a SHA-256 frozen 40-case \texttt{test} set (187 claims, \texttt{seed 7607}), 39 single-fact \texttt{counterfactual} twins (186 claims), 40 \texttt{paraphrase} twins (187 claims, \texttt{seed 7608}), and a fresh 20-case unseen validation split (\texttt{test\_unseen}, 85 claims, \texttt{seed 9999}), with isolated mock registries and HKMA policy excerpts. (2) \textbf{Controlled Systems A--D Progression:} Unified harness comparing direct prompting (A), tool-augmented prompting (B), fixed-pipeline playbook+gate verification (C), and a per-claim ReAct agent with amount-normalized BM25 RAG, a schema-constrained AML knowledge graph, and an in-loop grounding gate (D), plus an officer web UI. (3) \textbf{Error-Driven Agentic Redesign:} Diagnosing why initial System D v1 dropped to 65.7\% ELVS (33.3\% false flags) revealed four general failure modes; targeted fixes lifted System D v3 to \textbf{99.5\% ELVS} on \texttt{test}, \textbf{100.0\% CCR/stability}, and \textbf{99.2\%} on unseen \texttt{seed 9999}. (4) \textbf{Comprehensive Stress Testing:} Single-component ablations, end-to-end claim extraction, distractor-hardened retrieval, 1,867-fault gate injection, and cloud vs.\ local 9B (\texttt{qwen3.5:9b}) privacy evaluation.
+
+% ==============================================================================
+\section{Problem Formulation, Benchmark, and Evaluation Metrics}
+\label{sec:benchmark}
+% ==============================================================================
+
+\subsection{Task Definition and Compliance Rules}
+Given a client onboarding packet $\mathcal{P} = (N, \mathcal{D})$ containing a free-text SoW declaration $N$ and documentary records $\mathcal{D}$ indexed into character-offset spans, plus read-only access to mock Hong Kong registries and HKMA AML guidance, the system extracts and/or verifies atomic claims $\{c_1, \dots, c_M\}$. Each claim specifies \texttt{source\_type} (\texttt{employment}, \texttt{property\_sale}, \texttt{property\_purchase}, with extensible \texttt{business\_sale} and \texttt{investment\_income}), \texttt{persons\_entities}, \texttt{time\_period}, \texttt{currency}, optional \texttt{amount}, and \texttt{asserted\_event}.
+
+For every claim $c_i$, the system performs three-way evidence-grounded entailment/contradiction verification \citep{williams2018}, outputting a structured finding $f_i$ with one of three frozen statuses: (i) \texttt{supported}: an authoritative cited span or registry record corroborates the claim and any numeric check agrees within $\pm 5.0\%$; (ii) \texttt{unresolved}: required corroboration is absent, incomplete, or pending (e.g., an outstanding IR56B bonus filing), and the finding explicitly names the missing document; or (iii) \texttt{potential\_red\_flag}: authoritative evidence or registry records actively conflict with the claim (e.g., employer incorporated after claimed employment start, client absent from Land Registry title, payslip vs.\ IRD mismatch $>5\%$, or an unexplained deposit bridging property equity). Under \texttt{POL-HKMA-SOW-02}, gross salary never converts 100\% to savings: deterministic reconciliation deducts documented IRD tax (or 15\% fallback) and checks post-tax savings plausibility ($\le 55\%$ benchmark, 40\% conservative baseline) and agreement with documented bank opening savings. The agent \emph{never approves or rejects client onboarding}; every red flag is strictly an escalation trigger for human review.
+
+\subsection{Synthetic Multi-Split Dataset}
+Scaling beyond the proposal's initial 7--9 manual cases, we pair 3 hand-authored development cases (\texttt{DEV\_01}--\texttt{DEV\_03}, 15 claims, dual-annotated with 100\% post-adjudication agreement) with a deterministic generator (\texttt{src/datagen/generator.py} v1.2) whose gold labels are exact by construction and independently verified by \texttt{scripts/check\_test\_set.py} (0 data problems, 102/102 company and 45/45 property lookups passing, 0 calculator disagreements). Each split keeps isolated mock registries (\texttt{data/registries/<split>/}) and a SHA-256 \texttt{MANIFEST.json} (Table~\ref{tab:dataset}).
+
+\begin{table}[t]
+\centering
+\caption{Synthetic Hong Kong AML SoW benchmark splits. Generated splits are SHA-256 frozen with isolated registry records.}
+\label{tab:dataset}
+\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Split} & \textbf{Seed} & \textbf{Cases} & \textbf{Claims} & \textbf{Supported} & \textbf{Unresolved} & \textbf{Red Flag} \\
+\midrule
+\texttt{dev} (hand-authored) & --- & 3 & 15 & 8 & 2 & 5 \\
+\texttt{test} (frozen held-out) & 7607 & 40 & 187 & 113 & 22 & 52 \\
+\texttt{counterfactual} (1-fact twins) & 7607 & 39 & 186 & 126 & 20 & 40 \\
+\texttt{paraphrase} (wording twins) & 7608 & 40 & 187 & 113 & 22 & 52 \\
+\texttt{test\_unseen} (out-of-sample) & 9999 & 20 & 85 & 47 & 11 & 27 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Counterfactual and Paraphrase Twins.} Each of the 39 \texttt{counterfactual} twins mirrors its parent \texttt{test} case except for one controlled edit (IRD income lowered, bonus switched credited/pending, client added/removed from Land Registry title, bank savings lowered, or equity gap deposit closed), flipping exactly one claim's gold status (39 flipped claims) while 147 sibling claims must remain unchanged. Each of the 40 \texttt{paraphrase} twins preserves all documents and answer keys while rewording declarations across phrasing, currency notation (\texttt{HK\$} vs.\ \texttt{HKD}), number formatting (\texttt{1.176 million} vs.\ \texttt{1,176,000}), dates, and sentence order.
+
+\subsection{Evaluation Metrics and Statistical Protocol}
+For each gold claim $i \in \{1,\dots,N\}$ in a case, binary indicators $S_i, E_i, A_i \in \{0,1\}$ measure status correctness ($S_i$), valid span overlap or missing-document identification ($E_i$), and arithmetic accuracy within $\pm 5\%$ ($A_i$, with $A_i=1$ for non-numeric claims):
+\begin{equation}
+  \mathrm{ELVS} = \frac{100}{N} \sum_{i=1}^{N} S_i E_i A_i, \qquad
+  \mathrm{CCR} = \frac{100}{M} \sum_{j=1}^{M} \mathbb{I}\!\left[\hat{y}_j^{(0)} = y_j^{(0)} \;\wedge\; \hat{y}_j^{(1)} = y_j^{(1)}\right].
+  \label{eq:elvs_ccr}
+\end{equation}
+Our primary metric is equally weighted \textbf{per-case ELVS} (mean$\pm$sd across 3 repeats), supplemented by $S/E/A$, Macro-F1, Red-Flag Recall (RFR), False-Flag Rate (FF), False-Resolution Rate (FR: gold-\texttt{unresolved} falsely marked \texttt{supported}), CCR over 39 flipped claims, Stability over 147 unchanged claims, and efficiency (tokens, USD cost, latency). We report 95\% whole-case bootstrap CIs (2,000 resamples) and Holm-corrected exact McNemar (claims) and Wilcoxon signed-rank (cases) p-values on majority outcomes.
+
+% ==============================================================================
+\section{System Architecture}
+\label{sec:architecture}
+% ==============================================================================
+
+We evaluate four architectures under identical information access (Table~\ref{tab:systems}) using DeepSeek V3 (\texttt{deepseek-chat}/\texttt{deepseek-flash}, temperature $0.0$) on held-out splits, plus local \texttt{qwen3.5:9b} (Ollama) on \texttt{dev}.
+
+\begin{table}[t]
+\centering
+\caption{Controlled progression of SoW verification architectures (Systems A--D).}
+\label{tab:systems}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{0.9cm}p{2.3cm}p{2.5cm}p{3.0cm}p{3.6cm}@{}}
+\toprule
+\textbf{System} & \textbf{Control Flow} & \textbf{Tool Selection} & \textbf{Knowledge / Retrieval} & \textbf{Verification Gate} \\
+\midrule
+\textbf{A} & 1 LLM call (all claims) & None (plain-text packet + registries) & Full text in prompt & None \\
+\textbf{B} & Fixed tools $\rightarrow$ 1 LLM call & Python-hardcoded (5 core tools) & Parsed spans + deterministic calc & None \\
+\textbf{C} & Fixed tools + playbooks $\rightarrow$ 1 LLM call $\rightarrow$ gate & Python-hardcoded (5 core tools) & Parsed spans + calc + AML playbooks & Post-hoc \texttt{CitationCompletionGate} (immediate downgrade) \\
+\textbf{D} & Index $\rightarrow$ Plan $\rightarrow$ per-claim ReAct $\rightarrow$ reconcile & \textbf{LLM-chosen} (12 tools via \texttt{ToolGateway}) & BM25 RAG + Schema AML KG + playbooks + sibling context & In-loop \texttt{verify\_finish} (provenance + \texttt{CHK-n} + 1 revision) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=4.5mm and 5.5mm,
+  box/.style={rectangle, rounded corners=3pt, draw=black!75, fill=blue!5, text width=2.45cm, align=center, font=\scriptsize, minimum height=0.95cm, inner sep=3pt},
+  agentbox/.style={rectangle, rounded corners=3pt, draw=teal!70!black, fill=teal!7, text width=2.45cm, align=center, font=\scriptsize, minimum height=0.95cm, inner sep=3pt},
+  gatebox/.style={rectangle, rounded corners=3pt, draw=orange!80!black, fill=orange!10, text width=2.45cm, align=center, font=\scriptsize, minimum height=0.95cm, inner sep=3pt},
+  humanbox/.style={rectangle, rounded corners=3pt, draw=red!70!black, fill=red!6, text width=2.25cm, align=center, font=\scriptsize, minimum height=0.95cm, inner sep=3pt},
+  arr/.style={-{Latex[length=2mm]}, thick, draw=black!70}
+]
+  \node[box] (intake) {\textbf{1. Intake \& Index}\\BM25 RAG (amt-norm) + AML KG (\texttt{kg\_schema})};
+  \node[agentbox, right=of intake] (plan) {\textbf{2. Case Planner}\\LLM assigns playbook, first steps \& watch-fors};
+  \node[agentbox, right=of plan] (react) {\textbf{3. Per-Claim ReAct}\\Bounded loop ($\le$6 steps, $\le$10 calls) + sibling claims};
+  \node[gatebox, right=of react] (gate) {\textbf{4. Grounding Gate}\\Provenance, \texttt{CHK-n}, swap check (1 revision)};
+  \node[box, right=of gate] (recon) {\textbf{5. Reconcile \& Brief}\\KG risk alerts (R1--R11) $\rightarrow$ Auditable memo};
+
+  \node[box, fill=gray!8, text width=8.2cm, below=6mm of react, minimum height=0.8cm] (tools) {\textbf{Read-Only \texttt{ToolGateway} (12 Tools + Case-Level Cache):} \texttt{search\_documents}, \texttt{read\_document}, \texttt{lookup\_company}, \texttt{lookup\_property}, \texttt{calc\_wealth\_timeline}, \texttt{check\_consistency} (\texttt{CHK-n}), \texttt{graph\_lookup}, \texttt{graph\_path}, \texttt{trace\_funds}, \texttt{search\_policy}, \texttt{lookup\_public\_records}, \texttt{read\_playbook}};
+
+  \node[humanbox, below=6mm of recon] (human) {\textbf{6. Human Officer}\\Final KYC/AML decision (never automated)};
+
+  \draw[arr] (intake) -- (plan);
+  \draw[arr] (plan) -- (react);
+  \draw[arr] (react) -- (gate);
+  \draw[arr] (gate) -- (recon);
+  \draw[arr] (recon) -- (human);
+  \draw[arr, <->, dashed] (react) -- (tools);
+  \draw[arr, bend right=26, draw=orange!80!black] (gate.north) to node[above, font=\tiny, text=orange!80!black]{Reject $\rightarrow$ 1 revision} (react.north);
+\end{tikzpicture}%
+}
+\caption{System D agentic verification workflow (\texttt{src/agent/workflow.py}). Unlike Systems B/C (hardcoded tool pipeline $\rightarrow$ 1 LLM call), System D lets the LLM plan and iteratively invoke read-only tools per claim under strict harness bounds, per-task citation provenance enforcement, and case-level knowledge-graph reconciliation.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Fixed Pipelines (Systems A--C) vs.\ Agentic ReAct Workflow (System D)}
+In \texttt{src/systems/runner.py}, \textbf{System A} concatenates the declaration, indexed spans, and full mock registry JSON into one LLM prompt. \textbf{System B} executes five Python tools (\texttt{parse\_document}, \texttt{lookup\_company}, \texttt{lookup\_property}, \texttt{calc\_wealth\_timeline}, \texttt{check\_consistency}) using deterministic heuristics, then classifies all claims in a single LLM call. \textbf{System C} adds structured AML verification playbooks (\texttt{src/systems/playbooks.py}) and the post-hoc \texttt{CitationCompletionGate} (\texttt{src/harness/completion\_gate.py}), which validates ID existence, missing-evidence explanations, and $\pm 5\%$ math, immediately downgrading invalid \texttt{supported} verdicts to \texttt{unresolved}.
+
+In contrast, \textbf{System D} (\texttt{src/agent/workflow.py}, Figure~\ref{fig:architecture}) separates \emph{LLM decisions} (plan, tool choice, arguments, stopping, verdict, citations, rationale) from \emph{Python controls} (indexing, ontology-bound graph construction, allowlist/coercion, step/tool budgets, arithmetic, provenance, grounding gate, and claim coverage):
+\begin{enumerate}[leftmargin=1.4em, itemsep=1pt, topsep=2pt]
+  \item \textbf{Amount-Normalized BM25 RAG (\texttt{src/agent/rag.py}):} Following retrieval-augmented verification \citep{lewis2020}, indexes all document spans and HKMA policy excerpts while normalizing currency amounts so \texttt{HKD 1,800,000} matches \texttt{1800000}.
+  \item \textbf{Schema-Constrained AML Knowledge Graph (\texttt{src/agent/graph.py}, \texttt{data/kg\_schema.json}):} Deterministically populates a provenance-tagged graph under a frozen AML ontology (11 entity types, 19 relations, 5 reliability tiers T1--T0 + external screening, 11 risk rules R1--R11 covering incorporation/title conflicts, unexplained credits, third-party payers, and offline OFAC SDN screening). Unregistered relations are refused; claims are stored as assertions, never evidence.
+  \item \textbf{Bounded Per-Claim ReAct Loop \& \texttt{ToolGateway}:} After a case-level plan call, each claim runs in a bounded loop (\texttt{max\_steps=6}, \texttt{max\_tool\_calls=10}, \texttt{max\_calls\_per\_step=3}, history compression $>12\text{k}$ chars). \texttt{ToolGateway} (\texttt{src/agent/tools.py}) governs 12 read-only tools, mints per-task arithmetic check IDs (\texttt{CHK-n}), and caches deterministic read-only results across claims while preserving per-task provenance.
+  \item \textbf{In-Loop Grounding Gate (\texttt{verify\_finish}) \& Reconciliation:} Verifies that every cited ID was actually observed by a tool in that claim's task, enforces \texttt{CHK-n} validity and non-swapped numeric arguments, allows \textbf{one bounded revision} before downgrading invalid \texttt{supported} verdicts, and runs \texttt{\_reconcile} over KG alerts to attach cross-claim open questions without silently overwriting verdicts.
+\end{enumerate}
+
+% ==============================================================================
+\section{Main Experimental Results and Error-Driven Agentic Redesign}
+\label{sec:results}
+% ==============================================================================
+
+\subsection{Controlled Progression Across Systems A--D (H1, H2, and H3)}
+Table~\ref{tab:main_results} reports our primary 3-repeat evaluation on \texttt{test} (40 cases, 187 claims) and \texttt{counterfactual} (39 twins, 186 claims). Because \texttt{deepseek-chat} (\texttt{main}) and \texttt{deepseek-flash} (\texttt{system\_d\_v3}) refer to the same DeepSeek V3 model configuration, A/B and v3 C/D are directly comparable; System C is included in both runs for paired tests.
+
+\begin{table}[t]
+\centering
+\caption{Main benchmark results (3 repeats each, DeepSeek V3). Per-case ELVS is the primary metric (mean$\pm$sd over repeats; 95\% whole-case bootstrap CI on majority outcomes). \texttt{D (v1)} is the initial agentic baseline presented at milestone review; \texttt{D (v3)} incorporates our four error-analysis fixes.}
+\label{tab:main_results}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+\textbf{System} & \textbf{Per-Case ELVS} & \textbf{95\% CI} & \textbf{S (\%)} & \textbf{E (\%)} & \textbf{A (\%)} & \textbf{Macro-F1} & \textbf{RFR} & \textbf{FF (\%)} & \textbf{Cost (\$)} & \textbf{Time (s)} \\
+\midrule
+\multicolumn{11}{l}{\textit{Frozen Test Split (40 cases, 187 claims, seed 7607)}} \\
+A (no tools) & 71.2$\pm$0.9 & 67.8--76.3 & 74.3 & 100.0 & 94.7 & 72.2 & 100.0 & 9.6 & 0.0057 & 5.6 \\
+B (+ tools) & 88.3$\pm$0.6 & 83.3--92.4 & 88.8 & 100.0 & 100.0 & 85.0 & 100.0 & 3.0 & 0.0023 & 4.9 \\
+C (\texttt{main}) & 98.5$\pm$0.2 & 96.8--99.6 & 97.9 & 100.0 & 100.0 & 96.9 & 100.0 & 3.0 & 0.0024 & 4.7 \\
+D (v1, initial) & 65.7$\pm$2.4 & 56.8--70.4 & 69.5 & 100.0 & 93.6 & 53.5 & 100.0 & 33.3 & 0.0168 & 30.3 \\
+\midrule
+C (\texttt{v3} paired) & 97.2$\pm$1.6 & 96.7--99.6 & 95.2 & 100.0 & 100.0 & 97.1 & 100.0 & 2.2 & 0.0049 & 13.7 \\
+\textbf{D (v3, fixed)} & \textbf{99.5$\pm$0.6} & \textbf{100.0--100.0} & \textbf{100.0} & \textbf{100.0} & 99.5 & \textbf{100.0} & \textbf{100.0} & \textbf{0.0} & 0.0227 & 44.7 \\
+\midrule
+\multicolumn{11}{l}{\textit{Counterfactual Split (39 twins, 186 claims, seed 7607) --- CCR / Stability over 39 flipped \& 147 unchanged claims}} \\
+A (CCR 76.9 / Stab 68.0) & 70.8$\pm$1.4 & 64.7--76.6 & 75.3 & 100.0 & 95.2 & 70.2 & 95.0 & 10.3 & 0.0057 & 5.4 \\
+B (CCR 97.4 / Stab 83.7) & 90.3$\pm$1.2 & 87.6--93.9 & 89.2 & 100.0 & 100.0 & 86.6 & 100.0 & 2.7 & 0.0024 & 5.0 \\
+C (\texttt{main}, 94.9 / 96.6) & 97.6$\pm$0.8 & 95.7--99.6 & 96.2 & 100.0 & 100.0 & 97.4 & 100.0 & 3.4 & 0.0025 & 5.8 \\
+D (v1, 74.4 / 56.5) & 70.2$\pm$2.1 & 64.5--77.3 & 74.7 & 100.0 & 96.8 & 59.5 & 100.0 & 23.3 & 0.0173 & 31.4 \\
+\midrule
+C (\texttt{v3}, 100.0 / 96.6) & 97.2$\pm$1.2 & 96.6--99.6 & 96.8 & 100.0 & 100.0 & 97.2 & 100.0 & 2.7 & 0.0052 & 16.2 \\
+\textbf{D (v3, 100.0 / 100.0)} & \textbf{99.3$\pm$0.5} & \textbf{100.0--100.0} & \textbf{99.5} & 99.5 & 99.5 & \textbf{100.0} & \textbf{100.0} & \textbf{0.0} & 0.0237 & 52.2 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Validation of H1 and H2.} On \texttt{test}, deterministic tools (A $\rightarrow$ B) boost per-case ELVS by \textbf{+17.1 points} (71.2\% $\rightarrow$ 88.3\%; Holm Wilcoxon $p < 0.0001$, B better on 27/40 cases, 0 worse), eliminate all arithmetic errors (0.28 $\rightarrow$ 0.00/case), and cut false flags from 9.6\% to 3.0\%, confirming \textbf{H1}. Adding playbooks and the completion gate (B $\rightarrow$ C) adds \textbf{+10.2 points} (88.3\% $\rightarrow$ 98.5\%; Holm $p < 0.0001$, C better on 17/40 cases, 0 worse), lifting Macro-F1 from 85.0\% to 96.9\% and confirming \textbf{H2}. Both B and C reach 100\% RFR and 0\% FR, whereas System A drops to 95.0\% RFR on counterfactual twins (missing 2 red flags).
+
+\subsection{Diagnosing System D v1's Initial Underperformance (65.7\% ELVS)}
+At milestone presentation, our initial autonomous agent (\textbf{System D v1}) scored only \textbf{65.7$\pm$2.4\% ELVS} on \texttt{test}---trailing System C by 32.8 points ($p < 0.0001$)---despite achieving \textbf{100.0\% Evidence (E)} and \textbf{100.0\% Red-Flag Recall}. System D was retrieving the right spans and catching every red flag, but over-flagging innocent claims (\textbf{33.3\% false flags}). Auditing all 73 majority-vote claim failures isolated four clean, structural failure modes (Table~\ref{tab:error_taxonomy}):
+
+\begin{table}[t]
+\centering
+\caption{Exhaustive root-cause breakdown of all 73 majority-vote failures of initial System D v1 on the 187-claim \texttt{test} split, mapped to our four principled fixes in System D v3.}
+\label{tab:error_taxonomy}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{3.0cm}cp{4.6cm}p{4.6cm}@{}}
+\toprule
+\textbf{Failure Mode} & \textbf{Count} & \textbf{Observed Error Pattern} & \textbf{Principled Fix (System D v3)} \\
+\midrule
+1. Cross-claim scope bleed (\texttt{sup}$\rightarrow$\texttt{rf}) & 25 & Per-claim tunnel vision: equity gaps flagged purchase-price claims (12); salary mismatches flagged employer-existence claims (10+). & Pass \texttt{other\_claims\_in\_case} into \texttt{\_investigate}; add scoping Rule 6; separate purchase-price vs.\ equity steps in playbook. \\
+2. Pending bonus vs.\ zero (\texttt{unres}$\rightarrow$\texttt{rf}) & 19 & Prompt Rule 2 forced \texttt{check\_consistency(amt, 0)} when no bonus credit appeared (18 pending bonuses; CCR 1/5, 0/6). & Remove ``(even zero / nothing received)'' from Rule 2; route pending/unfiled items to \texttt{unresolved}. \\
+3. \texttt{C1} tenure over-strictness (\texttt{sup}$\rightarrow$\texttt{unres}) & 17 & Annual 2024/25 IRD notice judged insufficient for ``employed since 201X'' despite live registry incorporation before start year. & Clarify \texttt{EMPLOYMENT} playbook step 1: active prior incorporation + current-year IRD/payroll supports \texttt{C1}. \\
+4. Equity check mismatch (\texttt{rf}, $A=0$) & 11 & Correct red flag, but compared claimed equity against CHATS debit, swapped arguments, or omitted \texttt{check\_id}. & Specify \texttt{evidence\_value} = \texttt{total\_verified\_liquid\_wealth\_hkd} (and \texttt{opening\_salary\_savings\_hkd} for savings); enforce in \texttt{verify\_finish}. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{System D v3 Recovery and Out-of-Sample Unseen-Seed Validation}
+Applying these four general fixes (plus a case-level read-only cache in \texttt{ToolGateway}) dramatically reversed the result (Table~\ref{tab:main_results}):
+\begin{itemize}[leftmargin=1.4em, itemsep=1pt, topsep=2pt]
+  \item \textbf{Frozen \texttt{test} split (3 repeats):} System D v3 rose from \textbf{65.7\% $\rightarrow$ 99.5$\pm$0.6\% per-case ELVS} (majority-vote 95\% CI: \textbf{100.0--100.0\%}), eliminating all false flags (33.3\% $\rightarrow$ \textbf{0.0\%}) and reaching \textbf{100.0\% Status accuracy and Macro-F1} across all 187 claims (113/113 supported, 22/22 unresolved, 52/52 red flags). D v3 beat paired C on 4 cases (0 losses) with lower repeat variance ($\pm 0.6$ vs.\ $\pm 1.6$).
+  \item \textbf{Counterfactual twins (H3):} System D v3 achieved \textbf{99.3$\pm$0.5\% ELVS}, \textbf{0.0\% false flags}, \textbf{100.0\% CCR} (39/39 flipped claims), and \textbf{100.0\% Stability} (147/147 unchanged claims, vs.\ C's 96.6\%), confirming \textbf{H3}.
+  \item \textbf{Efficiency trade-off:} System D uses $\sim 7\times$ tokens (59.3k vs.\ 8.4k/case), $\sim 4.6\times$ API cost (\$0.0227 vs.\ \$0.0049/case), and $\sim 3.3\times$ latency (44.7s vs.\ 13.7s/case) vs.\ System C---still $\sim 2.3$ cents and under one minute per client file.
+\end{itemize}
+
+\paragraph{Fresh Unseen-Seed Validation (\texttt{test\_unseen}, \texttt{seed 9999}).} Because the four failure modes were diagnosed on \texttt{seed 7607}, strict hygiene requires testing out-of-sample generalization without further edits. We generated a fresh, SHA-256 frozen 20-case split (\texttt{UNSEEN\_001}--\texttt{UNSEEN\_020}, 85 claims, \texttt{seed 9999}) and ran Systems C and D once (Table~\ref{tab:unseen}). System D attained \textbf{99.2\% per-case ELVS}, \textbf{100.0\% Status accuracy (85/85)}, and \textbf{0.0\% false flags}, beating System C (96.0\% ELVS, 6.9\% false flags) on 3 cases with 0 losses---confirming zero overfitting to \texttt{seed 7607}.
+
+\begin{table}[t]
+\centering
+\caption{Out-of-sample validation on the fresh 20-case \texttt{test\_unseen} split (85 claims, \texttt{seed 9999}) with frozen System D v3.}
+\label{tab:unseen}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\textbf{System} & \textbf{Per-Case ELVS} & \textbf{95\% CI} & \textbf{S (\%)} & \textbf{E (\%)} & \textbf{A (\%)} & \textbf{Macro-F1} & \textbf{FF (\%)} & \textbf{Cost / Time} \\
+\midrule
+System C & 96.0 & 91.8--99.2 & 95.3 & 100.0 & 100.0 & 93.6 & 6.9 & \$0.0052 / 17.5s \\
+\textbf{System D (v3)} & \textbf{99.2} & \textbf{97.5--100.0} & \textbf{100.0} & \textbf{100.0} & 98.8 & \textbf{100.0} & \textbf{0.0} & \$0.0229 / 57.3s \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ==============================================================================
+\section{Ablations, Robustness, Retrieval, Safety Gates, and Privacy}
+\label{sec:ablations}
+% ==============================================================================
+
+\subsection{System D Component Ablations}
+Single-component 3-repeat ablations on \texttt{test} (Table~\ref{tab:ablations}) verify that every component of System D pulls its weight. \textbf{Domain playbooks} are the largest driver: removing them (\texttt{D\_no\_playbooks}) collapses ELVS by \textbf{$-21.4$ points} (99.5\% $\rightarrow$ 78.1\%; Holm $p < 0.0001$, Full D better on 34/40 cases, 0 worse) while increasing tokens (65.3k vs.\ 59.3k/case) as the agent defaults to \texttt{unresolved} on 34 supported claims. Removing the \textbf{knowledge graph} (\texttt{D\_no\_graph}) drops ELVS to 98.0\% and introduces a \textbf{4.5\% False-Resolution Rate}. Removing the \textbf{in-loop grounding gate} (\texttt{D\_no\_gate}) doubles run-to-run standard deviation ($\pm 1.3$ vs.\ $\pm 0.6$) and raises arithmetic errors $3.5\times$ (0.07 vs.\ 0.02/case). Removing \textbf{BM25 RAG} (\texttt{D\_no\_rag}) re-introduces false flags (0.7\%) and slows execution (49.4s vs.\ 44.7s).
+
+\begin{table}[t]
+\centering
+\caption{System D component ablations on \texttt{test} (40 cases, 187 claims, 3 repeats). *Holm-corrected $p < 0.0001$ vs.\ Full System D.}
+\label{tab:ablations}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Variant} & \textbf{Per-Case ELVS} & \textbf{S (\%)} & \textbf{A (\%)} & \textbf{FF (\%)} & \textbf{FR (\%)} & \textbf{Arith Err/Case} & \textbf{$\Delta$ ELVS} \\
+\midrule
+\textbf{Full System D (v3)} & \textbf{99.5$\pm$0.6} & \textbf{100.0} & \textbf{99.5} & \textbf{0.0} & \textbf{0.0} & \textbf{0.02} & --- \\
+\texttt{D\_no\_rag} & 98.9$\pm$0.3 & 98.9 & 98.9 & 0.7 & 0.0 & 0.05 & $-0.6$ \\
+\texttt{D\_no\_gate} & 98.4$\pm$1.3 & 100.0 & 98.9 & 0.0 & 0.0 & 0.07 & $-1.1$ \\
+\texttt{D\_no\_graph} & 98.0$\pm$0.7 & 98.4 & 97.9 & 0.0 & 4.5 & 0.06 & $-1.5$ \\
+\texttt{D\_no\_playbooks} & 78.1$\pm$0.2 & 80.8 & 97.9 & 0.7 & 0.0 & 0.13 & $-21.4^*$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{End-to-End Claim Extraction and Paraphrase Stability (Objective 1 \& H3)}
+Running the full pipeline from raw declarations (\texttt{-{}-claims extracted}, \texttt{src/extract/claims.py}) yields \textbf{98.9\% extraction F1} (97.9\% P / 100.0\% R, 100.0\% type/amount/currency/entity accuracy) on \texttt{test} and \textbf{100.0\% F1} on \texttt{paraphrase}. Downstream (Table~\ref{tab:e2e}), \textbf{\texttt{D\_e2e} beats \texttt{C\_e2e} on \texttt{test}} (\textbf{96.8\% vs.\ 92.9\% ELVS}, winning 6 cases vs.\ 2) and leads on \texttt{paraphrase} (\textbf{96.7\% vs.\ 96.3\%}, 0.0\% false flags, 100\% RFR). Under harmless paraphrasing, \textbf{\texttt{D\_e2e} cuts ``changed-and-wrong'' verdict flips by $5.4\times$} (\textbf{0.5\% vs.\ 2.7\%}; 97.9\% vs.\ 92.0\% agreement), confirming \textbf{H3} end-to-end with a smaller extraction tax than System C ($-2.7$ vs.\ $-4.3$ ELVS).
+
+\begin{table}[t]
+\centering
+\caption{End-to-end verification from raw declarations (\texttt{-{}-claims extracted}) and paraphrase stability across 40 test cases and 40 reworded twins (187 claims each).}
+\label{tab:e2e}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{System} & \multicolumn{3}{c}{\textbf{\texttt{test} Split (E2E)}} & \multicolumn{3}{c}{\textbf{\texttt{paraphrase} Split (E2E)}} & \multicolumn{3}{c}{\textbf{Paraphrase Stability (\%)}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+ & \textbf{ELVS} & \textbf{Macro-F1} & \textbf{FF} & \textbf{ELVS} & \textbf{Macro-F1} & \textbf{FF} & \textbf{Agree} & \textbf{Right Both} & \textbf{Changed \& Wrong} \\
+\midrule
+\texttt{C\_e2e} & 92.9 & 90.5 & \textbf{0.0} & 96.3 & 94.1 & 0.7 & 92.0 & 90.9 & 2.7 \\
+\textbf{\texttt{D\_e2e}} & \textbf{96.8} & \textbf{94.6} & 0.7 & \textbf{96.7} & \textbf{96.2} & \textbf{0.0} & \textbf{97.9} & \textbf{96.3} & \textbf{0.5} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Evidence Retrieval Under Look-Alike Distractors}
+Benchmarking four span rankers on \texttt{test} (\texttt{scripts/retrieval\_benchmark.py}; Table~\ref{tab:retrieval}) reveals a crucial financial-NLP pitfall. When look-alike distractors are planted (gold span copies with amount perturbed $\pm 8$--$25\%$, shifted year, or another company), dense embeddings (\texttt{all-MiniLM-L6-v2} \citep{reimers2019}) collapse from 60.4\% to \textbf{41.0\% Top-1} and rank a distractor first \textbf{19.4\%} of the time. Amount-normalized BM25 holds completely steady at \textbf{63.6\% Top-1 / 75.6\% MRR} with only \textbf{0.4\% distractor-first} (Holm Wilcoxon $p < 0.0001$ over SBERT), and Hybrid reaches \textbf{76.3\% MRR} (0.4\% distractor-first), empirically justifying System D's amount-normalized BM25 RAG.
+
+\begin{table}[t]
+\centering
+\caption{Evidence span retrieval on \texttt{test} (40 cases, 187 claims) without and with look-alike distractors. Under distractors, TF-IDF, BM25, and Hybrid all beat dense SBERT at Holm $p < 0.0001$.}
+\label{tab:retrieval}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Method} & \multicolumn{3}{c}{\textbf{No Distractors (10.6 cand/claim)}} & \multicolumn{4}{c}{\textbf{With Distractors (12.9 cand/claim)}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-8}
+ & \textbf{Top-1} & \textbf{MRR} & \textbf{R@3} & \textbf{Top-1} & \textbf{MRR} & \textbf{R@3} & \textbf{Distractor 1st} \\
+\midrule
+TF-IDF & \textbf{67.9} & \textbf{78.0} & 89.0 & \textbf{64.2} & 75.7 & \textbf{85.2} & 7.6 \\
+BM25 (amt-norm) & 63.6 & 75.6 & 83.6 & 63.6 & 75.6 & 83.6 & \textbf{0.4} \\
+SBERT (\texttt{MiniLM-L6-v2}) & 60.4 & 74.2 & \textbf{89.8} & 41.0 & 63.0 & 79.5 & 19.4 \\
+Hybrid (BM25 + SBERT) & 60.4 & 74.4 & 83.5 & 63.9 & \textbf{76.3} & 84.0 & \textbf{0.4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Safety-Gate Fault Injection, Independent Reviewer, and Local Privacy}
+Deterministic fault injection across all 43 \texttt{dev}+\texttt{test} cases (\textbf{1,867 faults}, 12 categories; Table~\ref{tab:faults}) shows that System D's grounding gate and coverage check catch \textbf{86\% (1,614/1,867)} of injected mistakes---nearly double System C's \textbf{45\% (846/1,867)}---with \textbf{0\% false alarms (0/202)} on valid findings. For semantic off-topic citations (real, retrieved spans about another claim), our deterministic support check (\texttt{src/harness/support\_check.py}) catches \textbf{78\%} of off-topic spans and \textbf{87\%} of off-topic registry records (0\% false alarms), outperforming a stretch independent LLM reviewer (\texttt{qwen3.5:9b}, 10 sampled \texttt{dev} claims: 5/10 caught, 1/10 false alarm vs.\ support check's 8/10 caught, 0/10 false alarms).
+
+Finally, Table~\ref{tab:local_vs_cloud} compares local \texttt{qwen3.5:9b} (Ollama) vs.\ cloud \texttt{deepseek-chat} on \texttt{dev} (\texttt{DEV\_01}--\texttt{DEV\_03}, 15 claims). Tools lift \texttt{qwen3.5:9b} by +21.67 ELVS (64.44\% $\rightarrow$ 86.11\%, eliminating all 3 arithmetic errors), and System C raises it to \textbf{94.44\% ELVS}---beating cloud \texttt{deepseek-chat} without tools (\textbf{86.11\%}) and confirming model-agnostic, privacy-preserving on-premise deployment feasibility.
+
+\begin{table}[t]
+\centering
+\caption{Fault-injection benchmark across 1,867 synthetic faults in 43 cases (202 claims). All checkers have 0\% (0/202) false alarms on correct findings.}
+\label{tab:faults}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{5.6cm}cccc@{}}
+\toprule
+\textbf{Fault Group} & \textbf{Instances} & \textbf{System C Gate} & \textbf{System D Gate} & \textbf{Support Check} \\
+\midrule
+Hallucinated/forged IDs, missing citation/expl., failed check & 846 & 100\% (846/846) & 100\% (846/846) & --- \\
+Arith.\ lie, uncited red flag, no \texttt{CHK-n}, unobserved ID, omission & 759 & 0\% (0/759) & \textbf{100\% (759/759)} & --- \\
+Off-topic span (real \& retrieved, wrong subject) & 178 & 0\% (0/178) & 5\% (9/178) & \textbf{78\% (139/178)} \\
+Off-topic registry record & 84 & 0\% (0/84) & 0\% (0/84) & \textbf{87\% (73/84)} \\
+\midrule
+\textbf{Total (all 12 fault types)} & \textbf{1,867} & \textbf{45\% (846/1,867)} & \textbf{86\% (1,614/1,867)} & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Cloud vs.\ local on-premise feasibility on \texttt{dev} (\texttt{DEV\_01}--\texttt{DEV\_03}, 15 claims).}
+\label{tab:local_vs_cloud}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Model} & \textbf{System A} & \textbf{System B} & \textbf{System C} & \textbf{Arith Err (A$\rightarrow$C)} & \textbf{Latency / Case} \\
+\midrule
+\texttt{deepseek-chat} (Cloud API) & 86.11 & 91.67 & \textbf{100.00} & 0 $\rightarrow$ 0 & 4.5--7.0s \\
+\texttt{qwen3.5:9b} (Local Ollama) & 64.44 & 86.11 & \textbf{94.44} & 3 $\rightarrow$ 0 & 75--275s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Worked Example and Counterfactual Trace (\texttt{TEST\_002} vs.\ \texttt{CF\_002})}
+\label{sec:worked}
+% ==============================================================================
+
+Table~\ref{tab:worked} traces \texttt{TEST\_002} (7 claims across 5 documents: Bank of China statement \texttt{DOC1}, IRD 2024/25 notice \texttt{DOC2}, payslip \texttt{DOC3}, provisional ASP \texttt{DOC4}, property assignment \texttt{DOC5}) and its counterfactual twin \texttt{CF\_002}. System D v1 originally failed four of seven claims (\texttt{C1}, \texttt{C3}, \texttt{C6}, and \texttt{C7} arithmetic). With sibling-claim scoping, pending-evidence rules, and \texttt{verify\_finish} checks, System D v3 scores 100\% on both \texttt{TEST\_002} and \texttt{CF\_002} while producing a fully auditable evidence and arithmetic trail.
+
+\begin{table}[t]
+\centering
+\caption{Worked trace of System D v3 on \texttt{TEST\_002} (100\% ELVS across all 7 claims and all 3 statuses) and counterfactual twin \texttt{CF\_002\_C5} (adding the client to Land Registry title \texttt{PR-NT-6557} flips only \texttt{C5} to \texttt{supported}).}
+\label{tab:worked}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lp{3.3cm}p{2.2cm}p{2.4cm}p{3.6cm}@{}}
+\toprule
+\textbf{Claim} & \textbf{Client Assertion} & \textbf{Key Evidence} & \textbf{Deterministic Check} & \textbf{D v3 Verdict \& Rationale} \\
+\midrule
+\texttt{C1} & Employed at Ironbridge Medical since Nov 2020 & \texttt{CR-8038404}, \texttt{DOC2\_S1} & Active; inc.\ 2009-01-24 ($<2020$) & \textbf{\texttt{supported}} (fixed v1 tenure over-strictness) \\
+\texttt{C2} & 2024/25 annual salary HKD 1,800,000 & \texttt{DOC2\_S2}, \texttt{DOC3\_S1} & 1,815,900 vs.\ 1,800,000 (\textbf{0.88\%}) & \textbf{\texttt{supported}} (IRD agrees within $\pm 5\%$) \\
+\texttt{C3} & Feb 2025 bonus HKD 287,000 & \texttt{DOC2\_S3}, \texttt{DOC1\_S2} & None (filing pending; not vs.\ 0) & \textbf{\texttt{unresolved}} (fixed v1 \$0 trap; names pending IR56B) \\
+\texttt{C4} & Salary savings HKD 1,630,000 & \texttt{DOC1\_S1} & 1,629,000 vs.\ 1,630,000 (\textbf{0.06\%}) & \textbf{\texttt{supported}} (bank opening balance matches) \\
+\texttt{C5} & Sale of Cherry Blossom Estate HKD 11.7M & \texttt{PR-NT-6557}, \texttt{DOC4\_S1}, \texttt{DOC1\_S6} & Owner verified = \texttt{False} (Kam Lok Yi) & \textbf{\texttt{potential\_red\_flag}} (client not on title) \\
+\texttt{C6} & Purchase of Crown Ridge HKD 7.04M (mtg 4.21M) & \texttt{PR-HK-9087}, \texttt{DOC5\_S1}--\texttt{S2} & 7,040,000 vs.\ 7,040,000 (\textbf{0.00\%}) & \textbf{\texttt{supported}} (fixed v1 scope bleed from \texttt{C7}) \\
+\texttt{C7} & Equity HKD 2.83M from salary savings & \texttt{DOC1\_S1,S4,S5}, \texttt{DOC5\_S2} & 1,629,000 vs.\ 2,830,000 (\textbf{42.44\%}) & \textbf{\texttt{potential\_red\_flag}} (fixed v1 math; HKD 1.21M cash \texttt{DOC1\_S4}) \\
+\midrule
+\texttt{CF\_002\_C5} & \textit{Twin:} Client added as vendor on \texttt{PR-NT-6557} & \texttt{PR-NT-6557}, \texttt{DOC4\_S1}--\texttt{S2} & 11,700,000 vs.\ 11,700,000 (\textbf{0.00\%}) & \textbf{\texttt{supported}} (flips cleanly; all 6 siblings invariant) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ==============================================================================
+\section{Limitations, Governance, and Conclusion}
+\label{sec:conclusion}
+% ==============================================================================
+
+\paragraph{Limitations and Compliance Governance.} All evaluated packets and registries are synthetic and English-first, focusing on employment income and property transactions; scanned-document OCR noise, Chinese/English transliteration, complex corporate trusts, inheritance, and cryptoassets remain future work (though \texttt{business\_sale}, \texttt{investment\_income}, offline OFAC SDN screening, and public-record tools are already scaffolded). A \texttt{potential\_red\_flag} is strictly an escalation trigger for human compliance review, never an automated onboarding decision. Institutional deployment requires authenticated registry APIs, PII masking, and zero-retention or on-premise inference (demonstrated feasible via \texttt{qwen3.5:9b}). Finally, because System D v1's four failure modes were diagnosed on \texttt{seed 7607}, we transparently separate \texttt{main} (v1, 65.7\%) from \texttt{system\_d\_v3} (99.5\%) and verify generalization on an untouched \texttt{seed 9999} split (99.2\%). Parallel per-claim execution and adaptive routing can further cut System D's $3.3\times$ latency overhead.
+
+\paragraph{Conclusion.} Across five synthetic splits totaling 142 cases (660 claims), our experiments confirm all three hypotheses: deterministic tools eliminate arithmetic errors and lift ELVS by +17.1 points (\textbf{H1}); AML playbooks and completion gates raise reliability to 97--99\% (\textbf{H2}); and grounded systems flip accurately on single-fact edits while resisting harmless paraphrases (\textbf{H3}). Most notably, our error-driven redesign of System D illustrates a core harness-engineering principle: an autonomous ReAct agent initially trailed a fixed pipeline by 32.8 points due to missing sibling-claim scope and ambiguous prompt/gate boundaries, yet once those four constraints were cleanly specified, \textbf{System D} outperformed System C on every split---\textbf{99.5\%} on \texttt{test} (0.0\% false flags), \textbf{100.0\% CCR and stability} on \texttt{counterfactual}, \textbf{99.2\%} on unseen \texttt{seed 9999}, and \textbf{96.8\%} end-to-end with $5\times$ greater paraphrase stability---while catching 86\% of injected safety faults.
+
+% ==============================================================================
+\section*{Team Member Contributions}
+% ==============================================================================
+All members contributed jointly to problem scoping, HKMA AML domain modeling, experimental design, milestone presentation, and report writing:
+\begin{itemize}[leftmargin=1.4em, itemsep=1pt, topsep=2pt]
+  \item \textbf{Fung Chin Chun (\texttt{u3665702}):} System D ReAct workflow, BM25 RAG, schema-constrained AML knowledge graph, synthetic benchmark generator and twin splits, fault-injection and retrieval suites, and officer web UI.
+  \item \textbf{Tsoi Wai Chit Alvin (\texttt{u3666009}):} Core verification toolbox, Systems A--C runner and playbooks, multi-model evaluation (\texttt{deepseek-chat}/\texttt{deepseek-flash}, local \texttt{qwen3.5:9b}), System D error analysis and redesign (v1 $\rightarrow$ v3), unseen-seed validation, ablations, and end-to-end evaluation execution.
+  \item \textbf{Lam Leung Fong (\texttt{u3665643}):} AML/CFT policy corpus (\texttt{POL-HKMA-SOW-01..07}), synthetic dev case authoring and dual gold annotation/adjudication, guided KYC review UI enhancements (wealth timeline and knowledge-graph views), and presentation/report synthesis.
+\end{itemize}
+\textit{(Team members may refine role descriptions prior to final submission.)}
+
+% ==============================================================================
+\clearpage
+\bibliographystyle{plainnat}
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+
+\bibitem[Caixin Global(2026)]{caixin2026}
+Caixin Global. Mainland investors scramble for {Hong Kong} accounts as offshore trading curbs bite. \emph{Caixin Global}, 5 June 2026.
+
+\bibitem[Chan(2026)]{chan2026}
+Oswald Chan. Standard {Chartered} to invest more in the {HKSAR}. \emph{China Daily Hong Kong}, 8 June 2026.
+
+\bibitem[COMP7608B(2026)]{comp7608b2026}
+COMP7608B Course Materials. Lecture 07: Harness engineering and agent patterns. The University of Hong Kong, 2026.
+
+\bibitem[HKMA(2023)]{hkma2023}
+Hong Kong Monetary Authority. \emph{Guideline on Anti-Money Laundering and Counter-Financing of Terrorism (For Authorized Institutions)}. HKMA, May 2023.
+
+\bibitem[Lewis et~al.(2020)]{lewis2020}
+Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich K{\"u}ttler, Mike Lewis, Wen-tau Yih, Tim Rockt{\"a}schel, Sebastian Riedel, and Douwe Kiela. Retrieval-augmented generation for knowledge-intensive {NLP} tasks. In \emph{NeurIPS}, 2020.
+
+\bibitem[Reimers and Gurevych(2019)]{reimers2019}
+Nils Reimers and Iryna Gurevych. Sentence-{BERT}: Sentence embeddings using {Siamese BERT}-networks. In \emph{EMNLP-IJCNLP}, 2019.
+
+\bibitem[Williams et~al.(2018)]{williams2018}
+Adina Williams, Nikita Nangia, and Samuel Bowman. A broad-coverage challenge corpus for sentence understanding through inference. In \emph{NAACL-HLT}, 2018.
+
+\bibitem[Yao et~al.(2023)]{yao2023}
+Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, and Yuan Cao. {ReAct}: Synergizing reasoning and acting in language models. In \emph{ICLR}, 2023.
+
+\bibitem[Yiu(2025)]{yiu2025}
+Enoch Yiu. {Hong Kong} roars ahead as top wealth hub, overtaking {Singapore}. \emph{South China Morning Post}, 2025.
+
+\end{thebibliography}
+}
+
+% ==============================================================================
+\appendix
+\section{Reproducibility, Scripted Baseline, and Officer Interface}
+\label{app:repro}
+
+\paragraph{Reproducibility Commands.} From the repository root:
+\begin{itemize}[leftmargin=1.4em, itemsep=1pt, topsep=2pt]
+  \item Integrity checks: \texttt{python3 scripts/validate\_dataset.py}, \texttt{python3 scripts/generate\_cases.py -{}-verify}, \texttt{python3 scripts/generate\_cases.py -{}-verify -{}-split test\_unseen}, and \texttt{python3 scripts/check\_test\_set.py}.
+  \item Main 3-repeat benchmark \& System D ablations: \texttt{python3 scripts/run\_eval.py -{}-name system\_d\_v3 -{}-model deepseek-flash -{}-splits test counterfactual -{}-systems C D -{}-repeats 3 -{}-workers 4} (plus \texttt{D\_no\_rag D\_no\_graph D\_no\_gate D\_no\_playbooks} on \texttt{test}).
+  \item End-to-end extraction \& paraphrase stability: \texttt{python3 scripts/run\_eval.py -{}-name system\_d\_v3\_e2e -{}-model deepseek-flash -{}-splits test paraphrase -{}-systems C D -{}-claims extracted -{}-repeats 1 -{}-workers 4}.
+  \item Unseen-seed validation: \texttt{python3 scripts/run\_eval.py -{}-name system\_d\_unseen -{}-model deepseek-flash -{}-splits test\_unseen -{}-systems C D -{}-repeats 1 -{}-workers 4}.
+  \item Retrieval \& fault-injection suites (no LLM API): \texttt{python3 scripts/retrieval\_benchmark.py} and \texttt{python3 scripts/fault\_injection.py}.
+\end{itemize}
+
+\paragraph{Non-AI Scripted Baseline.} Driving System D's exact loop with a fixed rule heuristic (\texttt{ScriptedPolicy}, no AI, never sees answer keys; \texttt{results/eval/scripted\_baseline/summary.md}) scores only \textbf{55.0\% per-case ELVS} on \texttt{test} (vs.\ \textbf{99.5\%} for live LLM-driven System D v3), confirming that gains reflect genuine tool-grounded reasoning.
+
+\paragraph{Interactive Compliance Officer Application.} The companion web UI (\texttt{python3 launcher.py}, \texttt{http://127.0.0.1:8766}) provides an \textbf{Officer Mode} (hiding answer keys and benchmark scores, supporting PDF intake, claim/plan approval checkpoints, evidence-linked Final Reports, wealth timeline visualization, knowledge-graph explorer, and an evidence-verified \emph{Ask} assistant) alongside a \textbf{Research Mode} exposing traces, ELVS scorecards, and system comparisons.
+
+\end{document}

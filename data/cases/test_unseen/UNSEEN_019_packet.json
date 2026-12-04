@@ -1,0 +1,115 @@
+{
+  "case_id": "UNSEEN_019",
+  "split": "test_unseen",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_UNSEEN_019",
+  "client_name_masked": "LEUNG_T_M",
+  "declaration_narrative": "I have worked as Head of Sales at Summit Property Services Limited since July 2012; my income for 2024/25 was HKD 3,204,000.00. In January 2025 I received a bonus of HKD 659,000.00. In March 2024 I sold my flat at Flat A, 33/F, Tower 1, Cherry Blossom Estate, Ma On Shan for HKD 4,920,000.00.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Hongkong and Shanghai Banking Corporation Limited Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE HONGKONG AND SHANGHAI BANKING CORPORATION LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: LEUNG_T_M | Account No.: [MASKED_ACCT_019]\n28/01/2025 Payroll Credit — Summit Property Services Limited: +HKD 228,820.00\n28/04/2025 Payroll Credit — Summit Property Services Limited: +HKD 228,820.00\nNote: Sale proceeds expected from solicitors' client account; not yet received in this period.\n30/09/2025 Closing Balance: HKD 102,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 136,
+          "end_char": 213,
+          "text": "28/01/2025 Payroll Credit — Summit Property Services Limited: +HKD 228,820.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 214,
+          "end_char": 291,
+          "text": "28/04/2025 Payroll Credit — Summit Property Services Limited: +HKD 228,820.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 292,
+          "end_char": 386,
+          "text": "Note: Sale proceeds expected from solicitors' client account; not yet received in this period.",
+          "section_label": "Statement Note"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 387,
+          "end_char": 429,
+          "text": "30/09/2025 Closing Balance: HKD 102,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {}
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: LEUNG_T_M (HKID: [MASKED_ID])\nPrincipal Employer: Summit Property Services Limited (CR-7612183)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nNet Assessable Salaries Income: HKD 1,309,000.00\nSalaries Tax Payable: HKD 458,200.00\nRemark: Discretionary bonus for the year not included; employer amendment outstanding.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 152,
+          "end_char": 264,
+          "text": "Principal Employer: Summit Property Services Limited (CR-7612183)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 265,
+          "end_char": 350,
+          "text": "Net Assessable Salaries Income: HKD 1,309,000.00\nSalaries Tax Payable: HKD 458,200.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 351,
+          "end_char": 437,
+          "text": "Remark: Discretionary bonus for the year not included; employer amendment outstanding.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Summit Property Services Limited",
+        "cr_number": "CR-7612183",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 1309000.0,
+        "tax_payable_hkd": 458200.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Summit Property Services Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "SUMMIT PROPERTY SERVICES LIMITED (CR-7612183)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: LEUNG_T_M | Position: Head of Sales\nBasic Monthly Salary: HKD 267,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 3,204,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 126,
+          "end_char": 228,
+          "text": "Basic Monthly Salary: HKD 267,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 3,204,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Summit Property Services Limited",
+        "monthly_gross_hkd": 267000.0,
+        "ytd_gross_hkd": 3204000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

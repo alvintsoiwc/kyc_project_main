@@ -1,0 +1,117 @@
+{
+  "case_id": "UNSEEN_015",
+  "split": "test_unseen",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_UNSEEN_015",
+  "client_name_masked": "SIU_H_G",
+  "declaration_narrative": "I have worked as Partner at Meridian Software Limited since November 2013; my income for 2024/25 was HKD 3,264,000.00. In March 2025 I received a bonus of HKD 860,000.00. Over my career I have saved HKD 8,850,000.00 from my salary.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Hang Seng Bank Limited Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "HANG SENG BANK LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: SIU_H_G | Account No.: [MASKED_ACCT_015]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 8,874,000.00\n12/03/2025 Bonus Payment — Meridian Software Limited: +HKD 860,000.00\n28/04/2025 Payroll Credit — Meridian Software Limited: +HKD 237,520.00\n28/05/2025 Payroll Credit — Meridian Software Limited: +HKD 237,520.00\n30/09/2025 Closing Balance: HKD 9,069,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 103,
+          "end_char": 176,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 8,874,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 177,
+          "end_char": 246,
+          "text": "12/03/2025 Bonus Payment — Meridian Software Limited: +HKD 860,000.00",
+          "section_label": "Bonus Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 247,
+          "end_char": 317,
+          "text": "28/04/2025 Payroll Credit — Meridian Software Limited: +HKD 237,520.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 318,
+          "end_char": 388,
+          "text": "28/05/2025 Payroll Credit — Meridian Software Limited: +HKD 237,520.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 389,
+          "end_char": 433,
+          "text": "30/09/2025 Closing Balance: HKD 9,069,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 8874000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: SIU_H_G (HKID: [MASKED_ID])\nPrincipal Employer: Meridian Software Limited (CR-5530627)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nAssessable Income from Employment: HKD 3,304,300.00\nSalaries Tax Payable: HKD 413,700.00",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 150,
+          "end_char": 255,
+          "text": "Principal Employer: Meridian Software Limited (CR-5530627)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 256,
+          "end_char": 344,
+          "text": "Assessable Income from Employment: HKD 3,304,300.00\nSalaries Tax Payable: HKD 413,700.00",
+          "section_label": "Assessable Income"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Meridian Software Limited",
+        "cr_number": "CR-5530627",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 3304300.0,
+        "tax_payable_hkd": 413700.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Meridian Software Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "MERIDIAN SOFTWARE LIMITED (CR-5530627)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: SIU_H_G | Position: Partner\nBasic Monthly Salary: HKD 272,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 3,264,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 111,
+          "end_char": 213,
+          "text": "Basic Monthly Salary: HKD 272,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 3,264,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Meridian Software Limited",
+        "monthly_gross_hkd": 272000.0,
+        "ytd_gross_hkd": 3264000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

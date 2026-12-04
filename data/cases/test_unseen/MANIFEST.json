@@ -1,0 +1,217 @@
+{
+  "purpose": "Held-out 'test_unseen' set for the SoW verification systems. Answer keys are known by construction.",
+  "split": "test_unseen",
+  "rules": [
+    "Generated once, before any system was run on it; frozen by the SHA-256 hashes below.",
+    "No prompt, playbook, code or schema change may be made after looking at test results.",
+    "Develop on data/cases/dev only; report test scores separately from dev scores."
+  ],
+  "seed": 9999,
+  "n_cases": 20,
+  "generator_version": "1.2",
+  "frozen_on": "2026-12-04T12:27:37",
+  "claim_status_counts": {
+    "supported": 47,
+    "unresolved": 11,
+    "potential_red_flag": 27
+  },
+  "n_claims": 85,
+  "variants": {
+    "UNSEEN_001": {
+      "employment": "ok",
+      "income": "match",
+      "bonus": "pending",
+      "savings": "bank_lower",
+      "sale": "docs_missing",
+      "purchase": "ok",
+      "equity": "gap_deposit"
+    },
+    "UNSEEN_002": {
+      "employment": "ok",
+      "income": "match",
+      "bonus": "pending",
+      "savings": "match",
+      "sale": null,
+      "purchase": null
+    },
+    "UNSEEN_003": {
+      "employment": "fake_employer",
+      "sale": "ok",
+      "purchase": null
+    },
+    "UNSEEN_004": {
+      "employment": "ok",
+      "income": "ird_lower",
+      "bonus": "credited",
+      "savings": "match",
+      "sale": null,
+      "purchase": "ok",
+      "equity": "gap_deposit"
+    },
+    "UNSEEN_005": {
+      "employment": "ok",
+      "income": "ird_lower",
+      "bonus": "pending",
+      "savings": "bank_lower",
+      "sale": null,
+      "purchase": "ok",
+      "equity": "covered"
+    },
+    "UNSEEN_006": {
+      "employment": "ok",
+      "income": "match",
+      "bonus": "pending",
+      "savings": null,
+      "sale": "not_on_title",
+      "purchase": null
+    },
+    "UNSEEN_007": {
+      "employment": "ok",
+      "income": "ird_lower",
+      "bonus": "credited",
+      "savings": "match",
+      "sale": "not_on_title",
+      "purchase": "ok",
+      "equity": "gap_deposit"
+    },
+    "UNSEEN_008": {
+      "employment": "fake_employer",
+      "sale": "ok",
+      "purchase": null
+    },
+    "UNSEEN_009": {
+      "employment": "ok",
+      "income": "ird_lower",
+      "bonus": "pending",
+      "savings": null,
+      "sale": "not_on_title",
+      "purchase": "ok",
+      "equity": "covered"
+    },
+    "UNSEEN_010": {
+      "employment": "ok",
+      "income": "ird_lower",
+      "bonus": "credited",
+      "savings": "match",
+      "sale": "ok",
+      "purchase": "ok",
+      "equity": "gap_deposit"
+    },
+    "UNSEEN_011": {
+      "employment": "ok",
+      "income": "ird_lower",
+      "bonus": "pending",
+      "savings": null,
+      "sale": "not_on_title",
+      "purchase": null
+    },
+    "UNSEEN_012": {
+      "employment": "fake_employer",
+      "sale": null,
+      "purchase": null
+    },
+    "UNSEEN_013": {
+      "employment": "ok",
+      "income": "ird_lower",
+      "bonus": "credited",
+      "savings": "match",
+      "sale": null,
+      "purchase": null
+    },
+    "UNSEEN_014": {
+      "employment": "ok",
+      "income": "ird_lower",
+      "bonus": "pending",
+      "savings": "bank_lower",
+      "sale": "ok",
+      "purchase": "ok",
+      "equity": "covered"
+    },
+    "UNSEEN_015": {
+      "employment": "ok",
+      "income": "match",
+      "bonus": "credited",
+      "savings": "match",
+      "sale": null,
+      "purchase": null
+    },
+    "UNSEEN_016": {
+      "employment": "fake_employer",
+      "sale": "ok",
+      "purchase": null
+    },
+    "UNSEEN_017": {
+      "employment": "fake_employer",
+      "sale": null,
+      "purchase": null
+    },
+    "UNSEEN_018": {
+      "employment": "ok",
+      "income": "match",
+      "bonus": "pending",
+      "savings": null,
+      "sale": null,
+      "purchase": "ok",
+      "equity": "gap_deposit"
+    },
+    "UNSEEN_019": {
+      "employment": "ok",
+      "income": "ird_lower",
+      "bonus": "pending",
+      "savings": null,
+      "sale": "docs_missing",
+      "purchase": null
+    },
+    "UNSEEN_020": {
+      "employment": "fake_employer",
+      "sale": "ok",
+      "purchase": null
+    }
+  },
+  "counterfactual_pairs": 0,
+  "counterfactual_changed_claims": 0,
+  "sha256": {
+    "data/cases/test_unseen/UNSEEN_001_gold.json": "17c68900dca19926c8fb952e27262f7407364800e8719696c3f1c8186b14676e",
+    "data/cases/test_unseen/UNSEEN_001_packet.json": "3ebe6c2c356f0c8a44f618072366938d1da112ec73e3753537af80f8ba95b15b",
+    "data/cases/test_unseen/UNSEEN_002_gold.json": "d64a56ec0ca3d014546f69c1c69522e9adc81141b62da1e2412d1ed298137dcf",
+    "data/cases/test_unseen/UNSEEN_002_packet.json": "908c9f7eaa22d2680bd183a3035d5a30b3b2d75f2def302191e229e390e0562e",
+    "data/cases/test_unseen/UNSEEN_003_gold.json": "383f3c7bfe1720bb68e1b6845944c8df5e4be59d7bd0a55ee02ffcae59d03d89",
+    "data/cases/test_unseen/UNSEEN_003_packet.json": "ab73b95ec583195bef8140f077c2e1505c1ed88ac0936a53034d2adeb7ac2c3e",
+    "data/cases/test_unseen/UNSEEN_004_gold.json": "d26e552c94dd5783bd280e0dd93569952df9deb65a2bcafc5f9ff173e55ad883",
+    "data/cases/test_unseen/UNSEEN_004_packet.json": "3c214ee2ab7b5069271830d3390809cac547aa9ed3fb5a86cc9aa84dcfe4e92c",
+    "data/cases/test_unseen/UNSEEN_005_gold.json": "50010b1e01948ab2e0e95158cde5050f0e13f70e8f7158424820b1b94ab48040",
+    "data/cases/test_unseen/UNSEEN_005_packet.json": "26b1c3d09a20b0a8cd73f35040aeb3bf835190059583ade66718ef97ba2a8f53",
+    "data/cases/test_unseen/UNSEEN_006_gold.json": "33fff5db27feb822d7da1c85e2befb739154d6eb5beebfa9a82e6f6c5b3c42fe",
+    "data/cases/test_unseen/UNSEEN_006_packet.json": "d0e44337fb0b7170a956bc457d7c27c4a8895e36a2a167459687a63e61a01fb1",
+    "data/cases/test_unseen/UNSEEN_007_gold.json": "17b52f9808c57bc400d611cc82f4a5835d3537b4102f0343cb78df17a9a8cc48",
+    "data/cases/test_unseen/UNSEEN_007_packet.json": "8eec98845f66386b736503bfa44723ffb1a2633ba66c4bc87ab9339122cb79ad",
+    "data/cases/test_unseen/UNSEEN_008_gold.json": "19d5312a62378218c8bcdaf4ed91c326c3367896fc17b946de7dcda12dcc054d",
+    "data/cases/test_unseen/UNSEEN_008_packet.json": "3ae0145169151a5e48b3b6d43f36bcf5ffd737c54d06ebefc226a5095f7517e8",
+    "data/cases/test_unseen/UNSEEN_009_gold.json": "797fe3b53a1c3fdf889e7a6cd866f5e81f411ec1bad1cc24ae6c8d4c9080ed90",
+    "data/cases/test_unseen/UNSEEN_009_packet.json": "97e3773cff985f88deaf0259770af43faa79984e96bdb5717b2a1b3052d1e37d",
+    "data/cases/test_unseen/UNSEEN_010_gold.json": "b4c747d404c0f34d8a11724f9bba7f53b9966de64b5142fe5f6410fdd01fd3fe",
+    "data/cases/test_unseen/UNSEEN_010_packet.json": "fea4628c6d53ca6d29e13b1a46893de625bb398fca15c96cb0fe038d1ae129c7",
+    "data/cases/test_unseen/UNSEEN_011_gold.json": "e5790f3cb24343bc86a66b5a4261374c2b1b4c831fb78b9146dfbbea51d34779",
+    "data/cases/test_unseen/UNSEEN_011_packet.json": "3af5b6eeb2645a557ee58bab33609acbd36c953af883e4a62ba5010c17093eaf",
+    "data/cases/test_unseen/UNSEEN_012_gold.json": "fea6073273ad2c4d96b8340cc33379b4fcf614def2f7e78e84f895530b987abe",
+    "data/cases/test_unseen/UNSEEN_012_packet.json": "72cf3e5a6fedcf225edf4b28d36277c0b04919ac261df46a05c8d6ae30f8c424",
+    "data/cases/test_unseen/UNSEEN_013_gold.json": "08b5d4299a6577bf61204ec5b8cf56f58650f753e611cd34364a929a4d8178aa",
+    "data/cases/test_unseen/UNSEEN_013_packet.json": "78f85ab7f02760ed08ca2457fca7afeda36cb2562db5046672c696b74a29710f",
+    "data/cases/test_unseen/UNSEEN_014_gold.json": "8afdf7b92b27dcfd02122e04de81ea98784e7d13047677100f2732d896973ef2",
+    "data/cases/test_unseen/UNSEEN_014_packet.json": "47eafd4e887581a7bf13694814a7cf8cfafc3631d17bbc9abd0a2acbf7d1e20e",
+    "data/cases/test_unseen/UNSEEN_015_gold.json": "32e8c21dc764c96ef35c3a10ecad411809a2e6ffdedca344395619bb066c43d0",
+    "data/cases/test_unseen/UNSEEN_015_packet.json": "641756e79142e19d149ca593750ef3510da7bf421c6ededa007d1b88f6a58bce",
+    "data/cases/test_unseen/UNSEEN_016_gold.json": "889e0acf01fe6d42a67ebf12079843307ecd7114569d679de641f1eae67d4ff9",
+    "data/cases/test_unseen/UNSEEN_016_packet.json": "2326fd15d0954636f64d7b51440b8500126da6aa5e7a491ca6a08ecc9ea4e27a",
+    "data/cases/test_unseen/UNSEEN_017_gold.json": "313ddc7248e167175b68fc655ebe79b107f7552e56e4fce0c24ee217d0a437dc",
+    "data/cases/test_unseen/UNSEEN_017_packet.json": "30cbb4cef492edee814d2033a7da2d804226ae0c6ed3265937fb361eb4448f91",
+    "data/cases/test_unseen/UNSEEN_018_gold.json": "26fd7c4273677e4c9b370c513165f0cd6bf12d6d29684f760a639dd5f3eed3ed",
+    "data/cases/test_unseen/UNSEEN_018_packet.json": "6a63b09a58a238c89698140b9aa48f5d5a82fd1624871f907d0e4cea5e16afed",
+    "data/cases/test_unseen/UNSEEN_019_gold.json": "7a36f9605389a570581246f78198f71175bcc4d9c2e42a868a6df85f0c64f2c6",
+    "data/cases/test_unseen/UNSEEN_019_packet.json": "21b7ab76392a0a30a86b0478a246ac48a189ab53c2328ec1a40fdb1961d1ba9a",
+    "data/cases/test_unseen/UNSEEN_020_gold.json": "149e0a8fd4c4dc106a71e9229954183839e0d366fab0799d7a2b43799fca04b7",
+    "data/cases/test_unseen/UNSEEN_020_packet.json": "cc353bb0eb80c72a2c7c4c6e350a61c0030e0b173d9e9f07f576485ddc732ac4",
+    "data/registries/test_unseen/company_registry.json": "11e29b7c035ef28286d219546c92b9fad2cd026500532236136336c26feaedc2",
+    "data/registries/test_unseen/land_registry.json": "098ae08b877b4f2b7849decaad1497d10ce9ed494a6311e8c2bf76ad3b2c39d0"
+  }
+}

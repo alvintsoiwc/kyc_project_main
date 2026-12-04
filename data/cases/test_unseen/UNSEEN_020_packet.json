@@ -1,0 +1,93 @@
+{
+  "case_id": "UNSEEN_020",
+  "split": "test_unseen",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_UNSEEN_020",
+  "client_name_masked": "SIU_P_G",
+  "declaration_narrative": "From January 2017 to December 2020 I worked as Senior Analyst at Peninsula Software Limited, earning HKD 1,944,000.00 a year. In September 2024 I sold my flat at Flat F, 27/F, Tower 5, Kowloon Harbour Towers, Hung Hom for HKD 8,760,000.00.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Standard Chartered Bank Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "STANDARD CHARTERED BANK (HONG KONG) LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: SIU_P_G | Account No.: [MASKED_ACCT_020]\n20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Kowloon Harbour Towers): +HKD 6,290,000.00\n30/09/2025 Closing Balance: HKD 6,459,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 124,
+          "end_char": 227,
+          "text": "20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Kowloon Harbour Towers): +HKD 6,290,000.00",
+          "section_label": "Sale Proceeds Credit"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 228,
+          "end_char": 272,
+          "text": "30/09/2025 Closing Balance: HKD 6,459,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "sale_proceeds_credit_hkd": 6290000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_EMPLOYMENT_CONTRACT",
+      "doc_type": "employment_contract",
+      "title": "Employment Reference Letter — Peninsula Software Limited",
+      "issue_date": "2021-01-15",
+      "raw_text": "PENINSULA SOFTWARE LIMITED (CR-6115147)\nDate: 15 January 2021\nTO WHOM IT MAY CONCERN\nThis is to certify that SIU_P_G was employed as Senior Analyst from 1 January 2017 to 31 December 2020 at an annual remuneration of HKD 1,944,000.00.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_EMPLOYMENT_CONTRACT",
+          "start_char": 85,
+          "end_char": 234,
+          "text": "This is to certify that SIU_P_G was employed as Senior Analyst from 1 January 2017 to 31 December 2020 at an annual remuneration of HKD 1,944,000.00.",
+          "section_label": "Employment Assertion"
+        }
+      ],
+      "structured_fields": {
+        "company_name": "Peninsula Software Limited",
+        "cr_number": "CR-6115147",
+        "claimed_start_date": "2017-01-01",
+        "claimed_annual_salary_hkd": 1944000.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Solicitor Completion Statement — Sale of Kowloon Harbour Towers",
+      "issue_date": "2024-09-15",
+      "raw_text": "COMPLETION STATEMENT (SALE)\nVendor: SIU_P_G\nPurchaser: To Ka Lun\nProperty: Flat F, 27/F, Tower 5, Kowloon Harbour Towers, Hung Hom (PR-KLN-5944)\nConsideration: HKD 8,760,000.00\nMortgage Redemption (Standard Chartered Bank (Hong Kong) Limited): -HKD 2,470,000.00\nNet Sale Proceeds to Vendor: HKD 6,290,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 65,
+          "end_char": 176,
+          "text": "Property: Flat F, 27/F, Tower 5, Kowloon Harbour Towers, Hung Hom (PR-KLN-5944)\nConsideration: HKD 8,760,000.00",
+          "section_label": "Sale Price"
+        },
+        {
+          "span_id": "DOC3_S2",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 177,
+          "end_char": 307,
+          "text": "Mortgage Redemption (Standard Chartered Bank (Hong Kong) Limited): -HKD 2,470,000.00\nNet Sale Proceeds to Vendor: HKD 6,290,000.00",
+          "section_label": "Net Proceeds"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-KLN-5944",
+        "gross_sale_price_hkd": 8760000.0,
+        "redeemed_mortgage_hkd": 2470000.0,
+        "net_proceeds_hkd": 6290000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

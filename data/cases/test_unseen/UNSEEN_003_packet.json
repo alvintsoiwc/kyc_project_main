@@ -1,0 +1,93 @@
+{
+  "case_id": "UNSEEN_003",
+  "split": "test_unseen",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_UNSEEN_003",
+  "client_name_masked": "LEE_T_G",
+  "declaration_narrative": "From May 2013 to December 2015 I worked as Head of Sales at Orchid Education Limited, earning HKD 1,560,000.00 a year. In October 2024 I sold my flat at Flat A, 33/F, Tower 1, Lotus Bay Court, Tai Po for HKD 4,760,000.00.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Bank of China Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "BANK OF CHINA (HONG KONG) LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: LEE_T_G | Account No.: [MASKED_ACCT_003]\n20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Lotus Bay Court): +HKD 2,380,000.00\n30/09/2025 Closing Balance: HKD 2,547,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 114,
+          "end_char": 210,
+          "text": "20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Lotus Bay Court): +HKD 2,380,000.00",
+          "section_label": "Sale Proceeds Credit"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 211,
+          "end_char": 255,
+          "text": "30/09/2025 Closing Balance: HKD 2,547,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "sale_proceeds_credit_hkd": 2380000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_EMPLOYMENT_CONTRACT",
+      "doc_type": "employment_contract",
+      "title": "Employment Reference Letter — Orchid Education Limited",
+      "issue_date": "2016-01-15",
+      "raw_text": "ORCHID EDUCATION LIMITED (CR-5622683)\nDate: 15 January 2016\nTO WHOM IT MAY CONCERN\nThis is to certify that LEE_T_G was employed as Head of Sales from 1 May 2013 to 31 December 2015 at an annual remuneration of HKD 1,560,000.00.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_EMPLOYMENT_CONTRACT",
+          "start_char": 83,
+          "end_char": 227,
+          "text": "This is to certify that LEE_T_G was employed as Head of Sales from 1 May 2013 to 31 December 2015 at an annual remuneration of HKD 1,560,000.00.",
+          "section_label": "Employment Assertion"
+        }
+      ],
+      "structured_fields": {
+        "company_name": "Orchid Education Limited",
+        "cr_number": "CR-5622683",
+        "claimed_start_date": "2013-05-01",
+        "claimed_annual_salary_hkd": 1560000.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Solicitor Completion Statement — Sale of Lotus Bay Court",
+      "issue_date": "2024-10-15",
+      "raw_text": "COMPLETION STATEMENT (SALE)\nVendor: LEE_T_G\nPurchaser: Kwok Lai Fong\nProperty: Flat A, 33/F, Tower 1, Lotus Bay Court, Tai Po (PR-NT-6577)\nConsideration: HKD 4,760,000.00\nMortgage Redemption (Bank of China (Hong Kong) Limited): -HKD 2,380,000.00\nNet Sale Proceeds to Vendor: HKD 2,380,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 69,
+          "end_char": 170,
+          "text": "Property: Flat A, 33/F, Tower 1, Lotus Bay Court, Tai Po (PR-NT-6577)\nConsideration: HKD 4,760,000.00",
+          "section_label": "Sale Price"
+        },
+        {
+          "span_id": "DOC3_S2",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 171,
+          "end_char": 291,
+          "text": "Mortgage Redemption (Bank of China (Hong Kong) Limited): -HKD 2,380,000.00\nNet Sale Proceeds to Vendor: HKD 2,380,000.00",
+          "section_label": "Net Proceeds"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-NT-6577",
+        "gross_sale_price_hkd": 4760000.0,
+        "redeemed_mortgage_hkd": 2380000.0,
+        "net_proceeds_hkd": 2380000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

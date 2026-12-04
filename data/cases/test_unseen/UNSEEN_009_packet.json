@@ -1,0 +1,186 @@
+{
+  "case_id": "UNSEEN_009",
+  "split": "test_unseen",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_UNSEEN_009",
+  "client_name_masked": "LO_F_B",
+  "declaration_narrative": "I have worked as Operations Manager at Bayside Property Services Limited since June 2014; my income for 2024/25 was HKD 2,088,000.00. In January 2025 I received a bonus of HKD 713,000.00. In July 2024 I sold my flat at Flat E, 16/F, Tower 4, Lakeside Residence, Tai Wai for HKD 8,960,000.00. In August 2025 I bought Flat C, 22/F, Tower 4, Silver Mist Terrace, Mid-Levels for HKD 1,660,000.00 with a HKD 950,000.00 mortgage from The Bank of East Asia, Limited; the HKD 710,000.00 down payment came from my salary savings.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Standard Chartered Bank Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "STANDARD CHARTERED BANK (HONG KONG) LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: LO_F_B | Account No.: [MASKED_ACCT_009]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 710,000.00\n28/05/2025 Payroll Credit — Bayside Property Services Limited: +HKD 149,450.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Silver Mist Terrace Equity): -HKD 710,000.00\n28/08/2025 Payroll Credit — Bayside Property Services Limited: +HKD 149,450.00\nNote: No property sale proceeds or solicitor transfers recorded in the period.\n30/09/2025 Closing Balance: HKD 86,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 123,
+          "end_char": 194,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 710,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 195,
+          "end_char": 273,
+          "text": "28/05/2025 Payroll Credit — Bayside Property Services Limited: +HKD 149,450.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 274,
+          "end_char": 374,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Silver Mist Terrace Equity): -HKD 710,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 375,
+          "end_char": 453,
+          "text": "28/08/2025 Payroll Credit — Bayside Property Services Limited: +HKD 149,450.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 454,
+          "end_char": 532,
+          "text": "Note: No property sale proceeds or solicitor transfers recorded in the period.",
+          "section_label": "Statement Note"
+        },
+        {
+          "span_id": "DOC1_S6",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 533,
+          "end_char": 574,
+          "text": "30/09/2025 Closing Balance: HKD 86,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 710000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: LO_F_B (HKID: [MASKED_ID])\nPrincipal Employer: Bayside Property Services Limited (CR-6996616)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nAssessable Income from Employment: HKD 1,229,000.00\nSalaries Tax Payable: HKD 294,600.00\nRemark: Discretionary bonus for the year not included; employer amendment outstanding.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 149,
+          "end_char": 262,
+          "text": "Principal Employer: Bayside Property Services Limited (CR-6996616)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 263,
+          "end_char": 351,
+          "text": "Assessable Income from Employment: HKD 1,229,000.00\nSalaries Tax Payable: HKD 294,600.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 352,
+          "end_char": 438,
+          "text": "Remark: Discretionary bonus for the year not included; employer amendment outstanding.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Bayside Property Services Limited",
+        "cr_number": "CR-6996616",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 1229000.0,
+        "tax_payable_hkd": 294600.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Bayside Property Services Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "BAYSIDE PROPERTY SERVICES LIMITED (CR-6996616)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: LO_F_B | Position: Operations Manager\nBasic Monthly Salary: HKD 174,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,088,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 129,
+          "end_char": 231,
+          "text": "Basic Monthly Salary: HKD 174,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,088,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Bayside Property Services Limited",
+        "monthly_gross_hkd": 174000.0,
+        "ytd_gross_hkd": 2088000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROVISIONAL_ASP",
+      "doc_type": "provisional_asp",
+      "title": "Provisional Agreement for Sale and Purchase — Lakeside Residence",
+      "issue_date": "2024-07-01",
+      "raw_text": "PROVISIONAL AGREEMENT FOR SALE AND PURCHASE\nVendor: LO_F_B\nPurchaser: To Ka Lun\nProperty: Flat E, 16/F, Tower 4, Lakeside Residence, Tai Wai (PR-NT-7594)\nPrice: HKD 8,960,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROVISIONAL_ASP",
+          "start_char": 80,
+          "end_char": 177,
+          "text": "Property: Flat E, 16/F, Tower 4, Lakeside Residence, Tai Wai (PR-NT-7594)\nPrice: HKD 8,960,000.00",
+          "section_label": "Agreed Price"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-NT-7594",
+        "gross_sale_price_hkd": 8960000.0
+      }
+    },
+    {
+      "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Silver Mist Terrace",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: LO_F_B\nProperty: Flat C, 22/F, Tower 4, Silver Mist Terrace, Mid-Levels (PR-HK-3301)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 1,660,000.00\nFirst Legal Charge (The Bank of East Asia, Limited): HKD 950,000.00\nPurchaser Equity Paid at Completion: HKD 710,000.00",
+      "spans": [
+        {
+          "span_id": "DOC5_S1",
+          "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+          "start_char": 43,
+          "end_char": 201,
+          "text": "Property: Flat C, 22/F, Tower 4, Silver Mist Terrace, Mid-Levels (PR-HK-3301)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 1,660,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC5_S2",
+          "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+          "start_char": 202,
+          "end_char": 321,
+          "text": "First Legal Charge (The Bank of East Asia, Limited): HKD 950,000.00\nPurchaser Equity Paid at Completion: HKD 710,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-HK-3301",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 1660000.0,
+        "mortgage_principal_hkd": 950000.0,
+        "equity_paid_hkd": 710000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

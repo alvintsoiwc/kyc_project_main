@@ -1,0 +1,165 @@
+{
+  "case_id": "UNSEEN_018",
+  "split": "test_unseen",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_UNSEEN_018",
+  "client_name_masked": "POON_S_L",
+  "declaration_narrative": "I have worked as Chief Engineer at Northpoint Property Services Limited since December 2018; my income for 2024/25 was HKD 1,308,000.00. In March 2025 I received a bonus of HKD 349,000.00. In August 2025 I bought Flat F, 3/F, Tower 3, Maple Grove Heights, Ho Man Tin for HKD 21,350,000.00 with a HKD 14,790,000.00 mortgage from Standard Chartered Bank (Hong Kong) Limited; the HKD 6,560,000.00 down payment came from my salary savings.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Hang Seng Bank Limited Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "HANG SENG BANK LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: POON_S_L | Account No.: [MASKED_ACCT_018]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 2,200,000.00\n28/07/2025 Payroll Credit — Northpoint Property Services Limited: +HKD 95,870.00\n02/08/2025 Cheque Deposit (Chq No. 99289): +HKD 4,380,000.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Maple Grove Heights Equity): -HKD 6,560,000.00\n28/08/2025 Payroll Credit — Northpoint Property Services Limited: +HKD 95,870.00\n30/09/2025 Closing Balance: HKD 172,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 104,
+          "end_char": 177,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 2,200,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 178,
+          "end_char": 258,
+          "text": "28/07/2025 Payroll Credit — Northpoint Property Services Limited: +HKD 95,870.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 259,
+          "end_char": 319,
+          "text": "02/08/2025 Cheque Deposit (Chq No. 99289): +HKD 4,380,000.00",
+          "section_label": "Deposit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 320,
+          "end_char": 422,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Maple Grove Heights Equity): -HKD 6,560,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 423,
+          "end_char": 503,
+          "text": "28/08/2025 Payroll Credit — Northpoint Property Services Limited: +HKD 95,870.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S6",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 504,
+          "end_char": 546,
+          "text": "30/09/2025 Closing Balance: HKD 172,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 2200000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: POON_S_L (HKID: [MASKED_ID])\nPrincipal Employer: Northpoint Property Services Limited (CR-6161035)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nNet Assessable Salaries Income: HKD 1,303,300.00\nSalaries Tax Payable: HKD 157,600.00\nNote: Supplemental bonus filing pending employer IR56B amendment.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 151,
+          "end_char": 267,
+          "text": "Principal Employer: Northpoint Property Services Limited (CR-6161035)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 268,
+          "end_char": 353,
+          "text": "Net Assessable Salaries Income: HKD 1,303,300.00\nSalaries Tax Payable: HKD 157,600.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 354,
+          "end_char": 419,
+          "text": "Note: Supplemental bonus filing pending employer IR56B amendment.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Northpoint Property Services Limited",
+        "cr_number": "CR-6161035",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 1303300.0,
+        "tax_payable_hkd": 157600.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Northpoint Property Services Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "NORTHPOINT PROPERTY SERVICES LIMITED (CR-6161035)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: POON_S_L | Position: Chief Engineer\nBasic Monthly Salary: HKD 109,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,308,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 130,
+          "end_char": 232,
+          "text": "Basic Monthly Salary: HKD 109,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,308,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Northpoint Property Services Limited",
+        "monthly_gross_hkd": 109000.0,
+        "ytd_gross_hkd": 1308000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Maple Grove Heights",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: POON_S_L\nProperty: Flat F, 3/F, Tower 3, Maple Grove Heights, Ho Man Tin (PR-KLN-4460)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 21,350,000.00\nFirst Legal Charge (Standard Chartered Bank (Hong Kong) Limited): HKD 14,790,000.00\nPurchaser Equity Paid at Completion: HKD 6,560,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 45,
+          "end_char": 204,
+          "text": "Property: Flat F, 3/F, Tower 3, Maple Grove Heights, Ho Man Tin (PR-KLN-4460)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 21,350,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC4_S2",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 205,
+          "end_char": 342,
+          "text": "First Legal Charge (Standard Chartered Bank (Hong Kong) Limited): HKD 14,790,000.00\nPurchaser Equity Paid at Completion: HKD 6,560,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-KLN-4460",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 21350000.0,
+        "mortgage_principal_hkd": 14790000.0,
+        "equity_paid_hkd": 6560000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

@@ -1,0 +1,194 @@
+{
+  "case_id": "UNSEEN_007",
+  "split": "test_unseen",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_UNSEEN_007",
+  "client_name_masked": "TANG_H_A",
+  "declaration_narrative": "I have worked as Finance Director at Crestline Medical Group Limited since January 2014; my income for 2024/25 was HKD 960,000.00. In January 2025 I received a bonus of HKD 329,000.00. Over my career I have saved HKD 2,210,000.00 from my salary. In February 2024 I sold my flat at Flat H, 3/F, Tower 5, Lakeside Residence, Tai Wai for HKD 5,880,000.00. In August 2025 I bought Flat H, 8/F, Tower 1, Maple Grove Heights, Ho Man Tin for HKD 13,590,000.00 with a HKD 6,910,000.00 mortgage from The Bank of East Asia, Limited; the HKD 6,680,000.00 down payment came from my salary savings.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Bank of China Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "BANK OF CHINA (HONG KONG) LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: TANG_H_A | Account No.: [MASKED_ACCT_007]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 2,202,000.00\n28/01/2025 Bonus Payment — Crestline Medical Group Limited: +HKD 329,000.00\n28/07/2025 Payroll Credit — Crestline Medical Group Limited: +HKD 70,320.00\n02/08/2025 Cheque Deposit (Chq No. 96256): +HKD 4,600,000.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Maple Grove Heights Equity): -HKD 6,680,000.00\n28/08/2025 Payroll Credit — Crestline Medical Group Limited: +HKD 70,320.00\nNote: No property sale proceeds or solicitor transfers recorded in the period.\n30/09/2025 Closing Balance: HKD 195,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 115,
+          "end_char": 188,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 2,202,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 189,
+          "end_char": 264,
+          "text": "28/01/2025 Bonus Payment — Crestline Medical Group Limited: +HKD 329,000.00",
+          "section_label": "Bonus Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 265,
+          "end_char": 340,
+          "text": "28/07/2025 Payroll Credit — Crestline Medical Group Limited: +HKD 70,320.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 341,
+          "end_char": 401,
+          "text": "02/08/2025 Cheque Deposit (Chq No. 96256): +HKD 4,600,000.00",
+          "section_label": "Deposit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 402,
+          "end_char": 504,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Maple Grove Heights Equity): -HKD 6,680,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S6",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 505,
+          "end_char": 580,
+          "text": "28/08/2025 Payroll Credit — Crestline Medical Group Limited: +HKD 70,320.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S7",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 581,
+          "end_char": 659,
+          "text": "Note: No property sale proceeds or solicitor transfers recorded in the period.",
+          "section_label": "Statement Note"
+        },
+        {
+          "span_id": "DOC1_S8",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 660,
+          "end_char": 702,
+          "text": "30/09/2025 Closing Balance: HKD 195,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 2202000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: TANG_H_A (HKID: [MASKED_ID])\nPrincipal Employer: Crestline Medical Group Limited (CR-4445737)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nAssessable Income from Employment: HKD 528,000.00\nSalaries Tax Payable: HKD 116,200.00",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 151,
+          "end_char": 262,
+          "text": "Principal Employer: Crestline Medical Group Limited (CR-4445737)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 263,
+          "end_char": 349,
+          "text": "Assessable Income from Employment: HKD 528,000.00\nSalaries Tax Payable: HKD 116,200.00",
+          "section_label": "Assessable Income"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Crestline Medical Group Limited",
+        "cr_number": "CR-4445737",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 528000.0,
+        "tax_payable_hkd": 116200.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Crestline Medical Group Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "CRESTLINE MEDICAL GROUP LIMITED (CR-4445737)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: TANG_H_A | Position: Finance Director\nBasic Monthly Salary: HKD 80,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 960,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 127,
+          "end_char": 226,
+          "text": "Basic Monthly Salary: HKD 80,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 960,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Crestline Medical Group Limited",
+        "monthly_gross_hkd": 80000.0,
+        "ytd_gross_hkd": 960000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROVISIONAL_ASP",
+      "doc_type": "provisional_asp",
+      "title": "Provisional Agreement for Sale and Purchase — Lakeside Residence",
+      "issue_date": "2024-02-01",
+      "raw_text": "PROVISIONAL AGREEMENT FOR SALE AND PURCHASE\nVendor: TANG_H_A\nPurchaser: Chan Siu Ming\nProperty: Flat H, 3/F, Tower 5, Lakeside Residence, Tai Wai (PR-NT-9485)\nPrice: HKD 5,880,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROVISIONAL_ASP",
+          "start_char": 86,
+          "end_char": 182,
+          "text": "Property: Flat H, 3/F, Tower 5, Lakeside Residence, Tai Wai (PR-NT-9485)\nPrice: HKD 5,880,000.00",
+          "section_label": "Agreed Price"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-NT-9485",
+        "gross_sale_price_hkd": 5880000.0
+      }
+    },
+    {
+      "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Maple Grove Heights",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: TANG_H_A\nProperty: Flat H, 8/F, Tower 1, Maple Grove Heights, Ho Man Tin (PR-KLN-1840)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 13,590,000.00\nFirst Legal Charge (The Bank of East Asia, Limited): HKD 6,910,000.00\nPurchaser Equity Paid at Completion: HKD 6,680,000.00",
+      "spans": [
+        {
+          "span_id": "DOC5_S1",
+          "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+          "start_char": 45,
+          "end_char": 204,
+          "text": "Property: Flat H, 8/F, Tower 1, Maple Grove Heights, Ho Man Tin (PR-KLN-1840)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 13,590,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC5_S2",
+          "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+          "start_char": 205,
+          "end_char": 328,
+          "text": "First Legal Charge (The Bank of East Asia, Limited): HKD 6,910,000.00\nPurchaser Equity Paid at Completion: HKD 6,680,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-KLN-1840",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 13590000.0,
+        "mortgage_principal_hkd": 6910000.0,
+        "equity_paid_hkd": 6680000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

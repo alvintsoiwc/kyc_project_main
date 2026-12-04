@@ -1,0 +1,117 @@
+{
+  "case_id": "UNSEEN_002",
+  "split": "test_unseen",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_UNSEEN_002",
+  "client_name_masked": "LO_C_J",
+  "declaration_narrative": "I have worked as Senior Analyst at Bayside Retail Holdings Limited since October 2015; my income for 2024/25 was HKD 1,956,000.00. In January 2025 I received a bonus of HKD 640,000.00. Over my career I have saved HKD 6,790,000.00 from my salary.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Bank of China Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "BANK OF CHINA (HONG KONG) LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: LO_C_J | Account No.: [MASKED_ACCT_002]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 6,774,000.00\n28/03/2025 Payroll Credit — Bayside Retail Holdings Limited: +HKD 141,360.00\n28/05/2025 Payroll Credit — Bayside Retail Holdings Limited: +HKD 141,360.00\n30/09/2025 Closing Balance: HKD 6,930,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 113,
+          "end_char": 186,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 6,774,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 187,
+          "end_char": 263,
+          "text": "28/03/2025 Payroll Credit — Bayside Retail Holdings Limited: +HKD 141,360.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 264,
+          "end_char": 340,
+          "text": "28/05/2025 Payroll Credit — Bayside Retail Holdings Limited: +HKD 141,360.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 341,
+          "end_char": 385,
+          "text": "30/09/2025 Closing Balance: HKD 6,930,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 6774000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: LO_C_J (HKID: [MASKED_ID])\nPrincipal Employer: Bayside Retail Holdings Limited (CR-9711117)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nTotal Assessable Income (as reported by employer on IR56B): HKD 1,965,000.00\nSalaries Tax Payable: HKD 259,700.00\nRemark: Discretionary bonus for the year not included; employer amendment outstanding.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 149,
+          "end_char": 260,
+          "text": "Principal Employer: Bayside Retail Holdings Limited (CR-9711117)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 261,
+          "end_char": 374,
+          "text": "Total Assessable Income (as reported by employer on IR56B): HKD 1,965,000.00\nSalaries Tax Payable: HKD 259,700.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 375,
+          "end_char": 461,
+          "text": "Remark: Discretionary bonus for the year not included; employer amendment outstanding.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Bayside Retail Holdings Limited",
+        "cr_number": "CR-9711117",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 1965000.0,
+        "tax_payable_hkd": 259700.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Bayside Retail Holdings Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "BAYSIDE RETAIL HOLDINGS LIMITED (CR-9711117)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: LO_C_J | Position: Senior Analyst\nBasic Monthly Salary: HKD 163,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,956,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 123,
+          "end_char": 225,
+          "text": "Basic Monthly Salary: HKD 163,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,956,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Bayside Retail Holdings Limited",
+        "monthly_gross_hkd": 163000.0,
+        "ytd_gross_hkd": 1956000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

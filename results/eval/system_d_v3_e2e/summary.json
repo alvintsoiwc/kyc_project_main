@@ -1,0 +1,400 @@
+{
+  "name": "system_d_v3_e2e",
+  "models": [
+    "deepseek-flash"
+  ],
+  "generated": "2026-12-04T12:38:38",
+  "test_set": "Test set intact: 163 files match the manifest frozen on 2026-11-26T16:30:44 (seed 7607, generator v1.2). Paraphrase twins intact: 81 files match the manifest frozen on 2026-11-26T22:28:54 (seed 7608).",
+  "splits": {
+    "test": {
+      "C_e2e": {
+        "repeats": 1,
+        "ELVS_per_case_mean": 92.93,
+        "ELVS_per_case_sd": 0.0,
+        "ELVS_per_case_CI95": [
+          88.2,
+          97.0
+        ],
+        "ELVS_claim_mean": 93.05,
+        "ELVS_claim_sd": 0.0,
+        "ELVS_claim_CI95": [
+          88.4,
+          97.0
+        ],
+        "n_claims": 187,
+        "ELVS": 93.05,
+        "S": 93.58,
+        "E": 99.47,
+        "A": 99.47,
+        "red_flag_recall": 96.15,
+        "false_flag_rate": 0.0,
+        "false_resolution_rate": 9.09,
+        "no_verdict": 0.0,
+        "macro_F1": 90.5,
+        "unsupported_facts_per_case": 0.12,
+        "arithmetic_errors_per_case": 0.03,
+        "median_numeric_error_pct": 0.0,
+        "tokens_per_case": 8500,
+        "cost_usd_per_case": 0.00522,
+        "seconds_per_case": 14.2,
+        "confusion": {
+          "supported": {
+            "supported": 105,
+            "unresolved": 8,
+            "potential_red_flag": 0,
+            "none": 0
+          },
+          "unresolved": {
+            "supported": 2,
+            "unresolved": 20,
+            "potential_red_flag": 0,
+            "none": 0
+          },
+          "potential_red_flag": {
+            "supported": 1,
+            "unresolved": 1,
+            "potential_red_flag": 50,
+            "none": 0
+          }
+        }
+      },
+      "D_e2e": {
+        "repeats": 1,
+        "ELVS_per_case_mean": 96.85,
+        "ELVS_per_case_sd": 0.0,
+        "ELVS_per_case_CI95": [
+          94.2,
+          99.1
+        ],
+        "ELVS_claim_mean": 96.26,
+        "ELVS_claim_sd": 0.0,
+        "ELVS_claim_CI95": [
+          93.2,
+          98.9
+        ],
+        "n_claims": 187,
+        "ELVS": 96.26,
+        "S": 96.79,
+        "E": 98.93,
+        "A": 98.4,
+        "red_flag_recall": 96.15,
+        "false_flag_rate": 0.74,
+        "false_resolution_rate": 13.64,
+        "no_verdict": 0.0,
+        "macro_F1": 94.57,
+        "unsupported_facts_per_case": 0.15,
+        "arithmetic_errors_per_case": 0.07,
+        "median_numeric_error_pct": 0.0,
+        "tokens_per_case": 59178,
+        "cost_usd_per_case": 0.0233,
+        "seconds_per_case": 50.9,
+        "confusion": {
+          "supported": {
+            "supported": 112,
+            "unresolved": 0,
+            "potential_red_flag": 1,
+            "none": 0
+          },
+          "unresolved": {
+            "supported": 3,
+            "unresolved": 19,
+            "potential_red_flag": 0,
+            "none": 0
+          },
+          "potential_red_flag": {
+            "supported": 0,
+            "unresolved": 2,
+            "potential_red_flag": 50,
+            "none": 0
+          }
+        }
+      },
+      "_paired": [
+        {
+          "a": "C_e2e",
+          "b": "D_e2e",
+          "claims": 187,
+          "mcnemar": {
+            "only_first": 4,
+            "only_second": 10,
+            "p_value": 0.1795654296875
+          },
+          "mcnemar_holm": 0.1795654296875,
+          "cases": 40,
+          "wilcoxon": {
+            "n_nonzero": 8,
+            "first_better": 2,
+            "second_better": 6,
+            "p_value": 0.125
+          },
+          "wilcoxon_holm": 0.125
+        }
+      ]
+    },
+    "paraphrase": {
+      "C_e2e": {
+        "repeats": 1,
+        "ELVS_per_case_mean": 96.31,
+        "ELVS_per_case_sd": 0.0,
+        "ELVS_per_case_CI95": [
+          92.9,
+          99.2
+        ],
+        "ELVS_claim_mean": 96.26,
+        "ELVS_claim_sd": 0.0,
+        "ELVS_claim_CI95": [
+          93.2,
+          98.9
+        ],
+        "n_claims": 187,
+        "ELVS": 96.26,
+        "S": 96.26,
+        "E": 98.93,
+        "A": 100.0,
+        "red_flag_recall": 100.0,
+        "false_flag_rate": 0.74,
+        "false_resolution_rate": 13.64,
+        "no_verdict": 0.0,
+        "macro_F1": 94.1,
+        "unsupported_facts_per_case": 0.05,
+        "arithmetic_errors_per_case": 0.0,
+        "median_numeric_error_pct": 0.0,
+        "tokens_per_case": 8257,
+        "cost_usd_per_case": 0.005,
+        "seconds_per_case": 12.8,
+        "confusion": {
+          "supported": {
+            "supported": 109,
+            "unresolved": 3,
+            "potential_red_flag": 1,
+            "none": 0
+          },
+          "unresolved": {
+            "supported": 3,
+            "unresolved": 19,
+            "potential_red_flag": 0,
+            "none": 0
+          },
+          "potential_red_flag": {
+            "supported": 0,
+            "unresolved": 0,
+            "potential_red_flag": 52,
+            "none": 0
+          }
+        }
+      },
+      "D_e2e": {
+        "repeats": 1,
+        "ELVS_per_case_mean": 96.73,
+        "ELVS_per_case_sd": 0.0,
+        "ELVS_per_case_CI95": [
+          93.4,
+          99.2
+        ],
+        "ELVS_claim_mean": 96.79,
+        "ELVS_claim_sd": 0.0,
+        "ELVS_claim_CI95": [
+          94.5,
+          98.9
+        ],
+        "n_claims": 187,
+        "ELVS": 96.79,
+        "S": 97.86,
+        "E": 98.93,
+        "A": 98.4,
+        "red_flag_recall": 100.0,
+        "false_flag_rate": 0.0,
+        "false_resolution_rate": 13.64,
+        "no_verdict": 0.0,
+        "macro_F1": 96.24,
+        "unsupported_facts_per_case": 0.05,
+        "arithmetic_errors_per_case": 0.07,
+        "median_numeric_error_pct": 0.0,
+        "tokens_per_case": 58315,
+        "cost_usd_per_case": 0.02239,
+        "seconds_per_case": 43.3,
+        "confusion": {
+          "supported": {
+            "supported": 112,
+            "unresolved": 1,
+            "potential_red_flag": 0,
+            "none": 0
+          },
+          "unresolved": {
+            "supported": 3,
+            "unresolved": 19,
+            "potential_red_flag": 0,
+            "none": 0
+          },
+          "potential_red_flag": {
+            "supported": 0,
+            "unresolved": 0,
+            "potential_red_flag": 52,
+            "none": 0
+          }
+        }
+      },
+      "_paired": [
+        {
+          "a": "C_e2e",
+          "b": "D_e2e",
+          "claims": 187,
+          "mcnemar": {
+            "only_first": 3,
+            "only_second": 4,
+            "p_value": 1.0
+          },
+          "mcnemar_holm": 1.0,
+          "cases": 40,
+          "wilcoxon": {
+            "n_nonzero": 6,
+            "first_better": 3,
+            "second_better": 3,
+            "p_value": 0.96875
+          },
+          "wilcoxon_holm": 0.96875
+        }
+      ]
+    }
+  },
+  "extraction": {
+    "test/llm:deepseek-flash": {
+      "repeats": 1,
+      "mean_sd": {
+        "precision": [
+          97.9,
+          0.0
+        ],
+        "recall": [
+          100.0,
+          0.0
+        ],
+        "F1": [
+          98.9,
+          0.0
+        ],
+        "type_acc": [
+          100.0,
+          0.0
+        ],
+        "amount_acc": [
+          100.0,
+          0.0
+        ],
+        "currency_acc": [
+          100.0,
+          0.0
+        ],
+        "period_start_acc": [
+          98.9,
+          0.0
+        ],
+        "entity_F1": [
+          100.0,
+          0.0
+        ]
+      },
+      "pooled": {
+        "gold": 187,
+        "extracted": 191,
+        "matched": 187,
+        "type_ok": 187,
+        "amount_ok": 187,
+        "currency_ok": 187,
+        "start_ok": 185,
+        "ent_tp": 311,
+        "ent_fp": 0,
+        "ent_fn": 0,
+        "precision": 97.9,
+        "recall": 100.0,
+        "F1": 98.9,
+        "type_acc": 100.0,
+        "amount_acc": 100.0,
+        "currency_acc": 100.0,
+        "period_start_acc": 98.9,
+        "entity_F1": 100.0,
+        "recall_by_type": {
+          "employment": 100.0,
+          "property_purchase": 100.0,
+          "property_sale": 100.0
+        }
+      }
+    },
+    "paraphrase/llm:deepseek-flash": {
+      "repeats": 1,
+      "mean_sd": {
+        "precision": [
+          100.0,
+          0.0
+        ],
+        "recall": [
+          100.0,
+          0.0
+        ],
+        "F1": [
+          100.0,
+          0.0
+        ],
+        "type_acc": [
+          100.0,
+          0.0
+        ],
+        "amount_acc": [
+          100.0,
+          0.0
+        ],
+        "currency_acc": [
+          99.5,
+          0.0
+        ],
+        "period_start_acc": [
+          98.9,
+          0.0
+        ],
+        "entity_F1": [
+          99.8,
+          0.0
+        ]
+      },
+      "pooled": {
+        "gold": 187,
+        "extracted": 187,
+        "matched": 187,
+        "type_ok": 187,
+        "amount_ok": 187,
+        "currency_ok": 186,
+        "start_ok": 185,
+        "ent_tp": 310,
+        "ent_fp": 0,
+        "ent_fn": 1,
+        "precision": 100.0,
+        "recall": 100.0,
+        "F1": 100.0,
+        "type_acc": 100.0,
+        "amount_acc": 100.0,
+        "currency_acc": 99.5,
+        "period_start_acc": 98.9,
+        "entity_F1": 99.8,
+        "recall_by_type": {
+          "employment": 100.0,
+          "property_purchase": 100.0,
+          "property_sale": 100.0
+        }
+      }
+    }
+  },
+  "paraphrase": {
+    "C_e2e": {
+      "claims": 187,
+      "agreement": 92.0,
+      "right_on_both": 90.9,
+      "changed_and_wrong": 2.7
+    },
+    "D_e2e": {
+      "claims": 187,
+      "agreement": 97.9,
+      "right_on_both": 96.3,
+      "changed_and_wrong": 0.5
+    }
+  }
+}

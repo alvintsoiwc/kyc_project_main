@@ -30,6 +30,8 @@ CF = BASE / "counterfactual"  # twins change facts (e.g. who owns a flat), so th
 def registry_paths(split: str = "dev") -> Tuple[List[Path], List[Path]]:
     comp, land = [BASE / "mock_company_registry.json"], [BASE / "mock_land_registry.json"]
     extra = {"eval": TEST, "counterfactual": CF}.get(split)
+    if extra is None and split not in ("dev", "demo", "officer") and (BASE / split).is_dir():
+        extra = BASE / split
     if extra:
         comp.append(extra / "company_registry.json")
         land.append(extra / "land_registry.json")
@@ -60,6 +62,11 @@ def all_registry_ids() -> set:
     comps, props, pols = load_registries("eval")
     cf_c, cf_p, _ = load_registries("counterfactual")
     comps, props = comps + cf_c, props + cf_p
+    for sub in sorted(BASE.iterdir()):
+        if sub.is_dir() and sub.name not in ("test", "counterfactual"):
+            sc, sp, _ = load_registries(sub.name)
+            comps += sc
+            props += sp
     ids = {f"MOCK_COMPANY_REGISTRY:{c['cr_number']}" for c in comps}
     ids |= {f"MOCK_LAND_REGISTRY:{p['property_id']}" for p in props}
     return ids | {p["policy_id"] for p in pols}

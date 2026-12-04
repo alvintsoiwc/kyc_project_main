@@ -1,0 +1,197 @@
+{
+  "case_id": "UNSEEN_014",
+  "split": "test_unseen",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_UNSEEN_014",
+  "client_name_masked": "TAM_G_M",
+  "declaration_narrative": "I have worked as Senior Analyst at Harbourfront Property Services Limited since June 2021; my income for 2024/25 was HKD 1,632,000.00. In March 2025 I received a bonus of HKD 309,000.00. Over my career I have saved HKD 1,890,000.00 from my salary. In December 2024 I sold my flat at Flat H, 18/F, Tower 5, Grand Pacific Heights, Tsim Sha Tsui for HKD 7,480,000.00. In August 2025 I bought Flat E, 9/F, Tower 6, Lotus Bay Court, Tai Po for HKD 14,990,000.00 with a HKD 10,180,000.00 mortgage from Hang Seng Bank Limited; the HKD 4,810,000.00 down payment came from my salary savings and the sale proceeds.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Bank of East Asia Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE BANK OF EAST ASIA, LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: TAM_G_M | Account No.: [MASKED_ACCT_014]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,200,000.00\n20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Grand Pacific Heights): +HKD 3,690,000.00\n28/05/2025 Payroll Credit — Harbourfront Property Services Limited: +HKD 116,140.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Lotus Bay Court Equity): -HKD 4,810,000.00\n28/08/2025 Payroll Credit — Harbourfront Property Services Limited: +HKD 116,140.00\n30/09/2025 Closing Balance: HKD 254,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 111,
+          "end_char": 184,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,200,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 185,
+          "end_char": 287,
+          "text": "20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Grand Pacific Heights): +HKD 3,690,000.00",
+          "section_label": "Sale Proceeds Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 288,
+          "end_char": 371,
+          "text": "28/05/2025 Payroll Credit — Harbourfront Property Services Limited: +HKD 116,140.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 372,
+          "end_char": 470,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Lotus Bay Court Equity): -HKD 4,810,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 471,
+          "end_char": 554,
+          "text": "28/08/2025 Payroll Credit — Harbourfront Property Services Limited: +HKD 116,140.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S6",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 555,
+          "end_char": 597,
+          "text": "30/09/2025 Closing Balance: HKD 254,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 1200000.0,
+        "sale_proceeds_credit_hkd": 3690000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: TAM_G_M (HKID: [MASKED_ID])\nPrincipal Employer: Harbourfront Property Services Limited (CR-6239754)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nNet Assessable Salaries Income: HKD 1,104,000.00\nSalaries Tax Payable: HKD 238,300.00\nNote: Supplemental bonus filing pending employer IR56B amendment.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 150,
+          "end_char": 268,
+          "text": "Principal Employer: Harbourfront Property Services Limited (CR-6239754)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 269,
+          "end_char": 354,
+          "text": "Net Assessable Salaries Income: HKD 1,104,000.00\nSalaries Tax Payable: HKD 238,300.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 355,
+          "end_char": 420,
+          "text": "Note: Supplemental bonus filing pending employer IR56B amendment.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Harbourfront Property Services Limited",
+        "cr_number": "CR-6239754",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 1104000.0,
+        "tax_payable_hkd": 238300.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Harbourfront Property Services Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "HARBOURFRONT PROPERTY SERVICES LIMITED (CR-6239754)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: TAM_G_M | Position: Senior Analyst\nBasic Monthly Salary: HKD 136,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,632,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 131,
+          "end_char": 233,
+          "text": "Basic Monthly Salary: HKD 136,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 1,632,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Harbourfront Property Services Limited",
+        "monthly_gross_hkd": 136000.0,
+        "ytd_gross_hkd": 1632000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Solicitor Completion Statement — Sale of Grand Pacific Heights",
+      "issue_date": "2024-12-15",
+      "raw_text": "COMPLETION STATEMENT (SALE)\nVendor: TAM_G_M\nPurchaser: Kam Lok Yi\nProperty: Flat H, 18/F, Tower 5, Grand Pacific Heights, Tsim Sha Tsui (PR-KLN-3774)\nConsideration: HKD 7,480,000.00\nMortgage Redemption (Bank of China (Hong Kong) Limited): -HKD 3,790,000.00\nNet Sale Proceeds to Vendor: HKD 3,690,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 66,
+          "end_char": 181,
+          "text": "Property: Flat H, 18/F, Tower 5, Grand Pacific Heights, Tsim Sha Tsui (PR-KLN-3774)\nConsideration: HKD 7,480,000.00",
+          "section_label": "Sale Price"
+        },
+        {
+          "span_id": "DOC4_S2",
+          "evidence_id": "DOC4_PROPERTY_ASSIGNMENT",
+          "start_char": 182,
+          "end_char": 302,
+          "text": "Mortgage Redemption (Bank of China (Hong Kong) Limited): -HKD 3,790,000.00\nNet Sale Proceeds to Vendor: HKD 3,690,000.00",
+          "section_label": "Net Proceeds"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-KLN-3774",
+        "gross_sale_price_hkd": 7480000.0,
+        "redeemed_mortgage_hkd": 3790000.0,
+        "net_proceeds_hkd": 3690000.0
+      }
+    },
+    {
+      "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Lotus Bay Court",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: TAM_G_M\nProperty: Flat E, 9/F, Tower 6, Lotus Bay Court, Tai Po (PR-NT-5645)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 14,990,000.00\nFirst Legal Charge (Hang Seng Bank Limited): HKD 10,180,000.00\nPurchaser Equity Paid at Completion: HKD 4,810,000.00",
+      "spans": [
+        {
+          "span_id": "DOC5_S1",
+          "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+          "start_char": 44,
+          "end_char": 194,
+          "text": "Property: Flat E, 9/F, Tower 6, Lotus Bay Court, Tai Po (PR-NT-5645)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 14,990,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC5_S2",
+          "evidence_id": "DOC5_PROPERTY_ASSIGNMENT",
+          "start_char": 195,
+          "end_char": 311,
+          "text": "First Legal Charge (Hang Seng Bank Limited): HKD 10,180,000.00\nPurchaser Equity Paid at Completion: HKD 4,810,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-NT-5645",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 14990000.0,
+        "mortgage_principal_hkd": 10180000.0,
+        "equity_paid_hkd": 4810000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

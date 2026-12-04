@@ -1,0 +1,136 @@
+{
+  "case_id": "UNSEEN_011",
+  "split": "test_unseen",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_UNSEEN_011",
+  "client_name_masked": "CHOW_A_G",
+  "declaration_narrative": "I have worked as Partner at Orchid Design Studio Limited since June 2016; my income for 2024/25 was HKD 2,256,000.00. In February 2025 I received a bonus of HKD 513,000.00. In September 2024 I sold my flat at Flat C, 24/F, Tower 5, Riverside Plaza, Sha Tin for HKD 5,360,000.00.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Hang Seng Bank Limited Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "HANG SENG BANK LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: CHOW_A_G | Account No.: [MASKED_ACCT_011]\n28/01/2025 Payroll Credit — Orchid Design Studio Limited: +HKD 165,350.00\n28/03/2025 Payroll Credit — Orchid Design Studio Limited: +HKD 165,350.00\nNote: No property sale proceeds or solicitor transfers recorded in the period.\n30/09/2025 Closing Balance: HKD 62,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 104,
+          "end_char": 177,
+          "text": "28/01/2025 Payroll Credit — Orchid Design Studio Limited: +HKD 165,350.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 178,
+          "end_char": 251,
+          "text": "28/03/2025 Payroll Credit — Orchid Design Studio Limited: +HKD 165,350.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 252,
+          "end_char": 330,
+          "text": "Note: No property sale proceeds or solicitor transfers recorded in the period.",
+          "section_label": "Statement Note"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 331,
+          "end_char": 372,
+          "text": "30/09/2025 Closing Balance: HKD 62,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {}
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: CHOW_A_G (HKID: [MASKED_ID])\nPrincipal Employer: Orchid Design Studio Limited (CR-8736256)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nTotal Assessable Income (as reported by employer on IR56B): HKD 1,140,000.00\nSalaries Tax Payable: HKD 271,800.00\nRemark: Discretionary bonus for the year not included; employer amendment outstanding.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 151,
+          "end_char": 259,
+          "text": "Principal Employer: Orchid Design Studio Limited (CR-8736256)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 260,
+          "end_char": 373,
+          "text": "Total Assessable Income (as reported by employer on IR56B): HKD 1,140,000.00\nSalaries Tax Payable: HKD 271,800.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 374,
+          "end_char": 460,
+          "text": "Remark: Discretionary bonus for the year not included; employer amendment outstanding.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Orchid Design Studio Limited",
+        "cr_number": "CR-8736256",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 1140000.0,
+        "tax_payable_hkd": 271800.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PAYSLIP",
+      "doc_type": "payslip",
+      "title": "Employer Monthly Payslip — Orchid Design Studio Limited (March 2025)",
+      "issue_date": "2025-03-31",
+      "raw_text": "ORCHID DESIGN STUDIO LIMITED (CR-8736256)\nMONTHLY PAYSLIP — MARCH 2025\nEmployee Name: CHOW_A_G | Position: Partner\nBasic Monthly Salary: HKD 188,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,256,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PAYSLIP",
+          "start_char": 115,
+          "end_char": 217,
+          "text": "Basic Monthly Salary: HKD 188,000.00\nYear-to-Date Gross Salary (Apr 2024 - Mar 2025): HKD 2,256,000.00",
+          "section_label": "Salary Breakdown"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Orchid Design Studio Limited",
+        "monthly_gross_hkd": 188000.0,
+        "ytd_gross_hkd": 2256000.0
+      }
+    },
+    {
+      "evidence_id": "DOC4_PROVISIONAL_ASP",
+      "doc_type": "provisional_asp",
+      "title": "Provisional Agreement for Sale and Purchase — Riverside Plaza",
+      "issue_date": "2024-09-01",
+      "raw_text": "PROVISIONAL AGREEMENT FOR SALE AND PURCHASE\nVendor: CHOW_A_G\nPurchaser: Yip Hoi Yan\nProperty: Flat C, 24/F, Tower 5, Riverside Plaza, Sha Tin (PR-NT-2768)\nPrice: HKD 5,360,000.00",
+      "spans": [
+        {
+          "span_id": "DOC4_S1",
+          "evidence_id": "DOC4_PROVISIONAL_ASP",
+          "start_char": 84,
+          "end_char": 178,
+          "text": "Property: Flat C, 24/F, Tower 5, Riverside Plaza, Sha Tin (PR-NT-2768)\nPrice: HKD 5,360,000.00",
+          "section_label": "Agreed Price"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-NT-2768",
+        "gross_sale_price_hkd": 5360000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

@@ -43,7 +43,7 @@ from src.eval.stats import (bootstrap_case_mean, bootstrap_ci, case_mean, claim_
                             median, per_case_rates, wilcoxon_signed_rank)
 from src.schemas import ClientPacket, GoldCaseRecord  # noqa: E402
 
-SPLIT_DIRS = {"dev": "dev", "test": "test", "counterfactual": "counterfactual", "paraphrase": "paraphrase"}
+SPLIT_DIRS = {"dev": "dev", "test": "test", "test_unseen": "test_unseen", "counterfactual": "counterfactual", "paraphrase": "paraphrase"}
 # "_rev": the system followed by the independent evidence-support review (src/harness/support_check.py)
 RUNNER_SYSTEMS = ["A", "B", "C", "C_no_calc", "C_no_gate", "C_no_playbooks", "C_rev"]
 AGENT_SYSTEMS = ["D", "D_no_rag", "D_no_graph", "D_no_gate", "D_no_playbooks", "D_rev"]
@@ -243,7 +243,7 @@ def report(args) -> None:
         return
     verify = subprocess.run([sys.executable, str(ROOT / "scripts" / "generate_cases.py"), "--verify"],
                             capture_output=True, text=True).stdout.strip()
-    splits = [s for s in ("dev", "test", "counterfactual", "paraphrase") if any(r["split"] == s for r in rows)]
+    splits = [s for s in ("dev", "test", "test_unseen", "counterfactual", "paraphrase") if any(r["split"] == s for r in rows)]
     if "paraphrase" in splits:
         verify += " " + subprocess.run([sys.executable, str(ROOT / "scripts" / "make_paraphrase_twins.py"), "--verify"],
                                        capture_output=True, text=True).stdout.strip()
@@ -357,7 +357,7 @@ def report(args) -> None:
               "| Split | Extractor | Runs | Precision | Recall | **F1** | Type | Amount | Currency | Period start | "
               "Entity F1 | Recall by claim type | Tokens / case |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
         summary["extraction"] = {}
-        for split in [x for x in ("dev", "test", "counterfactual", "paraphrase") if any(e["split"] == x for e in ext_rows)]:
+        for split in [x for x in ("dev", "test", "test_unseen", "counterfactual", "paraphrase") if any(e["split"] == x for e in ext_rows)]:
             for exname in sorted({e["extractor"] for e in ext_rows if e["split"] == split}):
                 er = [e for e in ext_rows if e["split"] == split and e["extractor"] == exname]
                 reps = sorted({e["repeat"] for e in er})

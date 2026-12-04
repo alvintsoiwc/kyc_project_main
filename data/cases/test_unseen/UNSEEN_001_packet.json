@@ -1,0 +1,151 @@
+{
+  "case_id": "UNSEEN_001",
+  "split": "test_unseen",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_UNSEEN_001",
+  "client_name_masked": "KWOK_B_C",
+  "declaration_narrative": "I have worked as Senior Analyst at Evergreen Engineering Limited since October 2020; my income for 2024/25 was HKD 2,196,000.00. In January 2025 I received a bonus of HKD 818,000.00. Over my career I have saved HKD 2,780,000.00 from my salary. In April 2024 I sold my flat at Flat G, 31/F, Tower 5, Riverside Plaza, Sha Tin for HKD 10,790,000.00. In August 2025 I bought Flat G, 19/F, Tower 3, Silver Mist Terrace, Mid-Levels for HKD 8,030,000.00 with a HKD 4,790,000.00 mortgage from Hang Seng Bank Limited; the HKD 3,240,000.00 down payment came from my salary savings.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "The Bank of East Asia Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "THE BANK OF EAST ASIA, LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: KWOK_B_C | Account No.: [MASKED_ACCT_001]\n01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,930,000.00\n28/03/2025 Payroll Credit — Evergreen Engineering Limited: +HKD 155,160.00\n28/04/2025 Payroll Credit — Evergreen Engineering Limited: +HKD 155,160.00\n02/08/2025 Cashier's Order Deposit (Ref: CO-53090): +HKD 1,360,000.00\n15/08/2025 CHATS Debit — Solicitors Completion Account (Silver Mist Terrace Equity): -HKD 3,240,000.00\nNote: Sale proceeds expected from solicitors' client account; not yet received in this period.\n30/09/2025 Closing Balance: HKD 170,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 112,
+          "end_char": 185,
+          "text": "01/01/2025 Opening Balance (Accumulated Salary Savings): HKD 1,930,000.00",
+          "section_label": "Opening Savings"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 186,
+          "end_char": 260,
+          "text": "28/03/2025 Payroll Credit — Evergreen Engineering Limited: +HKD 155,160.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S3",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 261,
+          "end_char": 335,
+          "text": "28/04/2025 Payroll Credit — Evergreen Engineering Limited: +HKD 155,160.00",
+          "section_label": "Payroll Credit"
+        },
+        {
+          "span_id": "DOC1_S4",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 336,
+          "end_char": 405,
+          "text": "02/08/2025 Cashier's Order Deposit (Ref: CO-53090): +HKD 1,360,000.00",
+          "section_label": "Deposit"
+        },
+        {
+          "span_id": "DOC1_S5",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 406,
+          "end_char": 508,
+          "text": "15/08/2025 CHATS Debit — Solicitors Completion Account (Silver Mist Terrace Equity): -HKD 3,240,000.00",
+          "section_label": "Equity Debit"
+        },
+        {
+          "span_id": "DOC1_S6",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 509,
+          "end_char": 603,
+          "text": "Note: Sale proceeds expected from solicitors' client account; not yet received in this period.",
+          "section_label": "Statement Note"
+        },
+        {
+          "span_id": "DOC1_S7",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 604,
+          "end_char": 646,
+          "text": "30/09/2025 Closing Balance: HKD 170,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "opening_salary_savings_hkd": 1930000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_TAX_ASSESSMENT",
+      "doc_type": "tax_assessment",
+      "title": "HK Inland Revenue Department Salaries Tax Assessment 2024/25 (IRC 6401)",
+      "issue_date": "2025-07-21",
+      "raw_text": "INLAND REVENUE DEPARTMENT HONG KONG\nNOTICE OF ASSESSMENT FOR SALARIES TAX — YEAR OF ASSESSMENT 2024/25\nAssessed Taxpayer: KWOK_B_C (HKID: [MASKED_ID])\nPrincipal Employer: Evergreen Engineering Limited (CR-7980771)\nPeriod of Employment: 01/04/2024 to 31/03/2025\nAssessable Income from Employment: HKD 2,207,600.00\nSalaries Tax Payable: HKD 334,100.00\nRemark: Discretionary bonus for the year not included; employer amendment outstanding.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 151,
+          "end_char": 260,
+          "text": "Principal Employer: Evergreen Engineering Limited (CR-7980771)\nPeriod of Employment: 01/04/2024 to 31/03/2025",
+          "section_label": "Employer & Period"
+        },
+        {
+          "span_id": "DOC2_S2",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 261,
+          "end_char": 349,
+          "text": "Assessable Income from Employment: HKD 2,207,600.00\nSalaries Tax Payable: HKD 334,100.00",
+          "section_label": "Assessable Income"
+        },
+        {
+          "span_id": "DOC2_S3",
+          "evidence_id": "DOC2_TAX_ASSESSMENT",
+          "start_char": 350,
+          "end_char": 436,
+          "text": "Remark: Discretionary bonus for the year not included; employer amendment outstanding.",
+          "section_label": "Assessment Notes"
+        }
+      ],
+      "structured_fields": {
+        "employer": "Evergreen Engineering Limited",
+        "cr_number": "CR-7980771",
+        "tax_year": "2024/25",
+        "ird_assessable_income_hkd": 2207600.0,
+        "tax_payable_hkd": 334100.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Assignment & Mortgage — Silver Mist Terrace",
+      "issue_date": "2025-08-15",
+      "raw_text": "MEMORANDUM OF ASSIGNMENT\nPurchaser: KWOK_B_C\nProperty: Flat G, 19/F, Tower 3, Silver Mist Terrace, Mid-Levels (PR-HK-5057)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 8,030,000.00\nFirst Legal Charge (Hang Seng Bank Limited): HKD 4,790,000.00\nPurchaser Equity Paid at Completion: HKD 3,240,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 45,
+          "end_char": 203,
+          "text": "Property: Flat G, 19/F, Tower 3, Silver Mist Terrace, Mid-Levels (PR-HK-5057)\nCompletion Date: 15 August 2025\nConsideration (Purchase Price): HKD 8,030,000.00",
+          "section_label": "Purchase Details"
+        },
+        {
+          "span_id": "DOC3_S2",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 204,
+          "end_char": 319,
+          "text": "First Legal Charge (Hang Seng Bank Limited): HKD 4,790,000.00\nPurchaser Equity Paid at Completion: HKD 3,240,000.00",
+          "section_label": "Financing & Equity"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-HK-5057",
+        "purchase_date": "2025-08-15",
+        "purchase_price_hkd": 8030000.0,
+        "mortgage_principal_hkd": 4790000.0,
+        "equity_paid_hkd": 3240000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

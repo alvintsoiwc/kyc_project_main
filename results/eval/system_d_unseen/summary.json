@@ -1,0 +1,135 @@
+{
+  "name": "system_d_unseen",
+  "models": [
+    "deepseek-flash"
+  ],
+  "generated": "2026-12-04T13:51:49",
+  "test_set": "Test set intact: 163 files match the manifest frozen on 2026-11-26T16:30:44 (seed 7607, generator v1.2).",
+  "splits": {
+    "test_unseen": {
+      "C": {
+        "repeats": 1,
+        "ELVS_per_case_mean": 95.95,
+        "ELVS_per_case_sd": 0.0,
+        "ELVS_per_case_CI95": [
+          91.8,
+          99.2
+        ],
+        "ELVS_claim_mean": 95.29,
+        "ELVS_claim_sd": 0.0,
+        "ELVS_claim_CI95": [
+          90.9,
+          98.8
+        ],
+        "n_claims": 85,
+        "ELVS": 95.29,
+        "S": 95.29,
+        "E": 100.0,
+        "A": 100.0,
+        "red_flag_recall": 100.0,
+        "false_flag_rate": 6.9,
+        "false_resolution_rate": 0.0,
+        "no_verdict": 0.0,
+        "macro_F1": 93.64,
+        "unsupported_facts_per_case": 0.0,
+        "arithmetic_errors_per_case": 0.0,
+        "median_numeric_error_pct": 0.0,
+        "tokens_per_case": 8310,
+        "cost_usd_per_case": 0.00515,
+        "seconds_per_case": 17.5,
+        "confusion": {
+          "supported": {
+            "supported": 45,
+            "unresolved": 0,
+            "potential_red_flag": 2,
+            "none": 0
+          },
+          "unresolved": {
+            "supported": 0,
+            "unresolved": 9,
+            "potential_red_flag": 2,
+            "none": 0
+          },
+          "potential_red_flag": {
+            "supported": 0,
+            "unresolved": 0,
+            "potential_red_flag": 27,
+            "none": 0
+          }
+        }
+      },
+      "D": {
+        "repeats": 1,
+        "ELVS_per_case_mean": 99.17,
+        "ELVS_per_case_sd": 0.0,
+        "ELVS_per_case_CI95": [
+          97.5,
+          100.0
+        ],
+        "ELVS_claim_mean": 98.82,
+        "ELVS_claim_sd": 0.0,
+        "ELVS_claim_CI95": [
+          96.2,
+          100.0
+        ],
+        "n_claims": 85,
+        "ELVS": 98.82,
+        "S": 100.0,
+        "E": 100.0,
+        "A": 98.82,
+        "red_flag_recall": 100.0,
+        "false_flag_rate": 0.0,
+        "false_resolution_rate": 0.0,
+        "no_verdict": 0.0,
+        "macro_F1": 100.0,
+        "unsupported_facts_per_case": 0.0,
+        "arithmetic_errors_per_case": 0.05,
+        "median_numeric_error_pct": 0.0,
+        "tokens_per_case": 56904,
+        "cost_usd_per_case": 0.02295,
+        "seconds_per_case": 57.3,
+        "confusion": {
+          "supported": {
+            "supported": 47,
+            "unresolved": 0,
+            "potential_red_flag": 0,
+            "none": 0
+          },
+          "unresolved": {
+            "supported": 0,
+            "unresolved": 11,
+            "potential_red_flag": 0,
+            "none": 0
+          },
+          "potential_red_flag": {
+            "supported": 0,
+            "unresolved": 0,
+            "potential_red_flag": 27,
+            "none": 0
+          }
+        }
+      },
+      "_paired": [
+        {
+          "a": "C",
+          "b": "D",
+          "claims": 85,
+          "mcnemar": {
+            "only_first": 1,
+            "only_second": 4,
+            "p_value": 0.375
+          },
+          "mcnemar_holm": 0.375,
+          "cases": 20,
+          "wilcoxon": {
+            "n_nonzero": 3,
+            "first_better": 0,
+            "second_better": 3,
+            "p_value": 0.25
+          },
+          "wilcoxon_holm": 0.25
+        }
+      ]
+    }
+  }
+}

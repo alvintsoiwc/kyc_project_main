@@ -53,8 +53,10 @@ SPECS: List[ToolSpec] = [
               "documented_bank_savings_hkd": "float", "property_sale_gross_hkd": "float",
               "redeemed_mortgage_hkd": "float", "property_purchase_price_hkd": "float",
               "new_mortgage_principal_hkd": "float"}),
-    ToolSpec("check_consistency", "Compare the claimed number with the number the evidence shows (+/-5%). Returns a check "
-             "id (CHK-n) to quote in your verdict.",
+    ToolSpec("check_consistency", "Compare the claim's stated amount (claimed_value) against the independently verified "
+             "evidence figure (evidence_value) (+/-5%). For equity funding claims, evidence_value must be "
+             "total_verified_liquid_wealth_hkd from calc_wealth_timeline (NOT the bank CHATS debit or completion equity paid). "
+             "Returns a check id (CHK-n) to quote in your verdict.",
              {"check_name": "str", "claimed_value": "float", "evidence_value": "float"},
              ["check_name", "claimed_value", "evidence_value"]),
     ToolSpec("search_policy", "RAG search over the HKMA AML / source-of-wealth policy excerpts.",
@@ -135,6 +137,7 @@ class ToolGateway:
         self.doc_ids = {d.evidence_id for d in packet.documents}
         self.checks: Dict[str, Dict[str, Any]] = {}
         self.history: List[Observation] = []
+        self._cache: Dict[str, Any] = {}
         self._n = 0
 
     # ------------------------------------------------------------------ execution
@@ -150,7 +153,15 @@ class ToolGateway:
             if not isinstance(arguments, dict):
                 raise ValueError("arguments must be a JSON object")
             args = _coerce(spec, arguments)
-            out, ids, summary = getattr(self, "_t_" + tool)(**args)
+            cache_key = None if tool == "check_consistency" else f"{tool}:{json.dumps(args, sort_keys=True)}"
+            if cache_key and cache_key in self._cache:
+                out, ids, base_summary = self._cache[cache_key]
+                ids = list(ids)
+                summary = f"{base_summary} (cached)"
+            else:
+                out, ids, summary = getattr(self, "_t_" + tool)(**args)
+                if cache_key:
+                    self._cache[cache_key] = (out, list(ids), summary)
             if tool == "check_consistency":
                 check_id = f"CHK-{len(self.checks) + 1}"
                 self.checks[check_id] = {**out, "task_id": task_id}

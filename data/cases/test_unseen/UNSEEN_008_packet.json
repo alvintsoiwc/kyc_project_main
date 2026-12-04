@@ -1,0 +1,93 @@
+{
+  "case_id": "UNSEEN_008",
+  "split": "test_unseen",
+  "scenario_tag": "generated_test_case",
+  "client_id": "CLIENT_UNSEEN_008",
+  "client_name_masked": "HO_M_M",
+  "declaration_narrative": "From April 2021 to December 2024 I worked as Project Manager at Redwood Design Studio Limited, earning HKD 1,416,000.00 a year. In August 2024 I sold my flat at Flat D, 3/F, Tower 5, Victoria Crest, Kennedy Town for HKD 6,740,000.00.",
+  "documents": [
+    {
+      "evidence_id": "DOC1_BANK_STATEMENT",
+      "doc_type": "bank_statement",
+      "title": "Standard Chartered Bank Personal Account Statement (2025)",
+      "issue_date": "2025-09-30",
+      "raw_text": "STANDARD CHARTERED BANK (HONG KONG) LIMITED — STATEMENT OF ACCOUNT\nAccount Holder: HO_M_M | Account No.: [MASKED_ACCT_008]\n20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Victoria Crest): +HKD 3,890,000.00\n30/09/2025 Closing Balance: HKD 4,022,000.00",
+      "spans": [
+        {
+          "span_id": "DOC1_S1",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 123,
+          "end_char": 218,
+          "text": "20/01/2025 CHATS Credit — Solicitors Client Account (Sale of Victoria Crest): +HKD 3,890,000.00",
+          "section_label": "Sale Proceeds Credit"
+        },
+        {
+          "span_id": "DOC1_S2",
+          "evidence_id": "DOC1_BANK_STATEMENT",
+          "start_char": 219,
+          "end_char": 263,
+          "text": "30/09/2025 Closing Balance: HKD 4,022,000.00",
+          "section_label": "Closing Balance"
+        }
+      ],
+      "structured_fields": {
+        "sale_proceeds_credit_hkd": 3890000.0
+      }
+    },
+    {
+      "evidence_id": "DOC2_EMPLOYMENT_CONTRACT",
+      "doc_type": "employment_contract",
+      "title": "Employment Reference Letter — Redwood Design Studio Limited",
+      "issue_date": "2025-01-15",
+      "raw_text": "REDWOOD DESIGN STUDIO LIMITED (CR-7248722)\nDate: 15 January 2025\nTO WHOM IT MAY CONCERN\nThis is to certify that HO_M_M was employed as Project Manager from 1 April 2021 to 31 December 2024 at an annual remuneration of HKD 1,416,000.00.",
+      "spans": [
+        {
+          "span_id": "DOC2_S1",
+          "evidence_id": "DOC2_EMPLOYMENT_CONTRACT",
+          "start_char": 88,
+          "end_char": 235,
+          "text": "This is to certify that HO_M_M was employed as Project Manager from 1 April 2021 to 31 December 2024 at an annual remuneration of HKD 1,416,000.00.",
+          "section_label": "Employment Assertion"
+        }
+      ],
+      "structured_fields": {
+        "company_name": "Redwood Design Studio Limited",
+        "cr_number": "CR-7248722",
+        "claimed_start_date": "2021-04-01",
+        "claimed_annual_salary_hkd": 1416000.0
+      }
+    },
+    {
+      "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+      "doc_type": "property_assignment",
+      "title": "Solicitor Completion Statement — Sale of Victoria Crest",
+      "issue_date": "2024-08-15",
+      "raw_text": "COMPLETION STATEMENT (SALE)\nVendor: HO_M_M\nPurchaser: Hui Tsz Ching\nProperty: Flat D, 3/F, Tower 5, Victoria Crest, Kennedy Town (PR-HK-1995)\nConsideration: HKD 6,740,000.00\nMortgage Redemption (The Hongkong and Shanghai Banking Corporation Limited): -HKD 2,850,000.00\nNet Sale Proceeds to Vendor: HKD 3,890,000.00",
+      "spans": [
+        {
+          "span_id": "DOC3_S1",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 68,
+          "end_char": 173,
+          "text": "Property: Flat D, 3/F, Tower 5, Victoria Crest, Kennedy Town (PR-HK-1995)\nConsideration: HKD 6,740,000.00",
+          "section_label": "Sale Price"
+        },
+        {
+          "span_id": "DOC3_S2",
+          "evidence_id": "DOC3_PROPERTY_ASSIGNMENT",
+          "start_char": 174,
+          "end_char": 314,
+          "text": "Mortgage Redemption (The Hongkong and Shanghai Banking Corporation Limited): -HKD 2,850,000.00\nNet Sale Proceeds to Vendor: HKD 3,890,000.00",
+          "section_label": "Net Proceeds"
+        }
+      ],
+      "structured_fields": {
+        "property_id": "PR-HK-1995",
+        "gross_sale_price_hkd": 6740000.0,
+        "redeemed_mortgage_hkd": 2850000.0,
+        "net_proceeds_hkd": 3890000.0
+      }
+    }
+  ],
+  "client_memory": null
+}

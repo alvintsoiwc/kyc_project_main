@@ -119,7 +119,7 @@ class ClientPacket:
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "ClientPacket":
-        if data["split"] not in ("dev", "eval", "counterfactual", "demo", "officer"):
+        if data["split"] not in ("dev", "eval", "test_unseen", "counterfactual", "demo", "officer"):
             raise ValueError(f"Invalid split: {data['split']}")
         mem = data.get("client_memory")
         return cls(

@@ -11,7 +11,7 @@
 ## Overview
 An evidence-linked, human-supervised Source-of-Wealth (SoW) verification agent for Hong Kong AML/CFT client onboarding. The system extracts atomic SoW claims, reconciles them against client-supplied documentary evidence and mock Hong Kong company/land registries using 6 deterministic verification tools, enforces a Citation & Completion Gate, and produces an auditable onboarding brief for a human compliance officer.
 
-- **Final Project Report**: See [`report/SoW_Verification_Final_Report.pdf`](report/SoW_Verification_Final_Report.pdf) ([LaTeX source](report/SoW_Verification_Final_Report.tex))
+- **Final Project Report**: See [`report/COMP7607_Team63_Final_Project_Report.pdf`](report/COMP7607_Team63_Final_Project_Report.pdf) ([LaTeX source](report/COMP7607_Team63_Final_Project_Report_LaTeX_Source.zip))
 - **Milestone Presentation (30 Nov 2026)**: See [`Team63_SoW_Verification_Immersive_Anime_v5_ELVS_Robot.pptx`](Team63_SoW_Verification_Immersive_Anime_v5_ELVS_Robot.pptx)
 - **Detailed AI & Team Progress Log**: See [`AI_PROGRESS_LOG.md`](AI_PROGRESS_LOG.md)
 - **Project Proposal**: See [`SoW_Verification_NeurIPS_Proposal_v7.pdf`](SoW_Verification_NeurIPS_Proposal_v7.pdf)
@@ -43,7 +43,6 @@ Requires Python 3.9+. `pydantic` is optional: a built-in fallback is used when i
 | **Ask** | Case assistant: ask about a whole case or one claim. The model (DeepSeek / local Qwen) calls the agent tools (document search, knowledge graph, registries, consistency checks, policy) and every cited id is verified; *Offline* mode answers by retrieval with no AI |
 | **Registries / Tools** | The mock HK company & land registries and policy corpus; try any of the 6 verification tools by hand |
 | **Settings → Model connection** | Enter a DeepSeek API key (memory only, or saved to `.env`); check Ollama |
-
 | **Graph & search** | The case knowledge graph (client, employers, properties, accounts, money flows, claims) with graph alerts, and the RAG search box |
 
 ### System D: agentic workflow (RAG + knowledge graph)
@@ -74,9 +73,9 @@ python3 scripts/run_agent.py --scripted                         # offline: fixed
 ### Held-out test sets (frozen)
 The 3 dev cases were used while building the systems, so scores on them are not evidence.
 - **`data/cases/test/`**: **40 generated cases (187 claims: 113 supported, 22 unresolved, 52 red flags)** whose answer keys are known by construction (`src/datagen/generator.py`; seed `7607`), with isolated registry records in `data/registries/test/`.
-- **`data/cases/counterfactual/`**: **39 single-fact twins (186 claims)**, each identical to its test case except for one controlled fact edit flipping exactly one claim's gold verdict (`PAIRS.json`: 39 flipped, 147 unchanged).
+- **`data/cases/counterfactual/`**: **39 targeted twins (186 claims)**, each applying one label-targeted scenario edit to its test case that flips exactly one claim's gold verdict (`PAIRS.json`: 39 flipped, 147 unchanged).
 - **`data/cases/paraphrase/`**: **40 reworded twins (187 claims, seed `7608`)**, preserving all documents and answer keys while varying phrasing, currency/number formatting, dates, and sentence order.
-- **`data/cases/test_unseen/`**: **20 fresh out-of-sample cases (85 claims: 47 supported, 11 unresolved, 27 red flags, seed `9999`)**, generated and frozen after System D's error-analysis redesign to verify zero overfitting to seed `7607`.
+- **`data/cases/test_unseen/`**: **20 fresh out-of-sample cases (85 claims: 47 supported, 11 unresolved, 27 red flags, seed `9999`)**, generated and frozen after System D's error-analysis redesign to test transfer to fresh draws from the same synthetic generator.
 
 ```bash
 python3 scripts/generate_cases.py --verify                       # verify frozen test + counterfactual split (seed 7607)
@@ -173,6 +172,8 @@ python3 scripts/demo_tools_and_scorer.py
 | **System C** *(+ Playbooks & Gate)* | 97.2–98.5 | 96.9–97.1 | 2.2–3.0% | 97.2–97.6 | 94.9–100.0% / 96.6% | 96.0 (6.9% FF) |
 | **System D (v1, initial)** | 65.7 ± 2.4 | 53.5 | 33.3% | 70.2 ± 2.1 | 74.4% / 56.5% | — |
 | **System D (v3, fixed)** | **99.5 ± 0.6** | **100.0** | **0.0%** | **99.3 ± 0.5** | **100.0% / 100.0%** | **99.2 (0.0% FF)** |
+
+> *Note: Initial `main` runs (A, B, C, D v1) used `deepseek-chat`, whereas revised `system_d_v3` and `test_unseen` runs (paired C and D v3) used `deepseek-flash`; paired C vs. D v3 differences are not statistically significant (see final report Section 4).*
 
 - **System D Ablations (`results/eval/system_d_v3/summary.md`, `test`, 3 repeats):** Full D **99.5%** vs. `D_no_rag` 98.9%, `D_no_gate` 98.4% (2× variance), `D_no_graph` 98.0% (4.5% false resolutions), `D_no_playbooks` **78.1%** (*−21.4 pts, Holm p < 0.0001*).
 - **End-to-End Claim Extraction & Paraphrase Stability (`results/eval/system_d_v3_e2e/summary.md`):** Extraction F1 **98.9%** (`test`) / **100.0%** (`paraphrase`); **`D_e2e` 96.8%** vs. `C_e2e` **92.9%** ELVS on `test`; paraphrase stability **97.9% agreement / 0.5% changed-and-wrong** for `D_e2e` vs. 92.0% / 2.7% for `C_e2e`.

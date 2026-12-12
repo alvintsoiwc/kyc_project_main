@@ -1,3 +1,0 @@
-{
-  "install": "sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; grep -qxF 'export PATH=\"$HOME/.local/bin:$PATH\"' ~/.bashrc || echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> ~/.bashrc; (python3 -m pip install --quiet --user --break-system-packages pypdf scikit-learn 2>/dev/null || python3 -m pip install --quiet pypdf scikit-learn) && python3 scripts/validate_dataset.py"
-}

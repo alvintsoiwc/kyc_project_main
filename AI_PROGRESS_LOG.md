@@ -1,7 +1,7 @@
 # Project Progress & AI Handover Log
 **Project**: Evidence-Linked Source-of-Wealth (SoW) Verification Agent for Hong Kong Client Onboarding  
 **Course**: HKU COMP7607 / COMP7608B (NeurIPS Proposal v7)  
-**Last Updated**: 2026-12-04  
+**Last Updated**: 2026-12-12  
 
 ---
 
@@ -140,16 +140,13 @@ Every live run now automatically saves its full prompt, intermediate tool output
 - [x] **Milestone 1 (Due 15 Nov)**: Schemas, Mock Registries, Policy Corpus, and 3 Initial Dev Cases (`DEV_01`–`DEV_03`) — **COMPLETED**.
 - [x] **Milestone 2 (Due 20 Nov)**: Base LLM evaluation on Dev Cases (`deepseek-chat` vs `qwen3.5:9b`) — **COMPLETED**.
 - [x] **Milestone 3 Code (Due 30 Nov)**: 6 Core Verification Tools, Systems A/B/C, Citation Gate, and ELVS Scorer — **COMPLETED AHEAD OF SCHEDULE**.
-- [ ] **Milestone 4 (Due 5–8 Dec)**:
-  1. Author the **7–9 Held-Out Evaluation Cases** (`data/cases/eval/EVAL_01..EVAL_08`) covering all remaining scenarios (missing sale proceeds, third-party funding, conflicting narratives, incomplete documents, returning client).
-  2. Record **Dual Annotation & Inter-Annotator Agreement** (`annotator_1_status` vs. `annotator_2_status`) before adjudication.
-  3. Author the **3 Counterfactual Stress-Test Paired Edits** (`data/cases/counterfactual/`):
-     - Pair 1: Remove supporting document (`supported` $\rightarrow$ `unresolved`).
-     - Pair 2: Contradictory amount/date edit (`supported` $\rightarrow$ `potential_red_flag`).
-     - Pair 3: Harmless narrative paraphrase (verdict remains invariant).
-- [ ] **Milestone 5 (Due 11–15 Dec)**:
-  1. Freeze prompts and run Systems A, B, C + Ablations (`C_no_calc`, `C_no_gate`, `C_no_playbooks`) **3 times per held-out case**.
-  2. Export final tables, per-case scorecards, and 2 worked examples for the final NeurIPS-format report and presentation.
+- [x] **Milestone 4 (Due 5–8 Dec)** — **COMPLETED (scaled beyond proposal to 40 `test`, 39 `counterfactual`, 40 `paraphrase`, and 20 `test_unseen` frozen synthetic cases)**:
+  1. Generated and SHA-256 froze held-out splits (`data/cases/test/`, `counterfactual/`, `paraphrase/`, `test_unseen/`) with `scripts/check_test_set.py` passing with 0 data problems and 0 calculator disagreements.
+  2. Recorded dual annotation & adjudication on `DEV_01`–`DEV_03` and exact-by-construction gold keys on generated splits.
+  3. Built 39 label-targeted counterfactual twins and 40 paraphrase twins.
+- [x] **Milestone 5 (Due 11–15 Dec)** — **COMPLETED**:
+  1. Ran Systems A–D, System D ablations, end-to-end claim extraction, paraphrase stability, unseen-seed validation, retrieval benchmarks, and 1,867-fault gate injection.
+  2. Compiled the final NeurIPS-format report (`report/COMP7607_Team63_Final_Project_Report.pdf`) and matching LaTeX/figure source bundle (`report/COMP7607_Team63_Final_Project_Report_LaTeX_Source.zip`).
 
 ---
 
@@ -161,7 +158,7 @@ Every live run now automatically saves its full prompt, intermediate tool output
 
 ### 8.2 Root-Cause Diagnosis on `results/eval/main/` (Test Split: 40 Cases, 187 Claims)
 In the initial `main` benchmark (`deepseek-chat`, 3 repeats), System D trailed System C (**65.7%** vs. **98.5%** per-case ELVS) despite achieving **100.0% Evidence (E)** and **100.0% Red-Flag Recall**. Inspecting all **73 majority-vote claim failures** revealed 4 systematic failure modes (driving a **33.3% false-flag rate**):
-1. **Cross-claim scope bleed (25/73 failures)**: Investigating one claim in isolation without seeing sibling claims caused equity-funding gaps to bleed onto property purchase-price/mortgage claims (12 claims) and salary-amount mismatches to bleed onto employer-existence (`C1`) claims (10+ claims).
+1. **Cross-claim scope bleed (26/73 failures)**: Investigating one claim in isolation without seeing sibling claims caused equity-funding gaps to bleed onto property purchase-price/mortgage claims (12 claims) and salary-amount mismatches to bleed onto employer-existence (`C1`) claims (10+ claims), plus 1 property-equity claim, 2 savings claims, and 1 bonus claim.
 2. **Pending bonuses forced against `$0` (19/73 failures)**: `SYSTEM_PROMPT` Rule 2 instructed the agent to call `check_consistency(claimed, 0)` when nothing was received, turning unfiled/pending bonuses (`unresolved`) into synthetic 100% numeric mismatches (`potential_red_flag`) and causing 1/5 and 0/6 on bonus counterfactual flips.
 3. **Over-strict tenure interpretation on `C1` employment claims (17/73 failures)**: Annual IRD tax notices covering `01/04/2024–31/03/2025` were treated as insufficient or contradictory for multi-year employment claims, even when Companies Registry confirmed incorporation prior to the start year and the IRD notice named the employer.
 4. **Equity-funding arithmetic mismatches (11/73 failures)**: On `equity=gap_deposit` red flags, System D got Status and Evidence right but failed Arithmetic (`A=0`) by comparing claimed equity against the CHATS debit / completion equity paid, swapping `claimed_value`/`evidence_value`, or omitting `check_id` on `potential_red_flag` verdicts.
@@ -196,7 +193,7 @@ To verify out-of-sample generalization after error analysis on `seed 7607`, a br
 | **System C** | 96.0% | 95.3% | 100.0% | 100.0% | 93.6% | 6.9% | \$0.0052 / 17.5s |
 | **System D** | **99.2%** | **100.0%** *(85/85)* | **100.0%** | 98.8% | **100.0%** | **0.0%** | \$0.0229 / 57.3s |
 
-System D beat System C on 3 cases (0 losses) with **0.0% false flags** and **100.0% verdict accuracy**, confirming zero overfitting to `seed 7607`.
+System D beat System C on 3 cases (0 losses) with **0.0% false flags** and **100.0% verdict accuracy**, supporting transfer to fresh draws from the same synthetic generator (paired C–D difference is not statistically significant, and real-world/out-of-distribution generalization remains future work).
 
 ### 8.6 System D Ablation Study (`results/eval/system_d_v3/summary.md`, `test` Split, 3 Repeats)
 
@@ -215,5 +212,12 @@ Every component contributes positively; domain playbooks are the single largest 
 - **End-to-End Verification (`test`, 40 cases / 187 claims)**: **`D_e2e` 96.8% ELVS** vs. **`C_e2e` 92.9% ELVS** (+3.9 pts; D won 6 cases vs. 2).
 - **End-to-End Paraphrase (`paraphrase`, 40 cases / 187 claims)**: **`D_e2e` 96.7% ELVS** (0.0% false flags) vs. **`C_e2e` 96.3% ELVS**.
 - **Paraphrase Stability**: **`D_e2e` 97.9% agreement / 96.3% right-on-both / 0.5% changed-and-wrong** vs. `C_e2e` **92.0% / 90.9% / 2.7%** (>5× fewer paraphrase flips).
+
+---
+
+## 9. Final Report Revision & Submission Cleanup (09–12 Dec 2026)
+
+- **Final Report & LaTeX Source Bundle (PR #9):** Finalized [`report/COMP7607_Team63_Final_Project_Report.pdf`](report/COMP7607_Team63_Final_Project_Report.pdf) and [`report/COMP7607_Team63_Final_Project_Report_LaTeX_Source.zip`](report/COMP7607_Team63_Final_Project_Report_LaTeX_Source.zip) (including `.tex`, `neurips_2024.sty`, `generate_figures.py`, and all 9 figures). Resolved the D v1 failure count audit (`26 + 19 + 17 + 11 = 73`), documented single-repeat residual errors (`4/561` on `test`, `1/85` on `test_unseen`), and clarified in Tables B.1/B.3 that `S/E/A` come from each claim's first saved repeat (`rs[0]`) in `scripts/run_eval.py::majority()`.
+- **Repository & README Submission Polish (PR #10, PR #11):** Updated `README.md` to link to the final submission report and LaTeX bundle, added the repository URL and AI Usage Disclosure section, aligned `README.md` claims with the revised report, removed superseded draft report files and duplicate presentation `.pptx`, and verified all dataset integrity checks pass with 0 data problems and 0 leaked secrets.
 
 

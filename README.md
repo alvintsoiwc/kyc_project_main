@@ -1,6 +1,7 @@
 # Evidence-Linked Source-of-Wealth (SoW) Verification Agent for Hong Kong Client Onboarding
 
 **Course**: HKU COMP7607 / COMP7608B  
+**Repository**: https://github.com/alvintsoiwc/kyc_project_main  
 **Team Members**:
 - Fung Chin Chun (`u3665702@connect.hku.hk`)
 - Tsoi Wai Chit Alvin (`u3666009@connect.hku.hk`)
@@ -185,3 +186,10 @@ python3 scripts/demo_tools_and_scorer.py
 | :--- | :---: | :---: | :---: |
 | **`deepseek-chat` (Cloud API)** | 86.11 ELVS | 91.67–100.00 ELVS | **100.00 ELVS** |
 | **`qwen3.5:9b` (Local Ollama)** | 64.44 ELVS | 86.11 ELVS | **94.44 ELVS** |
+
+---
+
+## AI Usage Disclosure
+
+- **Models Evaluated as Part of the System:** Large language models (`deepseek-chat`, `deepseek-flash`, and local `qwen3.5:9b` via Ollama) are the verification models evaluated in our experiments; all prompts, playbooks, tool schemas, and deterministic gates are documented in this repository.
+- **Development & Editorial Assistance:** Generative AI coding and writing assistants were used during development for code scaffolding, debugging, refactoring, and editorial polishing. All HKMA AML domain modeling, experimental design, dataset integrity checks, trace audits, and final report claims were independently reviewed, verified, and owned by the team members. See [`AI_PROGRESS_LOG.md`](AI_PROGRESS_LOG.md) for the detailed development log.

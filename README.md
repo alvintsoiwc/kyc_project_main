@@ -22,12 +22,12 @@ An evidence-linked, human-supervised Source-of-Wealth (SoW) verification agent f
 ## Quick Start
 
 ### Easiest: use the launcher (Windows & macOS)
-- **Windows**: double-click `Launch_Windows.bat` (or run `python launcher.py`)
-- **macOS**: double-click `Launch_Mac.command` (or run `python3 launcher.py`).
+- **Windows**: double-click `Launch_Windows.bat` (or run `python launcher.py --ui`)
+- **macOS**: double-click `Launch_Mac.command` (or run `python3 launcher.py --ui`).
   First time only, if Finder refuses to open it: `chmod +x Launch_Mac.command`
 
-This opens the **web UI** at <http://127.0.0.1:8766> (keep the black window open; close it to stop). No extra packages needed.
-Requires Python 3.9+. `pydantic` is optional: a built-in fallback is used when it is not installed.
+This opens the **web UI** at <http://127.0.0.1:8766> (keep the black window open; close it to stop). No extra packages needed for core workflows.
+Requires Python 3.9+. Optional packages (`pypdf`, `pydantic`, `sentence-transformers`, `scikit-learn`) are listed in `requirements.txt`.
 
 **Two modes** (switch at the top right; the choice is remembered):
 - **Officer** (default): only the screens a compliance officer uses. These are **Cases**, **Final report**, **Ask** and **Graph & search**. There is no answer key, no ELVS/scores, no answer-key simulations and no system letters. An unscreened case can be screened straight from its Final report, either with the connected AI model or offline with rule-based screening (System D, which never sees the answer key).

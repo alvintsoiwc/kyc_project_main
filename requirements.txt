@@ -1,0 +1,13 @@
+# Core verification, evaluation, and Web UI workflows use the Python 3.9+ standard library only.
+# All packages below are optional and only needed for specific features:
+
+# Officer Mode PDF upload / text extraction (src/officer/intake.py)
+pypdf>=4.0.0
+
+# Optional schema validation (src/schemas/models.py uses a built-in fallback if absent)
+pydantic>=2.0.0
+
+# Optional dense-embedding & TF-IDF retrieval benchmark (scripts/retrieval_benchmark.py)
+# Note: run with --no-embed to skip sentence-transformers
+scikit-learn>=1.3.0
+sentence-transformers>=2.2.0

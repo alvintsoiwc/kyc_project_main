@@ -1,6 +1,6 @@
 # Project Progress & AI Handover Log
 **Project**: Evidence-Linked Source-of-Wealth (SoW) Verification Agent for Hong Kong Client Onboarding  
-**Course**: HKU COMP7607 / COMP7608B (NeurIPS Proposal v7)  
+**Course**: HKU COMP7607 (NeurIPS Proposal v7)  
 **Last Updated**: 2026-12-12  
 
 ---

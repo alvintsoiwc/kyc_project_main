@@ -1,9 +1,22 @@
 # Project Progress & AI Handover Log
 **Project**: Evidence-Linked Source-of-Wealth (SoW) Verification Agent for Hong Kong Client Onboarding  
-**Course**: HKU COMP7607 / COMP7608B (NeurIPS Proposal v7)  
-**Last Updated**: 2026-12-12  
+**Course**: HKU COMP7607A (NeurIPS Proposal v7)  
+**Last Updated**: 2026-12-14  
 
 ---
+
+## Current handover: report feedback revision (14 December 2026)
+
+The latest revised report is [`report/COMP7607_Team63_Final_Project_Report.pdf`](report/COMP7607_Team63_Final_Project_Report.pdf), with its matching [LaTeX source package](report/COMP7607_Team63_Final_Project_Report_LaTeX_Source.zip). The consolidated report revision was prepared on `docs/report-review-fixes`; check Git status for any later edits. The report now has numbered references, a compact main-results table in Section 4.1 (with full metrics in Appendix B), an Officer Mode web UI screenshot (`DEV_02` live `qwen3.5:9b` screening), and no page-1 preprint notice.
+
+The report was revised after pre-submission review feedback. The preserved entries below describe the team's development history; interpret early conclusions as historical observations, not as established or regulatory facts. When wording differs, use the revised report and the saved evaluation records, and retain their sample sizes and limitations:
+
+- The original H2 concerns reductions in unsupported findings and false resolution. Both B and C already scored zero on those measures on the original test, so a reduction cannot be established there. C improved the primary ELVS, a separate result. Development cases (`DEV_01`–`DEV_03`) are described as hand-authored, team-reviewed cases.
+- The single-run end-to-end test falsely resolved 2/22 unresolved claims (9.1%) for C and 3/22 (13.6%) for D. The measured C–D ELVS differences were not statistically significant; fresh-seed cases come from the same synthetic generator.
+- D's reported 0/202 false alarms in fault injection counts nine correct findings as accepted only after adding a consistency check required by D. It is not a live false-flag rate.
+- The playbook ablation was statistically significant; individual RAG, graph, and gate ablations were not after correction. Similarities between playbooks and synthetic gold-label rules may contribute to the observed playbook effect. The graph ablation's 4.5% false-resolution rate is 1/22 unresolved claims.
+- In retrieval, TF-IDF significantly exceeded BM25 on clean-data MRR (Holm-adjusted p = 0.0089); under distractors BM25 exceeded SBERT on MRR. Fifteen of 39 counterfactual pairs also change the recorded content of at least one sibling claim, even though each pair targets one gold verdict.
+- The ±5% tolerance, fallback tax rate and savings assumptions described below are prototype benchmark rules, not verified HKMA requirements. Results on synthetic cases do not demonstrate deployment readiness or independently establish real-world generalization.
 
 ## 1. Purpose of This Document
 This file serves as the persistent **AI Handover & Progress Log**. Any future AI coding agent or team member working in this repository should read this file first to understand:
@@ -105,24 +118,24 @@ caffeinate -i python3 scripts/run_dev_benchmark.py --mode live --model qwen3.5-9
 | **System B** *(LLM + 6 tools, no playbooks/gate)* | 83.3 | 100.0 | 75.0 | **86.11** | 86.11% | 100.00% | 100.00% | **0** |
 | **System C** *(Full Agent: Tools + Playbooks + Gate)* | 83.3 | **100.0** | **100.0** | **94.44** | **94.44%** | **100.00%** | **100.00%** | **0** |
 
-- **Key Scientific Takeaway (Validates H1 & H2 Across Both Models!)**:
-  - Even on a compact **9B local model (`qwen3.5:9b`)**, adding the 6 deterministic tools (**System B**) jumps Mean ELVS by **+21.67 points** (`64.44` $\rightarrow$ `86.11`) and eliminates all **3 arithmetic errors** (`Mean A: 78.33%` $\rightarrow$ `100.00%`), directly confirming **Hypothesis H1**.
-  - Adding the domain Playbooks and Citation Gate (**System C**) raises Mean ELVS by another **+8.33 points** (`86.11` $\rightarrow$ `94.44`), achieving **100.0/100 on both `DEV_02` and `DEV_03`**, directly confirming **Hypothesis H2**.
-  - Comparing `deepseek-chat` (`86.11` $\rightarrow$ `91.67` $\rightarrow$ `100.00`) vs. `qwen3.5:9b` (`64.44` $\rightarrow$ `86.11` $\rightarrow$ `94.44`) shows that the agentic verification architecture is **model-agnostic** (supporting the Privacy/Deployment claim in Section 2 of the proposal!).
+- **Historical development-set observations (3 cases; exploratory)**:
+  - Even on a compact **9B local model (`qwen3.5:9b`)**, adding the 6 deterministic tools (**System B**) jumps Mean ELVS by **+21.67 points** (`64.44` $\rightarrow$ `86.11`) and eliminates all **3 arithmetic errors** (`Mean A: 78.33%` $\rightarrow$ `100.00%`), providing descriptive support for improved arithmetic reliability in these development cases.
+  - Adding the domain Playbooks and Citation Gate (**System C**) raises Mean ELVS by another **+8.33 points** (`86.11` $\rightarrow$ `94.44`), achieving **100.0/100 on both `DEV_02` and `DEV_03`**, showing an ELVS increase on these development cases; this does not establish the original H2 reductions in unsupported findings or false resolution.
+  - Comparing `deepseek-chat` (`86.11` $\rightarrow$ `91.67` $\rightarrow$ `100.00`) vs. `qwen3.5:9b` (`64.44` $\rightarrow$ `86.11` $\rightarrow$ `94.44`) shows that this small development workflow was run with both model configurations; it does not establish general model-agnostic performance or banking-grade privacy.
 
 ---
 
-## 5. Main Conclusions from Today's DeepSeek vs. Qwen Experiments (For Report & Slides)
+## 5. Historical DeepSeek vs. Qwen Development-Set Observations
 
-1. **Direct Prompting Without Tools Fails Compliance Standards (System A)**:
+1. **Direct Prompting Errors in the Development Cases (System A)**:
    - Without deterministic tools, `deepseek-chat` (System A) failed the 3-year 35% post-tax savings rate calculation in `DEV_01_C1B` (falsely flagging a legitimate client), while `qwen3.5:9b` (System A) made **3 arithmetic errors**, missed the **60% payslip vs. IRD tax return discrepancy** in `DEV_02_C2`, and scored only **64.44% ELVS**.
-2. **Deterministic Tools Eliminate Arithmetic Errors (Validates Hypothesis H1)**:
+2. **Deterministic Tools and Arithmetic in the Development Cases**:
    - Adding the 6 verification tools (**System B**) eliminated **100% of arithmetic errors** across both models (`Mean A: 100.00%`), boosting `qwen3.5:9b` from **64.44% $\rightarrow$ 86.11% (+21.67 ELVS)** and `deepseek-chat` from **86.11% $\rightarrow$ 91.67%–100.00%**.
-3. **Skill Playbooks & Citation Gate Resolve Edge-Case Ambiguities (Validates Hypothesis H2)**:
+3. **Playbooks and Citation Gate on the Development Cases**:
    - Adding domain Playbooks and the deterministic Citation & Completion Gate (**System C**) raised `qwen3.5:9b` further to **94.44% ELVS** and locked `deepseek-chat` at **100.00% ELVS** across all 3 development cases.
-4. **Agent Architecture Beats Raw Model Size & Supports On-Premise Bank Privacy**:
+4. **Exploratory Local-Model Comparison**:
    - A compact 9B local model running inside **System C (`qwen3.5:9b`: 94.44% ELVS)** outperforms a frontier cloud model running without tools (**`deepseek-chat` System A: 86.11% ELVS**).
-   - **Nov 20 Model Selection Decision**: We officially pin **`deepseek-chat`** as the primary base model for the held-out evaluation and ablations due to its **100.00% System C accuracy**, **~5s per-case latency**, and **~$0.003 per-case cost**, while retaining the `qwen3.5:9b` results as empirical proof of local, privacy-preserving deployment feasibility.
+   - **Nov 20 Model Selection Decision**: We officially pin **`deepseek-chat`** as the primary base model for the held-out evaluation and ablations due to its **100.00% System C accuracy**, **~5s per-case latency**, and **~$0.003 per-case cost**, while retaining the `qwen3.5:9b` results as a small feasibility demonstration of local inference, not proof of banking-grade privacy or production readiness.
 
 ---
 
@@ -142,7 +155,7 @@ Every live run now automatically saves its full prompt, intermediate tool output
 - [x] **Milestone 3 Code (Due 30 Nov)**: 6 Core Verification Tools, Systems A/B/C, Citation Gate, and ELVS Scorer — **COMPLETED AHEAD OF SCHEDULE**.
 - [x] **Milestone 4 (Due 5–8 Dec)** — **COMPLETED (scaled beyond proposal to 40 `test`, 39 `counterfactual`, 40 `paraphrase`, and 20 `test_unseen` frozen synthetic cases)**:
   1. Generated and SHA-256 froze held-out splits (`data/cases/test/`, `counterfactual/`, `paraphrase/`, `test_unseen/`) with `scripts/check_test_set.py` passing with 0 data problems and 0 calculator disagreements.
-  2. Recorded dual annotation & adjudication on `DEV_01`–`DEV_03` and exact-by-construction gold keys on generated splits.
+  2. Recorded hand-authored, team-reviewed development cases on `DEV_01`–`DEV_03` and exact-by-construction gold keys on generated splits.
   3. Built 39 label-targeted counterfactual twins and 40 paraphrase twins.
 - [x] **Milestone 5 (Due 11–15 Dec)** — **COMPLETED**:
   1. Ran Systems A–D, System D ablations, end-to-end claim extraction, paraphrase stability, unseen-seed validation, retrieval benchmarks, and 1,867-fault gate injection.
@@ -166,7 +179,7 @@ In the initial `main` benchmark (`deepseek-chat`, 3 repeats), System D trailed S
 ### 8.3 Fixes Implemented (`fix/system-d-claim-validation`, PR #4)
 - **Cross-claim scoping (`src/agent/workflow.py`, `src/systems/playbooks.py`)**: Passed `other_claims_in_case` into `AgentRunner._investigate`, added Rule 6 to `SYSTEM_PROMPT` scoping each verdict strictly to the target claim, and separated purchase-price/mortgage vs. equity-funding steps in `PLAYBOOK [PROPERTY_PURCHASE]`.
 - **Pending-bonus & `C1` employment guidance (`src/agent/workflow.py`, `src/systems/playbooks.py`)**: Removed `"(even zero / nothing received)"` from Rule 2, clarified pending/unfiled bonus handling (`unresolved`), clarified `C1` employment-existence criteria, and specified comparing accumulated salary savings against `opening_salary_savings_hkd` when documented.
-- **Grounding-gate & tool-spec hardening (`src/agent/workflow.py`, `src/agent/tools.py`)**: Clarified `claimed_value` vs. `evidence_value` (`total_verified_liquid_wealth_hkd`, not CHATS debit) in `check_consistency`, updated `verify_finish` to catch swapped arguments and enforce a failing `check_consistency` check on equity-funding red flags, and added a case-level read-only cache in `ToolGateway` (preserving per-task `CHK-n` IDs and provenance). Verified with `scripts/fault_injection.py`: **86% (1,614/1,867)** faults caught, **0% (0/202)** false alarms.
+- **Grounding-gate & tool-spec hardening (`src/agent/workflow.py`, `src/agent/tools.py`)**: Clarified `claimed_value` vs. `evidence_value` (`total_verified_liquid_wealth_hkd`, not CHATS debit) in `check_consistency`, updated `verify_finish` to catch swapped arguments and enforce a failing `check_consistency` check on equity-funding red flags, and added a case-level read-only cache in `ToolGateway` (preserving per-task `CHK-n` IDs and provenance). Fault injection (`scripts/fault_injection.py`): **86% (1,614/1,867)** faults caught and **0/202** false alarms after nine D inputs were supplemented with a required consistency check.
 - **Model registry (`src/llm_config.py`)**: Added `deepseek-flash` endpoint configuration.
 
 ### 8.4 Before vs. After Results (`results/eval/system_d_v3/summary.md`, `deepseek-flash`, 3 Repeats)
@@ -205,11 +218,11 @@ System D beat System C on 3 cases (0 losses) with **0.0% false flags** and **100
 | `D_no_graph` | 98.0 ± 0.7% | 98.4% | 97.9% | 0.0% | **4.5%** | -1.5 pts (introduces false resolutions) |
 | `D_no_playbooks` | **78.1 ± 0.2%** | 80.8% | 97.9% | 0.7% | 0.0% | **-21.4 pts** ($p < 0.0001$, Holm-adjusted) |
 
-Every component contributes positively; domain playbooks are the single largest driver ($p < 0.0001$), the knowledge graph eliminates false resolutions, and the grounding gate stabilizes variance and arithmetic accuracy.
+Playbook removal produced the largest measured ELVS decrease ($p < 0.0001$). The RAG, graph and gate ablations were not statistically significant after correction; their observed differences are exploratory. The graph-removal false-resolution rate represents 1/22 unresolved claims. Shared rules between the playbooks and synthetic gold labels may contribute to the playbook effect.
 
 ### 8.7 End-to-End Claim Extraction & Paraphrase Stability (`results/eval/system_d_v3_e2e/summary.md`)
 - **LLM Claim Extraction (`deepseek-flash`)**: **98.9% F1** (97.9% P / 100.0% R) on `test`; **100.0% F1** on `paraphrase`.
-- **End-to-End Verification (`test`, 40 cases / 187 claims)**: **`D_e2e` 96.8% ELVS** vs. **`C_e2e` 92.9% ELVS** (+3.9 pts; D won 6 cases vs. 2).
+- **End-to-End Verification (`test`, 40 cases / 187 claims, one repeat)**: **`D_e2e` 96.8% ELVS** vs. **`C_e2e` 92.9% ELVS** (+3.9 pts; D won 6 cases vs. 2; paired difference not statistically significant). False resolution affected **3/22 unresolved claims (13.6%) for D** and **2/22 (9.1%) for C**.
 - **End-to-End Paraphrase (`paraphrase`, 40 cases / 187 claims)**: **`D_e2e` 96.7% ELVS** (0.0% false flags) vs. **`C_e2e` 96.3% ELVS**.
 - **Paraphrase Stability**: **`D_e2e` 97.9% agreement / 96.3% right-on-both / 0.5% changed-and-wrong** vs. `C_e2e` **92.0% / 90.9% / 2.7%** (>5× fewer paraphrase flips).
 

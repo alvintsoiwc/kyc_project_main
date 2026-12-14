@@ -1,6 +1,6 @@
 # Evidence-Linked Source-of-Wealth (SoW) Verification Agent for Hong Kong Client Onboarding
 
-**Course**: HKU COMP7607 / COMP7608B  
+**Course**: HKU COMP7607A  
 **Repository**: https://github.com/alvintsoiwc/kyc_project_main  
 **Team Members**:
 - Fung Chin Chun (`u3665702@connect.hku.hk`)

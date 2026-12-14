@@ -29,10 +29,16 @@ An evidence-linked, human-supervised Source-of-Wealth (SoW) verification agent f
 This opens the **web UI** at <http://127.0.0.1:8766> (keep the black window open; close it to stop). No extra packages needed for core workflows.
 Requires Python 3.9+. Optional packages (`pypdf`, `pydantic`, `sentence-transformers`, `scikit-learn`) are listed in `requirements.txt`.
 
-**Two modes** (switch at the top right; the choice is remembered):
-- **Officer** (default): only the screens a compliance officer uses. These are **Cases**, **Final report**, **Ask** and **Graph & search**. There is no answer key, no ELVS/scores, no answer-key simulations and no system letters. An unscreened case can be screened straight from its Final report, either with the connected AI model or offline with rule-based screening (System D, which never sees the answer key).
+**Two modes** (switch in the bottom-left sidebar above **Settings**; the choice is remembered):
+- **Officer** (default): only the screens a compliance officer uses (**Start**, **Progress**, **Report**, **Cases**, and **Ask**). There is no answer key, no ELVS/scores, no answer-key simulations and no system letters. An unscreened case can be screened from **Cases** (or **Report**) either with the connected AI model or offline with rule-based screening (System D, which never sees the answer key).
 - **Working a real client file** (Cases → *New client case*): enter the client's name, paste their declaration or upload it as a PDF, and drop in their documents (text PDFs, .txt or .md). Each document's text is read (`pypdf`), its type is guessed (you can change it) and every line becomes a citable passage. The claims are extracted from the declaration by the AI model or the offline rules; review, edit or add them on the case page, then press **Screen with AI** (or the offline rule-based screening) to run the System D agent. Every screening is saved with the case and opens as a Final report; Ask and Graph & search work on the case too. Cases are stored on this computer under `data/cases/officer/` (git-ignored) and are never scored, because they have no answer key. Notes: an uploaded declaration is never used as evidence; scanned PDFs need OCR first; registry checks use the project's **mock** HK registries, so confirm a "not in the registry" result with the real registries.
 - **Research**: everything, including the benchmark and testing pages (**Verify**, **Results**, **Evaluation**, **Registries**, **Tools**) and the answer key, trace and scoring tabs of each report.
+
+**Running a live AI screening in the Web UI (DeepSeek):**
+1. Open **Settings → Model connection** (bottom-left) and enter your `DEEPSEEK_API_KEY` (or export it in your shell / `.env`).
+2. Go to **Cases** and open a sample case (e.g. `DEV_01`) or click **New client case** to upload your own documents.
+3. Click **Screen with AI** (`deepseek-chat` / `deepseek-flash`) and step through the 5 human-in-the-loop checkpoints in **Progress** (*Find statements → Review statements → Plan checks → Check evidence → Prepare report*).
+4. Review the screening conclusion, verdict counts, evidence trails, PDF/brief export, and **Ask** assistant on **Report** (note: *Try a guided sample* on **Start** runs offline rule-based screening with no AI).
 
 | Page | What it shows |
 | :--- | :--- |
